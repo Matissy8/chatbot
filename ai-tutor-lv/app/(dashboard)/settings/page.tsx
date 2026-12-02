@@ -11,6 +11,8 @@ import { useAppSession } from "@/components/providers/app-provider";
 import { gradeLabel } from "@/lib/grade-levels";
 import { translate } from "@/lib/i18n";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { PrivacyDataControls } from "@/components/settings/PrivacyDataControls";
+import { LegalAndPolicySection } from "@/components/settings/LegalAndPolicySection";
 
 const GRADED_ROLES = ["school_student", "music_student", "music_high_school"];
 
@@ -166,6 +168,11 @@ export default function SettingsPage() {
           </div>
         </CardContent>
       </Card>
+
+      <div className="space-y-6">
+        <LegalAndPolicySection />
+        {!isGuest && <PrivacyDataControls />}
+      </div>
     </div>
   );
 }

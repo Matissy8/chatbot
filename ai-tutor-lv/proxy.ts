@@ -23,6 +23,7 @@ const guestAllowedRoutes = [
 
 const protectedRoutes = [
   "/api/chat",
+  "/api/periods",
   "/api/practice",
   "/api/progress",
   "/api/achievements",
@@ -61,7 +62,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next({ request });
   }
 
-  if (isGuest && ["/api/chat", "/api/teacher-tools", "/api/assistant-screen", "/api/audio-quiz"].includes(pathname)) {
+  // The music routes answer guests with a 403 themselves.
+  if (isGuest && ["/api/chat", "/api/chat/analyze-file", "/api/periods/generate", "/api/teacher-tools", "/api/assistant-screen", "/api/audio-quiz"].includes(pathname)) {
     return NextResponse.next({ request });
   }
 

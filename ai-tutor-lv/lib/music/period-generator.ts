@@ -1,0 +1,230 @@
+import { GoogleGenAI, Type, type Schema } from "@google/genai";
+import { validateMusicalPeriod } from "./harmony-validator";
+import {
+  mapLatvianKeyToVexFlow,
+  type MusicalPeriodData,
+  type PeriodRequirements,
+  type ValidationReport,
+} from "./period-types";
+
+const MAX_SELF_CORRECTION_ATTEMPTS = 3;
+const ATTEMPT_TIMEOUT_MS = 25_000;
+// The API route allows 60 s; a new correction round is only started while enough time is left for it.
+const NEW_ATTEMPT_DEADLINE_MS = 30_000;
+
+const NOTE_SCHEMA: Schema = {
+  type: Type.OBJECT,
+  properties: {
+    step: {
+      type: Type.STRING,
+      enum: ["C", "D", "E", "F", "G", "A", "H"],
+    },
+    accidental: {
+      type: Type.STRING,
+      enum: ["", "#", "b", "##", "bb"],
+    },
+    octave: { type: Type.INTEGER },
+    duration: {
+      type: Type.STRING,
+      enum: ["w", "h.", "h", "q.", "q", "8.", "8", "16"],
+    },
+    isRest: { type: Type.BOOLEAN },
+    tieToNext: { type: Type.BOOLEAN },
+    harmonicFunction: { type: Type.STRING },
+    figuredBass: { type: Type.STRING },
+  },
+  required: ["step", "accidental", "octave", "duration"],
+};
+
+const MEASURE_SCHEMA: Schema = {
+  type: Type.OBJECT,
+  properties: {
+    measureNumber: { type: Type.INTEGER },
+    soprano: { type: Type.ARRAY, items: NOTE_SCHEMA },
+    alto: { type: Type.ARRAY, items: NOTE_SCHEMA },
+    tenor: { type: Type.ARRAY, items: NOTE_SCHEMA },
+    bass: { type: Type.ARRAY, items: NOTE_SCHEMA },
+    cadenceLabel: { type: Type.STRING },
+  },
+  required: ["measureNumber"],
+};
+
+const PERIOD_RESPONSE_SCHEMA: Schema = {
+  type: Type.OBJECT,
+  properties: {
+    title: { type: Type.STRING },
+    mode: {
+      type: Type.STRING,
+      enum: ["soprano_only", "bass_only", "satb_period"],
+    },
+    keyNameLv: { type: Type.STRING },
+    vexflowKeySignature: { type: Type.STRING },
+    timeSignature: {
+      type: Type.STRING,
+      enum: ["2/4", "3/4", "4/4", "3/8", "6/8"],
+    },
+    lengthBars: { type: Type.INTEGER },
+    cadenceType: {
+      type: Type.STRING,
+      enum: ["authentic", "plagal", "deceptive"],
+    },
+    level: {
+      type: Type.STRING,
+      enum: ["elementary", "intermediate", "high_school"],
+    },
+    descriptionLv: { type: Type.STRING },
+    measures: {
+      type: Type.ARRAY,
+      items: MEASURE_SCHEMA,
+    },
+  },
+  required: [
+    "title",
+    "mode",
+    "keyNameLv",
+    "vexflowKeySignature",
+    "timeSignature",
+    "lengthBars",
+    "cadenceType",
+    "level",
+    "descriptionLv",
+    "measures",
+  ],
+};
+
+function buildSystemInstruction(req: PeriodRequirements): string {
+  const modeDesc =
+    req.mode === "soprano_only"
+      ? "TIKAI SOPRĀNA MELODIJA: aizpildi tikai lauku 'soprano' (vijoles atslēga, C4–G5). Laukiem alto, tenor, bass jāpaliek tukšiem. Pie galvenajiem punktiem var norādīt ieteicamo funkciju laukā harmonicFunction."
+      : req.mode === "bass_only"
+        ? "TIKAI BASA LĪNIJA: aizpildi tikai lauku 'bass' (basa atslēga, E2–D4). Laukiem soprano, alto, tenor jāpaliek tukšiem. OBLIGĀTI pie harmonijas maiņām norādi funkciju laukā harmonicFunction (piem., T5/3, S6, K6/4, D7, D6/5, T6) un ciparu basa apzīmējumu laukā figuredBass."
+        : "PILNS ČETRBALSĪGS PERIODS (SATB): aizpildi visas 4 balsis ('soprano', 'alto', 'tenor', 'bass') katrā taktī. Stingri ievēro klasisko harmoniju: nekādu paralēlu kvintu, oktāvu vai prīmu; nekādas balsu krustošanās; S-A un A-T attālums <= 12 pustoņi; D7 septīma atrisinās lejup; VII pakāpe (minorā paaugstināta!) atrisinās tonikā. Pie basa notīm norādi harmonicFunction.";
+
+  return `Tu esi Latvijas mūzikas skolas un mūzikas vidusskolas harmonijas un solfedžo pedagogs.
+Izveido precīzu, muzikālu ${req.lengthBars ?? 8} taktu periodu (4+4 vai 8+8 taktis).
+
+NOŠU KODĒŠANAS NOTEIKUMI:
+1. Latvijas sistēma: step vienmēr ir no ["C","D","E","F","G","A","H"].
+   - Dabiskais Si ir step="H", accidental="".
+   - Si-bemols (B) ir step="H", accidental="b".
+   - Atslēgas zīmju alterācijas OBLIGĀTI norādi arī katras nots laukā accidental (piem., G-dur skaņkārtā F# raksti kā step="F", accidental="#").
+   - Minora dominantē obligāti paaugstini VII pakāpi (piem., a-moll -> G#, d-moll -> C#).
+2. Taktsmērs un ilgumi: katras aktīvās balss ilgumu summai katrā taktī precīzi jāatbilst taktsmēram (${req.timeSignature ?? "4/4"}).
+3. Kadences:
+   - Pirmā teikuma beigās (${(req.lengthBars ?? 8) / 2}. taktī): pusbeigu kadence (K6/4 -> D vai T -> D).
+   - Otrā teikuma beigās (${req.lengthBars ?? 8}. taktī): ${
+     req.cadenceType === "plagal"
+       ? "plagālā kadence (S -> T)"
+       : req.cadenceType === "deceptive"
+         ? "pārtrauktā kadence (D/D7 -> VI)"
+         : "pilnā autentiskā kadence (K6/4 -> D7 -> T)"
+   }.
+4. Tekstā (descriptionLv) nekad nelieto LaTeX ($...$, \\frac, ^). Raksti T5/3, K6/4, D7, VII7, H, B tīrā tekstā.
+5. ${modeDesc}`;
+}
+
+export interface PeriodGenerationResult {
+  period: MusicalPeriodData;
+  validation: ValidationReport;
+  attemptsUsed: number;
+}
+
+function parsePeriod(rawText: string, requirements: PeriodRequirements): MusicalPeriodData {
+  const parsed = JSON.parse(rawText) as MusicalPeriodData;
+  if (!Array.isArray(parsed.measures) || parsed.measures.length === 0) {
+    throw new Error("Gemini atgrieza periodu bez taktīm.");
+  }
+
+  parsed.mode = requirements.mode;
+  if (requirements.timeSignature) parsed.timeSignature = requirements.timeSignature;
+  if (requirements.lengthBars) parsed.lengthBars = requirements.lengthBars;
+  parsed.vexflowKeySignature = mapLatvianKeyToVexFlow(
+    parsed.keyNameLv,
+    parsed.vexflowKeySignature
+  );
+  parsed.measures.forEach((measure, index) => {
+    measure.measureNumber = index + 1;
+  });
+  return parsed;
+}
+
+export async function generateValidatedPeriod(
+  requirements: PeriodRequirements,
+  apiKey: string
+): Promise<PeriodGenerationResult> {
+  const ai = new GoogleGenAI({ apiKey });
+  const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+  const startedAt = Date.now();
+
+  const userPrompt = `Izveido muzikālu periodu ar šādām prasībām:
+- Režīms: ${requirements.mode}
+- Tonalitāte: ${requirements.keyNameLv ?? "C-dur"}
+- Taktsmērs: ${requirements.timeSignature ?? "4/4"}
+- Taktu skaits: ${requirements.lengthBars ?? 8}
+- Beigu kadence: ${requirements.cadenceType ?? "authentic"}
+- Grūtības līmenis: ${requirements.level ?? "intermediate"}
+- Septakordi (D7, II7, VII7): ${requirements.includeSeventhChords !== false ? "jāiekļauj" : "tikai trijskaņi un to apvērumi"}
+${requirements.customPrompt ? `- Papildu prasības: ${requirements.customPrompt}` : ""}`;
+
+  let currentPrompt = userPrompt;
+  let lastPeriod: MusicalPeriodData | null = null;
+  let lastValidation: ValidationReport | null = null;
+  let attemptsUsed = 0;
+
+  for (let attempt = 1; attempt <= MAX_SELF_CORRECTION_ATTEMPTS; attempt++) {
+    if (attempt > 1 && Date.now() - startedAt > NEW_ATTEMPT_DEADLINE_MS) break;
+    attemptsUsed = attempt;
+
+    let period: MusicalPeriodData;
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: [{ role: "user", parts: [{ text: currentPrompt }] }],
+        config: {
+          systemInstruction: buildSystemInstruction(requirements),
+          responseMimeType: "application/json",
+          responseSchema: PERIOD_RESPONSE_SCHEMA,
+          temperature: attempt === 1 ? 0.45 : 0.2,
+          httpOptions: { timeout: ATTEMPT_TIMEOUT_MS },
+        },
+      });
+
+      const rawText = response.text;
+      if (!rawText) {
+        throw new Error("Gemini atgrieza tukšu atbildi perioda ģenerēšanā.");
+      }
+      period = parsePeriod(rawText, requirements);
+    } catch (error) {
+      // A later correction round that fails should not discard an earlier usable (if imperfect) result.
+      if (lastPeriod && lastValidation) break;
+      throw error;
+    }
+
+    const validation = validateMusicalPeriod(period, requirements);
+    lastPeriod = period;
+    lastValidation = validation;
+
+    if (validation.isValid) {
+      return { period, validation, attemptsUsed };
+    }
+
+    const errorLines = validation.errors
+      .slice(0, 12)
+      .map((e, idx) => `${idx + 1}. [${e.code}] ${e.messageLv}`)
+      .join("\n");
+
+    currentPrompt = `Tavs iepriekšējais muzikālā perioda JSON pārkāpa šādus klasiskās harmonijas vai ritma likumus:
+${errorLines}
+
+Izlabo VISAS šīs kļūdas, saglabājot prasības (${requirements.mode}, ${period.keyNameLv}, ${period.timeSignature}, ${period.lengthBars} taktis). Pārbaudi katras takts nošu ilgumu summu un novērs paralēlās kvintas/oktāvas.
+
+Iepriekšējais JSON:
+${JSON.stringify(period)}`;
+  }
+
+  return {
+    period: lastPeriod!,
+    validation: lastValidation!,
+    attemptsUsed,
+  };
+}

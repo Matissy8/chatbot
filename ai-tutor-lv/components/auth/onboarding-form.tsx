@@ -12,6 +12,7 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { gradeLabel } from "@/lib/grade-levels";
 import { translate, type Language } from "@/lib/i18n";
+import { saveUserConsent } from "@/components/auth/ConsentCheckbox";
 
 const userTypes = ["school_student", "music_student", "music_high_school", "teacher", "independent"] as const;
 type UserType = (typeof userTypes)[number];
@@ -88,6 +89,13 @@ export function OnboardingForm() {
         } else {
           setError("Profila saglabāšana neizdevās. Pārliecinies, ka Supabase datubāzē ir izpildīts supabase/schema_full.sql.");
         }
+        return;
+      }
+
+      const { error: consentError } = await saveUserConsent(supabase, user.id);
+      if (consentError) {
+        console.error("Consent save failed:", consentError);
+        setError("Profils tika saglabāts, bet piekrišanas ierakstu neizdevās saglabāt. Mēģini vēlreiz.");
         return;
       }
 

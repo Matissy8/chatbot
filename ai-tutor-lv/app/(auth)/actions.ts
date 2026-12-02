@@ -74,8 +74,10 @@ export async function signup(previousState: AuthActionResult, formData: FormData
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
   const displayName = String(formData.get("display_name") ?? "").trim() || email.split("@")[0];
+  const consentAccepted = formData.get("consent") === "on";
   if (!email || !password) return { error: "Ievadi e-pastu un paroli." };
   if (password.length < 6) return { error: "Parolei jābūt vismaz 6 rakstzīmes garai." };
+  if (!consentAccepted) return { error: "Lai reģistrētos, jāapstiprina vecums un jāpiekrīt Privātuma politikai." };
 
   let result: Awaited<ReturnType<Awaited<ReturnType<typeof createClient>>["auth"]["signUp"]>>;
   try {

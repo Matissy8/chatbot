@@ -1,14 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { Bug, Camera, LoaderCircle, MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { Camera, LoaderCircle, Send, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAppSession } from "@/components/providers/app-provider";
 import { translate } from "@/lib/i18n";
 
 type Mode = "ask" | "report";
-type Step = "choose" | "capture" | "form" | "success";
+type Step = "capture" | "form" | "success";
 
 const MAX_SCREENSHOT_LENGTH = 1_400_000;
 
@@ -49,7 +49,7 @@ export function MaestroJunior() {
   const { language } = useAppSession();
   const tr = useCallback((text: string) => translate(language, text), [language]);
   const [isOpen, setIsOpen] = useState(false);
-  const [step, setStep] = useState<Step>("choose");
+  const [step, setStep] = useState<Step>("form");
   const [mode, setMode] = useState<Mode>("ask");
   const [screenshot, setScreenshot] = useState("");
   const [includeScreenshot, setIncludeScreenshot] = useState(false);
@@ -62,7 +62,7 @@ export function MaestroJunior() {
   function close() {
     if (busy) return;
     setIsOpen(false);
-    setStep("choose");
+    setStep("form");
     setScreenshot("");
     setIncludeScreenshot(false);
     setInput("");
@@ -95,7 +95,6 @@ export function MaestroJunior() {
       const nextMode = (event as CustomEvent<Mode>).detail;
       if (nextMode === "ask" || nextMode === "report") {
         setIsOpen(true);
-        setStep("choose");
         void begin(nextMode);
       }
     }
@@ -137,29 +136,11 @@ export function MaestroJunior() {
     }
   }
 
+  if (!isOpen) return null;
+
   return (
-    <div className="fixed bottom-20 left-4 z-50 print:hidden sm:left-5 md:bottom-5" data-junior-hide>
-      {!isOpen ? (
-        <Button type="button" onClick={() => setIsOpen(true)} aria-label={tr("Atvērt Maestro Junior")} className="h-14 w-14 rounded-full shadow-xl">
-          <Sparkles className="h-6 w-6" aria-hidden="true" />
-        </Button>
-      ) : step === "choose" ? (
-        <div className="flex items-center gap-2">
-          <div className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-2 text-card-foreground shadow-xl">
-            <Button type="button" variant="outline" className="justify-start gap-2" onClick={() => void begin("ask")}>
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              {tr("Jautāt Maestro Junior")}
-            </Button>
-            <Button type="button" variant="outline" className="justify-start gap-2" onClick={() => void begin("report")}>
-              <Bug className="h-4 w-4" aria-hidden="true" />
-              {tr("Ziņot par kļūdu")}
-            </Button>
-          </div>
-          <Button type="button" variant="outline" onClick={close} aria-label={tr("Aizvērt Maestro Junior")} className="h-14 w-14 rounded-full shadow-xl">
-            <X className="h-6 w-6" aria-hidden="true" />
-          </Button>
-        </div>
-      ) : (
+    <div className="fixed right-4 bottom-4 z-40 print:hidden sm:right-5 md:right-5" data-junior-hide>
+      {
         <section
           role="dialog"
           aria-modal="false"
@@ -191,7 +172,7 @@ export function MaestroJunior() {
               {mode === "ask" && answer ? (
                 <>
                   <div className="max-h-64 overflow-y-auto whitespace-pre-wrap rounded-xl bg-muted p-3 text-sm">{answer}</div>
-                  <Button type="button" variant="outline" onClick={() => { setAnswer(""); setInput(""); setStep("choose"); }}>
+                  <Button type="button" variant="outline" onClick={() => { setAnswer(""); setInput(""); }}>
                     {tr("Uzdot vēl vienu jautājumu")}
                   </Button>
                 </>
@@ -246,7 +227,7 @@ export function MaestroJunior() {
             </form>
           )}
         </section>
-      )}
+      }
     </div>
   );
 }

@@ -14,7 +14,7 @@ Personalized AI learning platform for Latvian schools, music schools, teachers, 
 - Latvian, English, and Russian interface with a profile-saved language preference
 - Teaching-material analysis for images, PDF, DOCX, TXT, and Markdown files
 - Maestro Junior screen-aware help and private bug reports
-- AI provider abstraction for OpenAI / Anthropic
+- Google Gemini AI integration
 - Responsive dark-light UI
 
 ## Stack
@@ -33,9 +33,9 @@ Personalized AI learning platform for Latvian schools, music schools, teachers, 
    npm install
 2. Copy environment variables:
    cp .env.example .env.local
-3. Add the Supabase project URL, anon/publishable key, and server-only `SUPABASE_SERVICE_ROLE_KEY` to `.env.local`. For Gemini, create a key in Google AI Studio and set `GEMINI_API_KEY`; OpenAI and Anthropic are also supported.
+3. Add the Supabase project URL, anon/publishable key, and server-only `SUPABASE_SERVICE_ROLE_KEY` to `.env.local`. Create a Gemini API key in Google AI Studio and set `GEMINI_API_KEY`.
    To temporarily enable a non-persistent guest preview, set `NEXT_PUBLIC_ENABLE_GUEST_MODE=true` and restart the dev server. Remove the flag or set it to `false` when ready for authenticated-only access. Guest chat uses the local response fallback, practice scores remain in the browser, and teacher tools use local templates; guest activity is not saved and earns no XP. Photo AI analysis requires an authenticated account.
-4. In the Supabase SQL Editor, run `supabase/schema_full.sql`, `supabase/schema_chat_compat.sql`, `supabase/schema_daily_usage.sql`, `supabase/schema_learning_features.sql`, `supabase/schema_leaderboard.sql`, then `supabase/schema_maestro_junior.sql`. `schema_daily_usage.sql` installs the reservation RPCs `try_reserve_daily_usage`, `confirm_daily_usage`, and `cancel_daily_usage`.
+4. In the Supabase SQL Editor, run `supabase/schema_full.sql`, `supabase/schema_chat_compat.sql`, `supabase/schema_daily_usage.sql`, `supabase/schema_learning_features.sql`, `supabase/schema_leaderboard.sql`, `supabase/schema_maestro_junior.sql`, then `supabase/schema_periods_and_uploads.sql`, then `supabase/schema_ui_preferences.sql`. `schema_daily_usage.sql` installs the reservation RPCs `try_reserve_daily_usage`, `confirm_daily_usage`, and `cancel_daily_usage`.
 5. For immediate signup-to-onboarding testing, disable email confirmation in Supabase Auth; otherwise users must confirm their email before signing in.
 6. Start the app:
    npm run dev
@@ -47,9 +47,7 @@ See .env.example.
 
 ## Database setup
 
-The Maestro Junior feature additionally requires `supabase/schema_maestro_junior.sql`, which creates RLS-protected bug reports and a private screenshot bucket.
-
-For manual setup or to update an existing database, run `supabase/schema_full.sql`, `supabase/schema_chat_compat.sql`, `supabase/schema_daily_usage.sql`, `supabase/schema_learning_features.sql`, then `supabase/schema_leaderboard.sql` in the Supabase SQL Editor. The compatibility migration adds the `chats.subject`, `chats.updated_at`, and `profiles.plan` fields without deleting existing chat or usage data. Chat requests use the server-only `SUPABASE_SERVICE_ROLE_KEY` to reserve usage through `try_reserve_daily_usage`, then confirm or cancel each reservation; configure that key in `.env.local` and the Vercel server environment. Never expose or commit it or use a `NEXT_PUBLIC_` name. Free users have 20 questions per day; failed usage lookups display an unavailable count rather than zero. The learning schema installs protected quiz attempts, per-answer XP awards, Latvia-time-zone activity streaks, flashcard progress, and sequential learning-path progress. The leaderboard schema returns only ranked display names, XP, and streaks; the page refreshes these rankings every 60 seconds. The GitHub Actions workflow applies the schema files individually in dependency order.
+For manual setup or to update an existing database, run `supabase/schema_full.sql`, `supabase/schema_chat_compat.sql`, `supabase/schema_daily_usage.sql`, `supabase/schema_learning_features.sql`, `supabase/schema_leaderboard.sql`, `supabase/schema_maestro_junior.sql`, then `supabase/schema_periods_and_uploads.sql`, then `supabase/schema_ui_preferences.sql` in the Supabase SQL Editor. The compatibility migration adds the `chats.subject`, `chats.updated_at`, and `profiles.plan` fields without deleting existing chat or usage data. Chat and Junior AI requests use the server-only `SUPABASE_SERVICE_ROLE_KEY` to reserve usage through `try_reserve_daily_usage`, then confirm or cancel each reservation; configure that key in `.env.local` and the Vercel server environment. Never expose or commit it or use a `NEXT_PUBLIC_` name. Free users have 20 questions per day; failed usage lookups display an unavailable count rather than zero. The learning schema installs protected quiz attempts, per-answer XP awards, Latvia-time-zone activity streaks, flashcard progress, and sequential learning-path progress. The leaderboard schema returns only ranked display names, XP, and streaks; the page refreshes these rankings every 60 seconds. The Junior schema creates RLS-protected bug reports and a private screenshot bucket. The periods schema creates the private `chat-attachments` bucket, the generated musical periods and checked submissions tables, and the service-role-only `save_period_submission_and_xp` RPC (at most 5 XP-earning submissions per Riga day). Period generation (`/api/periods/generate`) and file analysis (`/api/chat/analyze-file`) are registered-users-only (guests get HTTP 403), use the shared daily limit, and validate every Gemini period with the deterministic harmony validator in `lib/music/harmony-validator.ts` (up to 3 self-correction rounds) before it is rendered with VexFlow. The GitHub Actions workflow applies the schema files individually in dependency order.
 
 ### Interface language
 
@@ -79,4 +77,4 @@ Set Vercel environment variables separately in Vercel; GitHub Actions secrets ar
 
 ## Notes
 
-The app requires Supabase configuration for authentication. AI chat and material generation use Gemini, OpenAI, or Anthropic when a valid provider key is configured; otherwise educational text chat and teacher materials fall back to local templates. Uploaded learning materials (images, PDF, DOCX, TXT, or Markdown) are sent to the configured AI provider for analysis and are not persisted by the app; the provider's own data-handling policy applies.
+The app requires Supabase configuration for authentication. AI chat and material generation use Google Gemini when `GEMINI_API_KEY` is configured; otherwise educational text chat and teacher materials fall back to local templates. Uploaded learning materials (images, PDF, DOCX, TXT, or Markdown) are sent to Google Gemini for analysis and are not persisted by the app; the provider's own data-handling policy applies.

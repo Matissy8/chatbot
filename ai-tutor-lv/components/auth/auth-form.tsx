@@ -13,6 +13,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isGuestModeEnabled } from "@/lib/guest-mode";
 import { useAppSession } from "@/components/providers/app-provider";
 import { translate, type Language } from "@/lib/i18n";
+import { ConsentCheckbox } from "@/components/auth/ConsentCheckbox";
 
 export function AuthForm({
   mode,
@@ -30,6 +31,7 @@ export function AuthForm({
   const [resendState, resendAction, resending] = useActionState(resendConfirmation, {});
   const [oauthError, setOauthError] = useState<string | null>(null);
   const [languageError, setLanguageError] = useState("");
+  const [consentAccepted, setConsentAccepted] = useState(false);
 
   async function selectLanguage(next: Language) {
     setLanguageError("");
@@ -42,7 +44,7 @@ export function AuthForm({
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-5">
+    <div className="flex min-h-[100dvh] items-center justify-center bg-background p-5">
       <Card className="w-full max-w-md border-border bg-card shadow-xl shadow-foreground/5">
         <CardHeader className="items-center pb-4 text-center">
           <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
@@ -91,11 +93,15 @@ export function AuthForm({
               )}
             </div>
 
+            {!isLogin && (
+              <ConsentCheckbox checked={consentAccepted} onChange={setConsentAccepted} />
+            )}
+
             {state.error && <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive" role="alert">{tr(state.error)}</p>}
             {oauthError && <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive" role="alert">{tr(oauthError)}</p>}
             {state.message && <p className="rounded-lg border border-border bg-muted p-3 text-sm text-foreground" role="status">{tr(state.message)}</p>}
 
-            <Button type="submit" disabled={pending} className="w-full">
+            <Button type="submit" disabled={pending || (!isLogin && !consentAccepted)} className="w-full">
               {pending && <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
               {tr(pending ? "Lūdzu, uzgaidi…" : isLogin ? "Pieslēgties" : "Reģistrēt kontu")}
             </Button>

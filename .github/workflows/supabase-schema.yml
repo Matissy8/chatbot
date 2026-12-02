@@ -13,6 +13,8 @@ on:
       - "ai-tutor-lv/supabase/schema_learning_features.sql"
       - "ai-tutor-lv/supabase/schema_leaderboard.sql"
       - "ai-tutor-lv/supabase/schema_maestro_junior.sql"
+      - "ai-tutor-lv/supabase/schema_periods_and_uploads.sql"
+      - "ai-tutor-lv/supabase/schema_ui_preferences.sql"
       - ".github/workflows/supabase-schema.yml"
   workflow_dispatch:
 
@@ -46,6 +48,8 @@ jobs:
           psql "$SUPABASE_DB_URL" --set ON_ERROR_STOP=1 --single-transaction --file=ai-tutor-lv/supabase/schema_learning_features.sql
           psql "$SUPABASE_DB_URL" --set ON_ERROR_STOP=1 --single-transaction --file=ai-tutor-lv/supabase/schema_leaderboard.sql
           psql "$SUPABASE_DB_URL" --set ON_ERROR_STOP=1 --single-transaction --file=ai-tutor-lv/supabase/schema_maestro_junior.sql
+          psql "$SUPABASE_DB_URL" --set ON_ERROR_STOP=1 --single-transaction --file=ai-tutor-lv/supabase/schema_periods_and_uploads.sql
+          psql "$SUPABASE_DB_URL" --set ON_ERROR_STOP=1 --single-transaction --file=ai-tutor-lv/supabase/schema_ui_preferences.sql
 
       - name: Explain missing database secret
         if: ${{ env.SUPABASE_DB_URL == '' }}

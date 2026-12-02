@@ -1,4 +1,6 @@
 import { memo, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { Bot, Volume2, User } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import rehypeKatex from "rehype-katex";
@@ -9,6 +11,12 @@ import type { ChatMessage as ChatMessageData } from "@/lib/chat-types";
 import { useAppSession } from "@/components/providers/app-provider";
 import { translate } from "@/lib/i18n";
 import { findNoteSequences, playNoteSequence } from "@/lib/music-audio";
+
+// VexFlow is large and only needed once a generated period is on screen.
+const PeriodStaffRenderer = dynamic(() => import("@/components/music/PeriodStaffRenderer"), {
+  ssr: false,
+  loading: () => <div className="h-40 animate-pulse rounded-xl bg-muted" aria-hidden="true" />,
+});
 
 interface ChatMessageProps {
   message: ChatMessageData;
@@ -29,15 +37,26 @@ export const ChatMessage = memo(function ChatMessage({ message }: ChatMessagePro
         </div>
       )}
 
-      <div className={cn("flex max-w-[78%] flex-col overflow-hidden", isUser ? "items-end" : "items-start")}>
+      <div className={cn("flex flex-col overflow-hidden", message.period ? "min-w-0 max-w-full flex-1" : "max-w-[78%]", isUser ? "items-end" : "items-start")}>
         <div
           className={cn(
             "min-w-0 px-4 py-3 text-[14px] leading-relaxed",
+            message.period && "w-full",
             isUser
               ? "rounded-2xl rounded-br-sm bg-primary text-primary-foreground"
               : "rounded-2xl rounded-bl-sm border border-border bg-card text-card-foreground"
           )}
         >
+          {isUser && message.image && (
+            <Image
+              src={`data:${message.image.mediaType};base64,${message.image.data}`}
+              alt={translate(language, "Pievienotais attēls")}
+              width={320}
+              height={240}
+              unoptimized
+              className="mb-2 max-h-56 w-auto max-w-full rounded-lg object-contain"
+            />
+          )}
           {isUser ? (
             <div className="whitespace-pre-wrap leading-relaxed">{messageText}</div>
           ) : (
@@ -91,6 +110,15 @@ export const ChatMessage = memo(function ChatMessage({ message }: ChatMessagePro
                       {citation}
                     </p>
                   ))}
+                </div>
+              )}
+              {message.period && (
+                <div className="mt-3">
+                  <PeriodStaffRenderer
+                    period={message.period}
+                    validation={message.validation}
+                    highlightedMeasures={message.highlightedMeasures}
+                  />
                 </div>
               )}
               {noteSequences.length > 0 && (
