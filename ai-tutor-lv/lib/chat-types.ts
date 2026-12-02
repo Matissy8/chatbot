@@ -13,4 +13,6 @@ export type ChatMessage = {
   period?: MusicalPeriodData;
   validation?: ValidationReport;
   highlightedMeasures?: number[];
+  // Locally generated failure notice; it is not a real answer, so it offers no save/read/refine actions.
+  isError?: boolean;
 };

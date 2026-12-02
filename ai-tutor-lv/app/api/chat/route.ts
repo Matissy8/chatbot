@@ -19,6 +19,7 @@ import { cancelReservation, getReservationId, isConfirmed } from "@/lib/usage-re
 import { apiErrorResponse } from "@/lib/api-error";
 import { describeGradeForAI, GRADE_LEVEL_RULES, normalizeGradeLevel } from "@/lib/grade-levels";
 import { MUSIC_SUBJECTS, MUSIC_SUBJECT_AI_RULES, normalizeMusicSubject } from "@/lib/music-subjects";
+import { buildTutorModeInstruction, parseExplanationStyle } from "@/lib/music/tutor-modes";
 import { DAILY_LIMIT_CODE, FREE_DAILY_QUESTION_LIMIT } from "@/lib/plans";
 import type { TutorLanguage } from "@/lib/ai-provider";
 import type { ChatImage } from "@/lib/chat-types";
@@ -70,7 +71,7 @@ async function persistAssistantReply(supabase: ServerClient, chatId: string, use
 }
 
 async function handlePost(request: Request) {
-  let body: { messages?: unknown; chatId?: unknown; subject?: unknown; language?: unknown };
+  let body: { messages?: unknown; chatId?: unknown; subject?: unknown; language?: unknown; studyMode?: unknown; explanationStyle?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -125,6 +126,9 @@ async function handlePost(request: Request) {
   if (messages.slice(0, -1).some((message) => message.image)) {
     return Response.json({ error: "Attēlu drīkst pievienot tikai pēdējai lietotāja ziņai." }, { status: 400 });
   }
+
+  const studyMode = body.studyMode === true;
+  const explanationStyle = parseExplanationStyle(body.explanationStyle);
 
   const cookieStore = await cookies();
   const isGuest = isGuestModeEnabled() && cookieStore.get(GUEST_COOKIE_NAME)?.value === "1";
@@ -189,11 +193,15 @@ async function handlePost(request: Request) {
     let profile: Profile;
 
     if (requestedChatId) {
-      const [chatResult, messageResult, profileResult, updateResult] = await Promise.all([
+      const [chatResult, messageResult, profileResult, updateResult, studyModeResult] = await Promise.all([
         supabase.from("chats").select("id").eq("id", requestedChatId).maybeSingle(),
         supabase.from("messages").insert({ chat_id: requestedChatId, role: "user", content: lastMessage.content }),
         profileQuery,
         supabase.from("chats").update({ subject }).eq("id", requestedChatId),
+        // Kept apart from the subject update so a database without the study_mode column still saves the subject.
+        typeof body.studyMode === "boolean"
+          ? supabase.from("chats").update({ study_mode: studyMode }).eq("id", requestedChatId)
+          : Promise.resolve({ error: null }),
       ]);
       if (chatResult.error) return Response.json({ error: "Neizdevās ielādēt sarunu. Atjaunini Supabase datubāzes shēmu." }, { status: 503 });
       if (!chatResult.data) return Response.json({ error: "Šī saruna nav atrasta." }, { status: 404 });
@@ -202,6 +210,7 @@ async function handlePost(request: Request) {
         return Response.json({ error: "Neizdevās saglabāt jautājumu." }, { status: 500 });
       }
       if (updateResult.error) console.error("Failed to update chat subject:", updateResult.error);
+      if (studyModeResult.error) console.error("Failed to update chat study mode:", studyModeResult.error);
       activeChatId = chatResult.data.id;
       profile = profileResult.data;
       if (profileResult.error) console.error("Failed to load user profile for the assistant:", profileResult.error);
@@ -217,6 +226,10 @@ async function handlePost(request: Request) {
         return Response.json({ error: "Neizdevās izveidot sarunu. Atjaunini Supabase datubāzes shēmu." }, { status: 503 });
       }
       activeChatId = newChat.id;
+      if (studyMode) {
+        const { error: studyModeError } = await supabase.from("chats").update({ study_mode: true }).eq("id", activeChatId);
+        if (studyModeError) console.error("Failed to save chat study mode:", studyModeError);
+      }
 
       const [messageResult, profileResult] = await Promise.all([
         supabase.from("messages").insert({ chat_id: activeChatId, role: "user", content: lastMessage.content }),
@@ -251,9 +264,11 @@ async function handlePost(request: Request) {
       "Esi kodolīgs; izmanto vienkāršu Markdown un paskaidro risinājuma gaitu. Mūzikas pierakstu raksti parastā tekstā, nevis matemātikas formatā.",
       MUSIC_FORMATTING_RULES,
       LATVIAN_STYLE_RULES,
-    ].join(" ");
+      buildTutorModeInstruction({ studyMode, explanationStyle, language }),
+    ].filter(Boolean).join(" ");
 
-    const cacheKey = messages.length === 1 && !lastMessage.image
+    // Cached first-turn answers are plain explanations, so study mode must never reuse them.
+    const cacheKey = messages.length === 1 && !lastMessage.image && !studyMode
       ? createHash("sha256")
           .update(`${language}|${profile?.role}|${profile?.grade_level}|${subject}|${lastMessage.content.trim().toLowerCase()}`)
           .digest("hex")

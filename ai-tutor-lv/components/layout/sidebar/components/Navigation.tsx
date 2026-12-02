@@ -97,12 +97,16 @@ export function SidebarNavigation({ collapsed }: { collapsed: boolean }) {
       <SidebarChatHistory />
 
       {visibleGroups.map((group, groupIndex) => {
-        const groupItems =
+        const groupItems = (
           groupIndex === 0
             ? group.items.filter(
                 (item) => !("href" in item) || item.href !== "/chat",
               )
-            : group.items;
+            : group.items
+        ).filter(
+          // Saved notes belong to an account, so guests do not see the entry.
+          (item) => !(session?.isGuest && "href" in item && item.href === "/notes"),
+        );
 
         return (
           <div key={group.label} className="space-y-1">

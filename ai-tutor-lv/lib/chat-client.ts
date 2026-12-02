@@ -2,6 +2,7 @@ import { RequestError, assertSession, readErrorDetails, toRequestError } from "@
 import type { ChatMessage } from "@/lib/chat-types";
 import { DAILY_LIMIT_CODE } from "@/lib/plans";
 import type { Language } from "@/lib/i18n";
+import type { ExplanationStyle } from "@/lib/music/tutor-modes";
 
 const FIRST_BYTE_TIMEOUT_MS = 55_000;
 const IDLE_TIMEOUT_MS = 30_000;
@@ -11,6 +12,8 @@ export async function streamChatReply({
   chatId,
   subject,
   language,
+  studyMode,
+  explanationStyle,
   signal: external,
   onText,
 }: {
@@ -18,6 +21,8 @@ export async function streamChatReply({
   chatId?: string;
   subject?: string;
   language: Language;
+  studyMode?: boolean;
+  explanationStyle?: ExplanationStyle;
   signal?: AbortSignal;
   onText: (text: string) => void;
 }): Promise<{ chatId?: string; text: string }> {
@@ -44,6 +49,8 @@ export async function streamChatReply({
         chatId,
         subject,
         language,
+        studyMode,
+        explanationStyle,
       }),
       signal: controller.signal,
     });

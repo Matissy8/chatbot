@@ -11,6 +11,10 @@ import type { ChatMessage as ChatMessageData } from "@/lib/chat-types";
 import { useAppSession } from "@/components/providers/app-provider";
 import { translate } from "@/lib/i18n";
 import { findNoteSequences, playNoteSequence } from "@/lib/music-audio";
+import { SpeakMessageButton } from "@/components/chat/SpeakMessageButton";
+import { SaveNoteButton } from "@/components/chat/SaveNoteButton";
+import { ResponseRefineBar } from "@/components/chat/ResponseRefineBar";
+import type { RefineStyle } from "@/lib/music/tutor-modes";
 
 // VexFlow is large and only needed once a generated period is on screen.
 const PeriodStaffRenderer = dynamic(() => import("@/components/music/PeriodStaffRenderer"), {
@@ -20,14 +24,22 @@ const PeriodStaffRenderer = dynamic(() => import("@/components/music/PeriodStaff
 
 interface ChatMessageProps {
   message: ChatMessageData;
+  // The answer is still streaming in, so reading/saving/refining it would act on partial text.
+  streaming?: boolean;
+  isGuest?: boolean;
+  subjectName?: string;
+  chatId?: string | null;
+  // Only passed for the newest assistant answer.
+  onRefine?: (style: RefineStyle) => void;
 }
 
-export const ChatMessage = memo(function ChatMessage({ message }: ChatMessageProps) {
+export const ChatMessage = memo(function ChatMessage({ message, streaming = false, isGuest = false, subjectName, chatId, onRefine }: ChatMessageProps) {
   const isUser = message.role === "user";
   const { language } = useAppSession();
   const citations = isUser ? [] : [...message.content.matchAll(/\[Avots:\s*([^\]\r\n]+)\]/gi)].map(([citation]) => citation);
   const messageText = isUser ? message.content : message.content.replace(/\[Avots:\s*[^\]\r\n]+\]/gi, "").trim();
   const noteSequences = isUser ? [] : findNoteSequences(messageText);
+  const showActions = !isUser && !streaming && !message.isError && messageText.length > 0;
 
   return (
     <div className={cn("mx-auto flex w-full max-w-[768px] gap-3", isUser ? "justify-end" : "justify-start")}>
@@ -128,6 +140,13 @@ export const ChatMessage = memo(function ChatMessage({ message }: ChatMessagePro
                   ))}
                 </div>
               )}
+              {showActions && (
+                <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-border/60 pt-2">
+                  <SpeakMessageButton text={messageText} language={language} />
+                  {!isGuest && <SaveNoteButton content={messageText} subject={subjectName} chatId={chatId} />}
+                </div>
+              )}
+              {showActions && onRefine && !isGuest && !message.period && <ResponseRefineBar onRefine={onRefine} />}
             </>
           )}
         </div>

@@ -23,6 +23,7 @@ const guestAllowedRoutes = [
 
 const protectedRoutes = [
   "/api/chat",
+  "/api/notes",
   "/api/periods",
   "/api/practice",
   "/api/progress",
@@ -34,6 +35,7 @@ const protectedRoutes = [
   "/api/learning",
   "/chat",
   "/chats",
+  "/notes",
   "/audio-quiz",
   "/quiz",
   "/flashcards",

@@ -29,6 +29,8 @@ import { ChatMessage } from "@/components/chat/ChatMessage";
 import { LimitReachedModal } from "@/components/chat/LimitReachedModal";
 import { ChatAttachmentInput, type UploadedAnalysisResult } from "@/components/chat/ChatAttachmentInput";
 import { PeriodGeneratorPanel, type GeneratedPeriodPayload } from "@/components/chat/PeriodGeneratorPanel";
+import { StudyModeToggle } from "@/components/chat/StudyModeToggle";
+import { buildRefinePromptText, type ExplanationStyle, type RefineStyle } from "@/lib/music/tutor-modes";
 import type { ChatMessage as ChatMessageData } from "@/lib/chat-types";
 import { useAppSession } from "@/components/providers/app-provider";
 import { streamChatReply } from "@/lib/chat-client";
@@ -128,15 +130,18 @@ export function ChatInterface({
   initialMessages = [],
   initialPrompt,
   initialSubject,
+  initialStudyMode = false,
 }: {
   chatId?: string;
   initialMessages?: ChatMessageData[];
   initialPrompt?: string;
   initialSubject?: string;
+  initialStudyMode?: boolean;
 }) {
   const router = useRouter();
   const { refreshSession, language, session } = useAppSession();
   const tr = (text: string) => translate(language, text);
+  const isGuest = Boolean(session?.isGuest);
   const [chatId, setChatId] = useState(initialChatId);
   const [messages, setMessages] = useState<ChatMessageData[]>(initialMessages);
   const [input, setInput] = useState(initialPrompt ?? "");
@@ -149,6 +154,7 @@ export function ChatInterface({
   const [limit, setLimit] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState(initialSubject ?? "solfedzo");
   const [activePanel, setActivePanel] = useState<"period" | "file" | null>(null);
+  const [studyMode, setStudyMode] = useState(initialStudyMode);
   const [activePeriodId, setActivePeriodId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -297,8 +303,9 @@ export function ChatInterface({
     }
   }
 
-  async function sendMessage(text: string, subject = selectedSubject) {
-    const image = selectedImage;
+  async function sendMessage(text: string, subject = selectedSubject, options?: { explanationStyle?: ExplanationStyle }) {
+    // A refine request is about the previous answer, so a photo still waiting in the composer is not attached to it.
+    const image = options?.explanationStyle ? null : selectedImage;
     const trimmed = text.trim() || (image ? IMAGE_ONLY_PROMPTS[language] : "");
     // The ref blocks double submits that happen before React re-renders the disabled state.
     if (!trimmed || busyRef.current) return;
@@ -333,6 +340,8 @@ export function ChatInterface({
         chatId,
         subject,
         language,
+        studyMode: isGuest ? undefined : studyMode,
+        explanationStyle: options?.explanationStyle,
         signal: controller.signal,
         onText: (value) => {
           latest = value;
@@ -365,13 +374,17 @@ export function ChatInterface({
       const partial = latest.trim();
       setMessages([
         ...nextMessages,
-        { role: "assistant", content: partial ? `${partial}\n\n_Atvaino — ${message}_` : `Atvaino — ${message}` },
+        { role: "assistant", content: partial ? `${partial}\n\n_Atvaino — ${message}_` : `Atvaino — ${message}`, isError: true },
       ]);
     } finally {
       busyRef.current = false;
       abortRef.current = null;
       setLoading(false);
     }
+  }
+
+  function sendRefineMessage(style: RefineStyle) {
+    void sendMessage(buildRefinePromptText(style, language), selectedSubject, { explanationStyle: style });
   }
 
   function startFromPrompt(prompt: string) {
@@ -494,9 +507,20 @@ export function ChatInterface({
           </div>
         ) : (
           <div className="space-y-6 pb-8">
-            {messages.map((message, index) => (
-              <ChatMessage key={`${message.role}-${index}`} message={message} />
-            ))}
+            {messages.map((message, index) => {
+              const isLast = index === messages.length - 1;
+              return (
+                <ChatMessage
+                  key={`${message.role}-${index}`}
+                  message={message}
+                  streaming={loading && isLast}
+                  isGuest={isGuest}
+                  subjectName={MUSIC_SUBJECTS.find((subject) => subject.id === selectedSubject)?.name}
+                  chatId={chatId}
+                  onRefine={isLast && message.role === "assistant" && !loading ? sendRefineMessage : undefined}
+                />
+              );
+            })}
             {loading && (
               <div className="mx-auto flex w-full max-w-[768px] items-center gap-2 text-xs text-muted-foreground" role="status">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
@@ -522,7 +546,7 @@ export function ChatInterface({
         <div className="mx-auto max-w-[768px]">
           {activePanel === "period" && (
             <div className="mb-2">
-              <PeriodGeneratorPanel chatId={chatId ?? null} isGuest={Boolean(session?.isGuest)} onPeriodGenerated={handlePeriodGenerated} />
+              <PeriodGeneratorPanel chatId={chatId ?? null} isGuest={isGuest} onPeriodGenerated={handlePeriodGenerated} />
             </div>
           )}
           {activePanel === "file" && (
@@ -530,7 +554,7 @@ export function ChatInterface({
               <ChatAttachmentInput
                 chatId={chatId ?? null}
                 activePeriodId={activePeriodId}
-                isGuest={Boolean(session?.isGuest)}
+                isGuest={isGuest}
                 onAnalysisComplete={handleAnalysisComplete}
               />
             </div>
@@ -571,7 +595,10 @@ export function ChatInterface({
               className="max-h-36 min-h-10 resize-none border-0 bg-transparent px-2 py-2 text-base shadow-none focus-visible:ring-0 md:text-sm"
             />
             <div className="flex items-center justify-between gap-1 pt-1">
-              <SubjectSelector selectedSubject={selectedSubject} onSelect={setSelectedSubject} gradeLevel={session?.grade ?? OPEN_GRADE_LEVEL} language={language} />
+              <div className="flex min-w-0 items-center gap-1">
+                <SubjectSelector selectedSubject={selectedSubject} onSelect={setSelectedSubject} gradeLevel={session?.grade ?? OPEN_GRADE_LEVEL} language={language} />
+                {!isGuest && <StudyModeToggle enabled={studyMode} onToggle={setStudyMode} disabled={loading} />}
+              </div>
               <div className="flex items-center gap-1">
                 <input
                   ref={imageInputRef}

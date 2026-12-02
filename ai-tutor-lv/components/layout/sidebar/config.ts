@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Bookmark,
   Crown,
   GraduationCap,
   Headphones,
@@ -30,6 +31,7 @@ export const navGroups: {
     items: [
       { href: "/chat", label: "Saruna", icon: MessageSquare },
       { href: "/practice", label: "Uzdevumu ģenerators", icon: Target },
+      { href: "/notes", label: "Saglabātās piezīmes", icon: Bookmark },
     ],
   },
   {
