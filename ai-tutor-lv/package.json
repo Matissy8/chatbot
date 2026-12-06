@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:music": "npx tsx scripts/verify-music-period.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.87",
@@ -45,6 +46,7 @@
     "eslint": "^10.12.0",
     "eslint-config-next": "16.3.8",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
   "overrides": {

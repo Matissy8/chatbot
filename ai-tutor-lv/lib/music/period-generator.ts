@@ -142,9 +142,6 @@ function parsePeriod(rawText: string, requirements: PeriodRequirements): Musical
     parsed.keyNameLv,
     parsed.vexflowKeySignature
   );
-  parsed.measures.forEach((measure, index) => {
-    measure.measureNumber = index + 1;
-  });
   return parsed;
 }
 

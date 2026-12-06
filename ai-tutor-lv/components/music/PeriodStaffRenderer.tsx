@@ -20,6 +20,7 @@ import {
   DURATION_TICKS,
   TIME_SIGNATURE_TICKS,
   mapLatvianKeyToVexFlow,
+  periodDurationToVexFlow,
   resolveMeasureAccidentals,
   toMidi,
   toVexFlowKey,
@@ -36,12 +37,6 @@ interface PeriodStaffRendererProps {
 }
 
 const ERROR_COLOR = "#dc2626";
-
-// VexFlow writes dotted durations as "qd" / "8d" and appends "r" for rests.
-function toVexFlowDuration(note: PeriodNote): string {
-  const base = note.duration.replace(".", "d");
-  return note.isRest ? `${base}r` : base;
-}
 
 function buildVexFlowVoice(
   notes: PeriodNote[],
@@ -63,9 +58,10 @@ function buildVexFlowVoice(
         : "b/4"
       : toVexFlowKey(n.step, n.octave);
 
+    const durationSpec = periodDurationToVexFlow(n.duration, Boolean(n.isRest));
     const staveNote = new StaveNote({
       keys: [vfKey],
-      duration: toVexFlowDuration(n),
+      duration: durationSpec.vexDuration,
       clef,
     });
     staveNote.setStemDirection(stemDirection);

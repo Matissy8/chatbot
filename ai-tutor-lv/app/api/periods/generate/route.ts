@@ -85,6 +85,16 @@ export async function POST(req: Request) {
     try {
       const result = await generateValidatedPeriod(requirements, apiKey);
 
+      if (reservationId) {
+        if (!(await confirmReservation(admin, reservationId))) {
+          return Response.json(
+            { error: "Neizdevās apstiprināt dienas limita rezervāciju. Periods netika saglabāts." },
+            { status: 504, headers: { "Cache-Control": "no-store" } }
+          );
+        }
+        settled = true;
+      }
+
       const { data: savedRow, error: insertError } = await supabase
         .from("musical_periods")
         .insert({
@@ -104,21 +114,17 @@ export async function POST(req: Request) {
         })
         .select("id")
         .single();
-      if (insertError) console.error("Failed to save generated period:", insertError);
-
-      if (reservationId) {
-        if (!(await confirmReservation(admin, reservationId))) {
-          return Response.json(
-            { error: "Neizdevās apstiprināt dienas limita rezervāciju. Mēģini vēlreiz." },
-            { status: 504, headers: { "Cache-Control": "no-store" } }
-          );
-        }
-        settled = true;
+      if (insertError || !savedRow) {
+        console.error("Failed to save generated period:", insertError);
+        return Response.json(
+          { error: "Neizdevās saglabāt uzģenerēto periodu datubāzē." },
+          { status: 500, headers: { "Cache-Control": "no-store" } }
+        );
       }
 
       return Response.json(
         {
-          periodId: savedRow?.id ?? null,
+          periodId: savedRow.id,
           period: result.period,
           validation: result.validation,
           attemptsUsed: result.attemptsUsed,

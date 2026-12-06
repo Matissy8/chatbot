@@ -294,7 +294,19 @@ export async function POST(req: Request) {
         })
         .select("id")
         .single();
-      if (attachmentError) console.error("Failed to insert chat_attachments:", attachmentError);
+      if (attachmentError || !attachmentRow) {
+        console.error("Failed to insert chat_attachments:", attachmentError);
+        const { error: cleanupError } = await supabase.storage
+          .from("chat-attachments")
+          .remove([storagePath]);
+        if (cleanupError) {
+          console.error("Failed to clean up uploaded chat attachment:", cleanupError);
+        }
+        return Response.json(
+          { error: "Neizdevās saglabāt faila metadatus datubāzē. Lūdzu, mēģini vēlreiz." },
+          { status: 500, headers: { "Cache-Control": "no-store" } }
+        );
+      }
 
       // Unreadable photos earn no XP: the model was told not to guess notes it cannot see.
       let xpAwarded = 0;

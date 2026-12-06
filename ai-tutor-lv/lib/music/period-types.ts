@@ -93,6 +93,19 @@ export const TIME_SIGNATURE_TICKS: Record<TimeSignature, number> = {
   "6/8": 12,
 };
 
+export function periodDurationToVexFlow(
+  duration: NoteDuration,
+  isRest = false
+): { baseDuration: "w" | "h" | "q" | "8" | "16"; vexDuration: string; dotted: boolean } {
+  const dotted = duration.endsWith(".");
+  const base = duration.replace(".", "") as "w" | "h" | "q" | "8" | "16";
+  return {
+    baseDuration: base,
+    vexDuration: isRest ? `${base}r` : base,
+    dotted,
+  };
+}
+
 const DIATONIC_ORDER: Record<DiatonicStep, number> = {
   C: 0,
   D: 1,

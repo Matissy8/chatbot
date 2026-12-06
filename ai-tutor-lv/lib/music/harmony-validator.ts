@@ -56,6 +56,52 @@ interface VerticalSlice {
   bass?: PeriodNote;
 }
 
+function getFunctionPitchClasses(
+  harmonicFunction: string,
+  tonicPc: number,
+  isMinor: boolean
+): { allowed: Set<number>; requiredBass?: number } {
+  const scale = isMinor
+    ? [0, 2, 3, 5, 7, 8, 11]
+    : [0, 2, 4, 5, 7, 9, 11];
+  const [I, II, III, IV, V, VI, VII] = scale.map((step) =>
+    (tonicPc + step) % 12
+  );
+
+  const normalized = harmonicFunction.toUpperCase().replace(/\s+/g, "");
+  if (normalized.startsWith("K")) {
+    return { allowed: new Set([I, III, V]), requiredBass: V };
+  }
+  if (normalized.startsWith("D7")) {
+    return { allowed: new Set([V, VII, II, IV]), requiredBass: V };
+  }
+  if (normalized.startsWith("VII7")) {
+    return { allowed: new Set([VII, II, IV, VI]) };
+  }
+  if (normalized.startsWith("D")) {
+    let requiredBass: number | undefined;
+    if (normalized === "D" || normalized === "V") requiredBass = V;
+    if (normalized === "D6" || normalized === "V6") requiredBass = VII;
+    if (normalized === "D64" || normalized === "D6/4" || normalized === "V64") requiredBass = II;
+    return { allowed: new Set([V, VII, II]), requiredBass };
+  }
+  if (normalized.startsWith("S")) {
+    let requiredBass: number | undefined;
+    if (normalized === "S" || normalized === "IV") requiredBass = IV;
+    if (normalized === "S6" || normalized === "IV6") requiredBass = VI;
+    if (normalized === "S64" || normalized === "S6/4") requiredBass = I;
+    return { allowed: new Set([IV, VI, I]), requiredBass };
+  }
+  if (normalized.startsWith("T") || normalized.startsWith("I")) {
+    let requiredBass: number | undefined;
+    if (normalized === "T" || normalized === "I") requiredBass = I;
+    if (normalized === "T6" || normalized === "I6") requiredBass = III;
+    if (normalized === "T64" || normalized === "T6/4") requiredBass = V;
+    return { allowed: new Set([I, III, V]), requiredBass };
+  }
+  return { allowed: new Set([I, II, III, IV, V, VI, VII]) };
+}
+
 function extractVerticalSlices(data: MusicalPeriodData): VerticalSlice[] {
   const slices: VerticalSlice[] = [];
   const ticksPerMeasure = TIME_SIGNATURE_TICKS[data.timeSignature];
@@ -181,6 +227,31 @@ export function validateMusicalPeriod(
       measureNumber: 1,
       messageLv: `Periodā jābūt tieši ${expectedBars} taktīm (4+4 vai 8+8), bet ir ${data.measures.length}.`,
     });
+  }
+
+  const measureNumbers = data.measures
+    .map((m) => m.measureNumber)
+    .filter((number) => Number.isInteger(number));
+  const uniqueMeasureNumbers = new Set(measureNumbers);
+  for (let measureNumber = 1; measureNumber <= expectedBars; measureNumber++) {
+    if (!uniqueMeasureNumbers.has(measureNumber)) {
+      issues.push({
+        severity: "error",
+        code: "MEASURE_SEQUENCE",
+        measureNumber,
+        messageLv: `${measureNumber}. takts periodā trūkst vai ir nepareizi sanumurēts.`,
+      });
+    }
+  }
+  for (const measureNumber of measureNumbers) {
+    if (measureNumbers.filter((number) => number === measureNumber).length > 1) {
+      issues.push({
+        severity: "error",
+        code: "MEASURE_SEQUENCE",
+        measureNumber,
+        messageLv: `${measureNumber}. takts ir atkārtots periodā.`,
+      });
+    }
   }
 
   const requiredVoices: VoiceName[] =
@@ -340,6 +411,44 @@ export function validateMusicalPeriod(
       const s = slices[i];
       if (!s.soprano || !s.alto || !s.tenor || !s.bass) continue;
 
+      const bassFunction = s.bass.harmonicFunction ?? "";
+      if (bassFunction.trim()) {
+        const functionSpec = getFunctionPitchClasses(
+          bassFunction,
+          tonicPc,
+          resolvedVfKey.endsWith("m")
+        );
+        const voiceNotes: Array<[VoiceName, PeriodNote]> = [
+          ["soprano", s.soprano],
+          ["alto", s.alto],
+          ["tenor", s.tenor],
+          ["bass", s.bass],
+        ];
+        for (const [voice, note] of voiceNotes) {
+          if (!functionSpec.allowed.has(toMidi(note) % 12)) {
+            issues.push({
+              severity: "error",
+              code: "FUNCTION_VOICE_MISMATCH",
+              measureNumber: s.measureNumber,
+              voices: [voice],
+              messageLv: `${s.measureNumber}. taktī balsī ${voice} nots ${formatLatvianNoteName(note)} neatbilst harmoniskajai funkcijai ${bassFunction}.`,
+            });
+          }
+        }
+        if (
+          functionSpec.requiredBass !== undefined &&
+          toMidi(s.bass) % 12 !== functionSpec.requiredBass
+        ) {
+          issues.push({
+            severity: "error",
+            code: "FUNCTION_INVERSION",
+            measureNumber: s.measureNumber,
+            voices: ["bass"],
+            messageLv: `${s.measureNumber}. taktī funkcijas ${bassFunction} basa apvērsums neatbilst norādītajai funkcijai.`,
+          });
+        }
+      }
+
       const mS = toMidi(s.soprano);
       const mA = toMidi(s.alto);
       const mT = toMidi(s.tenor);
@@ -408,8 +517,17 @@ export function validateMusicalPeriod(
 
         const interval1 = h1 - l1;
         const interval2 = h2 - l2;
+        const currLowMove = l2 - l1;
+        const currHighMove = h2 - h1;
 
         if (l1 !== l2 && h1 !== h2) {
+          const sameDirection =
+            currLowMove !== 0 &&
+            currHighMove !== 0 &&
+            Math.sign(currLowMove) === Math.sign(currHighMove);
+
+          if (!sameDirection) continue;
+
           if (interval1 % 12 === 7 && interval2 % 12 === 7) {
             issues.push({
               severity: "error",
@@ -449,9 +567,33 @@ export function validateMusicalPeriod(
 
       const prevFn = (prev.bass.harmonicFunction ?? "").toUpperCase();
       const currFn = (s.bass.harmonicFunction ?? "").toUpperCase();
-      if (prevFn.includes("D7") && (currFn.includes("T") || currFn.includes("VI"))) {
-        const seventhPc = (tonicPc + 5) % 12;
-        for (const v of ["soprano", "alto", "tenor"] as VoiceName[]) {
+      const isD7 = prevFn.includes("D7");
+      const isVII7 = prevFn.includes("VII7");
+      if ((isD7 || isVII7) && (currFn.includes("T") || currFn.includes("VI"))) {
+        const seventhPc = isD7
+          ? (tonicPc + 5) % 12
+          : (tonicPc + 9) % 12;
+        if (isVII7 && resolvedVfKey.endsWith("m")) {
+          const minorVII7SeventhPc = (tonicPc + 8) % 12;
+          for (const v of ["soprano", "alto", "tenor", "bass"] as VoiceName[]) {
+            const prevN = prev[v]!;
+            const currN = s[v]!;
+            if (toMidi(prevN) % 12 === minorVII7SeventhPc) {
+              const delta = toMidi(currN) - toMidi(prevN);
+              if (delta !== -1 && delta !== -2) {
+                issues.push({
+                  severity: "error",
+                  code: "VII7_SEVENTH_RESOLUTION",
+                  measureNumber: s.measureNumber,
+                  voices: [v],
+                  messageLv: `${s.measureNumber}. taktī (${v}): VII7 septīmai (${formatLatvianNoteName(prevN)}) jāatrisinās lejup par sekundes soli.`,
+                });
+              }
+            }
+          }
+        }
+
+        for (const v of ["soprano", "alto", "tenor", "bass"] as VoiceName[]) {
           const prevN = prev[v]!;
           const currN = s[v]!;
           if (toMidi(prevN) % 12 === seventhPc) {
@@ -459,10 +601,28 @@ export function validateMusicalPeriod(
             if (delta !== -1 && delta !== -2) {
               issues.push({
                 severity: "error",
-                code: "D7_SEVENTH_RESOLUTION",
+                code: isD7 ? "D7_SEVENTH_RESOLUTION" : "VII7_SEVENTH_RESOLUTION",
                 measureNumber: s.measureNumber,
                 voices: [v],
-                messageLv: `${s.measureNumber}. taktī (${v}): D7 septīmai (${formatLatvianNoteName(prevN)}) jāatrisinās pakāpi lejup uz III pakāpi.`,
+                messageLv: `${s.measureNumber}. taktī (${v}): ${isD7 ? "D7" : "VII7"} septīmai (${formatLatvianNoteName(prevN)}) jāatrisinās lejup par sekundes soli.`,
+              });
+            }
+          }
+        }
+
+        const leadingTonePc = (tonicPc + 11) % 12;
+        for (const v of ["soprano", "alto", "tenor", "bass"] as VoiceName[]) {
+          const prevN = prev[v]!;
+          const currN = s[v]!;
+          if (toMidi(prevN) % 12 === leadingTonePc) {
+            const delta = toMidi(currN) - toMidi(prevN);
+            if (delta !== 1) {
+              issues.push({
+                severity: "error",
+                code: "LEADING_TONE_RESOLUTION",
+                measureNumber: s.measureNumber,
+                voices: [v],
+                messageLv: `${s.measureNumber}. taktī (${v}): vadošajam tonim (${formatLatvianNoteName(prevN)}) jāatrisinās augšup par pustoni tonikā.`,
               });
             }
           }
