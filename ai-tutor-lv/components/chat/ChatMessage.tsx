@@ -15,6 +15,8 @@ import { SpeakMessageButton } from "@/components/chat/SpeakMessageButton";
 import { SaveNoteButton } from "@/components/chat/SaveNoteButton";
 import { ResponseRefineBar } from "@/components/chat/ResponseRefineBar";
 import type { RefineStyle } from "@/lib/music/tutor-modes";
+import { useChordVolume } from "@/lib/hooks/useChordVolume";
+import { ChordVolumeControl } from "@/components/music/ChordVolumeControl";
 
 // VexFlow is large and only needed once a generated period is on screen.
 const PeriodStaffRenderer = dynamic(() => import("@/components/music/PeriodStaffRenderer"), {
@@ -36,6 +38,8 @@ interface ChatMessageProps {
 export const ChatMessage = memo(function ChatMessage({ message, streaming = false, isGuest = false, subjectName, chatId, onRefine }: ChatMessageProps) {
   const isUser = message.role === "user";
   const { language } = useAppSession();
+  const { volume, effectiveVolume, isMuted, setVolume, toggleMute } =
+    useChordVolume();
   const citations = isUser ? [] : [...message.content.matchAll(/\[Avots:\s*([^\]\r\n]+)\]/gi)].map(([citation]) => citation);
   const messageText = isUser ? message.content : message.content.replace(/\[Avots:\s*[^\]\r\n]+\]/gi, "").trim();
   const noteSequences = isUser ? [] : findNoteSequences(messageText);
@@ -134,10 +138,21 @@ export const ChatMessage = memo(function ChatMessage({ message, streaming = fals
                 </div>
               )}
               {noteSequences.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-2">
+                <div className="mt-3 flex flex-wrap items-center gap-2">
                   {noteSequences.map((sequence) => (
-                    <AudioSequenceButton key={sequence} sequence={sequence} language={language} />
+                    <AudioSequenceButton
+                      key={sequence}
+                      sequence={sequence}
+                      language={language}
+                      masterVolume={effectiveVolume}
+                    />
                   ))}
+                  <ChordVolumeControl
+                    volume={volume}
+                    isMuted={isMuted}
+                    onVolumeChange={setVolume}
+                    onToggleMute={toggleMute}
+                  />
                 </div>
               )}
               {showActions && (
@@ -161,7 +176,15 @@ export const ChatMessage = memo(function ChatMessage({ message, streaming = fals
   );
 });
 
-function AudioSequenceButton({ sequence, language }: { sequence: string; language: "lv" | "en" | "ru" }) {
+function AudioSequenceButton({
+  sequence,
+  language,
+  masterVolume,
+}: {
+  sequence: string;
+  language: "lv" | "en" | "ru";
+  masterVolume: number;
+}) {
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState("");
 
@@ -174,7 +197,7 @@ function AudioSequenceButton({ sequence, language }: { sequence: string; languag
   async function play() {
     setError("");
     try {
-      await playNoteSequence(sequence);
+      await playNoteSequence(sequence, masterVolume);
       setPlaying(true);
     } catch (cause) {
       console.error("Unable to play the note sequence:", cause);

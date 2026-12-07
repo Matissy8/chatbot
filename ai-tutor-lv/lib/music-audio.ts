@@ -81,13 +81,28 @@ export function getNoteSequenceSchedule(sequence: string, duration = 0.72) {
   }));
 }
 
-export async function playNoteSequence(sequence: string): Promise<void> {
+export async function playNoteSequence(
+  sequence: string,
+  masterVolume = 1
+): Promise<void> {
+  if (masterVolume <= 0) return;
   const context = audioContext ?? new AudioContext();
   audioContext = context;
   await context.resume();
 
   const schedule = getNoteSequenceSchedule(sequence);
   const now = context.currentTime;
+  const masterGain = context.createGain();
+  masterGain.gain.value =
+    Math.min(2, Math.max(0, masterVolume)) * 0.75;
+  const compressor = context.createDynamicsCompressor();
+  compressor.threshold.setValueAtTime(-16, context.currentTime);
+  compressor.knee.setValueAtTime(12, context.currentTime);
+  compressor.ratio.setValueAtTime(6, context.currentTime);
+  compressor.attack.setValueAtTime(0.005, context.currentTime);
+  compressor.release.setValueAtTime(0.15, context.currentTime);
+  masterGain.connect(compressor);
+  compressor.connect(context.destination);
 
   for (const item of schedule) {
     const startTime = now + item.startTime;
@@ -99,7 +114,7 @@ export async function playNoteSequence(sequence: string): Promise<void> {
     gain.gain.exponentialRampToValueAtTime(0.12, startTime + 0.04);
     gain.gain.exponentialRampToValueAtTime(0.001, startTime + item.duration - 0.04);
     oscillator.connect(gain);
-    gain.connect(context.destination);
+    gain.connect(masterGain);
     oscillator.start(startTime);
     oscillator.stop(startTime + item.duration);
   }

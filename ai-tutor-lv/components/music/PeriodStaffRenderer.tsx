@@ -29,6 +29,8 @@ import {
   type ValidationReport,
   type VoiceName,
 } from "@/lib/music/period-types";
+import { useChordVolume } from "@/lib/hooks/useChordVolume";
+import { ChordVolumeControl } from "@/components/music/ChordVolumeControl";
 
 interface PeriodStaffRendererProps {
   period: MusicalPeriodData;
@@ -126,6 +128,8 @@ export function PeriodStaffRenderer({
   const stopTimersRef = useRef<number[]>([]);
   const [isPlaying, setIsPlaying] = useState(false);
   const componentId = useId();
+  const { volume, effectiveVolume, isMuted, setVolume, toggleMute } =
+    useChordVolume();
 
   // A string key keeps the effect from re-running when the parent passes a fresh array with the same measures.
   const errorMeasureKey = useMemo(() => {
@@ -443,6 +447,24 @@ export function PeriodStaffRenderer({
     audioCtxRef.current = ctx;
     setIsPlaying(true);
 
+    if (effectiveVolume <= 0) {
+      const totalMs = 100;
+      const tId = window.setTimeout(() => stopPlayback(), totalMs);
+      stopTimersRef.current.push(tId);
+      return;
+    }
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.value = effectiveVolume * 0.75;
+    const compressor = ctx.createDynamicsCompressor();
+    compressor.threshold.setValueAtTime(-16, ctx.currentTime);
+    compressor.knee.setValueAtTime(12, ctx.currentTime);
+    compressor.ratio.setValueAtTime(6, ctx.currentTime);
+    compressor.attack.setValueAtTime(0.005, ctx.currentTime);
+    compressor.release.setValueAtTime(0.15, ctx.currentTime);
+    masterGain.connect(compressor);
+    compressor.connect(ctx.destination);
+
     const secondsPer16th = 0.17; // approx. 88 BPM quarter notes
     const barTicks = TIME_SIGNATURE_TICKS[period.timeSignature];
     const totalTicks = period.measures.length * barTicks;
@@ -483,7 +505,7 @@ export function PeriodStaffRenderer({
             );
 
             osc.connect(gain);
-            gain.connect(ctx.destination);
+            gain.connect(masterGain);
             osc.start(startTime);
             osc.stop(startTime + durSec);
           }
@@ -514,23 +536,31 @@ export function PeriodStaffRenderer({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handlePlay}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition hover:opacity-95 sm:text-sm"
-        >
-          {isPlaying ? (
-            <>
-              <Square className="h-4 w-4 fill-current" />
-              <span>Apturēt</span>
-            </>
-          ) : (
-            <>
-              <Play className="h-4 w-4 fill-current" />
-              <span>Atskaņot partitūru</span>
-            </>
-          )}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <ChordVolumeControl
+            volume={volume}
+            isMuted={isMuted}
+            onVolumeChange={setVolume}
+            onToggleMute={toggleMute}
+          />
+          <button
+            type="button"
+            onClick={handlePlay}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition hover:opacity-95 sm:text-sm"
+          >
+            {isPlaying ? (
+              <>
+                <Square className="h-4 w-4 fill-current" />
+                <span>Apturēt</span>
+              </>
+            ) : (
+              <>
+                <Play className="h-4 w-4 fill-current" />
+                <span>Atskaņot partitūru</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-border bg-white p-3 text-black">
