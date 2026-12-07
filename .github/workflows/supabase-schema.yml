@@ -55,4 +55,6 @@ jobs:
 
       - name: Explain missing database secret
         if: ${{ env.SUPABASE_DB_URL == '' }}
-        run: echo "::warning title=Supabase schema not applied::Add SUPABASE_DB_URL under repository Settings > Secrets and variables > Actions, then rerun this workflow. The database schema was not changed."
+        run: |
+          echo "::error title=Supabase schema not applied::Add SUPABASE_DB_URL under repository Settings > Secrets and variables > Actions, then rerun this workflow."
+          exit 1

@@ -30,6 +30,12 @@ export async function GET(request: Request) {
     const { data, error } = await supabase.rpc("get_leaderboard", { p_period: period });
     if (error) {
       console.error("Failed to load leaderboard:", error);
+      if (error.code === "PGRST202") {
+        return Response.json(
+          { error: "Līderu saraksta datubāzes funkcija nav instalēta. Pieteic Augšup līmeņa shēmas migrāciju." },
+          { status: 503, headers: { "Cache-Control": "no-store" } }
+        );
+      }
       return Response.json({ error: "Neizdevās ielādēt līderu sarakstu." }, { status: 500 });
     }
 
