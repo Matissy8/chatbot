@@ -57,11 +57,24 @@ function matchingVoices(voices: SpeechSynthesisVoice[], language: TtsLanguage) {
   return voices.filter((voice) => normalizeLang(voice.lang).startsWith(language));
 }
 
+function getNameHint(voices: SpeechSynthesisVoice[], language: TtsLanguage) {
+  if (language === "lv") return undefined;
+  if (language === "ru") {
+    return voices.find((voice) =>
+      /russian|russia|рус|ru/i.test(`${voice.name} ${voice.lang}`)
+    );
+  }
+  return voices.find((voice) =>
+    /english|united states|great britain|en/i.test(`${voice.name} ${voice.lang}`)
+  );
+}
+
 // Prefers an on-device voice of the exact locale: it works offline and avoids Chrome's stalls with network voices.
 function pickVoice(voices: SpeechSynthesisVoice[], language: TtsLanguage): SpeechSynthesisVoice | undefined {
   const candidates = matchingVoices(voices, language);
   const locale = LANG_MAP[language].toLowerCase();
   return (
+    getNameHint(voices, language) ??
     candidates.find((voice) => normalizeLang(voice.lang) === locale && voice.localService) ??
     candidates.find((voice) => voice.localService) ??
     candidates.find((voice) => normalizeLang(voice.lang) === locale) ??
