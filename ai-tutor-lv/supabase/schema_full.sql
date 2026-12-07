@@ -264,7 +264,7 @@ insert into public.practice_question_bank (id, subject, difficulty, question, op
 ('s-e-2','solfeggio','easy','Cik ceturtdaļnošu ilgst pusnote?','["1","2","3","4"]',1,'Pusnote ilgst divas ceturtdaļnotis.'),
 ('s-m-1','solfeggio','medium','Kāds intervāls ir starp C un G?','["Liela terca","Tīra kvarta","Tīra kvinta","Maza seksta"]',2,'C–G ir tīras kvintas intervāls.'),
 ('s-m-2','solfeggio','medium','Cik astotdaļnošu ietilpst vienā ceturtdaļnotī?','["2","3","4","8"]',0,'Viena ceturtdaļnote dalās divās astotdaļnotīs.'),
-('s-h-1','solfeggio','hard','Kāds intervāls veidojas no F līdz H?','["Tīra kvinta","Maza seksta","Tīra kvarta","Tritons (paplašināta kvarta)"]',3,'F–H ir trīs veseli toņi: tritons jeb paplašināta kvarta.'),
+('s-h-1','solfeggio','hard','Kāds intervāls veidojas no F līdz H?','["Tīra kvinta","Maza seksta","Tīra kvarta","Palielināta kvarta (pl4)"]',3,'F–H uz augšu ir palielināta kvarta (pl4): 6 pustoņi jeb tritons.'),
 ('s-h-2','solfeggio','hard','Kāds ir punktētas ceturtdaļnotes ilgums ceturtdaļnošu vienībās?','["1,5","2","2,5","3"]',0,'Punkts pagarina noti par pusi no pamatilguma: 1 + 0,5 = 1,5.'),
 ('m-e-1','math','easy','Cik ceturtdaļnošu ir veselā notī?','["2","3","4","8"]',2,'Veselā nota ilgst četras ceturtdaļnotis.'),
 ('m-e-2','math','easy','Cik astotdaļnošu ir vienā pusnotī?','["2","4","6","8"]',1,'Pusnote ir divas ceturtdaļnotis, bet katra ceturtdaļnote ir divas astotdaļnotis, tātad četras.'),

@@ -16,7 +16,7 @@ const MAX_IMAGE_SIZE = 4 * 1024 * 1024;
 const imageTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
 
 const readyTopicSets = [
-  { label: "1.–4. klases intervāli un akordi", topics: "Tīrā prima, sekunde, terce, kvarta, kvinta, oktāva; mažora un minora trijskaņi; D7" },
+  { label: "1.–4. klases intervāli un akordi", topics: "Tīrā prīma, sekunda, terca, kvarta, kvinta, oktāva; mažora un minora trijskaņi; D7" },
   { label: "Latviešu simfoniskā klasika", topics: "Emīls Dārziņš — Melanholiskais valsis; Jāzeps Vītols — Latviešu tautas dziesmas; Alfrēds Kalniņš — Baņuta; Jānis Mediņš — Dzimtenes dziesma; Pēteris Vasks — Mūzika aizejošai vasarai" },
   { label: "Baroka un klasicisma tēmas", topics: "J. S. Bahs — Toccata un fūga d-moll; A. Vivaldi — Gadalaiki; G. F. Hendelis — Mesija; V. A. Mocarts — Mazā nakts mūzika; L. van Bēthovens — 5. simfonija" },
 ] as const;

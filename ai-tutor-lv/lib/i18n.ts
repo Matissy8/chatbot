@@ -300,7 +300,17 @@ const translations: Record<Exclude<Language, "lv">, Translation> = {
     "Maza seksta": "Minor sixth",
     "C–G ir tīras kvintas intervāls.": "C–G is a perfect fifth.",
     "Kāds intervāls veidojas no F līdz H?": "What interval is formed from F to H (B natural)?",
-    "Tritons (paplašināta kvarta)": "Tritone (augmented fourth)",
+    "Palielināta kvarta (pl4)": "Augmented fourth (A4)",
+    "F–H uz augšu ir palielināta kvarta (pl4): 6 pustoņi jeb tritons.": "Ascending F–B is an augmented fourth (A4): six semitones, a tritone.",
+    "Do–Sol aptver piecas pakāpes un ir 7 pustoņu plats, tāpēc tas ir tīrā kvinta (t5).": "Do–Sol spans five scale degrees and seven semitones, so it is a perfect fifth (P5).",
+    "Tīrā kvinta (t5) aptver piecas pakāpes un ir 7 pustoņu plata.": "A perfect fifth (P5) spans five scale degrees and seven semitones.",
+    "Do–Sol ir tīrā kvinta (t5).": "Do–Sol is a perfect fifth (P5).",
+    "Kuri intervāli veido tritonu (3 toņi)?": "Which intervals form a tritone (three whole tones)?",
+    "Tritons ir palielināta kvarta (pl4) vai pamazināta kvinta (pm5); abi intervāli ir 6 pustoņu plati.": "A tritone is an augmented fourth (A4) or a diminished fifth (d5); both span six semitones.",
+    "Uz augšu: F–H ir pl4, H–F ir pm5. Salīdzinājumam: E–As ir pm4 (4 pustoņi), nevis tritons.": "Ascending: F–B is A4 and B–F is d5. By comparison, E–A♭ is d4 (four semitones), not a tritone.",
+    "Cik toņu ir lielajā un mazajā tercā?": "How many whole tones are in a major and a minor third?",
+    "Lielajā tercā (l3) ir 2 toņi, mazajā tercā (m3) ir 1,5 toņi.": "A major third (M3) spans two whole tones; a minor third (m3) spans one and a half.",
+    "Do–Mi ir l3, Re–Fa ir m3.": "Do–Mi is M3; Re–Fa is m3.",
     "F–H ir trīs veseli toņi: tritons jeb paplašināta kvarta.": "F–H is three whole tones: a tritone, or augmented fourth.",
     "Kāds ir punktētas ceturtdaļnotes ilgums ceturtdaļnošu vienībās?": "How long is a dotted quarter note, in quarter-note units?",
     "Punkts pagarina noti par pusi no pamatilguma: 1 + 0,5 = 1,5.": "A dot lengthens a note by half of its basic value: 1 + 0.5 = 1.5.",
@@ -624,6 +634,8 @@ const translations: Record<Exclude<Language, "lv">, Translation> = {
     "Izvēlies priekšmetu un grūtību. Atbildes pārbaudīsies uzreiz, bet par pabeigtu viktorīnu reģistrētam lietotājam pienākas līdz +50 XP atkarībā no pareizajām atbildēm.": "Choose a subject and difficulty. Answers are checked instantly, and registered users earn up to +50 XP for a completed quiz, depending on correct answers.",
     "Treniņa parametri": "Practice settings",
     "Jautājumi tiek izvēlēti no mācību uzdevumu bankas.": "Questions are selected from the practice question bank.",
+    "Rīki": "Tools",
+    "Piemēri": "Examples",
     "Mācību priekšmets": "Subject",
     "Grūtības līmenis": "Difficulty",
     "Iesācējs": "Beginner",
@@ -1299,7 +1311,17 @@ const translations: Record<Exclude<Language, "lv">, Translation> = {
     "Maza seksta": "Малая секста",
     "C–G ir tīras kvintas intervāls.": "C–G — чистая квинта.",
     "Kāds intervāls veidojas no F līdz H?": "Какой интервал образуется от F до H (си)?",
-    "Tritons (paplašināta kvarta)": "Тритон (увеличенная кварта)",
+    "Palielināta kvarta (pl4)": "Увеличенная кварта (ув. 4)",
+    "F–H uz augšu ir palielināta kvarta (pl4): 6 pustoņi jeb tritons.": "Восходящий интервал фа–си — увеличенная кварта (ув. 4), шесть полутонов, то есть тритон.",
+    "Do–Sol aptver piecas pakāpes un ir 7 pustoņu plats, tāpēc tas ir tīrā kvinta (t5).": "До–соль охватывает пять ступеней и семь полутонов: это чистая квинта (ч. 5).",
+    "Tīrā kvinta (t5) aptver piecas pakāpes un ir 7 pustoņu plata.": "Чистая квинта (ч. 5) охватывает пять ступеней и семь полутонов.",
+    "Do–Sol ir tīrā kvinta (t5).": "До–соль — чистая квинта (ч. 5).",
+    "Kuri intervāli veido tritonu (3 toņi)?": "Какие интервалы образуют тритон (три целых тона)?",
+    "Tritons ir palielināta kvarta (pl4) vai pamazināta kvinta (pm5); abi intervāli ir 6 pustoņu plati.": "Тритон — увеличенная кварта (ув. 4) или уменьшённая квинта (ум. 5); оба интервала равны шести полутонам.",
+    "Uz augšu: F–H ir pl4, H–F ir pm5. Salīdzinājumam: E–As ir pm4 (4 pustoņi), nevis tritons.": "Вверх: фа–си — ув. 4, си–фа — ум. 5. Для сравнения: ми–ля-бемоль — ум. 4 (четыре полутона), не тритон.",
+    "Cik toņu ir lielajā un mazajā tercā?": "Сколько целых тонов в большой и малой терции?",
+    "Lielajā tercā (l3) ir 2 toņi, mazajā tercā (m3) ir 1,5 toņi.": "Большая терция (б. 3) содержит два тона, малая (м. 3) — полтора.",
+    "Do–Mi ir l3, Re–Fa ir m3.": "До–ми — б. 3, ре–фа — м. 3.",
     "F–H ir trīs veseli toņi: tritons jeb paplašināta kvarta.": "F–H — три целых тона: тритон, или увеличенная кварта.",
     "Kāds ir punktētas ceturtdaļnotes ilgums ceturtdaļnošu vienībās?": "Какова длительность четверти с точкой в четвертных долях?",
     "Punkts pagarina noti par pusi no pamatilguma: 1 + 0,5 = 1,5.": "Точка увеличивает ноту на половину её длительности: 1 + 0,5 = 1,5.",
@@ -1618,6 +1640,8 @@ const translations: Record<Exclude<Language, "lv">, Translation> = {
     "Izvēlies priekšmetu un grūtību. Atbildes pārbaudīsies uzreiz, bet par pabeigtu viktorīnu reģistrētam lietotājam pienākas līdz +50 XP atkarībā no pareizajām atbildēm.": "Выберите предмет и сложность. Ответы проверяются сразу, а зарегистрированные пользователи получают до +50 XP за завершённую викторину в зависимости от числа верных ответов.",
     "Treniņa parametri": "Параметры практики",
     "Jautājumi tiek izvēlēti no mācību uzdevumu bankas.": "Вопросы выбираются из банка учебных заданий.",
+    "Rīki": "Инструменты",
+    "Piemēri": "Примеры",
     "Mācību priekšmets": "Предмет",
     "Grūtības līmenis": "Сложность",
     "Iesācējs": "Начальный",
@@ -2003,9 +2027,17 @@ const translations: Record<Exclude<Language, "lv">, Translation> = {
   },
 };
 
+// Match only complete, known strings returned by already seeded practice databases.
+const legacyMusicLabels: ReadonlyMap<string, string> = new Map([
+  ["Tritons (paplašināta kvarta)", "Palielināta kvarta (pl4)"],
+  ["F–H ir trīs veseli toņi: tritons jeb paplašināta kvarta.", "F–H uz augšu ir palielināta kvarta (pl4): 6 pustoņi jeb tritons."],
+  ["Do–Re–Mi–Fa–Sol aptver piecas skaņkārtas pakāpes, tāpēc tas ir tīras kvintas intervāls.", "Do–Sol aptver piecas pakāpes un ir 7 pustoņu plats, tāpēc tas ir tīrā kvinta (t5)."],
+]);
+
 export function translate(language: Language, text: string): string {
-  if (language === "lv") return text;
-  return translations[language][text] ?? text;
+  const canonicalText = legacyMusicLabels.get(text) ?? text;
+  if (language === "lv") return canonicalText;
+  return translations[language][canonicalText] ?? translations[language][text] ?? canonicalText;
 }
 
 export function parseLanguage(value: unknown): Language | null {

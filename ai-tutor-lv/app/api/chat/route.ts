@@ -21,6 +21,7 @@ import { describeGradeForAI, GRADE_LEVEL_RULES, normalizeGradeLevel } from "@/li
 import { MUSIC_SUBJECTS, MUSIC_SUBJECT_AI_RULES, normalizeMusicSubject } from "@/lib/music-subjects";
 import { DAILY_LIMIT_CODE, FREE_DAILY_QUESTION_LIMIT } from "@/lib/plans";
 import type { TutorLanguage } from "@/lib/ai-provider";
+import { canonicalLatvianIntervalNotation } from "@/lib/music-terminology";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -239,6 +240,7 @@ async function handlePost(request: Request) {
       responseText = await generateTutorReply({ messages, language, allowProviders: false });
     }
 
+    if (language === "lv") responseText = canonicalLatvianIntervalNotation(responseText);
     if (!responseText.trim()) throw new Error("Gemini returned an empty response.");
     if (cacheKey && !cached && !usedFallback) cacheSet(cacheKey, responseText, FIRST_TURN_CACHE_TTL_MS);
 

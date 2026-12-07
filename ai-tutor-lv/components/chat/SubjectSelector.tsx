@@ -33,16 +33,16 @@ export function SubjectSelector({
 
   return (
     <label className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
-      <span className="hidden sm:inline">{translate(language, "Mācību priekšmets")}</span>
+      <span className="hidden flex-none sm:inline">{translate(language, "Mācību priekšmets")}</span>
       <select
         value={activeSubject}
         onChange={handleChange}
         aria-label={translate(language, "Mācību priekšmets")}
-        className="w-full min-w-0 truncate rounded-md border border-border bg-background px-2 py-1.5 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+        className="min-h-11 w-full min-w-0 rounded-md border border-border bg-background px-2 py-1.5 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:text-sm"
       >
         {availableSubjects.map((subject) => (
           <option key={subject.id} value={subject.id}>
-            {translate(language, subject.name)}{subject.minGrade >= 9 ? ` (${translate(language, "Vidusskola / I–IV kurss")})` : ""}
+            {translate(language, subject.name)}
           </option>
         ))}
       </select>

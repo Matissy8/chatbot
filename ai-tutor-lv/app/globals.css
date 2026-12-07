@@ -3,6 +3,19 @@
 @plugin "@tailwindcss/typography";
 @import "tw-animate-css";
 
+/* Keep the roomy chat layout on the desktop and on portrait tablets. */
+@custom-variant compact-chat {
+  @media (width < 40rem), (orientation: landscape) and (height <= 50rem) and (width < 74rem) {
+    @slot;
+  }
+}
+
+@custom-variant short-chat {
+  @media (height <= 32rem) and (width < 64rem) {
+    @slot;
+  }
+}
+
 @custom-variant data-open {
   &:where([data-state="open"]),
   &:where([data-open]:not([data-open="false"])) {

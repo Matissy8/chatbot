@@ -56,7 +56,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }
 
   return (
-    <div className="flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-background text-foreground md:flex-row print:block print:h-auto print:overflow-visible">
+    <div className="flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-background text-foreground lg:flex-row print:block print:h-auto print:overflow-visible">
       <Sidebar open={sidebarOpen} onClose={closeSidebar} />
       <div className="flex min-h-0 min-w-0 flex-1 flex-col print:block">
         <header className="flex shrink-0 items-center justify-between gap-2 border-b border-border bg-background/90 px-3 py-2 backdrop-blur sm:px-5 sm:py-3 print:hidden">
@@ -65,13 +65,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               type="button"
               onClick={openSidebar}
               aria-label={tr("Atvērt sānu joslu")}
-              className="-ml-1 rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+              aria-controls="maestro-sidebar"
+              aria-expanded={sidebarOpen}
+              className="-ml-1 flex size-11 shrink-0 items-center justify-center rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
             >
               <Menu className="h-6 w-6" aria-hidden="true" />
             </button>
             <div className="min-w-0">
               <p className="hidden text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:block">{tr("Izglītības platforma")}</p>
-              <h2 className="truncate text-base font-semibold tracking-tight text-foreground sm:text-lg">{tr("Interaktīvās mācības")}</h2>
+              <h2 className="text-base font-semibold tracking-tight text-foreground sm:text-lg"><span className="sm:hidden">Maestro</span><span className="hidden sm:inline">{tr("Interaktīvās mācības")}</span></h2>
               {session.isGuest && <p className="mt-1 hidden text-xs text-muted-foreground sm:block">{tr("Viesu priekšskatījums · dati netiek saglabāti")}</p>}
               {!session.isGuest && (
                 <p className={`mt-1 hidden text-xs sm:block ${practicedToday ? "text-muted-foreground" : "text-amber-700 dark:text-amber-300"}`} role="status">
@@ -91,8 +93,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
           </div>
         </header>
-        <main className={`min-h-0 flex-1 overflow-y-auto p-3 sm:p-5 print:overflow-visible print:p-0 ${pathname.startsWith("/chat") ? "" : "pb-20 md:pb-5"}`}>{children}</main>
-        <MobileNav onOpenMenu={openSidebar} />
+        <main className={`min-h-0 flex-1 overflow-y-auto p-3 sm:p-5 print:overflow-visible print:p-0 ${pathname.startsWith("/chat") ? "" : "pb-20 lg:pb-5"}`}>{children}</main>
+        <MobileNav onOpenMenu={openSidebar} menuOpen={sidebarOpen} />
         {/* The chat page is already a full conversation, so the quick helper is shown on the other pages only. */}
         {!pathname.startsWith("/chat") && <FloatingAssistant />}
       </div>

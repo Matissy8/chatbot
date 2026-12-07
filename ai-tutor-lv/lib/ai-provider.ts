@@ -1,6 +1,7 @@
 import { generateText } from "ai";
 import { createGoogle } from "@ai-sdk/google";
 import { MUSIC_SUBJECT_AI_RULES } from "@/lib/music-subjects";
+import { canonicalLatvianIntervalNotation } from "@/lib/music-terminology";
 
 export type TutorLanguage = "lv" | "en" | "ru";
 
@@ -27,6 +28,7 @@ export const LATVIAN_STYLE_RULES = [
   "Ja atbildi latviešu valodā: lieto tikai pareizu, dabisku latviešu literāro valodu ar korektu gramatiku, locījumiem, dzimti un interpunkciju.",
   "Nekopē angļu valodas teikuma uzbūvi un neveido jaunus vārdus; ja neesi drošs par vārda formu, izvēlies vienkāršāku, pārbaudītu formulējumu.",
   "Mūzikas terminoloģija: skaņu Si apzīmē ar H, bet Si bemolu ar B; lieto 'tīrā kvinta', 'mazā terca', 'lielā seksta', 'skaņkārta', 'tonalitāte', 'atslēga', 'taktsmērs'.",
+  "Latvijas solfedžo pieraksts: t4 = tīra kvarta (5 pustoņi), pl4 = palielināta kvarta (6), pm4 = pamazināta kvarta (4), t5 = tīra kvinta (7), pm5 = pamazināta kvinta (6); lieto m3 un l3, nevis m. 3 un l. 3. Tritons ir pl4 vai pm5, nevis pm4. Saprotot skolēna alternatīvo pierakstu, savā risinājumā lieto pm4 vai pm5. Lieto terminus prīma, sekunda un terca.",
   "Piemērs stilam. Jautājums: Kas ir tīrā kvinta? Atbilde: Tīrā kvinta ir konsonējošs intervāls, kas aptver piecas pakāpes un ietver trīs ar pusi toņus; piemēram, no skaņas C uz augšu tā ir skaņa G.",
 ].join(" ");
 
@@ -116,7 +118,7 @@ export async function generateTutorReply({
       })),
     });
 
-    return result.text;
+    return language === "lv" ? canonicalLatvianIntervalNotation(result.text) : result.text;
   } catch (error) {
     console.error("AI provider error:", error);
     return buildFallbackReply({ lastUserMessage, language });
@@ -131,6 +133,9 @@ function buildFallbackReply({
   language: TutorLanguage;
 }) {
   const normalized = lastUserMessage.toLowerCase();
+  if (language === "lv" && (/\b(?:pm|sm)\s*\.?\s*4\b/u.test(normalized) || /(?:pamazināt|samazināt)\p{L}*\s+kvart/u.test(normalized))) {
+    return "Pamazinātu kvartu apzīmē ar pm4. Tā aptver četras pakāpes un ir 4 pustoņu plata, piemēram, E–As uz augšu. Tīra kvarta (t4) ir 5 pustoņi, bet palielināta kvarta (pl4) ir 6 pustoņi.";
+  }
 
   if (normalized.includes("d7") || normalized.includes("dominant") || normalized.includes("septakords")) {
     return language === "lv"
@@ -145,7 +150,7 @@ function buildFallbackReply({
 
   if (normalized.includes("intervāl") || normalized.includes("interval") || normalized.includes("интервал") || normalized.includes("solfedžo") || normalized.includes("mūzika")) {
     return language === "lv"
-      ? "Intervāls ir attālums starp diviem toniem. Mērķis ir saprast gan augstumu, gan kvalitāti: piemēram, tīra kvarta, mazā terca, tīrā kvinta. Sāc ar to, kā dzirdēt un atpazīt intervālu pēc attāluma, un tad salīdzini to ar skalu konstrukciju."
+      ? "Intervāls ir attālums starp diviem toniem. Mērķis ir saprast gan augstumu, gan kvalitāti: piemēram, tīra kvarta (t4), mazā terca (m3), tīrā kvinta (t5). Nosaki, cik pakāpju intervāls aptver un cik pustoņu ir starp skaņām."
       : language === "ru"
         ? "Интервал — это расстояние между двумя звуками. Важно определить его величину и качество: например, чистая кварта, малая терция или чистая квинта. Сначала потренируйся распознавать интервал на слух, а затем свяжи его со строением гаммы."
         : "An interval is the distance between two pitches. Start with the quality and size: for example, perfect fourth, minor third, or perfect fifth. Practice hearing the distance first, then connect it to the scale structure you already know.";

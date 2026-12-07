@@ -7,6 +7,7 @@ import {
   BarChart3,
   BookOpen,
   Camera,
+  ChevronDown,
   FileText,
   GraduationCap,
   Layers,
@@ -96,6 +97,8 @@ export function ChatInterface({
   const [loading, setLoading] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [voiceError, setVoiceError] = useState("");
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const toolsButtonRef = useRef<HTMLButtonElement>(null);
   const voiceSupported = useSyncExternalStore(subscribeNothing, () => getSpeechRecognition() !== null, () => false);
   const [limit, setLimit] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState(initialSubject ?? "solfedzo");
@@ -241,49 +244,74 @@ export function ChatInterface({
   }
 
   return (
-    <section className="relative flex h-full min-h-0 flex-col overflow-hidden bg-background md:min-h-[480px]">
-      <header className="z-10 flex shrink-0 items-center justify-between border-b border-border bg-background/90 px-4 py-3 backdrop-blur sm:px-6">
+    <section className="relative flex h-full min-h-0 flex-col overflow-hidden bg-background lg:min-h-[480px]">
+      <header className="z-10 flex shrink-0 items-center justify-between gap-2 border-b border-border bg-background/90 px-4 py-2 backdrop-blur sm:px-6">
         <div>
           <h1 className="text-[18px] font-semibold tracking-tight">{tr("Mācību dialogs")}</h1>
-          <p className="mt-0.5 text-xs text-muted-foreground">{tr("Uzdod jautājumu par mūzikas skolas priekšmetiem — solfedžo, teoriju, mūzikas literatūru un citiem.")}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground short-chat:hidden">{tr("Uzdod jautājumu par mūzikas skolas priekšmetiem — solfedžo, teoriju, mūzikas literatūru un citiem.")}</p>
         </div>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => {
-            setMessages([]);
-            setChatId(undefined);
-            router.push("/chat");
-          }}
-          disabled={messages.length === 0 || loading}
-          className="gap-1.5"
-        >
-          <Plus className="h-3.5 w-3.5" /> {tr("Jauna saruna")}
-        </Button>
+        {messages.length > 0 && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setMessages([]);
+              setChatId(undefined);
+              router.push("/chat");
+            }}
+            disabled={loading}
+            className="min-h-11 shrink-0 gap-1.5"
+          >
+            <Plus className="h-3.5 w-3.5" /> {tr("Jauna saruna")}
+          </Button>
+        )}
       </header>
 
-      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 compact-chat:py-2">
         {messages.length === 0 ? (
-          <div className="mx-auto flex max-w-4xl flex-col items-center py-7 text-center sm:py-12">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm">
+          <div className="mx-auto flex max-w-4xl flex-col items-center py-1 text-center sm:py-3 compact-chat:py-1">
+            <div className="hidden h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm lg:flex compact-chat:hidden!">
               <Sparkles className="h-7 w-7 stroke-[1.5]" />
             </div>
-            <h2 className="mt-5 text-2xl font-semibold tracking-tight">{tr("Sveiks,")} {session?.displayName}!</h2>
-            <p className="mt-1 max-w-md text-sm text-muted-foreground">
+            <h2 className="text-lg font-semibold tracking-tight lg:mt-3 lg:text-2xl compact-chat:mt-0 compact-chat:text-lg short-chat:hidden">{tr("Sveiks,")} {session?.displayName}!</h2>
+            <p className="mt-1 max-w-md text-sm text-muted-foreground compact-chat:hidden">
               {tr("Turpini mācīties sev ērtā tempā. Izvēlies priekšmetu vai uzdod jautājumu palīgam.")}
             </p>
 
-            <div className="mt-7 grid w-full grid-cols-1 gap-3 text-left sm:grid-cols-2">
+            <details className="group/examples mt-2 hidden w-full rounded-xl border border-border bg-card text-left compact-chat:block">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-3 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                <span className="inline-flex items-center gap-2"><Lightbulb className="size-4 text-primary" aria-hidden="true" />{tr("Piemēri")}</span>
+                <ChevronDown className="size-4 text-muted-foreground group-open/examples:rotate-180" aria-hidden="true" />
+              </summary>
+              <div className="grid gap-1.5 border-t border-border p-2 min-[350px]:grid-cols-2">
+                {quickActions.map(({ label, prompt, icon: ActionIcon }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={(event) => {
+                      const details = event.currentTarget.closest("details");
+                      if (details) details.open = false;
+                      startFromPrompt(prompt);
+                    }}
+                    className="flex min-h-11 items-center gap-1.5 rounded-lg border border-border px-2 py-1 text-left text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <ActionIcon className="size-4 shrink-0 text-primary" aria-hidden="true" /> {tr(label)}
+                  </button>
+                ))}
+              </div>
+            </details>
+
+            <div className="mt-3 grid w-full grid-cols-1 gap-2 text-left sm:grid-cols-2 compact-chat:mt-2">
               {suggestions.map(({ title, subject, subjectId, icon: Icon }) => (
                 <button
                   key={title}
                   type="button"
                   onClick={() => void sendMessage(tr(title), subjectForGrade(subjectId))}
                   disabled={loading}
-                  className="group rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition-colors hover:border-primary/40 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                  className="group rounded-2xl border border-border bg-card p-3 text-left shadow-sm compact-chat:py-2.5 transition-colors hover:border-primary/40 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 >
-                  <div className={cn("mb-3 flex h-9 w-9 items-center justify-center rounded-full", subjectTone(subjectId).badge)}>
+                  <div className={cn("mb-2 hidden h-8 w-8 items-center justify-center rounded-full sm:flex compact-chat:hidden!", subjectTone(subjectId).badge)}>
                     <Icon className="h-4 w-4 stroke-[1.75]" />
                   </div>
                   <p className="text-sm font-medium leading-snug">{tr(title)}</p>
@@ -322,7 +350,7 @@ export function ChatInterface({
                   const SubjectIcon = tone.icon;
                   return (
                     <div key={subject.id} className={cn("flex flex-col rounded-2xl border p-4", tone.card)}>
-                      <div className={cn("mb-3 flex h-9 w-9 items-center justify-center rounded-full", tone.badge)}>
+                      <div className={cn("mb-2 hidden h-8 w-8 items-center justify-center rounded-full sm:flex", tone.badge)}>
                         <SubjectIcon className="h-4 w-4 stroke-[1.75]" aria-hidden="true" />
                       </div>
                       <p className="text-sm font-semibold">{tr(subject.name)}</p>
@@ -357,9 +385,9 @@ export function ChatInterface({
         )}
       </div>
 
-      <footer className="sticky bottom-0 z-10 shrink-0 border-t border-border bg-background/90 px-3 py-3 backdrop-blur sm:px-6 sm:py-4">
+      <footer className="sticky bottom-0 z-10 shrink-0 border-t border-border bg-background/90 px-3 py-2 backdrop-blur sm:px-6 sm:py-3 compact-chat:py-1.5">
         <div className="mx-auto max-w-[768px]">
-          <form onSubmit={handleSubmit} className="rounded-2xl border border-border bg-card p-2 shadow-sm focus-within:ring-2 focus-within:ring-ring/20">
+          <form onSubmit={handleSubmit} className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto_auto] rounded-2xl border border-border bg-card p-2 shadow-sm focus-within:ring-2 focus-within:ring-ring/20">
             <Textarea
               ref={inputRef}
               value={input}
@@ -369,49 +397,60 @@ export function ChatInterface({
               placeholder={tr("Ieraksti jautājumu šeit…")}
               aria-label={tr("Jautājums AI asistentam")}
               rows={1}
-              className="max-h-36 min-h-10 resize-none border-0 bg-transparent px-2 py-2 text-base shadow-none focus-visible:ring-0 md:text-sm"
+              className="col-start-1 row-start-1 max-h-36 min-h-11 resize-none sm:col-span-3 border-0 bg-transparent px-2 py-2 text-base shadow-none focus-visible:ring-0 md:text-sm"
             />
-            <div className="flex items-center justify-between gap-1 pt-1">
-              <SubjectSelector selectedSubject={selectedSubject} onSelect={setSelectedSubject} gradeLevel={session?.grade ?? OPEN_GRADE_LEVEL} language={language} />
-              <div className="flex items-center gap-1">
+            <div className="col-start-1 row-start-2 min-w-0">
+                <SubjectSelector selectedSubject={selectedSubject} onSelect={setSelectedSubject} gradeLevel={session?.grade ?? OPEN_GRADE_LEVEL} language={language} />
+              </div>
+            <div className="relative col-start-2 row-start-2 min-w-0" onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setToolsOpen(false);
+              }} onKeyDown={(event) => {
+                if (event.key === "Escape" && toolsOpen) {
+                  setToolsOpen(false);
+                  toolsButtonRef.current?.focus();
+                }
+              }}>
+                <Button ref={toolsButtonRef} type="button" variant="ghost" aria-controls="maestro-composer-tools" aria-expanded={toolsOpen} onClick={() => setToolsOpen((value) => !value)} className="min-h-11 gap-2 rounded-xl text-muted-foreground hover:text-foreground">
+                  {isRecording && <span className="size-2 rounded-full bg-destructive" aria-hidden="true" />} {tr("Rīki")}
+                </Button>
+                <div id="maestro-composer-tools" hidden={!toolsOpen} className="absolute bottom-full right-0 z-30 mb-2 w-max max-w-[75vw] rounded-xl border border-border bg-card p-1 shadow-lg">
                 <Link
                   href="/assistant-screen"
                   aria-label={tr("Pievienot foto")}
                   title={tr("Pievienot foto")}
-                  className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "h-11 w-11 rounded-xl text-muted-foreground hover:text-foreground")}
+                  className={cn(buttonVariants({ variant: "ghost" }), "min-h-11 w-full justify-start gap-2 rounded-xl px-3 text-muted-foreground hover:text-foreground")}
                 >
-                  <Camera className="h-5 w-5 stroke-[1.75]" />
+                  <Camera className="h-5 w-5 stroke-[1.75]" aria-hidden="true" /> {tr("Pievienot foto")}
                 </Link>
                 {voiceSupported && (
                   <Button
                     type="button"
                     variant="ghost"
-                    size="icon"
                     aria-label={tr(isRecording ? "Apturēt balss ievadi" : "Balss ievade")}
                     aria-pressed={isRecording}
                     title={tr("Balss ievade")}
                     onClick={toggleVoiceInput}
-                    className={isRecording ? "h-11 w-11 rounded-xl bg-muted text-foreground" : "h-11 w-11 rounded-xl text-muted-foreground hover:text-foreground"}
+                    className={cn("min-h-11 w-full justify-start gap-2 rounded-xl", isRecording ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground")}
                   >
-                    <Mic className="h-5 w-5 stroke-[1.75]" />
+                    <Mic className="h-5 w-5 stroke-[1.75]" aria-hidden="true" /> {tr(isRecording ? "Apturēt balss ievadi" : "Balss ievade")}
                   </Button>
                 )}
-                {isRecording && <span className="ml-1 text-xs text-muted-foreground" role="status">{tr("Balss režīms")}</span>}
+                </div>
+                {isRecording && <span className="sr-only" role="status">{tr("Balss režīms")}</span>}
               </div>
               <Button
                 type="submit"
                 size="icon"
                 aria-label={tr("Nosūtīt ziņu")}
                 disabled={loading || !input.trim()}
-                className="h-11 w-11 rounded-xl bg-primary text-primary-foreground hover:bg-primary/85"
+                className="col-start-2 row-start-1 h-11 w-11 justify-self-end rounded-xl bg-primary text-primary-foreground hover:bg-primary/85 sm:col-start-3 sm:row-start-2"
               >
                 <Send className="h-4 w-4 stroke-[1.75]" />
               </Button>
-            </div>
           </form>
           {voiceError && <p className="mt-2 text-center text-xs text-destructive" role="alert">{voiceError}</p>}
           {messages.length === 0 && (
-            <div className="mt-3 space-y-2">
+            <div className="mt-3 space-y-2 compact-chat:hidden">
               <div className="hidden flex-wrap justify-center gap-2 sm:flex" role="group" aria-label={tr("Mācību priekšmets")}>
                 {MUSIC_SUBJECTS.filter((subject) => chipSubjectIds.includes(subject.id) && (session?.grade ?? OPEN_GRADE_LEVEL) >= subject.minGrade).map((subject) => {
                   const tone = subjectTone(subject.id);
@@ -447,7 +486,7 @@ export function ChatInterface({
               </div>
             </div>
           )}
-          <p className="mt-2 text-center text-[10px] text-muted-foreground">
+          <p className="mt-2 text-center text-[10px] text-muted-foreground short-chat:sr-only">
             {tr("Pārbaudi svarīgu informāciju un izmanto atbildes kā mācību atbalstu.")}
           </p>
         </div>

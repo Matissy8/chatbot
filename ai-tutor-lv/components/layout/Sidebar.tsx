@@ -273,33 +273,34 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
         <div
           onClick={onClose}
           aria-hidden="true"
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden print:hidden"
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden print:hidden"
         />
       )}
 
       <aside
+        id="maestro-sidebar"
         onClick={(event) => {
           if ((event.target as HTMLElement).closest("a")) onClose();
         }}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] select-none flex-col justify-between border-r border-border bg-sidebar-background transition-[transform,visibility,width] duration-300 ease-in-out md:static md:z-auto md:h-full md:max-w-none md:shrink-0 md:translate-x-0 md:duration-200 print:hidden!",
-          open ? "translate-x-0" : "-translate-x-full max-md:invisible",
-          collapsed ? "md:w-14" : "md:w-[240px]"
+          "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] select-none flex-col justify-between border-r border-border bg-sidebar-background transition-[transform,visibility,width] duration-300 ease-in-out lg:static lg:z-auto lg:h-full lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:duration-200 print:hidden!",
+          open ? "translate-x-0" : "-translate-x-full max-lg:invisible",
+          collapsed ? "lg:w-14" : "lg:w-[240px]"
         )}
       >
         <div className="flex min-h-0 flex-1 flex-col">
-          <div className={cn("flex items-center gap-2 p-4", collapsed && "md:justify-center md:px-2")}>
+          <div className={cn("flex items-center gap-2 p-4", collapsed && "lg:justify-center lg:px-2")}>
             <button
               type="button"
               onClick={toggleCollapsed}
               aria-label={tr(collapsed ? "Atvērt sānu joslu" : "Aizvērt sānu joslu")}
               aria-expanded={!collapsed}
               title={tr(collapsed ? "Atvērt sānu joslu" : "Aizvērt sānu joslu")}
-              className="hidden rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:block"
+              className="hidden rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:block"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
-            <Link href="/chat" className={cn("flex min-w-0 items-center gap-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring", collapsed && "md:hidden")}>
+            <Link href="/chat" className={cn("flex min-w-0 items-center gap-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring", collapsed && "lg:hidden")}>
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                 <Music2 className="h-5 w-5 stroke-[1.75]" />
               </div>
@@ -312,13 +313,13 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
               type="button"
               onClick={onClose}
               aria-label={tr("Aizvērt sānu joslu")}
-              className="ml-auto rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+              className="ml-auto flex size-11 shrink-0 items-center justify-center rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
-          <nav aria-label={tr("Galvenā navigācija")} className={cn("flex-1 space-y-6 overflow-y-auto px-3 py-2", collapsed && "md:hidden")}>
+          <nav aria-label={tr("Galvenā navigācija")} className={cn("flex-1 space-y-6 overflow-y-auto px-3 py-2", collapsed && "lg:hidden")}>
             <div className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1" role="group" aria-label={tr("Skats")}>
               {(["student", "teacher"] as const).map((mode) => (
                 <button
@@ -367,7 +368,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
                           aria-pressed={Boolean(chat.is_pinned)}
                           title={tr(chat.is_pinned ? "Atspraust sarunu" : "Piespraust sarunu")}
                           className={cn(
-                            "rounded-md p-1.5 opacity-100 transition-opacity hover:bg-muted focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:opacity-0 group-hover:opacity-100",
+                            "rounded-md p-1.5 opacity-100 transition-opacity hover:bg-muted focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:opacity-0 group-hover:opacity-100",
                             pathname === `/chat/${chat.id}` ? "text-primary-foreground hover:bg-primary-foreground/20" : "text-muted-foreground hover:text-foreground"
                           )}
                         >
@@ -379,7 +380,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
                           aria-label={`${tr("Dzēst sarunu")}: ${chat.title}`}
                           title={tr("Dzēst sarunu")}
                           className={cn(
-                            "rounded-md p-1.5 opacity-100 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:opacity-0 group-hover:opacity-100",
+                            "rounded-md p-1.5 opacity-100 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:opacity-0 group-hover:opacity-100",
                             pathname === `/chat/${chat.id}` ? "text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground" : "text-muted-foreground"
                           )}
                         >
@@ -472,7 +473,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
           </nav>
         </div>
 
-        <div className={cn("space-y-3 border-t border-border bg-background/50 p-3", collapsed && "md:hidden")}>
+        <div className={cn("space-y-3 border-t border-border bg-background/50 p-3", collapsed && "lg:hidden")}>
           <div className="rounded-lg border border-border bg-card p-3">
             <div className="mb-2 flex items-center justify-between text-xs">
               <span className="font-semibold">{tr("Līmenis")} {level.level}</span>
