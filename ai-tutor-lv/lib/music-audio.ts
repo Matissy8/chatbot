@@ -29,14 +29,56 @@ export function findNoteSequences(text: string): string[] {
 }
 
 function noteFrequency(token: string): number {
-  const normalized = token.toLowerCase();
-  const isSolfeggio = normalized in syllableNotes;
-  const noteName = isSolfeggio ? syllableNotes[normalized] : token[0].toUpperCase();
-  const accidental = isSolfeggio ? "" : token.slice(1).toLowerCase();
-  // International "Bb" already means si-flat, so it must not be lowered twice.
-  const semitoneOffset = normalized === "bb" ? 0 : accidental === "#" ? 1 : accidental === "b" ? -1 : 0;
-  const midi = 60 + noteOffsets[noteName] + semitoneOffset;
+  return midiToFrequency(noteTokenToMidi(token));
+}
+
+export function midiToFrequency(midi: number): number {
   return 440 * 2 ** ((midi - 69) / 12);
+}
+
+export function noteTokenToMidi(token: string): number {
+  const trimmed = token.trim();
+  const normalized = trimmed.toLowerCase();
+  if (normalized in syllableNotes) {
+    const noteName = syllableNotes[normalized];
+    return 60 + noteOffsets[noteName];
+  }
+
+  const match = trimmed.match(/^([A-H])([#b]{1,2})?$/i);
+  if (!match) {
+    throw new Error(`Nederīga nots: "${token}"`);
+  }
+
+  const rawStep = match[1].toUpperCase();
+  const accidental = match[2]?.toLowerCase() ?? "";
+
+  // Latvian notation: plain H is natural si, plain B is si bemols.
+  if (rawStep === "B" && accidental === "") {
+    return 70;
+  }
+  if (rawStep === "B" && accidental === "b") {
+    return 70;
+  }
+
+  const step = rawStep === "H" ? "H" : rawStep;
+  let offset = 0;
+  if (accidental === "#") offset = 1;
+  else if (accidental === "##") offset = 2;
+  else if (accidental === "b") offset = -1;
+  else if (accidental === "bb") offset = -2;
+
+  return 60 + noteOffsets[step] + offset;
+}
+
+export function getNoteSequenceSchedule(sequence: string, duration = 0.72) {
+  const frequencies = sequence
+    .split(/\s*[-–—]\s*/)
+    .map(noteFrequency);
+  return frequencies.map((frequency, index) => ({
+    frequency,
+    startTime: index * duration,
+    duration,
+  }));
 }
 
 export async function playNoteSequence(sequence: string): Promise<void> {
@@ -44,21 +86,21 @@ export async function playNoteSequence(sequence: string): Promise<void> {
   audioContext = context;
   await context.resume();
 
-  const notes = sequence.split(/\s*[-–—]\s*/).map(noteFrequency);
+  const schedule = getNoteSequenceSchedule(sequence);
   const now = context.currentTime;
-  const duration = 1.2;
 
-  for (const frequency of notes) {
+  for (const item of schedule) {
+    const startTime = now + item.startTime;
     const oscillator = context.createOscillator();
     const gain = context.createGain();
     oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(frequency, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.12 / notes.length, now + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    oscillator.frequency.setValueAtTime(item.frequency, startTime);
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.12, startTime + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.001, startTime + item.duration - 0.04);
     oscillator.connect(gain);
     gain.connect(context.destination);
-    oscillator.start(now);
-    oscillator.stop(now + duration);
+    oscillator.start(startTime);
+    oscillator.stop(startTime + item.duration);
   }
 }

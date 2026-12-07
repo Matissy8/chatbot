@@ -2,10 +2,16 @@ import assert from "node:assert/strict";
 import { validateMusicalPeriod } from "../lib/music/harmony-validator";
 import {
   periodDurationToVexFlow,
+  toMidi,
   type MusicalPeriodData,
   type PeriodMeasure,
   type PeriodNote,
 } from "../lib/music/period-types";
+import {
+  getNoteSequenceSchedule,
+  midiToFrequency,
+  noteTokenToMidi,
+} from "../lib/music-audio";
 
 function whole(step: "C" | "D" | "E" | "F" | "G" | "A" | "H", octave: number, accidental: "" | "#" | "b" = "", functionLabel?: string): PeriodNote {
   return {
@@ -170,6 +176,46 @@ assert.deepEqual(
 assert.deepEqual(
   periodDurationToVexFlow("8", true),
   { baseDuration: "8", vexDuration: "8r", dotted: false }
+);
+
+assert.equal(noteTokenToMidi("C"), 60);
+assert.equal(noteTokenToMidi("D"), 62);
+assert.equal(noteTokenToMidi("E"), 64);
+assert.equal(noteTokenToMidi("F"), 65);
+assert.equal(noteTokenToMidi("G"), 67);
+assert.equal(noteTokenToMidi("A"), 69);
+assert.equal(noteTokenToMidi("H"), 71);
+assert.equal(noteTokenToMidi("B"), 70);
+assert.equal(noteTokenToMidi("Bb"), 70);
+assert.equal(noteTokenToMidi("Hb"), 70);
+assert.equal(noteTokenToMidi("do"), 60);
+assert.equal(noteTokenToMidi("si"), 71);
+
+const cMajor = ["C", "E", "G"].map((step) => toMidi({ step: step as "C" | "E" | "G", accidental: "", octave: 4 }));
+assert.deepEqual(cMajor, [60, 64, 67]);
+assert.equal(midiToFrequency(69), 440);
+
+const g7 = [
+  toMidi({ step: "G", accidental: "", octave: 4 }),
+  toMidi({ step: "H", accidental: "", octave: 4 }),
+  toMidi({ step: "D", accidental: "", octave: 5 }),
+  toMidi({ step: "F", accidental: "", octave: 4 }),
+];
+assert.deepEqual(g7, [67, 71, 74, 65]);
+
+const amD7 = [
+  toMidi({ step: "E", accidental: "", octave: 4 }),
+  toMidi({ step: "G", accidental: "#", octave: 4 }),
+  toMidi({ step: "H", accidental: "", octave: 4 }),
+  toMidi({ step: "D", accidental: "", octave: 5 }),
+];
+assert.deepEqual(amD7, [64, 68, 71, 74]);
+
+const sequence = getNoteSequenceSchedule("C-D-E");
+assert.equal(sequence.length, 3);
+assert.deepEqual(
+  sequence.map((item) => item.startTime),
+  [0, 0.72, 1.44]
 );
 
 console.log("Mūzikas perioda pārbaudes veiksmīgas.");
