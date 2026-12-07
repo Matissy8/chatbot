@@ -49,8 +49,8 @@ export default function LeaderboardPage() {
   const [error, setError] = useState("");
   const { language, session } = useAppSession();
   const isGuest = Boolean(session?.isGuest);
-  // Only student roles are ranked by get_leaderboard.
-  const isNotRanked = Boolean(session && !isGuest && session.userType !== "school_student" && session.userType !== "music_student" && session.userType !== "music_high_school");
+  // Student and independent-learning roles are ranked; teachers are excluded.
+  const isNotRanked = Boolean(session && !isGuest && session.userType === "teacher");
   const tr = (text: string) => translate(language, text);
   const locale = language === "ru" ? "ru-RU" : language === "en" ? "en-US" : "lv-LV";
 
@@ -98,7 +98,7 @@ export default function LeaderboardPage() {
           <p className="text-sm font-medium text-muted-foreground">{tr("Kopiena")}</p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-foreground">{tr("Līderu saraksts")}</h1>
           <p className="mt-1 text-muted-foreground">{tr("Sacenties ar citiem un audzē savu līmeni.")}</p>
-          {isNotRanked && <p className="mt-1 text-sm text-muted-foreground">{tr("Līderu sarakstā tiek rādīti tikai skolēni un audzēkņi.")}</p>}
+          {isNotRanked && <p className="mt-1 text-sm text-muted-foreground">{tr("Līderu sarakstā tiek rādīti tikai skolēni, audzēkņi un patstāvīgie audzēkņi.")}</p>}
         </div>
         <Card className="border-border bg-card shadow-sm">
           <CardContent className="flex items-center gap-3 p-3">

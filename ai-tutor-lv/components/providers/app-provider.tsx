@@ -53,6 +53,10 @@ function parseUserType(value: unknown): UserType {
 
 async function getAppSession(user: User): Promise<AppSession> {
   const supabase = createSupabaseBrowserClient();
+  const { error: loginError } = await supabase.rpc("record_daily_login");
+  if (loginError && loginError.code !== "PGRST202") {
+    console.error("Unable to record the daily login:", loginError);
+  }
   const { data: profile, error } = await supabase
     .from("profiles")
     .select("display_name, role, grade_level, language, xp, streak, last_active_at, onboarding_completed_at")

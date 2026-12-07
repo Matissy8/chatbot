@@ -40,6 +40,24 @@ $$;
 
 revoke all on function public.record_learning_activity(uuid) from public, anon, authenticated;
 
+-- Records a day for a login, not only for XP-earning or learning actions.
+create or replace function public.record_daily_login()
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  current_user_id uuid := auth.uid();
+begin
+  if current_user_id is null then raise exception 'not authorized'; end if;
+  return public.record_learning_activity(current_user_id);
+end;
+$$;
+
+revoke all on function public.record_daily_login() from public, anon;
+grant execute on function public.record_daily_login() to authenticated;
+
 create or replace function public.record_activity_for_xp()
 returns trigger
 language plpgsql

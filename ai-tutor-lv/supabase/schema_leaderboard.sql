@@ -53,8 +53,7 @@ begin
           ) at time zone 'Europe/Riga'
         )
       )
-    where profiles.onboarding_completed_at is not null
-      and profiles.role in ('school_student', 'music_student', 'music_high_school')
+    where profiles.role in ('school_student', 'music_student', 'music_high_school', 'independent')
     group by profiles.id
   ),
   ranked as (
@@ -65,7 +64,6 @@ begin
       profile_xp.period_xp as score,
       profile_xp.streak
     from profile_xp
-    where profile_xp.period_xp > 0
   )
   select
     ranked.position,
