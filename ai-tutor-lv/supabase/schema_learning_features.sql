@@ -228,7 +228,7 @@ begin
   if was_answered then
     saved_option := (attempt_row.answers->>p_question_id)::integer;
   else
-    if p_selected_option is null or p_selected_option < 0 or p_selected_option >= jsonb_array_length(question->'options') then
+    if p_selected_option is null or p_selected_option < -1 or p_selected_option >= jsonb_array_length(question->'options') then
       raise exception 'answer selection out of bounds';
     end if;
     saved_option := p_selected_option;
@@ -237,7 +237,7 @@ begin
     where id = p_attempt_id;
   end if;
 
-  is_correct := saved_option = (question->>'correctAnswer')::integer;
+  is_correct := saved_option >= 0 and saved_option = (question->>'correctAnswer')::integer;
   if not was_answered then
     if is_correct then
       insert into public.xp_transactions (user_id, amount, reason, subject)

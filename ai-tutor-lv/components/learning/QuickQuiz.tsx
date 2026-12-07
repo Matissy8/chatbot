@@ -9,6 +9,8 @@ import { fetchJson } from "@/lib/fetch-json";
 import { guestQuickQuiz } from "@/lib/music-learning-data";
 import type { PublicPracticeQuestion } from "@/lib/practice-data";
 import { translate } from "@/lib/i18n";
+import { useQuizTimer } from "@/lib/hooks/useQuizTimer";
+import { QuizTimerBar } from "@/components/quiz/QuizTimerBar";
 
 type QuizQuestion = Omit<PublicPracticeQuestion, "correctAnswer" | "explanation">;
 type AnswerResult = {
@@ -46,6 +48,7 @@ export function QuickQuiz() {
   const [summary, setSummary] = useState<QuizSummary | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [timedOut, setTimedOut] = useState(false);
   const question = questions?.[currentIndex];
   const answer = question ? answers[question.id] : undefined;
   // Display order only; answers are always submitted and compared by the original option index.
@@ -56,6 +59,7 @@ export function QuickQuiz() {
     setError("");
     setSummary(null);
     setAnswers({});
+    setTimedOut(false);
     setCurrentIndex(0);
     try {
       if (session?.isGuest) {
@@ -94,7 +98,7 @@ export function QuickQuiz() {
       if (session?.isGuest) {
         const demoQuestion = guestQuickQuiz.find((item) => item.id === question.id) ?? guestQuickQuiz[0];
         result = {
-          correct: selectedOption === demoQuestion.correctAnswer,
+          correct: selectedOption >= 0 && selectedOption === demoQuestion.correctAnswer,
           explanation: demoQuestion.explanation,
           selected_option: selectedOption,
           correct_option: demoQuestion.correctAnswer,
@@ -115,6 +119,19 @@ export function QuickQuiz() {
       setBusy(false);
     }
   }
+
+  const handleTimeExpired = () => {
+    if (!question || answer || busy) return;
+    setTimedOut(true);
+    void submitAnswer(-1);
+  };
+
+  const { secondsLeft, progressPercent, isUrgent, resetTimer } = useQuizTimer({
+    durationSeconds: 15,
+    isActive: Boolean(question) && !answer && !busy,
+    questionKey: question?.id ?? currentIndex,
+    onTimeUp: handleTimeExpired,
+  });
 
   async function finishQuiz() {
     if (!attemptId || busy) return;
@@ -143,6 +160,8 @@ export function QuickQuiz() {
   }
 
   function nextQuestion() {
+    resetTimer();
+    setTimedOut(false);
     if (currentIndex + 1 < questions.length) setCurrentIndex((index) => index + 1);
     else void finishQuiz();
   }
@@ -154,6 +173,7 @@ export function QuickQuiz() {
     setCurrentIndex(0);
     setSummary(null);
     setError("");
+    setTimedOut(false);
   }
 
   return (
@@ -198,6 +218,11 @@ export function QuickQuiz() {
             <CardTitle className="text-xl">{tr(question.question)}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
+            <QuizTimerBar
+              secondsLeft={secondsLeft}
+              progressPercent={progressPercent}
+              isUrgent={isUrgent}
+            />
             <div className="flex flex-col gap-3 md:grid md:grid-cols-2">
               {optionOrder.map((originalIndex, index) => {
                 const option = question.options[originalIndex];
@@ -223,8 +248,8 @@ export function QuickQuiz() {
             {answer && (
               <div className={`rounded-xl border p-4 ${answer.correct ? "border-emerald-500/40 bg-emerald-500/10" : "border-rose-500/40 bg-rose-500/10"}`}>
                 <p className="flex items-center gap-2 font-semibold">
-                  {answer.correct ? <CheckCircle2 className="h-4 w-4" /> : <X className="h-4 w-4" />}
-                  {tr(answer.correct ? "Pareizi!" : "Nepareizi!")}
+                  {timedOut ? <X className="h-4 w-4" /> : answer.correct ? <CheckCircle2 className="h-4 w-4" /> : <X className="h-4 w-4" />}
+                  {tr(timedOut ? "Laiks ir beidzies!" : answer.correct ? "Pareizi!" : "Nepareizi!")}
                   {answer.xp_awarded > 0 && <span className="ml-auto text-sm">+{answer.xp_awarded} XP</span>}
                 </p>
                 <p className="mt-1 text-sm">{tr(answer.explanation)}</p>

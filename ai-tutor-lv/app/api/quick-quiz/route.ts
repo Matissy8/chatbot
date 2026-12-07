@@ -23,8 +23,7 @@ async function handlePost(request: Request) {
     typeof body.questionId !== "string" ||
     body.questionId.length > 40 ||
     !Number.isInteger(body.selectedOption) ||
-    (body.selectedOption as number) < 0 ||
-    (body.selectedOption as number) > 3
+    ((body.selectedOption as number) < -1 || (body.selectedOption as number) > 3)
   )) {
     return Response.json({ error: "Atbilde nav derīga." }, { status: 400 });
   }
