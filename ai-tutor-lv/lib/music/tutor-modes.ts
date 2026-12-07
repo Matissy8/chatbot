@@ -1,6 +1,7 @@
 export type ExplanationStyle = "normal" | "simpler" | "deeper" | "different";
 export type RefineStyle = Exclude<ExplanationStyle, "normal">;
 type TutorLanguage = "lv" | "en" | "ru";
+import type { SupportedLanguage } from "./detect-language";
 
 export interface TutorModeParams {
   studyMode?: boolean;
@@ -69,4 +70,28 @@ const REFINE_PROMPTS: Record<RefineStyle, Record<TutorLanguage, string>> = {
 
 export function buildRefinePromptText(style: RefineStyle, language: TutorLanguage = "lv"): string {
   return REFINE_PROMPTS[style][language];
+}
+
+export function buildAutoLanguageInstruction(
+  targetLanguage: SupportedLanguage
+): string {
+  if (targetLanguage === "en") {
+    return [
+      "LANGUAGE RULE: Reply strictly in clear, natural English.",
+      "Keep Latvian music theory accuracy when relevant (H = B natural and B = B flat in Latvian notation).",
+      "If the user explicitly asks to switch to Latvian or Russian in a follow-up, follow that explicit request.",
+    ].join(" ");
+  }
+  if (targetLanguage === "ru") {
+    return [
+      "ПРАВИЛО ЯЗЫКА: Отвечай строго на грамотном, понятном русском языке.",
+      "Сохраняй точность музыкальной теории (H = си, B = си-бемоль в латышской нотации).",
+      "Если пользователь явно попросит ответить на латышском или английском языке, выполни просьбу.",
+    ].join(" ");
+  }
+  return [
+    "VALODAS NOTEIKUMS: Atbildi stingri pareizā, skaidrā latviešu valodā.",
+    "Obligāti ievēro Latvijas mūzikas skolu nošu apzīmējumus: H = si (tīrais), B = si bemols.",
+    "Ja lietotājs tieši palūdz atbildēt angliski vai krieviski, respektē viņa lūgumu.",
+  ].join(" ");
 }

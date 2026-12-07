@@ -12,6 +12,11 @@ import {
   midiToFrequency,
   noteTokenToMidi,
 } from "../lib/music-audio";
+import {
+  detectExplicitLanguageOverride,
+  detectTextLanguage,
+  resolveReplyLanguage,
+} from "../lib/music/detect-language";
 
 function whole(step: "C" | "D" | "E" | "F" | "G" | "A" | "H", octave: number, accidental: "" | "#" | "b" = "", functionLabel?: string): PeriodNote {
   return {
@@ -217,5 +222,14 @@ assert.deepEqual(
   sequence.map((item) => item.startTime),
   [0, 0.72, 1.44]
 );
+
+assert.equal(detectTextLanguage("Paskaidro šo akordu", "en"), "lv");
+assert.equal(detectTextLanguage("Explain this chord", "lv"), "en");
+assert.equal(detectTextLanguage("Объясни этот аккорд", "lv"), "ru");
+assert.equal(detectExplicitLanguageOverride("Please answer in Latvian"), "lv");
+assert.equal(detectExplicitLanguageOverride("atbildi angliski"), "en");
+assert.equal(detectExplicitLanguageOverride("ответь по-русски"), "ru");
+assert.equal(resolveReplyLanguage("D7 please explain in English", "lv"), "en");
+assert.equal(resolveReplyLanguage("Kas ir D7?", "en"), "lv");
 
 console.log("Mūzikas perioda pārbaudes veiksmīgas.");

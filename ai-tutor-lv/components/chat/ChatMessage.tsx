@@ -157,7 +157,7 @@ export const ChatMessage = memo(function ChatMessage({ message, streaming = fals
               )}
               {showActions && (
                 <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-border/60 pt-2">
-                  <SpeakMessageButton text={messageText} language={language} />
+                  <SpeakMessageButton text={messageText} fallbackLanguage={language} />
                   {!isGuest && <SaveNoteButton content={messageText} subject={subjectName} chatId={chatId} />}
                 </div>
               )}

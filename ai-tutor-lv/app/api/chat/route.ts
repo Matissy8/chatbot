@@ -19,7 +19,8 @@ import { cancelReservation, getReservationId, isConfirmed } from "@/lib/usage-re
 import { apiErrorResponse } from "@/lib/api-error";
 import { describeGradeForAI, GRADE_LEVEL_RULES, normalizeGradeLevel } from "@/lib/grade-levels";
 import { MUSIC_SUBJECTS, MUSIC_SUBJECT_AI_RULES, normalizeMusicSubject } from "@/lib/music-subjects";
-import { buildTutorModeInstruction, parseExplanationStyle } from "@/lib/music/tutor-modes";
+import { buildAutoLanguageInstruction, buildTutorModeInstruction, parseExplanationStyle } from "@/lib/music/tutor-modes";
+import { resolveReplyLanguage, type SupportedLanguage } from "@/lib/music/detect-language";
 import { DAILY_LIMIT_CODE, FREE_DAILY_QUESTION_LIMIT } from "@/lib/plans";
 import type { TutorLanguage } from "@/lib/ai-provider";
 import type { ChatImage } from "@/lib/chat-types";
@@ -136,7 +137,9 @@ async function handlePost(request: Request) {
     if (lastMessage.image) {
       return Response.json({ error: "Attēlu analīzei nepieciešams autentificēts konts." }, { status: 403 });
     }
-    const language: TutorLanguage = body.language === "en" || body.language === "ru" ? body.language : "lv";
+    const uiLanguage: TutorLanguage = body.language === "en" || body.language === "ru" ? body.language : "lv";
+    const replyLang = resolveReplyLanguage(lastMessage.content, uiLanguage);
+    const language: TutorLanguage = replyLang;
     const text = await generateTutorReply({ messages, language, allowProviders: false });
     return new Response(text, { headers: { ...BASE_HEADERS, "Cache-Control": "no-store", "X-Guest-Mode": "true" } });
   }
@@ -243,7 +246,13 @@ async function handlePost(request: Request) {
       if (profileResult.error) console.error("Failed to load user profile for the assistant:", profileResult.error);
     }
 
-    const language: TutorLanguage = profile?.language === "en" || profile?.language === "ru" ? profile.language : "lv";
+    const uiLanguage: TutorLanguage = body.language === "en" || body.language === "ru"
+      ? body.language
+      : profile?.language === "en" || profile?.language === "ru"
+        ? profile.language
+        : "lv";
+    const replyLang: SupportedLanguage = resolveReplyLanguage(lastMessage.content, uiLanguage);
+    const language: TutorLanguage = replyLang;
     const responseLanguage = language === "lv" ? "Latvian" : language === "ru" ? "Russian" : "English";
     const subjectDefinition = MUSIC_SUBJECTS.find((item) => item.name === subject);
     const studentGrade = normalizeGradeLevel(profile?.grade_level ?? "");
@@ -255,6 +264,7 @@ async function handlePost(request: Request) {
     const sourceInstructions = "When answering questions or analyzing uploaded materials, you MUST provide a precise citation to the source file, book, or chapter in the format [Avots: Faila nosaukums / lpp.]. Never invent citations. Cite only sources actually provided in the conversation; if no source or page is available, say so instead of fabricating one.";
     const system = [
       `Tu esi atbalstošs un akadēmiski precīzs Maestro mācību asistents Latvijas skolēniem. Atbildi ${responseLanguage} valodā.`,
+      buildAutoLanguageInstruction(replyLang),
       `Lietotāja mācību loma: ${profile?.role ?? "independent"}; klase: ${describeGradeForAI(profile?.grade_level)}. Tēma: ${subject}.`,
       GRADE_LEVEL_RULES,
       subjectGradeRule,
@@ -270,7 +280,7 @@ async function handlePost(request: Request) {
     // Cached first-turn answers are plain explanations, so study mode must never reuse them.
     const cacheKey = messages.length === 1 && !lastMessage.image && !studyMode
       ? createHash("sha256")
-          .update(`${language}|${profile?.role}|${profile?.grade_level}|${subject}|${lastMessage.content.trim().toLowerCase()}`)
+          .update(`${replyLang}|${profile?.role}|${profile?.grade_level}|${subject}|${lastMessage.content.trim().toLowerCase()}`)
           .digest("hex")
       : undefined;
     const cached = cacheKey ? cacheGet(cacheKey) : undefined;

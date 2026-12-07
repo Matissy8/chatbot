@@ -1,18 +1,25 @@
 "use client";
 
+import { useMemo } from "react";
 import { Square, Volume2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSpeechSynthesis, type TtsLanguage } from "@/lib/hooks/useSpeechSynthesis";
 import { translate } from "@/lib/i18n";
+import { detectTextLanguage } from "@/lib/music/detect-language";
 
 interface SpeakMessageButtonProps {
   text: string;
-  language?: TtsLanguage;
+  fallbackLanguage?: TtsLanguage;
 }
 
-export function SpeakMessageButton({ text, language = "lv" }: SpeakMessageButtonProps) {
-  const { supported, speaking, hasPreferredVoice, speak, stop } = useSpeechSynthesis(language);
-  const tr = (value: string) => translate(language, value);
+export function SpeakMessageButton({ text, fallbackLanguage = "lv" }: SpeakMessageButtonProps) {
+  const detectedLanguage = useMemo<TtsLanguage>(
+    () => detectTextLanguage(text, fallbackLanguage),
+    [text, fallbackLanguage]
+  );
+  const { supported, speaking, hasPreferredVoice, speak, stop } =
+    useSpeechSynthesis(detectedLanguage);
+  const tr = (value: string) => translate(detectedLanguage, value);
 
   if (!supported) return null;
 
