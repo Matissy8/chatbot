@@ -1,72 +1,179 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Square, Volume2 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { useSpeechSynthesis, type TtsLanguage } from "@/lib/hooks/useSpeechSynthesis";
 import { translate } from "@/lib/i18n";
 import { detectTextLanguage } from "@/lib/music/detect-language";
+import { cleanTextForSpeech, getMessageSpeechText, splitCloudSpeech } from "@/lib/speech-text";
+import type { AzureVoice } from "@/lib/azure-speech";
+
+type Voice = AzureVoice | "device";
+let stopActiveCloud: (() => void) | null = null;
+
+const copy = {
+  lv: { device: "Ierīces balss", female: "Everita (sieviešu)", male: "Nils (vīriešu)", voice: "Nolasīšanas balss", privacy: "Nospiežot «Nolasīt», atlasīto tekstu vai visu šo atbildi nosūtīs Microsoft Azure.", out: "Atlasi tekstu tikai šajā atbildē vai noņem atlasi.", error: "Azure balsi neizdevās atskaņot. Vari izvēlēties ierīces balsi.", limit: "Azure balss dienas limits sasniegts." },
+  en: { device: "Device voice", female: "Everita (female)", male: "Nils (male)", voice: "Reading voice", privacy: "Play sends the selection or this entire response to Microsoft Azure.", out: "Select text only within this response or clear the selection.", error: "Azure playback failed. You can choose the device voice.", limit: "The daily Azure voice limit has been reached." },
+  ru: { device: "Голос устройства", female: "Эверита (женский)", male: "Нилс (мужской)", voice: "Голос чтения", privacy: "Кнопка чтения отправит выделенный текст или весь этот ответ в Microsoft Azure.", out: "Выделите текст только в этом ответе или снимите выделение.", error: "Не удалось воспроизвести голос Azure. Можно выбрать голос устройства.", limit: "Достигнут дневной лимит Azure." },
+};
 
 interface SpeakMessageButtonProps {
   text: string;
+  bodyRef: RefObject<HTMLDivElement | null>;
   fallbackLanguage?: TtsLanguage;
+  isGuest?: boolean;
 }
 
-export function SpeakMessageButton({ text, fallbackLanguage = "lv" }: SpeakMessageButtonProps) {
-  const hasStrongLanguageMarker =
-    /[āčēģīķļņšūžА-яЁё]/i.test(text);
-  const detectedLanguage = useMemo<TtsLanguage>(() => {
-    if (fallbackLanguage === "lv" && !hasStrongLanguageMarker) {
-      const normalized = text.toLowerCase();
-      const hasEnglishOverride =
-        /\b(the|this|that|what|how|please|explain|answer|english)\b/.test(normalized);
-      if (!hasEnglishOverride) return "lv";
+export function SpeakMessageButton({ text, bodyRef, fallbackLanguage = "lv", isGuest = false }: SpeakMessageButtonProps) {
+  const hasEnglishOverride = /\b(the|this|that|what|how|please|explain|answer|english)\b/i.test(text);
+  const detectedLanguage = fallbackLanguage === "lv" && !/[āčēģīķļņšūžА-яЁё]/i.test(text) && !hasEnglishOverride
+    ? "lv"
+    : detectTextLanguage(text, fallbackLanguage);
+  const { supported, speaking, hasPreferredVoice, speak, stop } = useSpeechSynthesis(detectedLanguage);
+  const tr = (value: string) => translate(fallbackLanguage, value);
+  const labels = copy[fallbackLanguage];
+  const azureAvailable = !isGuest && process.env.NEXT_PUBLIC_AZURE_TTS_ENABLED === "1";
+  const [voice, setVoice] = useState<Voice>("device");
+  const [cloudSpeaking, setCloudSpeaking] = useState(false);
+  const [error, setError] = useState("");
+  const pointerText = useRef<string | null>(null);
+  const ownCloud = useRef<(() => void) | null>(null);
+  const active = speaking || cloudSpeaking;
+  const deviceUnavailable = !supported || (detectedLanguage === "lv" && !hasPreferredVoice);
+
+  useEffect(() => () => ownCloud.current?.(), []);
+
+  async function playCloud(selected: string, cloudVoice: AzureVoice) {
+    // Unlock Web Audio synchronously with the user's click (mobile autoplay rules).
+    const Context = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Context) {
+      setError(labels.error);
+      return;
     }
-    return detectTextLanguage(text, fallbackLanguage);
-  }, [text, fallbackLanguage, hasStrongLanguageMarker]);
-  const { supported, speaking, hasPreferredVoice, speak, stop } =
-    useSpeechSynthesis(detectedLanguage);
-  const tr = (value: string) => translate(detectedLanguage, value);
+    const chunks = splitCloudSpeech(cleanTextForSpeech(selected));
+    if (!chunks.length) return;
+    stopActiveCloud?.();
+    stop();
+    const context = new Context();
+    const abort = new AbortController();
+    let source: AudioBufferSourceNode | undefined;
+    const finish = () => {
+      abort.abort();
+      source?.disconnect();
+      if (ownCloud.current === finish) {
+        ownCloud.current = null;
+        setCloudSpeaking(false);
+      }
+      if (stopActiveCloud === finish) stopActiveCloud = null;
+      void context.close().catch(() => undefined);
+    };
+    stopActiveCloud = finish;
+    ownCloud.current = finish;
+    setCloudSpeaking(true);
+    try {
+      await context.resume();
+      for (const chunk of chunks) {
+        if (abort.signal.aborted) return;
+        const response = await fetch("/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: chunk, voice: cloudVoice }),
+          signal: abort.signal,
+        });
+        if (response.status === 429) {
+          setError(labels.limit);
+          return;
+        }
+        if (!response.ok) throw new Error();
+        const buffer = await context.decodeAudioData(await response.arrayBuffer());
+        if (abort.signal.aborted) return;
+        const node = context.createBufferSource();
+        source = node;
+        node.buffer = buffer;
+        node.connect(context.destination);
+        await new Promise<void>((resolve) => {
+          node.onended = () => {
+            abort.signal.removeEventListener("abort", onAbort);
+            resolve();
+          };
+          const onAbort = () => {
+            try { node.stop(); } catch { /* Playback already stopped. */ }
+            resolve();
+          };
+          abort.signal.addEventListener("abort", onAbort, { once: true });
+          node.start();
+        });
+        node.disconnect();
+        source = undefined;
+      }
+    } catch {
+      if (!abort.signal.aborted) setError(labels.error);
+    } finally {
+      if (!abort.signal.aborted) finish();
+    }
+  }
 
-  if (!supported) return null;
+  if (!supported && !azureAvailable) return null;
 
-  const label = tr(speaking ? "Apturēt nolasīšanu" : "Nolasīt atbildi balsī");
-  const missingVoiceHint = tr("Šajā ierīcē nav atsevišķas balss šai valodai — izmantos pārlūka noklusējuma balsi");
-  const latvianVoiceUnavailable =
-    detectedLanguage === "lv" && !hasPreferredVoice;
-  const unavailableLabel = tr("Latviešu balss šajā ierīcē nav pieejama");
+  const label = tr(active ? "Apturēt nolasīšanu" : "Nolasīt atbildi balsī");
+  const unavailable = !active && voice === "device" && deviceUnavailable;
+  const unavailableLabel = detectedLanguage === "lv" ? tr("Latviešu balss šajā ierīcē nav pieejama") : labels.device;
+  const display = unavailable && detectedLanguage === "lv" ? tr("LV balss nav pieejama") : tr(active ? "Apturēt" : "Nolasīt");
 
-  // Starting speech must happen inside this click handler: Chrome and iOS Safari block it otherwise.
   return (
-    <button
-      type="button"
-      onClick={() => latvianVoiceUnavailable ? undefined : (speaking ? stop() : speak(text))}
-      disabled={latvianVoiceUnavailable}
-      aria-label={latvianVoiceUnavailable ? unavailableLabel : label}
-      title={latvianVoiceUnavailable ? unavailableLabel : (!hasPreferredVoice && !speaking ? missingVoiceHint : label)}
-      className={cn(
-        "inline-flex min-h-9 items-center gap-1 rounded-lg px-2 py-1 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        latvianVoiceUnavailable
-          ? "cursor-not-allowed text-muted-foreground opacity-60"
-          : speaking
-            ? "bg-primary/15 text-primary"
-            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+    <div className="flex max-w-full flex-wrap items-center gap-1">
+      {azureAvailable && (
+        <select
+          aria-label={labels.voice}
+          value={voice}
+          onChange={(event) => {
+            if (speaking) stop();
+            ownCloud.current?.();
+            setError("");
+            setVoice(event.target.value as Voice);
+          }}
+          className="min-h-11 max-w-full rounded-lg border border-border bg-background px-2 text-xs"
+        >
+          <option value="device">{labels.device}</option>
+          <option value="female">{labels.female}</option>
+          <option value="male">{labels.male}</option>
+        </select>
       )}
-    >
-      {speaking ? (
-        <Square className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-      ) : (
-        <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-      )}
-      <span>
-        {latvianVoiceUnavailable
-          ? tr("LV balss nav pieejama")
-          : tr(speaking ? "Apturēt" : "Nolasīt")}
-      </span>
-      {!hasPreferredVoice && !speaking && (
-        <span className="sr-only">{missingVoiceHint}</span>
-      )}
-    </button>
+      <button
+        type="button"
+        onPointerDown={() => { pointerText.current = getMessageSpeechText(bodyRef.current, window.getSelection(), text); }}
+        onPointerCancel={() => { pointerText.current = null; }}
+        onClick={(event) => {
+          if (active) {
+            ownCloud.current?.();
+            if (speaking) stop();
+            return;
+          }
+          setError("");
+          const selected = (event.detail > 0 ? pointerText.current : null) ?? getMessageSpeechText(bodyRef.current, window.getSelection(), text);
+          pointerText.current = null;
+          if (!selected) {
+            setError(labels.out);
+            return;
+          }
+          if (voice === "device" || !azureAvailable) {
+            stopActiveCloud?.();
+            speak(selected);
+          } else {
+            void playCloud(selected, voice).catch(() => setError(labels.error));
+          }
+        }}
+        disabled={unavailable}
+        aria-label={unavailable ? unavailableLabel : label}
+        title={unavailable ? unavailableLabel : label}
+        className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+      >
+        {active ? <Square className="h-3.5 w-3.5 fill-current" aria-hidden="true" /> : <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />}
+        {display}
+      </button>
+      {azureAvailable && voice !== "device" && <p className="basis-full text-xs text-muted-foreground">{labels.privacy}</p>}
+      {error && <p role="status" className="basis-full text-xs text-destructive">{error}</p>}
+    </div>
   );
 }
 

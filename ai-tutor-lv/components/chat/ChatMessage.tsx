@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Bot, Volume2, User } from "lucide-react";
@@ -36,6 +36,7 @@ interface ChatMessageProps {
 }
 
 export const ChatMessage = memo(function ChatMessage({ message, streaming = false, isGuest = false, subjectName, chatId, onRefine }: ChatMessageProps) {
+  const bodyRef = useRef<HTMLDivElement>(null);
   const isUser = message.role === "user";
   const { language } = useAppSession();
   const { volume, effectiveVolume, isMuted, setVolume, toggleMute } =
@@ -78,6 +79,7 @@ export const ChatMessage = memo(function ChatMessage({ message, streaming = fals
           ) : (
             <>
               {messageText && (
+                <div ref={bodyRef} className="select-text">
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm, remarkMath]}
                   rehypePlugins={[rehypeKatex]}
@@ -118,6 +120,7 @@ export const ChatMessage = memo(function ChatMessage({ message, streaming = fals
                 >
                   {messageText}
                 </ReactMarkdown>
+                </div>
               )}
               {citations.length > 0 && (
                 <div className="mt-2 space-y-1" aria-label={translate(language, "Avoti")}>
@@ -157,7 +160,7 @@ export const ChatMessage = memo(function ChatMessage({ message, streaming = fals
               )}
               {showActions && (
                 <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-border/60 pt-2">
-                  <SpeakMessageButton text={messageText} fallbackLanguage={language} />
+                  <SpeakMessageButton text={messageText} bodyRef={bodyRef} fallbackLanguage={language} isGuest={isGuest} />
                   {!isGuest && <SaveNoteButton content={messageText} subject={subjectName} chatId={chatId} />}
                 </div>
               )}
