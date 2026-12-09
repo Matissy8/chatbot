@@ -41,6 +41,14 @@ const sections = [
       "Personas dati tiek saglabāti ES reģionā izvietota Supabase infrastruktūrā. Trešās puses apstrādātāji, kas var saņemt ierobežotus datos, ir Supabase autentifikācijai un datubāzes funkcijām, kā arī Google Gemini API mākslīgā intelekta atbilžu ģenerēšanai.",
   },
   {
+    title: "Atbilžu nolasīšana balsī",
+    icon: Music,
+    paragraphs: [
+      "Ierīces balss tiek izmantota pēc noklusējuma. Ja izvēlies Everitas vai Nila Azure balsi un nospied nolasīšanas pogu, Maestro nosūta Microsoft Azure Speech tikai nolasāmo tekstu: atlasīto fragmentu vai, ja nekas nav atlasīts, šo atbildi. Maestro kopā ar tekstu nesūta tavu konta identifikatoru vai e-pasta adresi.",
+      "Maestro datubāzē uzskaita nolasīto rakstzīmju skaitu katram kontam, lai piemērotu dienas limitu. Ja nevēlies nosūtīt tekstu Microsoft, izmanto ierīces balsi.",
+    ],
+  },
+  {
     title: "Maestro un Maestro Junior kā mākslīgā intelekta rīki",
     icon: Bot,
     paragraphs: [
