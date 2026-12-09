@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { cleanTextForSpeech } from "@/lib/speech-text";
+
 export type TtsLanguage = "lv" | "en" | "ru";
 
 const LANG_MAP: Record<TtsLanguage, string> = {
@@ -80,19 +82,6 @@ function pickVoice(voices: SpeechSynthesisVoice[], language: TtsLanguage): Speec
     candidates.find((voice) => normalizeLang(voice.lang) === locale) ??
     candidates[0]
   );
-}
-
-function cleanTextForSpeech(raw: string): string {
-  return raw
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`([^`]+)`/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/^\s*#{1,6}\s+/gm, "")
-    .replace(/^\s*[-*+]\s+/gm, "")
-    .replace(/[*_~>|]/g, " ")
-    .replace(/([^.!?…:;\s])[ \t]*\r?\n+[ \t]*/g, "$1. ")
-    .replace(/\s+/g, " ")
-    .trim();
 }
 
 function splitIntoSpeechChunks(text: string): string[] {
