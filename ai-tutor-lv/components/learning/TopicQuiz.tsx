@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAppSession } from "@/components/providers/app-provider";
 import { fetchJson } from "@/lib/fetch-json";
 import { translate } from "@/lib/i18n";
+import { ListeningQuizModeButton, PieceListeningQuiz } from "./PieceListeningQuiz";
 
 const MAX_IMAGE_SIZE = 4 * 1024 * 1024;
 const imageTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
@@ -33,6 +34,17 @@ function readImage(file: File) {
 }
 
 export function TopicQuiz() {
+  const { language } = useAppSession();
+  const [written, setWritten] = useState(false);
+  return (
+    <div className="space-y-3">
+      {written ? <WrittenTopicQuiz /> : <PieceListeningQuiz language={language} />}
+      <ListeningQuizModeButton language={language} written={written} onChange={() => setWritten((v) => !v)} />
+    </div>
+  );
+}
+
+function WrittenTopicQuiz() {
   const { language, session } = useAppSession();
   const tr = (text: string) => translate(language, text);
   const isGuest = Boolean(session?.isGuest);
