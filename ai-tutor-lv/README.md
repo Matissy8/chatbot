@@ -8,7 +8,7 @@ Personalized AI learning platform for Latvian schools, music schools, teachers, 
 - User onboarding and profile setup
 - XP, levels, streaks, and achievements
 - Quick music-theory quizzes with server-verified answers and XP
-- Music flashcards, a sequential learning path, and in-chat note/chord playback
+- 1,000 music flashcards in eight chapters and 20-card sets, a sequential learning path, and in-chat note/chord playback
 - Leaderboard and progress tracking
 - Practice modules and teacher tools
 - Latvian, English, and Russian interface with a profile-saved language preference
@@ -48,6 +48,12 @@ See .env.example.
 ## Database setup
 
 For manual setup or to update an existing database, run `supabase/schema_full.sql`, `supabase/schema_chat_compat.sql`, `supabase/schema_daily_usage.sql`, `supabase/schema_learning_features.sql`, `supabase/schema_leaderboard.sql`, `supabase/schema_maestro_junior.sql`, then `supabase/schema_periods_and_uploads.sql`, then `supabase/schema_ui_preferences.sql`, then `supabase/schema_study_notes_and_modes.sql` in the Supabase SQL Editor. The compatibility migration adds the `chats.subject`, `chats.updated_at`, and `profiles.plan` fields without deleting existing chat or usage data. Chat and Junior AI requests use the server-only `SUPABASE_SERVICE_ROLE_KEY` to reserve usage through `try_reserve_daily_usage`, then confirm or cancel each reservation; configure that key in `.env.local` and the Vercel server environment. Never expose or commit it or use a `NEXT_PUBLIC_` name. Free users have 20 questions per day; failed usage lookups display an unavailable count rather than zero. The learning schema installs protected quiz attempts, per-answer XP awards, Latvia-time-zone activity streaks, flashcard progress, and sequential learning-path progress. The leaderboard schema returns only ranked display names, XP, and streaks; the page refreshes these rankings every 60 seconds. The Junior schema creates RLS-protected bug reports and a private screenshot bucket. The periods schema creates the private `chat-attachments` bucket, the generated musical periods and checked submissions tables, and the service-role-only `save_period_submission_and_xp` RPC (at most 5 XP-earning submissions per Riga day). Period generation (`/api/periods/generate`) and file analysis (`/api/chat/analyze-file`) are registered-users-only (guests get HTTP 403), use the shared daily limit, and validate every Gemini period with the deterministic harmony validator in `lib/music/harmony-validator.ts` (up to 3 self-correction rounds) before it is rendered with VexFlow. The GitHub Actions workflow applies the schema files individually in dependency order.
+
+### Flashcard curriculum
+
+After applying the base learning schema, run `supabase/schema_flashcard_curriculum.sql` before deploying the 1,000-card catalog. This additive migration installs a review RPC for the new cards only. It reuses the existing per-user review table and activity function; the old review RPC and all saved progress stay unchanged. No automated full-schema reapply is necessary for this migration.
+
+When editorial work adds or removes catalog IDs, run `node --import tsx scripts/sync-curriculum-flashcards.ts` and `node --import tsx --test tests/flashcard-curriculum.test.ts`. Preserve existing IDs whenever updating the wording of a card.
 
 ### Interface language
 
