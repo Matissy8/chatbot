@@ -1,0 +1,155 @@
+export const intervals = {
+  3: "Maza terca",
+  4: "Liela terca",
+  5: "Tīra kvarta",
+  7: "Tīra kvinta",
+} as const;
+
+export type Interval = keyof typeof intervals;
+export type Tuning = 440 | 442;
+export type NotePair = readonly [start: number, end: number];
+
+type Exercise = { notes: NotePair; interval: Interval };
+
+export const demo: NotePair = [60, 64];
+const firstExercises: readonly Exercise[] = [
+  { notes: [69, 72], interval: 3 },
+  { notes: [62, 66], interval: 4 },
+  { notes: [64, 69], interval: 5 },
+  { notes: [67, 74], interval: 7 },
+];
+const followUpExercises: readonly Exercise[] = [
+  { notes: [64, 67], interval: 3 },
+  { notes: [67, 71], interval: 4 },
+  { notes: [69, 74], interval: 5 },
+  { notes: [60, 67], interval: 7 },
+];
+
+function shuffle(exercises: readonly Exercise[], random: () => number) {
+  const result = [...exercises];
+  for (let index = result.length - 1; index > 0; index--) {
+    const other = Math.floor(random() * (index + 1));
+    [result[index], result[other]] = [result[other], result[index]];
+  }
+  return result;
+}
+
+export function createTraining(random = Math.random) {
+  const first = shuffle(firstExercises, random);
+  const followUp = shuffle(followUpExercises, random);
+  const [firstFollowUp] = followUp;
+  if (firstFollowUp && first.at(-1)?.interval === firstFollowUp.interval) {
+    followUp.shift();
+    followUp.push(firstFollowUp);
+  }
+  return [...first, ...followUp];
+}
+
+export type Round = {
+  firstCorrect: boolean | null;
+  outcome: { correct: true } | { correct: false; selected: Interval } | null;
+};
+
+export const freshRound: Round = { firstCorrect: null, outcome: null };
+
+export function answerRound(round: Round, expected: Interval, selected: Interval): Round {
+  if (round.outcome) return round;
+  const correct = expected === selected;
+  return {
+    firstCorrect: round.firstCorrect ?? correct,
+    outcome: correct ? { correct: true } : { correct: false, selected },
+  };
+}
+
+export function retryRound(round: Round): Round {
+  return round.outcome?.correct === false ? { ...round, outcome: null } : round;
+}
+
+export function compareIntervals(exercise: Exercise, selected: Interval): readonly [NotePair, NotePair] {
+  const [start] = exercise.notes;
+  return [[start, start + selected], exercise.notes];
+}
+
+export function midiToFrequency(midi: number, tuning: Tuning = 440): number {
+  return tuning * 2 ** ((midi - 69) / 12);
+}
+
+export class EarTrainingAudio {
+  private context: AudioContext | null = null;
+  private playback: AbortController | null = null;
+
+  stop() {
+    this.playback?.abort();
+    this.playback = null;
+  }
+
+  dispose() {
+    this.stop();
+    void this.context?.close().catch(() => undefined);
+    this.context = null;
+  }
+
+  async play(pairs: readonly [NotePair, ...NotePair[]], tuning: Tuning): Promise<boolean> {
+    this.stop();
+    const playback = new AbortController();
+    this.playback = playback;
+    const { signal } = playback;
+
+    try {
+      const context = this.context ??= new AudioContext();
+      if (context.state !== "running") await context.resume();
+      if (signal.aborted) return false;
+      if (context.state !== "running") throw new Error("Audio context is not running");
+
+      const start = context.currentTime + 0.03;
+      const tones = pairs.flatMap((pair, pairIndex) =>
+        pair.map((midi, noteIndex) => ({
+          frequency: midiToFrequency(midi, tuning),
+          time: start + pairIndex * 1.65 + noteIndex * 0.55,
+        })),
+      );
+
+      return await new Promise<boolean>((resolve) => {
+        signal.addEventListener("abort", () => resolve(false), { once: true });
+
+        tones.forEach(({ frequency, time }, index) => {
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          const end = time + 0.43;
+
+          function disconnect() {
+            signal.removeEventListener("abort", cancel);
+            oscillator.disconnect();
+            gain.disconnect();
+          }
+
+          function cancel() {
+            oscillator.stop();
+            disconnect();
+          }
+
+          oscillator.frequency.setValueAtTime(frequency, time);
+          gain.gain.setValueAtTime(0, time);
+          gain.gain.linearRampToValueAtTime(0.15, time + 0.03);
+          gain.gain.linearRampToValueAtTime(0.15, end - 0.05);
+          gain.gain.linearRampToValueAtTime(0, end);
+          oscillator.connect(gain);
+          gain.connect(context.destination);
+          oscillator.onended = () => {
+            disconnect();
+            if (index === tones.length - 1) resolve(!signal.aborted);
+          };
+          oscillator.start(time);
+          signal.addEventListener("abort", cancel, { once: true });
+          oscillator.stop(end);
+        });
+      });
+    } catch (error) {
+      if (signal.aborted) return false;
+      playback.abort();
+      throw error;
+    } finally {
+      if (this.playback === playback) this.playback = null;
+    }
+  }
+}
