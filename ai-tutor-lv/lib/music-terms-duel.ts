@@ -1,6 +1,7 @@
 import type { Language } from "@/lib/i18n";
 
-export type MusicDuelCategory = "Tempi" | "Dinamika" | "Artikulācija un raksturs";
+export const MUSIC_DUEL_CATEGORIES = ["Tempi", "Dinamika", "Artikulācija un raksturs", "Atskaņojuma secība"] as const;
+export type MusicDuelCategory = typeof MUSIC_DUEL_CATEGORIES[number];
 
 export interface MusicDuelTerm {
   id: string;
@@ -9,11 +10,14 @@ export interface MusicDuelTerm {
   translations: Record<Language, string>;
 }
 
-export const MUSIC_DUEL_CATEGORIES: MusicDuelCategory[] = ["Tempi", "Dinamika", "Artikulācija un raksturs"];
-
 const T: MusicDuelCategory = "Tempi";
 const D: MusicDuelCategory = "Dinamika";
 const A: MusicDuelCategory = "Artikulācija un raksturs";
+const R: MusicDuelCategory = "Atskaņojuma secība";
+
+function term(id: number, italian: string, category: MusicDuelCategory, lv: string, en: string, ru: string): MusicDuelTerm {
+  return { id: `dt-${id}`, italian, category, translations: { lv, en, ru } };
+}
 
 export const MUSIC_DUEL_TERMS: MusicDuelTerm[] = [
   { id: "dt-01", italian: "Grave", category: T, translations: { lv: "Smagi, svinīgi lēni", en: "Solemnly slow", ru: "Тяжело, очень медленно" } },
@@ -21,7 +25,7 @@ export const MUSIC_DUEL_TERMS: MusicDuelTerm[] = [
   { id: "dt-03", italian: "Lento", category: T, translations: { lv: "Lēni, vilkti", en: "Slowly", ru: "Медленно, протяжно" } },
   { id: "dt-04", italian: "Adagio", category: T, translations: { lv: "Lēni, mierīgi", en: "Slow and stately", ru: "Медленно, спокойно" } },
   { id: "dt-05", italian: "Andante", category: T, translations: { lv: "Nesteidzīgi, soļojot", en: "At a walking pace", ru: "Не спеша, шагом" } },
-  { id: "dt-06", italian: "Andantino", category: T, translations: { lv: "Mazliet kustīgāk par Andante", en: "Slightly faster than Andante", ru: "Чуть подвижнее Andante" } },
+  { id: "dt-06", italian: "Andantino", category: T, translations: { lv: "Nedaudz atšķirīgs no Andante, bieži kustīgāk", en: "A variation on Andante, often more flowing", ru: "Вариант Andante, часто подвижнее" } },
   { id: "dt-07", italian: "Moderato", category: T, translations: { lv: "Mēreni", en: "Moderately", ru: "Умеренно" } },
   { id: "dt-08", italian: "Allegretto", category: T, translations: { lv: "Diezgan dzīvi", en: "Moderately fast", ru: "Довольно оживлённо" } },
   { id: "dt-09", italian: "Allegro", category: T, translations: { lv: "Ātri, dzīvespriecīgi", en: "Fast and bright", ru: "Быстро, весело" } },
@@ -30,7 +34,7 @@ export const MUSIC_DUEL_TERMS: MusicDuelTerm[] = [
   { id: "dt-12", italian: "Prestissimo", category: T, translations: { lv: "Visātrākajā tempā", en: "Extremely fast", ru: "Предельно быстро" } },
   { id: "dt-13", italian: "Accelerando", category: T, translations: { lv: "Paātrinot tempu", en: "Gradually speeding up", ru: "Ускоряя" } },
   { id: "dt-14", italian: "Ritardando", category: T, translations: { lv: "Palēninot tempu", en: "Gradually slowing down", ru: "Замедляя" } },
-  { id: "dt-15", italian: "A tempo", category: T, translations: { lv: "Iepriekšējā tempā", en: "Back to original tempo", ru: "В прежнем темпе" } },
+  { id: "dt-15", italian: "A tempo", category: T, translations: { lv: "Atgriežoties tempā pirms pēdējās tempa maiņas", en: "Return to the tempo before the latest change", ru: "Вернуться к темпу до последнего изменения" } },
 
   { id: "dt-16", italian: "Pianissimo (pp)", category: D, translations: { lv: "Ļoti klusi", en: "Very soft", ru: "Очень тихо" } },
   { id: "dt-17", italian: "Piano (p)", category: D, translations: { lv: "Klusi", en: "Soft", ru: "Тихо" } },
@@ -44,18 +48,172 @@ export const MUSIC_DUEL_TERMS: MusicDuelTerm[] = [
   { id: "dt-25", italian: "Subito piano", category: D, translations: { lv: "Pēkšņi klusi", en: "Suddenly soft", ru: "Внезапно тихо" } },
 
   { id: "dt-26", italian: "Legato", category: A, translations: { lv: "Saistīti, plūstoši", en: "Smooth and connected", ru: "Связанно, плавно" } },
-  { id: "dt-27", italian: "Staccato", category: A, translations: { lv: "Īsi, saraustīti", en: "Short and detached", ru: "Коротко, отрывисто" } },
+  { id: "dt-27", italian: "Staccato", category: A, translations: { lv: "Īsi, nošķirot skaņas", en: "Short and detached", ru: "Коротко, отрывисто" } },
   { id: "dt-28", italian: "Tenuto", category: A, translations: { lv: "Izturēti, pilnā garumā", en: "Held for full value", ru: "Выдержанно, полностью" } },
   { id: "dt-29", italian: "Marcato", category: A, translations: { lv: "Izcelti, uzsvērti", en: "Marked, accented", ru: "Подчёркнуто, выделяя" } },
   { id: "dt-30", italian: "Cantabile", category: A, translations: { lv: "Dziedoši", en: "In a singing style", ru: "Певуче" } },
   { id: "dt-31", italian: "Dolce", category: A, translations: { lv: "Maigi, saldi", en: "Sweetly, gently", ru: "Нежно, ласково" } },
   { id: "dt-32", italian: "Espressivo", category: A, translations: { lv: "Izteiksmīgi", en: "Expressively", ru: "Выразительно" } },
   { id: "dt-33", italian: "Con moto", category: A, translations: { lv: "Ar kustību", en: "With movement", ru: "С движением" } },
-  { id: "dt-34", italian: "Con brio", category: A, translations: { lv: "Ar uguni, spoži", en: "With spirit and vigor", ru: "С огнём, с жаром" } },
+  { id: "dt-34", italian: "Con brio", category: A, translations: { lv: "Dzirkstoši un enerģiski", en: "With bright energy", ru: "Оживлённо, с блеском" } },
   { id: "dt-35", italian: "Maestoso", category: A, translations: { lv: "Cēli, majestātiski", en: "Majestically", ru: "Величественно, торжественно" } },
   { id: "dt-36", italian: "Grazioso", category: A, translations: { lv: "Graciozi, daiļi", en: "Gracefully", ru: "Грациозно, изящно" } },
   { id: "dt-37", italian: "Scherzando", category: A, translations: { lv: "Rotaļīgi, jokojot", en: "Playfully", ru: "Шутливо, игриво" } },
   { id: "dt-38", italian: "Tranquillo", category: A, translations: { lv: "Mierīgi, rāmi", en: "Calmly, quietly", ru: "Спокойно, безмятежно" } },
   { id: "dt-39", italian: "Agitato", category: A, translations: { lv: "Satraukti, nemierīgi", en: "Agitated, restless", ru: "Взволнованно, тревожно" } },
-  { id: "dt-40", italian: "Da capo al fine", category: A, translations: { lv: "No sākuma līdz vārdam Fine", en: "From the head to the end", ru: "С начала до слова Fine" } },
+  { id: "dt-40", italian: "Da capo al fine", category: R, translations: { lv: "Atkārto no paša sākuma līdz norādei Fine", en: "Repeat from the start up to Fine", ru: "Повторить с начала до Fine" } },
+
+  // Authored study glosses; syllabus scope checked against ABRSM and Trinity performance directions.
+  term(41, "Larghetto", T, "Nedaudz kustīgāk nekā Largo", "A little quicker than Largo", "Чуть подвижнее Largo"),
+  term(42, "Tempo primo", T, "Atgriezties skaņdarba pašā sākuma tempā", "Return to the opening tempo", "Вернуться к начальному темпу"),
+  term(43, "Più mosso", T, "Kustīgāk un ātrāk nekā līdz šim", "Move more quickly than before", "Двигаться подвижнее и быстрее"),
+  term(44, "Meno mosso", T, "Mazāk kustīgi un lēnāk nekā līdz šim", "Move more slowly than before", "Двигаться менее подвижно, медленнее"),
+  term(45, "Rallentando", T, "Pakāpeniski palēninot tempu", "Ease gradually into a slower tempo", "Постепенно замедлять темп"),
+  term(46, "Ritenuto", T, "Pieturot tempu uzreiz, ne pakāpeniski", "Hold the pace back at once", "Сразу сдержать темп"),
+  term(47, "Stringendo", T, "Ar pieaugošu steigu virzoties ātrāk", "Press forward with growing urgency", "Устремляться вперёд, ускоряя движение"),
+  term(48, "Allargando", T, "Palēninot un paplašinot mūzikas plūdumu", "Slow down with a broader flow", "Замедляя, расширять движение музыки"),
+  term(49, "Tempo rubato", T, "Elastīgi mainot laiku frāzes izteiksmei", "Flex the timing to shape the phrase", "Гибко менять время ради выразительности фразы"),
+  term(50, "Tempo comodo", T, "Ērtā, dabiskā tempā", "At a comfortable, natural pace", "В удобном, естественном темпе"),
+  term(51, "L’istesso tempo", T, "Saglabāt līdzšinējo tempu arī pēc taktsmēra maiņas", "Keep the pace even when the metre changes", "Сохранить прежний темп при смене размера"),
+  term(52, "Tempo giusto", T, "Precīzā, stingri turētā tempā", "Keep a strict, steady tempo", "В точном, строго выдержанном темпе"),
+  term(53, "Adagietto", T, "Mazliet kustīgāk nekā Adagio", "A little quicker than Adagio", "Чуть подвижнее Adagio"),
+  term(54, "A piacere", T, "Pēc izpildītāja ieskatiem, brīvi", "Freely, at the performer’s discretion", "Свободно, по усмотрению исполнителя"),
+  term(55, "Doppio movimento", T, "Divreiz ātrāk nekā iepriekšējā tempā", "At twice the previous speed", "Вдвое быстрее прежнего темпа"),
+  term(56, "Alla marcia", T, "Marša gaitā vai raksturā", "In the style or pace of a march", "В характере или темпе марша"),
+  term(57, "Vivacissimo", T, "Ļoti dzīvi un kustīgi", "With exceptional liveliness", "Исключительно живо, подвижно"),
+
+  term(58, "Fortepiano (fp)", D, "Skaļš sākums, pēc kura tūlīt jāspēlē klusi", "Attack loudly and immediately become soft", "Громкая атака, сразу после неё тихо"),
+  term(59, "Subito forte", D, "Pēkšņi pāriet uz skaļu skanējumu", "Switch suddenly to a loud dynamic", "Внезапно перейти к громкой звучности"),
+  term(60, "Pianississimo (ppp)", D, "Vēl klusāk nekā pp", "Softer still than pp", "Ещё тише, чем pp"),
+  term(61, "Fortississimo (fff)", D, "Vēl skaļāk nekā ff", "Louder still than ff", "Ещё громче, чем ff"),
+  term(62, "Sotto voce", D, "Klusā, pieklusinātā balsī", "In a hushed, subdued voice", "Приглушённым, тихим голосом"),
+  term(63, "A niente", D, "Samazināt skaļumu, līdz skaņa pavisam izzūd", "Fade until no sound remains", "Убавить звук до полного исчезновения"),
+  term(64, "Smorzando", D, "Skaņu slāpējot un ļaujot tai izdzist", "Muffle or let the sound die away", "Приглушая, дать звуку угаснуть"),
+  term(65, "Morendo", D, "Skanējumam pamazām izdziestot", "Let the sound gradually die away", "Постепенно дать звучанию угаснуть"),
+  term(66, "Perdendosi", D, "Izzūdot, parasti arvien klusāk un lēnāk", "Fade away, usually softer and slower", "Исчезая, обычно всё тише и медленнее"),
+  term(67, "Rinforzando (rfz)", D, "Ar papildu spēku izceļot skaņu vai īsu frāzi", "Reinforce a note or short phrase", "Усиленно выделить звук или короткую фразу"),
+  term(68, "Calando", D, "Kļūstot gan klusāk, gan lēnāk", "Ease off in both volume and speed", "Становясь одновременно тише и медленнее"),
+  term(69, "Più forte", D, "Skaļāk par līdzšinējo skanējumu", "Louder than the current dynamic", "Громче прежней звучности"),
+  term(70, "Più piano", D, "Vēl klusāk par līdzšinējo skanējumu", "Softer than the current dynamic", "Тише прежней звучности"),
+  term(71, "Meno forte", D, "Mazāk skaļi nekā līdz šim", "Less loudly than before", "Менее громко, чем прежде"),
+  term(72, "Meno piano", D, "Mazāk klusi nekā līdz šim", "Less softly than before", "Менее тихо, чем прежде"),
+  term(73, "Sonoro", D, "Ar pilnu, skanīgu toni", "With a full, resonant tone", "Полным, звучным тоном"),
+
+  term(74, "Pizzicato", A, "Stīgas plūcot, nevis velkot lociņu", "Pluck the strings instead of bowing", "Щипать струны вместо игры смычком"),
+  term(75, "Arco", A, "Stīgu instrumentu atkal spēlēt ar lociņu", "Resume bowing the string instrument", "Вернуться к игре смычком"),
+  term(76, "Glissando", A, "Slīdoši pāriet starp skaņas augstumiem", "Slide between pitches", "Скользить между высотами звука"),
+  term(77, "Sostenuto", A, "Noturēti, balstot skaņas un frāzi", "Sustain the tone and phrase", "Выдерживая и поддерживая звук и фразу"),
+  term(78, "Staccatissimo", A, "Ļoti īsi un vēl vairāk nošķirti nekā staccato", "More sharply detached than staccato", "Ещё короче и отрывистее, чем staccato"),
+  term(79, "Portato", A, "Viegli nošķirot skaņas plūstošā frāzē", "Gently separate notes within a flowing phrase", "Мягко разделять звуки внутри плавной фразы"),
+  term(80, "Sul tasto", A, "Vilkt lociņu pāri grifam", "Bow over the fingerboard", "Вести смычок над грифом"),
+  term(81, "Sul ponticello", A, "Vilkt lociņu tuvu stīgu balstiņam", "Bow close to the bridge", "Вести смычок близко к подставке"),
+  term(82, "Con sordino", A, "Spēlēt ar sordīni", "Play with a mute", "Играть с сурдиной"),
+  term(83, "Senza sordino", A, "Spēlēt bez sordīnes", "Play without a mute", "Играть без сурдины"),
+  term(84, "Una corda", A, "Klavierēm lietot kreiso, klusināšanas pedāli", "Use the piano’s soft pedal", "Нажать левую педаль фортепиано"),
+  term(85, "Tre corde", A, "Klavierēm atlaist kreiso, klusināšanas pedāli", "Release the piano’s soft pedal", "Отпустить левую педаль фортепиано"),
+  term(86, "Col legno", A, "Lietot lociņa koka daļu, nevis astrus", "Use the wood of the bow rather than the hair", "Играть деревянной частью смычка, а не волосом"),
+  term(87, "Leggiero", A, "Viegli, bez smagnējuma", "With a light touch", "Легко, без тяжести"),
+  term(88, "Pesante", A, "Smagi, ar svaru un uzsvaru", "With weight and emphasis", "Тяжело, весомо, с нажимом"),
+  term(89, "Appassionato", A, "Kaislīgi, ar spēcīgām izjūtām", "With strong passion", "Страстно, с сильным чувством"),
+  term(90, "Tutti", A, "Spēlē vai dzied visi attiecīgie izpildītāji", "All performers in the group play or sing", "Играют или поют все участники группы"),
+
+  term(91, "Da capo (D.C.)", R, "Atgriežas skaņdarba pašā sākumā", "Go back to the very beginning", "Вернуться к самому началу"),
+  term(92, "Dal segno (D.S.)", R, "Atgriežas pie norādītās segno zīmes", "Return to the segno symbol", "Вернуться к знаку segno"),
+  term(93, "Dal segno al fine", R, "Atkārto no segno zīmes līdz norādei Fine", "Repeat from the segno up to Fine", "Повторить от знака segno до Fine"),
+  term(94, "Da capo al coda", R, "Atgriežas sākumā, vēlāk pie norādes pāriet uz kodu", "Go back to the start, then jump to the coda where marked", "Вернуться к началу, затем по указанию перейти к коде"),
+  term(95, "Dal segno al coda", R, "Atgriežas pie segno zīmes, vēlāk pie norādes pāriet uz kodu", "Go to the segno, then jump to the coda where marked", "Вернуться к знаку segno, затем по указанию перейти к коде"),
+  term(96, "Al coda", R, "Norādītajā brīdī pāriet uz noslēguma posmu jeb kodu", "Jump to the closing coda when directed", "В указанном месте перейти к завершению, то есть коде"),
+  term(97, "Fine", R, "Šajā vietā beidz atskaņojumu, ja tā norādīts", "End the performance here when directed", "Закончить исполнение здесь по указанию"),
+  term(98, "Attacca", R, "Nākamo daļu sāk bez pārtraukuma", "Begin the next section without a break", "Начать следующую часть без перерыва"),
+  term(99, "Prima volta", R, "Noslēgums, ko spēlē pirmajā reizē", "Ending played the first time through", "Окончание, которое играют в первый раз"),
+  term(100, "Seconda volta", R, "Noslēgums, ko spēlē otrajā reizē", "Ending played the second time through", "Окончание, которое играют во второй раз"),
 ];
+
+export const MUSIC_DUEL_PAIR_COUNTS = [3, 5, 7] as const;
+export type MusicDuelPairCount = typeof MUSIC_DUEL_PAIR_COUNTS[number];
+export type MusicDuelTopic = MusicDuelCategory | "Visi" | "Līdzīgi";
+export type MusicDuelRound = { left: MusicDuelTerm[]; right: MusicDuelTerm[] };
+
+// Near-synonyms are intentionally not offered as competing answers.
+export const DUEL_EXCLUSION_GROUPS = [
+  ["dt-13", "dt-47"], // smooth acceleration and pressing forward
+  ["dt-14", "dt-45", "dt-48"], // gradual slowing/broadening
+  ["dt-49", "dt-54"], // flexible timing
+  ["dt-23", "dt-63", "dt-64", "dt-65", "dt-66", "dt-68"], // fading gestures
+  ["dt-24", "dt-67"], // emphasis
+  ["dt-69", "dt-72"], // louder
+  ["dt-70", "dt-71"], // softer
+  ["dt-28", "dt-77"], // sustaining
+] as const;
+
+export const DUEL_SIMILAR_FAMILIES = [
+  ["dt-16", "dt-17", "dt-18", "dt-19", "dt-20", "dt-21", "dt-60", "dt-61"],
+  ["dt-02", "dt-03", "dt-04", "dt-05", "dt-06", "dt-41", "dt-53"],
+  ["dt-07", "dt-08", "dt-09", "dt-10", "dt-11", "dt-12", "dt-57"],
+  ["dt-13", "dt-14", "dt-15", "dt-42", "dt-43", "dt-44", "dt-45", "dt-46"],
+  ["dt-22", "dt-23", "dt-25", "dt-58", "dt-59", "dt-69", "dt-70", "dt-71", "dt-72"],
+  ["dt-26", "dt-27", "dt-28", "dt-29", "dt-77", "dt-78", "dt-79"],
+  ["dt-74", "dt-75", "dt-80", "dt-81", "dt-82", "dt-83", "dt-84", "dt-85", "dt-86"],
+  ["dt-40", "dt-91", "dt-92", "dt-93", "dt-94", "dt-95", "dt-96", "dt-97", "dt-99", "dt-100"],
+] as const;
+
+const closeGroup = new Map<string, number>();
+DUEL_EXCLUSION_GROUPS.forEach((group, i) => group.forEach((id) => closeGroup.set(id, i)));
+const similarIds = new Set<string>(DUEL_SIMILAR_FAMILIES.flat());
+export function musicDuelPool(topic: MusicDuelTopic) {
+  return topic === "Līdzīgi" ? MUSIC_DUEL_TERMS.filter((item) => similarIds.has(item.id))
+    : topic === "Visi" ? MUSIC_DUEL_TERMS : MUSIC_DUEL_TERMS.filter((item) => item.category === topic);
+}
+const normalized = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+export function canPairInSameDuel(left: MusicDuelTerm, right: MusicDuelTerm) {
+  return left.id !== right.id &&
+    normalized(left.italian) !== normalized(right.italian) &&
+    (!closeGroup.has(left.id) || closeGroup.get(left.id) !== closeGroup.get(right.id)) &&
+    (["lv", "en", "ru"] as const).every((lang) => normalized(left.translations[lang]) !== normalized(right.translations[lang]));
+}
+
+function shuffle<T>(items: readonly T[], random: () => number) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+export function createMusicDuelRound(
+  topic: MusicDuelTopic,
+  size: MusicDuelPairCount,
+  seen: ReadonlySet<string> = new Set(),
+  previous: ReadonlySet<string> = new Set(),
+  random = Math.random,
+): MusicDuelRound {
+  const pool = shuffle(musicDuelPool(topic), random);
+  let fresh = pool.filter((item) => !seen.has(item.id) && !previous.has(item.id));
+  const later = pool.filter((item) => seen.has(item.id) && !previous.has(item.id));
+  const prior = pool.filter((item) => previous.has(item.id));
+  if (topic === "Līdzīgi") {
+    const possibilities = shuffle(DUEL_SIMILAR_FAMILIES, random).map((family) => {
+      const ids = new Set<string>(family);
+      return fresh.filter((item) => ids.has(item.id));
+    });
+    const related = possibilities.find((family) =>
+      family.some((item, i) => family.slice(i + 1).some((other) => canPairInSameDuel(item, other))));
+    if (related) {
+      const order = new Set(related.map(({ id }) => id));
+      fresh = [...related, ...fresh.filter(({ id }) => !order.has(id))];
+    }
+  }
+  const picked: MusicDuelTerm[] = [];
+  for (const item of [...fresh, ...later, ...prior]) {
+    if (picked.length === size) break;
+    if (picked.every((other) => canPairInSameDuel(other, item))) picked.push(item);
+  }
+  const left = shuffle(picked, random);
+  const right = shuffle(picked, random);
+  if (right.length > 1 && right.every((item, i) => item.id === left[i].id)) {
+    right.push(right.shift()!);
+  }
+  return { left, right };
+}
