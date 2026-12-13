@@ -56,6 +56,17 @@ interface VerticalSlice {
   bass?: PeriodNote;
 }
 
+function dominantSeventhBassInterval(harmonicFunction: string): number | undefined {
+  switch (harmonicFunction.toUpperCase().replace(/[\s/]+/g, "")) {
+    case "D7": return 7;
+    case "D65": return 11;
+    case "D43": return 2;
+    case "D42":
+    case "D2": return 5;
+    default: return undefined;
+  }
+}
+
 function getFunctionPitchClasses(
   harmonicFunction: string,
   tonicPc: number,
@@ -72,8 +83,12 @@ function getFunctionPitchClasses(
   if (normalized.startsWith("K")) {
     return { allowed: new Set([I, III, V]), requiredBass: V };
   }
-  if (normalized.startsWith("D7")) {
-    return { allowed: new Set([V, VII, II, IV]), requiredBass: V };
+  const dominantSeventhBass = dominantSeventhBassInterval(normalized);
+  if (dominantSeventhBass !== undefined) {
+    return {
+      allowed: new Set([V, VII, II, IV]),
+      requiredBass: (tonicPc + dominantSeventhBass) % 12,
+    };
   }
   if (normalized.startsWith("VII7")) {
     return { allowed: new Set([VII, II, IV, VI]) };
@@ -567,7 +582,7 @@ export function validateMusicalPeriod(
 
       const prevFn = (prev.bass.harmonicFunction ?? "").toUpperCase();
       const currFn = (s.bass.harmonicFunction ?? "").toUpperCase();
-      const isD7 = prevFn.includes("D7");
+      const isD7 = dominantSeventhBassInterval(prevFn) !== undefined;
       const isVII7 = prevFn.includes("VII7");
       if ((isD7 || isVII7) && (currFn.includes("T") || currFn.includes("VI"))) {
         const seventhPc = isD7

@@ -2,6 +2,8 @@ import { GoogleGenAI, Type, type Schema } from "@google/genai";
 import { validateMusicalPeriod } from "./harmony-validator";
 import {
   mapLatvianKeyToVexFlow,
+  type PeriodMeasure,
+  type PeriodNote,
   type MusicalPeriodData,
   type PeriodRequirements,
   type ValidationReport,
@@ -21,7 +23,8 @@ const NOTE_SCHEMA: Schema = {
     },
     accidental: {
       type: Type.STRING,
-      enum: ["", "#", "b", "##", "bb"],
+      // Gemini rejects empty enum members; the app still uses "" for natural notes.
+      enum: ["natural", "#", "b", "##", "bb"],
     },
     octave: { type: Type.INTEGER },
     duration: {
@@ -105,7 +108,7 @@ Izveido precīzu, muzikālu ${req.lengthBars ?? 8} taktu periodu (4+4 vai 8+8 ta
 
 NOŠU KODĒŠANAS NOTEIKUMI:
 1. Latvijas sistēma: step vienmēr ir no ["C","D","E","F","G","A","H"].
-   - Dabiskais Si ir step="H", accidental="".
+   - Nots bez alterācijas jāraksta ar accidental="natural". Dabiskais Si ir step="H", accidental="natural".
    - Si-bemols (B) ir step="H", accidental="b".
    - Atslēgas zīmju alterācijas OBLIGĀTI norādi arī katras nots laukā accidental (piem., G-dur skaņkārtā F# raksti kā step="F", accidental="#").
    - Minora dominantē obligāti paaugstini VII pakāpi (piem., a-moll -> G#, d-moll -> C#).
@@ -117,7 +120,9 @@ NOŠU KODĒŠANAS NOTEIKUMI:
        ? "plagālā kadence (S -> T)"
        : req.cadenceType === "deceptive"
          ? "pārtrauktā kadence (D/D7 -> VI)"
-         : "pilnā autentiskā kadence (K6/4 -> D7 -> T)"
+         : req.includeSeventhChords === false
+           ? "pilnā autentiskā kadence (K6/4 -> D -> T)"
+           : "pilnā autentiskā kadence (K6/4 -> D7 -> T)"
    }.
 4. Tekstā (descriptionLv) nekad nelieto LaTeX ($...$, \\frac, ^). Raksti T5/3, K6/4, D7, VII7, H, B tīrā tekstā.
 5. ${modeDesc}`;
@@ -129,11 +134,33 @@ export interface PeriodGenerationResult {
   attemptsUsed: number;
 }
 
+type ProviderNote = Omit<PeriodNote, "accidental"> & {
+  accidental: PeriodNote["accidental"] | "natural";
+};
+type ProviderMeasure = Omit<PeriodMeasure, "soprano" | "alto" | "tenor" | "bass"> &
+  Partial<Record<"soprano" | "alto" | "tenor" | "bass", ProviderNote[]>>;
+
+function decodeNote(note: ProviderNote): PeriodNote {
+  return { ...note, accidental: note.accidental === "natural" ? "" : note.accidental };
+}
+
 function parsePeriod(rawText: string, requirements: PeriodRequirements): MusicalPeriodData {
-  const parsed = JSON.parse(rawText) as MusicalPeriodData;
-  if (!Array.isArray(parsed.measures) || parsed.measures.length === 0) {
+  const { measures, ...metadata } = JSON.parse(rawText) as Omit<MusicalPeriodData, "measures"> & {
+    measures: ProviderMeasure[];
+  };
+  if (!Array.isArray(measures) || measures.length === 0) {
     throw new Error("Gemini atgrieza periodu bez taktīm.");
   }
+  const parsed: MusicalPeriodData = {
+    ...metadata,
+    measures: measures.map(({ soprano, alto, tenor, bass, ...measure }) => ({
+      ...measure,
+      soprano: soprano?.map(decodeNote),
+      alto: alto?.map(decodeNote),
+      tenor: tenor?.map(decodeNote),
+      bass: bass?.map(decodeNote),
+    })),
+  };
 
   parsed.mode = requirements.mode;
   if (requirements.timeSignature) parsed.timeSignature = requirements.timeSignature;
@@ -160,7 +187,7 @@ export async function generateValidatedPeriod(
 - Taktu skaits: ${requirements.lengthBars ?? 8}
 - Beigu kadence: ${requirements.cadenceType ?? "authentic"}
 - Grūtības līmenis: ${requirements.level ?? "intermediate"}
-- Septakordi (D7, II7, VII7): ${requirements.includeSeventhChords !== false ? "jāiekļauj" : "tikai trijskaņi un to apvērumi"}
+- Septakordi: ${requirements.includeSeventhChords !== false ? "iekļauj D7 un vismaz vienu tā apvērsumu (D6/5, D4/3 vai D2); II7 un VII7 nav obligāti" : "tikai trijskaņi un to apvērumi"}
 ${requirements.customPrompt ? `- Papildu prasības: ${requirements.customPrompt}` : ""}`;
 
   let currentPrompt = userPrompt;
@@ -210,7 +237,9 @@ ${requirements.customPrompt ? `- Papildu prasības: ${requirements.customPrompt}
       .map((e, idx) => `${idx + 1}. [${e.code}] ${e.messageLv}`)
       .join("\n");
 
-    currentPrompt = `Tavs iepriekšējais muzikālā perioda JSON pārkāpa šādus klasiskās harmonijas vai ritma likumus:
+    currentPrompt = `${userPrompt}
+
+Tavs iepriekšējais muzikālā perioda JSON pārkāpa šādus klasiskās harmonijas vai ritma likumus:
 ${errorLines}
 
 Izlabo VISAS šīs kļūdas, saglabājot prasības (${requirements.mode}, ${period.keyNameLv}, ${period.timeSignature}, ${period.lengthBars} taktis). Pārbaudi katras takts nošu ilgumu summu un novērs paralēlās kvintas/oktāvas.
