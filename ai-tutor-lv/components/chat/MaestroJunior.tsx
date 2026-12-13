@@ -6,11 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAppSession } from "@/components/providers/app-provider";
 import { translate } from "@/lib/i18n";
+import { fetchJson } from "@/lib/fetch-json";
 
 type Mode = "ask" | "report";
 type Step = "capture" | "form" | "success";
 
 const MAX_SCREENSHOT_LENGTH = 1_400_000;
+const RESPONSE_TIMEOUT_MS = 40_000;
 
 async function captureScreen(): Promise<string> {
   const html2canvas = (await import("html2canvas-pro")).default;
@@ -29,6 +31,12 @@ async function captureScreen(): Promise<string> {
     useCORS: true,
     logging: false,
     ignoreElements: (element) => element.hasAttribute("data-junior-hide"),
+    onclone: (document) => {
+      // Hide account details in the copy only; keep the visible app and layout unchanged.
+      document.querySelectorAll<HTMLElement>("[data-junior-redact]").forEach((element) => {
+        element.style.setProperty("visibility", "hidden", "important");
+      });
+    },
   });
 
   const scale = Math.min(1, 1024 / canvas.width, 1024 / canvas.height);
@@ -98,14 +106,14 @@ export function MaestroJunior() {
   useEffect(() => {
     function openFromQuickAccess(event: Event) {
       const nextMode = (event as CustomEvent<Mode>).detail;
-      if (nextMode === "ask" || nextMode === "report") {
+      if (!busy && (nextMode === "ask" || nextMode === "report")) {
         setIsOpen(true);
         void begin(nextMode);
       }
     }
     window.addEventListener("maestro-junior-open", openFromQuickAccess);
     return () => window.removeEventListener("maestro-junior-open", openFromQuickAccess);
-  }, [begin]);
+  }, [begin, busy]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -115,8 +123,9 @@ export function MaestroJunior() {
     setError("");
 
     try {
-      const response = await fetch(mode === "ask" ? "/api/junior" : "/api/junior/report", {
+      const data = await fetchJson<{ answer?: unknown }>(mode === "ask" ? "/api/junior" : "/api/junior/report", {
         method: "POST",
+        timeoutMs: RESPONSE_TIMEOUT_MS,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
           mode === "ask"
@@ -124,9 +133,6 @@ export function MaestroJunior() {
             : { description: text, screenshot: includeScreenshot ? screenshot || null : null, pageUrl: window.location.pathname }
         ),
       });
-      const data = await response.json() as { answer?: unknown; error?: unknown };
-      if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : tr("Neizdevās nosūtīt ziņojumu."));
-
       if (mode === "ask") {
         if (typeof data.answer !== "string" || !data.answer.trim()) throw new Error(tr("Junioram neizdevās sagatavot atbildi."));
         setAnswer(data.answer);
@@ -135,7 +141,7 @@ export function MaestroJunior() {
         setInput("");
       }
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : tr("Neizdevās nosūtīt ziņojumu."));
+      setError(tr(cause instanceof Error ? cause.message : "Neizdevās nosūtīt ziņojumu."));
     } finally {
       setBusy(false);
     }
@@ -177,7 +183,7 @@ export function MaestroJunior() {
               {mode === "ask" && answer ? (
                 <>
                   <div className="max-h-64 overflow-y-auto whitespace-pre-wrap rounded-xl bg-muted p-3 text-sm">{answer}</div>
-                  <Button type="button" variant="outline" onClick={() => { setAnswer(""); setInput(""); }}>
+                  <Button type="button" variant="outline" onClick={() => { setAnswer(""); setInput(""); setIncludeScreenshot(false); }}>
                     {tr("Uzdot vēl vienu jautājumu")}
                   </Button>
                 </>

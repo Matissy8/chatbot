@@ -72,10 +72,13 @@ function AudioAnalysis() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const analysisRequest = useRef<AbortController | null>(null);
 
   useEffect(() => () => {
     if (audioUrl) URL.revokeObjectURL(audioUrl);
   }, [audioUrl]);
+
+  useEffect(() => () => analysisRequest.current?.abort(), []);
 
   useEffect(() => {
     if (timerState !== "running") return;
@@ -92,9 +95,15 @@ function AudioAnalysis() {
     return () => window.clearInterval(interval);
   }, [timerState]);
 
-  function chooseFile(next?: File) {
-    setError("");
+  function resetAnalysis() {
+    analysisRequest.current?.abort();
+    analysisRequest.current = null;
+    setLoading(false);
     setAnswer("");
+    setError("");
+  }
+
+  function chooseFile(next?: File) {
     if (!next) return;
     const extension = next.name.split(".").pop()?.toLowerCase() ?? "";
     if (!acceptedExtensions.has(extension)) {
@@ -105,15 +114,22 @@ function AudioAnalysis() {
       setError(tr("Audio failam jābūt mazākam par 8 MB."));
       return;
     }
+    resetAnalysis();
+    if (file) {
+      setGuess("");
+      setQuestion("");
+    }
     setAudioUrl(URL.createObjectURL(next));
     setFile(next);
     setTimerState("idle");
   }
 
   function removeFile() {
+    resetAnalysis();
     setAudioUrl("");
     setFile(null);
-    setAnswer("");
+    setGuess("");
+    setQuestion("");
     setTimerState("idle");
   }
 
@@ -140,7 +156,9 @@ function AudioAnalysis() {
   }
 
   async function submit() {
-    if (isGuest || !file || loading) return;
+    if (isGuest || !file || analysisRequest.current) return;
+    const request = new AbortController();
+    analysisRequest.current = request;
     const timedOut = timerState === "expired";
     setTimerState("idle");
     setLoading(true);
@@ -152,12 +170,19 @@ function AudioAnalysis() {
       data.set("question", question);
       data.set("guess", guess);
       data.set("timedOut", timedOut ? "1" : "0");
-      const result = await fetchJson<{ response?: string }>("/api/audio-quiz", { method: "POST", body: data, timeoutMs: 65_000 });
-      setAnswer(result.response ?? tr("Analīze nav pieejama."));
+      const result = await fetchJson<{ response?: string }>("/api/audio-quiz", {
+        method: "POST", body: data, timeoutMs: 65_000, signal: request.signal,
+      });
+      if (analysisRequest.current === request) setAnswer(result.response ?? tr("Analīze nav pieejama."));
     } catch (cause) {
-      setError(tr(cause instanceof Error ? cause.message : "Neizdevās analizēt audio. Mēģini vēlreiz."));
+      if (analysisRequest.current === request) {
+        setError(tr(cause instanceof Error ? cause.message : "Neizdevās analizēt audio. Mēģini vēlreiz."));
+      }
     } finally {
-      setLoading(false);
+      if (analysisRequest.current === request) {
+        analysisRequest.current = null;
+        setLoading(false);
+      }
     }
   }
 

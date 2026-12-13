@@ -31,7 +31,7 @@ export function ProfileHero({
           {badgeLabel} <span className="text-violet-400">·</span> {gradeLabel}
         </span>
         <h1 className="text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">
-          {greeting}, {name}!
+          {greeting}<span data-junior-redact>, {name}!</span>
         </h1>
         <p className="max-w-xl text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
           {description}

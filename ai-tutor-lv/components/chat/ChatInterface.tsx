@@ -433,7 +433,7 @@ export function ChatInterface({
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm">
               <Sparkles className="h-7 w-7 stroke-[1.5]" />
             </div>
-            <h2 className="mt-5 text-2xl font-semibold tracking-tight">{tr("Sveiks,")} {session?.displayName}!</h2>
+            <h2 className="mt-5 text-2xl font-semibold tracking-tight">{tr("Sveiks,")} <span data-junior-redact>{session?.displayName}!</span></h2>
             <p className="mt-1 max-w-md text-sm text-muted-foreground">
               {tr("Turpini mācīties sev ērtā tempā. Izvēlies priekšmetu vai uzdod jautājumu palīgam.")}
             </p>

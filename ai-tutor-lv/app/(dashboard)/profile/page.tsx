@@ -54,7 +54,7 @@ export default function ProfilePage() {
               </div>
               <div className="rounded-xl border border-amber-100 bg-amber-50/70 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
                 <p className="text-sm text-muted-foreground">{tr("E-pasts")}</p>
-                <p className="mt-2 break-all font-semibold text-foreground">{session?.email || "—"}</p>
+                <p className="mt-2 break-all font-semibold text-foreground" data-junior-redact>{session?.email || "—"}</p>
               </div>
             </div>
             <div>
