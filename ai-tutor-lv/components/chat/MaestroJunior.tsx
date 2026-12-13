@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Camera, LoaderCircle, Send, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,7 +13,7 @@ type Step = "capture" | "form" | "success";
 const MAX_SCREENSHOT_LENGTH = 1_400_000;
 
 async function captureScreen(): Promise<string> {
-  const html2canvas = (await import("html2canvas")).default;
+  const html2canvas = (await import("html2canvas-pro")).default;
   const width = window.innerWidth;
   const height = window.innerHeight;
   const canvas = await html2canvas(document.documentElement, {
@@ -58,9 +58,11 @@ export function MaestroJunior() {
   const [captureError, setCaptureError] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const captureRequest = useRef(0);
 
   function close() {
     if (busy) return;
+    captureRequest.current += 1;
     setIsOpen(false);
     setStep("form");
     setScreenshot("");
@@ -72,6 +74,7 @@ export function MaestroJunior() {
   }
 
   const begin = useCallback(async (nextMode: Mode) => {
+    const request = ++captureRequest.current;
     setMode(nextMode);
     setStep("capture");
     setScreenshot("");
@@ -81,12 +84,14 @@ export function MaestroJunior() {
     setError("");
     setCaptureError("");
     try {
-      setScreenshot(await captureScreen());
+      const preview = await captureScreen();
+      if (captureRequest.current === request) setScreenshot(preview);
     } catch (cause) {
+      if (captureRequest.current !== request) return;
       console.error("Unable to capture the screen for Maestro Junior:", cause);
       setCaptureError(tr("Ekrānuzņēmumu neizdevās uzņemt. Vari turpināt bez tā."));
     } finally {
-      setStep("form");
+      if (captureRequest.current === request) setStep("form");
     }
   }, [tr]);
 
@@ -139,7 +144,7 @@ export function MaestroJunior() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 print:hidden sm:right-5 md:right-5" data-junior-hide>
+    <div className="fixed right-4 bottom-4 z-[10002] print:hidden sm:right-5 md:right-5" data-junior-hide>
       {
         <section
           role="dialog"

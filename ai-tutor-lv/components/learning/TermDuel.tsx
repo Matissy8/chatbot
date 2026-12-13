@@ -5,17 +5,20 @@ import { Flame, RotateCcw, Timer, Trophy } from "lucide-react";
 import type { Language } from "@/lib/i18n";
 import {
   MUSIC_DUEL_CATEGORIES,
-  MUSIC_DUEL_TERMS,
+  MUSIC_DUEL_PAIR_COUNTS,
+  createMusicDuelRound,
+  type MusicDuelCategory,
+  type MusicDuelPairCount,
+  type MusicDuelTopic,
   type MusicDuelTerm,
 } from "@/lib/music-terms-duel";
 
-const PAIRS_PER_ROUND = 5;
 const WRONG_FLASH_MS = 450;
 
 const LABELS: Record<Language, {
   all: string;
-  categories: Record<string, string>;
-  italian: string;
+  categories: Record<MusicDuelCategory, string>;
+  prompts: string;
   translation: string;
   combo: string;
   seconds: string;
@@ -25,70 +28,64 @@ const LABELS: Record<Language, {
   mistakes: string;
   next: string;
   category: string;
+  pairs: string;
+  progress: string;
 }> = {
   lv: {
     all: "Visas tēmas",
-    categories: { Tempi: "Tempi", Dinamika: "Dinamika", "Artikulācija un raksturs": "Artikulācija un raksturs" },
-    italian: "Itāliski",
-    translation: "Latviski",
+    categories: { Tempi: "Tempi", Dinamika: "Dinamika", "Artikulācija un raksturs": "Artikulācija un raksturs", Intervāli: "Intervāli", Ritms: "Ritms", Harmonija: "Harmonija", "Mūzikas forma": "Mūzikas forma", "Nošu raksts": "Nošu raksts", Instrumenti: "Instrumenti" },
+    prompts: "Termins vai zīme",
+    translation: "Nozīme",
     combo: "Combo",
     seconds: "s",
     newRound: "Jauns",
     doneIn: "Duelis pabeigts sekundēs:",
     perfect: "Perfekti — nevienas kļūdas!",
     mistakes: "Kļūdas:",
-    next: "Nākamie 5 termini →",
+    next: "Nākamā kārta",
     category: "Tēma",
+    pairs: "Pāru skaits",
+    progress: "Savienotie pāri",
   },
   en: {
     all: "All topics",
-    categories: { Tempi: "Tempo", Dinamika: "Dynamics", "Artikulācija un raksturs": "Articulation and character" },
-    italian: "Italian",
-    translation: "English",
+    categories: { Tempi: "Tempo", Dinamika: "Dynamics", "Artikulācija un raksturs": "Articulation and character", Intervāli: "Intervals", Ritms: "Rhythm", Harmonija: "Harmony", "Mūzikas forma": "Musical form", "Nošu raksts": "Notation", Instrumenti: "Instruments" },
+    prompts: "Term or symbol",
+    translation: "Meaning",
     combo: "Combo",
     seconds: "s",
     newRound: "New",
     doneIn: "Duel finished in seconds:",
     perfect: "Perfect — no mistakes!",
     mistakes: "Mistakes:",
-    next: "Next 5 terms →",
+    next: "Next round",
     category: "Topic",
+    pairs: "Round size",
+    progress: "Matched pairs",
   },
   ru: {
     all: "Все темы",
-    categories: { Tempi: "Темпы", Dinamika: "Динамика", "Artikulācija un raksturs": "Артикуляция и характер" },
-    italian: "По-итальянски",
-    translation: "По-русски",
+    categories: { Tempi: "Темпы", Dinamika: "Динамика", "Artikulācija un raksturs": "Артикуляция и характер", Intervāli: "Интервалы", Ritms: "Ритм", Harmonija: "Гармония", "Mūzikas forma": "Музыкальная форма", "Nošu raksts": "Нотная запись", Instrumenti: "Инструменты" },
+    prompts: "Термин или знак",
+    translation: "Значение",
     combo: "Комбо",
     seconds: "с",
     newRound: "Заново",
     doneIn: "Дуэль завершена за секунд:",
     perfect: "Идеально — без ошибок!",
     mistakes: "Ошибки:",
-    next: "Следующие 5 терминов →",
+    next: "Следующий раунд",
     category: "Тема",
+    pairs: "Число пар",
+    progress: "Найденные пары",
   },
 };
 
-function shuffle<T>(items: readonly T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-function createRound(category: string) {
-  const pool = category === "Visi" ? MUSIC_DUEL_TERMS : MUSIC_DUEL_TERMS.filter((term) => term.category === category);
-  const picked = shuffle(pool).slice(0, PAIRS_PER_ROUND);
-  return { left: shuffle(picked), right: shuffle(picked) };
-}
-
 export default function TermDuel({ language }: { language: Language }) {
   const labels = LABELS[language];
-  const [category, setCategory] = useState("Visi");
-  const [round, setRound] = useState(() => createRound("Visi"));
+  const [category, setCategory] = useState<MusicDuelTopic>("Visi");
+  const [pairCount, setPairCount] = useState<MusicDuelPairCount>(5);
+  const [round, setRound] = useState(() => createMusicDuelRound("Visi", 5));
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
   const [selectedRight, setSelectedRight] = useState<string | null>(null);
   const [matchedIds, setMatchedIds] = useState<string[]>([]);
@@ -108,9 +105,9 @@ export default function TermDuel({ language }: { language: Language }) {
 
   useEffect(() => () => window.clearTimeout(wrongTimer.current), []);
 
-  const startRound = useCallback((nextCategory: string) => {
+  const startRound = useCallback((nextCategory: MusicDuelTopic, nextCount: MusicDuelPairCount) => {
     window.clearTimeout(wrongTimer.current);
-    setRound(createRound(nextCategory));
+    setRound((previous) => createMusicDuelRound(nextCategory, nextCount, previous.left.map((term) => term.id)));
     setMatchedIds([]);
     setSelectedLeft(null);
     setSelectedRight(null);
@@ -170,7 +167,7 @@ export default function TermDuel({ language }: { language: Language }) {
           onClick={() => (side === "left" ? pickLeft(item.id) : pickRight(item.id))}
           className={`${buttonClass(matchedIds.includes(item.id), selected === item.id, wrong?.[side] === item.id)} ${side === "left" ? "text-sm font-bold" : "text-xs font-medium sm:text-sm"}`}
         >
-          {side === "left" ? item.italian : item.translations[language]}
+          {side === "left" ? item.prompts?.[language] ?? item.italian : item.translations[language]}
         </button>
       );
     });
@@ -189,24 +186,40 @@ export default function TermDuel({ language }: { language: Language }) {
             {seconds}{labels.seconds}
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <select
             aria-label={labels.category}
             value={category}
             onChange={(event) => {
-              setCategory(event.target.value);
-              startRound(event.target.value);
+              const value = event.target.value;
+              if (value !== "Visi" && !MUSIC_DUEL_CATEGORIES.some((candidate) => candidate === value)) return;
+              const next = value as MusicDuelTopic;
+              setCategory(next);
+              startRound(next, pairCount);
             }}
-            className="min-h-[44px] rounded-xl border border-border bg-background px-3 py-1.5 text-base font-medium md:text-xs"
+            className="min-h-[44px] max-w-full rounded-xl border border-border bg-background px-3 py-1.5 text-base font-medium md:text-xs"
           >
             <option value="Visi">{labels.all}</option>
             {MUSIC_DUEL_CATEGORIES.map((name) => (
               <option key={name} value={name}>{labels.categories[name]}</option>
             ))}
           </select>
+          <select
+            aria-label={labels.pairs}
+            value={pairCount}
+            onChange={(event) => {
+              const next = MUSIC_DUEL_PAIR_COUNTS.find((size) => String(size) === event.target.value);
+              if (!next) return;
+              setPairCount(next);
+              startRound(category, next);
+            }}
+            className="min-h-[44px] rounded-xl border border-border bg-background px-2 py-1.5 text-base md:text-xs"
+          >
+            {MUSIC_DUEL_PAIR_COUNTS.map((size) => <option key={size} value={size}>{size}</option>)}
+          </select>
           <button
             type="button"
-            onClick={() => startRound(category)}
+            onClick={() => startRound(category, pairCount)}
             className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium hover:bg-muted"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -214,6 +227,10 @@ export default function TermDuel({ language }: { language: Language }) {
           </button>
         </div>
       </div>
+
+      <p className="px-1 text-xs text-muted-foreground" role="status">
+        {labels.progress}: {matchedIds.length}/{round.left.length} · {labels.mistakes} {mistakes}
+      </p>
 
       {isDone ? (
         <div className="flex flex-col items-center justify-center space-y-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-6 text-center">
@@ -224,7 +241,7 @@ export default function TermDuel({ language }: { language: Language }) {
           </p>
           <button
             type="button"
-            onClick={() => startRound(category)}
+            onClick={() => startRound(category, pairCount)}
             className="mt-2 min-h-[48px] rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:opacity-95"
           >
             {labels.next}
@@ -233,7 +250,7 @@ export default function TermDuel({ language }: { language: Language }) {
       ) : (
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <div className="space-y-2">
-            <div className="px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{labels.italian}</div>
+            <div className="px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{labels.prompts}</div>
             {renderColumn(round.left, "left")}
           </div>
           <div className="space-y-2">

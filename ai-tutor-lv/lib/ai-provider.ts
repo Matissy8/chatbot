@@ -1,5 +1,6 @@
 import { generateText } from "ai";
 import { createGoogle } from "@ai-sdk/google";
+import { getLatvianTerminologyReply, LATVIAN_MUSIC_TERMINOLOGY_RULES } from "@/lib/music/chat-terminology";
 import { MUSIC_SUBJECT_AI_RULES } from "@/lib/music-subjects";
 
 export type TutorLanguage = "lv" | "en" | "ru";
@@ -26,7 +27,8 @@ export function limitContext<T extends { role: string; content: string }>(messag
 export const LATVIAN_STYLE_RULES = [
   "Ja atbildi latviešu valodā: lieto tikai pareizu, dabisku latviešu literāro valodu ar korektu gramatiku, locījumiem, dzimti un interpunkciju.",
   "Nekopē angļu valodas teikuma uzbūvi un neveido jaunus vārdus; ja neesi drošs par vārda formu, izvēlies vienkāršāku, pārbaudītu formulējumu.",
-  "Mūzikas terminoloģija: skaņu Si apzīmē ar H, bet Si bemolu ar B; lieto 'tīrā kvinta', 'mazā terca', 'lielā seksta', 'skaņkārta', 'tonalitāte', 'atslēga', 'taktsmērs'.",
+  "Lieto terminus skaņkārta, tonalitāte, atslēga un taktsmērs.",
+  LATVIAN_MUSIC_TERMINOLOGY_RULES,
   "Piemērs stilam. Jautājums: Kas ir tīrā kvinta? Atbilde: Tīrā kvinta ir konsonējošs intervāls, kas aptver piecas pakāpes un ietver trīs ar pusi toņus; piemēram, no skaņas C uz augšu tā ir skaņa G.",
 ].join(" ");
 
@@ -130,9 +132,12 @@ function buildFallbackReply({
   lastUserMessage: string;
   language: TutorLanguage;
 }) {
+  const terminologyReply = language === "lv" ? getLatvianTerminologyReply(lastUserMessage) : undefined;
+  if (terminologyReply) return terminologyReply;
+
   const normalized = lastUserMessage.toLowerCase();
 
-  if (normalized.includes("d7") || normalized.includes("dominant") || normalized.includes("septakords")) {
+  if (/(?<![\p{L}\p{N}])d7(?![\p{L}\p{N}])/u.test(normalized) || /dominant[es]* septakord|dominant seventh|доминантсептаккорд|доминантов.{0,6} септаккорд/u.test(normalized)) {
     return language === "lv"
       ? "Dominantes septakords (D7) parasti risinās uz toniku. Vispirms nosaki akorda skaņas: pamattoni, tercu, kvintu un septīmu. Tad pārbaudi balsu kustību un izvairies no paralēlām kvintām. Ja vēlies, varu arī dot tev konkrētu piemēru vai vingrinājumu."
       : language === "ru"
@@ -145,7 +150,7 @@ function buildFallbackReply({
 
   if (normalized.includes("intervāl") || normalized.includes("interval") || normalized.includes("интервал") || normalized.includes("solfedžo") || normalized.includes("mūzika")) {
     return language === "lv"
-      ? "Intervāls ir attālums starp diviem toniem. Mērķis ir saprast gan augstumu, gan kvalitāti: piemēram, tīra kvarta, mazā terca, tīrā kvinta. Sāc ar to, kā dzirdēt un atpazīt intervālu pēc attāluma, un tad salīdzini to ar skalu konstrukciju."
+      ? "Intervāls ir attālums starp divām skaņām. Intervāla skaitli nosaka pēc nošu burtu attāluma, ieskaitot abus galapunktus, bet veidu precizē pustoņu skaits. Piemēram, C–E ir liela terca (l3), C–F ir tīra kvarta (t4), bet C–G ir tīra kvinta (t5)."
       : language === "ru"
         ? "Интервал — это расстояние между двумя звуками. Важно определить его величину и качество: например, чистая кварта, малая терция или чистая квинта. Сначала потренируйся распознавать интервал на слух, а затем свяжи его со строением гаммы."
         : "An interval is the distance between two pitches. Start with the quality and size: for example, perfect fourth, minor third, or perfect fifth. Practice hearing the distance first, then connect it to the scale structure you already know.";
@@ -165,7 +170,7 @@ const FALLBACK_TOPICS: FallbackTopic[] = [
   {
     keywords: ["taktsmēr", "ritm", "notu garum", "time signature", "rhythm", "note value", "note length", "тактов", "ритм", "длительност"],
     reply: {
-      lv: "Taktsmērs parāda, cik skaitāmo vienību ir taktī un kāda nota tās apzīmē: 4/4 nozīmē četras ceturtdaļnotis taktī. Notu garumi attiecas kā 1 : 2: veselā nota ir divas pusnotis, pusnote — divas ceturtdaļnotis, ceturtdaļnote — divas astotdaļnotis. Punkts aiz notes pagarina to par pusi, tāpēc punktēta ceturtdaļnote ilgst 1,5 ceturtdaļnotis. Pamēģini aprēķināt, cik astotdaļnošu ietilpst 3/4 taktī.",
+      lv: "Taktsmēra augšējais skaitlis norāda vienību skaitu taktī, bet apakšējais norāda šo vienību nošu vērtību. 4/4 taktī ir četras ceturtdaļnotis; 6/8 taktī ir sešas astotdaļnotis, ko parasti izjūt divās grupās pa trim. Notu garumi attiecas kā 1 : 2: veselā nota ir divas pusnotis, pusnote — divas ceturtdaļnotis, ceturtdaļnote — divas astotdaļnotis. Punkts aiz notes pagarina to par pusi, tāpēc punktēta ceturtdaļnote ilgst 1,5 ceturtdaļnotis. Pamēģini aprēķināt, cik astotdaļnošu ietilpst 3/4 taktī.",
       ru: "Тактовый размер показывает, сколько долей в такте и какой нотой они обозначены: 4/4 — четыре четвертные ноты в такте. Длительности относятся как 1 : 2: целая нота равна двум половинным, половинная — двум четвертным, четвертная — двум восьмым. Точка увеличивает ноту наполовину, поэтому четвертная с точкой длится полторы четвертные. Попробуй посчитать, сколько восьмых помещается в такте 3/4.",
       en: "A time signature shows how many beats are in a bar and which note value counts as a beat: 4/4 means four quarter-note beats per bar. Note values relate as 1 : 2 — a whole note equals two half notes, a half note two quarter notes, a quarter note two eighth notes. A dot adds half the note's value, so a dotted quarter note lasts 1.5 quarter notes. Try working out how many eighth notes fit into a 3/4 bar.",
     },
@@ -173,7 +178,7 @@ const FALLBACK_TOPICS: FallbackTopic[] = [
   {
     keywords: ["akustik", "skaņas vil", "viļņ", "rezonans", "virstoņ", "acoustic", "sound wave", "resonan", "overtone", "акустик", "звуков", "волн", "резонанс", "обертон"],
     reply: {
-      lv: "Skaņa rodas, kad ķermenis svārstās un rada gaisa spiediena viļņus. Svārstību frekvence herciem nosaka toņa augstumu: a1 ir 440 Hz, bet oktāvu augstāk frekvence dubultojas (880 Hz). Instrumenta tembru veido virstoņi — katra skaņa ir pamattoņa un virstoņu kopums. Rezonanse nozīmē, ka instrumenta korpuss pastiprina frekvences, kas ir tuvas tā paša svārstībām, tāpēc vijoles vai ģitāras korpuss skaņu padara skaļāku un bagātāku.",
+      lv: "Skaņa rodas, kad ķermenis svārstās un rada gaisa spiediena viļņus. Svārstību frekvence hercos ir saistīta ar skaņas augstumu: ja pirmās oktāvas lā (a1) ir 440 Hz, tad tā pati skaņa oktāvu augstāk ir 880 Hz. Instrumenta tembru ietekmē pamattoņa un virstoņu attiecība, kā arī skaņas izmaiņas laikā. Rezonanse nozīmē, ka instrumenta korpuss pastiprina frekvences, kas ir tuvas tā paša svārstībām, tāpēc vijoles vai ģitāras korpuss skaņu padara skaļāku un bagātāku.",
       ru: "Звук возникает, когда тело колеблется и создаёт волны давления воздуха. Частота колебаний в герцах определяет высоту звука: ля первой октавы — 440 Гц, а на октаву выше частота удваивается (880 Гц). Тембр инструмента формируют обертоны — каждый звук состоит из основного тона и обертонов. Резонанс означает, что корпус инструмента усиливает частоты, близкие к его собственным колебаниям, поэтому корпус скрипки или гитары делает звук громче и насыщеннее.",
       en: "Sound is produced when a body vibrates and creates air-pressure waves. The vibration frequency in hertz sets the pitch: A4 is 440 Hz, and an octave higher the frequency doubles (880 Hz). An instrument's timbre comes from overtones — every note is a combination of a fundamental and its overtones. Resonance means the instrument's body amplifies frequencies close to its own natural vibration, which is why a violin or guitar body makes the sound louder and richer.",
     },
@@ -181,7 +186,7 @@ const FALLBACK_TOPICS: FallbackTopic[] = [
   {
     keywords: ["polifon", "kontrapunkt", "fūg", "polyphon", "counterpoint", "fugue", "полифон", "контрапункт", "фуг"],
     reply: {
-      lv: "Polifonijā vairākas patstāvīgas melodiskās līnijas skan vienlaikus. Kontrapunktā svarīgas intervālu attiecības starp balsīm: konsonanses (terces, sekstas, tīrās kvintas un oktāvas) ir stabilas, bet disonanses jāsagatavo un jāatrisina. Imitācijā tā pati tēma pēc kārtas ienāk dažādās balsīs, un fūgā šis princips ir izvērsts visā skaņdarbā.",
+      lv: "Polifonijā vairākas patstāvīgas melodiskās līnijas skan vienlaikus. Kontrapunktā svarīgas intervālu attiecības starp balsīm: par konsonansēm parasti uzskata tercas, sekstas, tīras kvintas un oktāvas. Disonanšu lietojums un atrisināšana atkarīgi no stila un situācijas. Imitācijā tā pati tēma pēc kārtas ienāk dažādās balsīs, un fūgā šis princips ir izvērsts visā skaņdarbā.",
       ru: "В полифонии одновременно звучат несколько самостоятельных мелодических линий. В контрапункте важны интервальные отношения между голосами: консонансы (терции, сексты, чистые квинты и октавы) устойчивы, а диссонансы нужно подготовить и разрешить. В имитации одна и та же тема поочерёдно вступает в разных голосах, а в фуге этот принцип развивается на протяжении всего произведения.",
       en: "In polyphony several independent melodic lines sound at the same time. Counterpoint focuses on the intervals between voices: consonances (thirds, sixths, perfect fifths and octaves) are stable, while dissonances must be prepared and resolved. In imitation the same theme enters in different voices one after another, and a fugue develops this principle across the whole piece.",
     },

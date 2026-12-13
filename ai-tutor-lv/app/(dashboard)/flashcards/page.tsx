@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAppSession } from "@/components/providers/app-provider";
 import { fetchJson } from "@/lib/fetch-json";
+import { additionalFlashcards } from "@/lib/flashcard-expansion";
 import { flashcards, type FlashcardId } from "@/lib/music-learning-data";
 import TermDuel from "@/components/learning/TermDuel";
 import { translate, type Language } from "@/lib/i18n";
@@ -23,16 +24,28 @@ const TAB_LABELS: Record<"cards" | "duel", Record<Language, string>> = {
 export default function FlashcardsPage() {
   const { language } = useAppSession();
   const [tab, setTab] = useState<"cards" | "duel">("cards");
+  const tabButtons = useRef<Partial<Record<"cards" | "duel", HTMLButtonElement | null>>>({});
 
   return (
     <div className="space-y-4">
-      <div role="tablist" className="mx-auto flex w-full max-w-3xl gap-2 rounded-2xl border border-border bg-card p-1.5">
+      <div role="tablist" aria-label={translate(language, "Mūzikas kartītes")} className="mx-auto flex w-full max-w-3xl gap-2 rounded-2xl border border-border bg-card p-1.5">
         {(["cards", "duel"] as const).map((key) => (
           <button
             key={key}
             type="button"
+            ref={(node) => { tabButtons.current[key] = node; }}
             role="tab"
+            id={`flashcard-tab-${key}`}
+            tabIndex={tab === key ? 0 : -1}
+            aria-controls="flashcard-practice-panel"
             aria-selected={tab === key}
+            onKeyDown={(event) => {
+              if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+              event.preventDefault();
+              const next = event.key === "Home" ? "cards" : event.key === "End" ? "duel" : key === "cards" ? "duel" : "cards";
+              setTab(next);
+              tabButtons.current[next]?.focus();
+            }}
             onClick={() => setTab(key)}
             className={`min-h-[44px] flex-1 rounded-xl px-4 py-2 text-sm font-semibold transition ${
               tab === key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -42,22 +55,49 @@ export default function FlashcardsPage() {
           </button>
         ))}
       </div>
-      {tab === "cards" ? <FlashcardsDeck /> : <TermDuel language={language} />}
+      <div role="tabpanel" id="flashcard-practice-panel" aria-labelledby={`flashcard-tab-${tab}`}>
+        {tab === "cards" ? <FlashcardsDeck /> : <TermDuel language={language} />}
+      </div>
     </div>
   );
+}
+
+type Flashcard = (typeof flashcards)[number];
+const FLASHCARD_CATEGORIES = [...new Set(flashcards.map((item) => item.category))].sort((a, b) => a.localeCompare(b, "lv"));
+const NEW_FLASHCARD_IDS = new Set<string>(additionalFlashcards.map(({ id }) => id));
+
+const DECK_LABELS = {
+  lv: { category: "Kartīšu tēma", all: "Visas tēmas", shuffle: "Sajaukt kartītes", saveFailed: "Šis vērtējums nav saglabāts profilā. Vari mēģināt vēlreiz vai turpināt bez saglabāšanas.", skipSave: "Turpināt bez saglabāšanas", contentLanguage: "", guest: "Viesa režīmā vari trenēties ar visu katalogu. Kartīšu rezultāti profilā netiek saglabāti." },
+  en: { category: "Flashcard topic", all: "All topics", shuffle: "Shuffle flashcards", saveFailed: "This review was not saved to your profile. You can try again or continue without saving.", skipSave: "Continue without saving", contentLanguage: "This new flashcard is in Latvian.", guest: "The complete catalog is available to guests. Flashcard results are not saved to a profile." },
+  ru: { category: "Тема карточек", all: "Все темы", shuffle: "Перемешать карточки", saveFailed: "Результат не сохранён в профиле. Можно повторить попытку или продолжить без сохранения.", skipSave: "Продолжить без сохранения", contentLanguage: "Эта новая карточка на латышском языке.", guest: "Гостям доступен весь каталог. Результаты карточек не сохраняются в профиле." },
+} satisfies Record<Language, Record<string, string>>;
+
+function shuffledDeck(cards: readonly Flashcard[]): Flashcard[] {
+  const result = [...cards];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [result[index], result[other]] = [result[other], result[index]];
+  }
+  return result;
 }
 
 function FlashcardsDeck() {
   const { refreshSession, session, language } = useAppSession();
   const tr = (text: string) => translate(language, text);
+  const labels = DECK_LABELS[language];
+  const [category, setCategory] = useState("");
+  const [order, setOrder] = useState<Flashcard[] | null>(null);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [progress, setProgress] = useState<Partial<Record<FlashcardId, CardProgress>>>({});
   const [loading, setLoading] = useState(() => !session?.isGuest);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const isComplete = index >= flashcards.length;
-  const card = flashcards[Math.min(index, flashcards.length - 1)];
+  const [saveFailed, setSaveFailed] = useState(false);
+  const filtered = category ? flashcards.filter((item) => item.category === category) : flashcards;
+  const deck = order ?? filtered;
+  const isComplete = index >= deck.length;
+  const card = deck[Math.min(index, deck.length - 1)];
   const totalKnown = Object.values(progress).reduce((total, item) => total + (item?.known_count ?? 0), 0);
   const totalReview = Object.values(progress).reduce((total, item) => total + (item?.review_count ?? 0), 0);
   const completedReviews = totalKnown + totalReview;
@@ -81,6 +121,8 @@ function FlashcardsDeck() {
 
   function moveTo(next: number) {
     if (saving) return;
+    if (saveFailed) setError("");
+    setSaveFailed(false);
     if (!flipped) {
       setIndex(next);
       return;
@@ -97,6 +139,7 @@ function FlashcardsDeck() {
     if (saving || isComplete) return;
     setSaving(true);
     setError("");
+    setSaveFailed(false);
     try {
       if (session?.isGuest) {
         setProgress((current) => ({
@@ -121,10 +164,45 @@ function FlashcardsDeck() {
       setIndex((current) => current + 1);
     } catch (cause) {
       setError(tr(cause instanceof Error ? cause.message : "Neizdevās saglabāt kartītes progresu."));
+      setSaveFailed(true);
     } finally {
       setSaving(false);
     }
   }
+
+  const controls = (
+    <div className="flex flex-wrap items-end gap-3">
+      <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
+        <span>{labels.category}</span>
+        <select
+          value={category}
+          disabled={saving}
+          onChange={(event) => {
+            setCategory(event.target.value);
+            setOrder(null);
+            setIndex(0);
+            setFlipped(false);
+            setError("");
+            setSaveFailed(false);
+          }}
+          className="min-h-[44px] max-w-full rounded-xl border border-border bg-background px-2 text-base sm:text-sm"
+        >
+          <option value="">{labels.all} ({flashcards.length})</option>
+          {FLASHCARD_CATEGORIES.map((item) => <option key={item} value={item}>{tr(item)}</option>)}
+        </select>
+      </label>
+      <Button type="button" variant="outline" disabled={saving || deck.length < 2}
+        className="min-h-[44px]"
+        onClick={() => {
+          setOrder(shuffledDeck(filtered));
+          setIndex(0);
+          setFlipped(false);
+          setError("");
+          setSaveFailed(false);
+        }}
+      >{labels.shuffle}</Button>
+    </div>
+  );
 
   if (isComplete) {
     return (
@@ -132,6 +210,7 @@ function FlashcardsDeck() {
         <BookOpen className="h-10 w-10 text-primary" aria-hidden="true" />
         <h1 className="text-2xl font-bold">{tr("Visas kartītes atkārtotas! 🎉")}</h1>
         <p className="text-sm text-muted-foreground">{tr("Atkārtojumu kopā")}: {completedReviews}</p>
+        {controls}
         {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
         <Button type="button" onClick={() => { setIndex(0); setFlipped(false); setError(""); }}>
           {tr("Sākt vēlreiz")}
@@ -150,11 +229,14 @@ function FlashcardsDeck() {
         </p>
       </header>
 
+      {controls}
+      {session?.isGuest && <p className="text-sm text-muted-foreground">{labels.guest}</p>}
+
       <Card className="overflow-visible border-border shadow-sm">
         <CardContent className="space-y-5 p-5 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2"><BookOpen className="h-4 w-4" />{tr(card.category)}</span>
-            <span>{tr("Kartīte")} {index + 1} / {flashcards.length}</span>
+            <span>{tr("Kartīte")} {index + 1} / {deck.length}</span>
           </div>
 
           <button
@@ -163,25 +245,28 @@ function FlashcardsDeck() {
             disabled={saving}
             aria-pressed={flipped}
             aria-label={tr(flipped ? "Rādīt jautājumu" : "Apgriezt kartīti un rādīt atbildi")}
+            aria-describedby={flipped ? "flashcard-answer" : "flashcard-question"}
             className="group w-full rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div className="relative h-72 [perspective:1000px]">
+            <div className="[perspective:1000px]">
               <div
-                className={`absolute inset-0 transition-transform duration-500 [transform-style:preserve-3d] ${flipped ? "[transform:rotateY(180deg)]" : ""}`}
+                className={`grid min-h-72 transition-transform duration-500 motion-reduce:transition-none [transform-style:preserve-3d] ${flipped ? "[transform:rotateY(180deg)]" : ""}`}
               >
-                <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 p-6 text-center text-white shadow-md [backface-visibility:hidden]">
+                <div aria-hidden={flipped} className="col-start-1 row-start-1 flex min-w-0 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 p-6 text-center text-white shadow-md [backface-visibility:hidden]">
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-100">{tr("Ko nozīmē?")}</span>
-                  <h2 className="mt-4 text-4xl font-bold">{tr(card.term)}</h2>
+                  <h2 id="flashcard-question" className="mt-4 text-2xl font-bold leading-tight break-words [overflow-wrap:anywhere] sm:text-4xl">{tr(card.term)}</h2>
                   <p className="mt-4 text-sm text-indigo-100">{tr("Noklikšķini, lai apgrieztu kartīti.")}</p>
                 </div>
-                <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-950 p-6 text-center text-white shadow-md [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                <div aria-hidden={!flipped} className="col-start-1 row-start-1 flex min-w-0 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-950 p-6 text-center text-white shadow-md [transform:rotateY(180deg)] [backface-visibility:hidden]">
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-200">{tr("Atbilde")}</span>
-                  <h3 className="mt-4 text-2xl font-bold">{tr(card.definition)}</h3>
+                  <h3 id="flashcard-answer" className="mt-3 text-lg leading-snug break-words font-bold [overflow-wrap:anywhere] sm:mt-4 sm:text-2xl">{tr(card.definition)}</h3>
                   {card.example && <p className="mt-3 max-w-lg text-sm text-indigo-100">{tr(card.example)}</p>}
                 </div>
               </div>
             </div>
           </button>
+
+          {language !== "lv" && NEW_FLASHCARD_IDS.has(card.id) && <p className="text-sm text-muted-foreground">{labels.contentLanguage}</p>}
 
           {flipped && (
             <div className="grid grid-cols-2 gap-3">
@@ -194,7 +279,8 @@ function FlashcardsDeck() {
             </div>
           )}
 
-          {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
+          {error && <p className="text-sm text-destructive" role="alert">{error}{saveFailed ? ` ${labels.saveFailed}` : ""}</p>}
+          {saveFailed && <Button type="button" variant="outline" onClick={() => moveTo(index + 1)}>{labels.skipSave}</Button>}
           {loading && <p className="text-sm text-muted-foreground" role="status">{tr("Ielādē progresu…")}</p>}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
             <span>{tr("Zināju")}: {totalKnown} · {tr("Mācos vēl")}: {totalReview}</span>
@@ -204,13 +290,12 @@ function FlashcardsDeck() {
             <Button variant="ghost" size="sm" disabled={saving || index === 0} onClick={() => moveTo(Math.max(0, index - 1))}>
               <ArrowLeft className="mr-1 h-4 w-4" /> {tr("Iepriekšējā")}
             </Button>
-            <Button variant="ghost" size="sm" disabled={saving || index === flashcards.length - 1} onClick={() => moveTo(Math.min(flashcards.length - 1, index + 1))}>
+            <Button variant="ghost" size="sm" disabled={saving || index === deck.length - 1} onClick={() => moveTo(Math.min(deck.length - 1, index + 1))}>
               {tr("Nākamā")} <ArrowRight className="ml-1 h-4 w-4" />
             </Button>
           </div>
         </CardContent>
       </Card>
-      {session?.isGuest && <p className="text-center text-xs text-muted-foreground">{tr("Viesu priekšskatījumā progress saglabājas tikai šajā skatā.")}</p>}
     </div>
   );
 }

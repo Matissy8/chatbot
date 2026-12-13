@@ -1,6 +1,7 @@
 import type { PublicPracticeQuestion } from "@/lib/practice-data";
+import { additionalFlashcards } from "@/lib/flashcard-expansion";
 
-export const flashcards = [
+const originalFlashcards = [
   { id: "allegro", term: "Allegro", category: "Itāļu mūzikas termini", definition: "Ātri un dzīvīgi.", example: "Allegro norāda uz strauju, enerģisku tempu." },
   { id: "andante", term: "Andante", category: "Itāļu mūzikas termini", definition: "Rāmi, soļojošā tempā.", example: "Andante ir mierīgs, dabisks temps." },
   { id: "forte", term: "Forte", category: "Dinamika", definition: "Skaļi.", example: "Forte apzīmē skaļu atskaņojumu." },
@@ -9,11 +10,11 @@ export const flashcards = [
   { id: "diminuendo", term: "Diminuendo", category: "Dinamika", definition: "Pakāpeniski klusāk.", example: "Skaļums pakāpeniski samazinās." },
   { id: "staccato", term: "Staccato", category: "Izpildījuma veids", definition: "Īsi un atdalīti.", example: "Staccato notis nesavieno garā, plūstošā skaņā." },
   { id: "legato", term: "Legato", category: "Izpildījuma veids", definition: "Plūstoši, savienojot skaņas.", example: "Legato frāzē notis pāriet cita citā bez pārtraukuma." },
-  { id: "perfect-fifth", term: "Tīrā kvinta", category: "Intervāli", definition: "Intervāls, kas aptver piecas skaņkārtas pakāpes.", example: "Do–Sol veido tīro kvintu." },
+  { id: "perfect-fifth", term: "Tīrā kvinta", category: "Intervāli", definition: "Tīrā kvinta (t5) aptver piecas pakāpes un septiņus pustoņus.", example: "Do–Sol veido tīro kvintu." },
   { id: "dominant-seventh", term: "Dominantes septakords (D7)", category: "Akordi", definition: "Četru skaņu akords, kas veidots uz skaņkārtas V pakāpes.", example: "C mažorā G7 sastāv no Sol–Si–Re–Fa." },
   { id: "note-h-b", term: "Kā atšķiras skaņas H un B?", category: "Nošu sistēma", definition: "H ir pamatskaņa Si, bet B ir par pustoni pazemināts Si (Si-bemols).", example: "Latvijas mūzikas skolās: H = Si, B = Si♭." },
-  { id: "enharmonism", term: "Kas ir enharmoniski vienādas skaņas?", category: "Teorija", definition: "Skaņas, kas skan vienā augstumā, bet tiek nosauktas un pierakstītas atšķirīgi.", example: "Fis un Ges." },
-  { id: "tritone", term: "Kuri intervāli veido tritonu (3 toņi)?", category: "Intervāli", definition: "Palielināta kvarta (pal. 4) un pamazināta kvinta (pam. 5).", example: "F–H ir pal. 4, H–F ir pam. 5." },
+  { id: "enharmonism", term: "Kas ir enharmoniski vienādas skaņas?", category: "Teorija", definition: "Vienmērīgā temperācijā tās ir skaņas, kas skan vienā augstumā, bet tiek nosauktas un pierakstītas atšķirīgi.", example: "Fis un Ges." },
+  { id: "tritone", term: "Kuri intervāli veido tritonu (3 toņi)?", category: "Intervāli", definition: "Palielināta kvarta (pl4) un pamazināta kvinta (pm5).", example: "F–H augšup ir pl4; H–F augšup ir pm5." },
   { id: "thirds", term: "Cik toņu ir lielajā un mazajā tercā?", category: "Intervāli", definition: "Lielā tercā (l. 3) ir 2 toņi, mazā tercā (m. 3) ir 1,5 toņi.", example: "Do–Mi ir l. 3, Re–Fa ir m. 3." },
   { id: "d7-inversions", term: "D7 uzbūve un apvērsumi", category: "Akordi", definition: "D7 būvē uz V pakāpes. Apvērsumi: D65 (kvintsekstakords), D43 (terckvartakords), D2 (sekundakords).", example: "C mažorā: G–H–D–F." },
   { id: "vii7-dim", term: "Pamazinātais ievadseptakords", category: "Akordi", definition: "Septakords uz paaugstinātās VII pakāpes harmoniskajā minorā (VII7 pam.).", example: "a minorā: Gis–H–D–F." },
@@ -45,10 +46,10 @@ export const flashcards = [
   { id: "phrygian", term: "Frīģiskā skaņkārta", category: "Solfedžo", definition: "Senā diatoniskā minora rakstura skaņkārta ar pazeminātu II pakāpi.", example: "" },
   { id: "lydian", term: "Līdiskā skaņkārta", category: "Solfedžo", definition: "Senā diatoniskā mažora rakstura skaņkārta ar paaugstinātu IV pakāpi.", example: "" },
   { id: "mixolydian", term: "Miksolīdiskā skaņkārta", category: "Solfedžo", definition: "Senā diatoniskā mažora rakstura skaņkārta ar pazeminātu VII pakāpi.", example: "" },
-  { id: "raksturigie-intervali", term: "Raksturīgie intervāli", category: "Mūzikas teorija", definition: "Harmoniskajā mažorā un minorā sastopamie intervāli: pal. 2, sam. 7, pal. 5 un sam. 4.", example: "" },
+  { id: "raksturigie-intervali", term: "Raksturīgie intervāli", category: "Mūzikas teorija", definition: "Harmoniskajā mažorā un minorā sastopamie intervāli: pl2, pm7, pl5 un pm4.", example: "" },
   { id: "intervala-apversums", term: "Intervāla apvērums", category: "Mūzikas teorija", definition: "Intervāla pamatskaņas pārcelšana oktāvu augstāk vai virsskaņas pārcelšana oktāvu zemāk (pakāpju summa ir 9).", example: "" },
-  { id: "konsonanse", term: "Konsonanse", category: "Mūzikas teorija", definition: "Saskanīgs, mierīgs intervāls vai akords, kas neprasa tūlītēju atrisinājumu (t.1, t.4, t.5, t.8, m./l.3, m./l.6).", example: "" },
-  { id: "disonanse", term: "Disonanse", category: "Mūzikas teorija", definition: "Saspringts, nesaskanīgs intervāls vai akords, kas prasa atrisinājumu konsonansē (sekundas, septimas, pal./sam. intervāli).", example: "" },
+  { id: "konsonanse", term: "Konsonanse", category: "Mūzikas teorija", definition: "Saskanīga skaņu attiecība; mācību iedalījumā t1, t5, t8, m3, l3, m6 un l6 ir konsonanses. Tīras kvartas traktējums atkarīgs no konteksta.", example: "" },
+  { id: "disonanse", term: "Disonanse", category: "Mūzikas teorija", definition: "Saspringts, nesaskanīgs intervāls vai akords, kas prasa atrisinājumu konsonansē (sekundas, septīmas, palielinātie un pamazinātie intervāli).", example: "" },
   { id: "nona", term: "Nona (9)", category: "Mūzikas teorija", definition: "Salikts intervāls (oktāva + sekunda), kas aptver deviņas pakāpes.", example: "" },
   { id: "decima", term: "Decima (10)", category: "Mūzikas teorija", definition: "Salikts intervāls (oktāva + terca), kas aptver desmit pakāpes.", example: "" },
   { id: "transpozicija", term: "Transpozīcija", category: "Solfedžo", definition: "Skaņdarba vai melodijas pārcelšana citā tonalitātē par noteiktu intervālu augstāk vai zemāk.", example: "" },
@@ -65,8 +66,8 @@ export const flashcards = [
   { id: "kvartsekstakords", term: "Kvartsekstakords (6/4)", category: "Harmonija", definition: "Trijskaņa otrais apvērsums, kurā basā atrodas akorda kvintas tonis.", example: "" },
   { id: "d65", term: "Dominantes kvintsekstakords (D6/5)", category: "Harmonija", definition: "D7 pirmais apvērsums ar tercas toni (VII pakāpi) basā; atrisinās tonikas pamatakordā (T5/3).", example: "" },
   { id: "d43", term: "Dominantes terckvartakords (D4/3)", category: "Harmonija", definition: "D7 otrais apvērsums ar kvintas toni (II pakāpi) basā; atrisinās pilnā tonikas pamatakordā.", example: "" },
-  { id: "d2", term: "Dominantes sekundakords (D2)", category: "Harmonija", definition: "D7 trešais apvērsums ar septimas toni (IV pakāpi) basā; atrisinās tonikas sekstakordā (T6).", example: "" },
-  { id: "ievadseptakords", term: "Ievadseptakords (VII7)", category: "Harmonija", definition: "Septakords uz VII pakāpes: dabiskajā mažorā — mazais, harmoniskajā mažorā un minorā — samazinātais.", example: "" },
+  { id: "d2", term: "Dominantes sekundakords (D2)", category: "Harmonija", definition: "D7 trešais apvērsums ar septīmas toni (IV pakāpi) basā; atrisinās tonikas sekstakordā (T6).", example: "" },
+  { id: "ievadseptakords", term: "Ievadseptakords (VII7)", category: "Harmonija", definition: "Septakords uz VII pakāpes: dabiskajā mažorā — mazais ievadseptakords, harmoniskajā mažorā un harmoniskajā minorā — pamazinātais ievadseptakords.", example: "" },
   { id: "ii7", term: "Otrās pakāpes septakords (II7)", category: "Harmonija", definition: "Svarīgākais subdominantes grupas septakords uz II pakāpes, kas pāriet D7 vai K6/4.", example: "" },
   { id: "k64", term: "Kadences kvartsekstakords (K6/4)", category: "Harmonija", definition: "Tonikas kvartsekstakords uz stiprās takts daļas pirms dominantes ar dubultaiztures nozīmi.", example: "" },
   { id: "pilna-kadence", term: "Pilnā kadence", category: "Harmonija", definition: "Harmonisks noslēgums, kurā secīgi pārstāvētas visas trīs galvenās funkcijas: T – S – D – T.", example: "" },
@@ -96,6 +97,8 @@ export const flashcards = [
   { id: "leitmotivs", term: "Leitmotīvs", category: "Mūzikas literatūra", definition: "Spilgts muzikāls motīvs, kas operā vai simfoniskajā mūzikā raksturo noteiktu varoni, ideju vai tēlu.", example: "" },
   { id: "a-cappella", term: "A cappella", category: "Mūzikas literatūra", definition: "Vokālās vai kora mūzikas dziedāšana bez instrumentāla pavadījuma.", example: "" },
 ] as const;
+
+export const flashcards = [...originalFlashcards, ...additionalFlashcards] as const;
 
 export type FlashcardId = (typeof flashcards)[number]["id"];
 

@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { GUEST_COOKIE_NAME } from "@/lib/guest-mode";
 
 // Only same-site paths are allowed, so the callback can never redirect to another origin.
 function safeNextPath(value: string | null) {
@@ -27,5 +28,7 @@ export async function GET(request: NextRequest) {
     return failure;
   }
 
-  return NextResponse.redirect(`${origin}${safeNextPath(searchParams.get("next"))}`);
+  const success = NextResponse.redirect(`${origin}${safeNextPath(searchParams.get("next"))}`);
+  success.cookies.delete(GUEST_COOKIE_NAME);
+  return success;
 }

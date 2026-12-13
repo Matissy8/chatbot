@@ -460,7 +460,7 @@ export function ChatInterface({
               <h3 className="mb-3 text-left text-sm font-semibold">{tr("Treniņi un atkārtošana")}</h3>
               <div className="grid gap-3 text-left sm:grid-cols-3">
                 {[
-                  { href: "/quiz", icon: Zap, title: "Sāc zibens-viktorīnu", description: "Pieci īsi jautājumi" },
+                  { href: "/quiz", icon: Zap, title: "Sāc zibens-viktorīnu", description: "Īss zināšanu tests" },
                   { href: "/flashcards", icon: Layers, title: "Mūzikas kartītes", description: "Atkārto terminus un akordus" },
                   { href: "/learning-path", icon: Map, title: "Mācību ceļvedis", description: "Turpini pa līmeņiem" },
                 ].map(({ href, icon: Icon, title, description }) => (

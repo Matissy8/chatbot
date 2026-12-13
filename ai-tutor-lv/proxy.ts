@@ -69,10 +69,6 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next({ request });
   }
 
-  if (isGuest && ["/login", "/register"].includes(pathname)) {
-    return NextResponse.redirect(new URL("/chat", request.url));
-  }
-
   const environment = getSupabaseEnvironment();
 
   if (!environment) {
@@ -128,5 +124,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|maestro-audio/beethoven5-opening\\.mp3$|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
 };

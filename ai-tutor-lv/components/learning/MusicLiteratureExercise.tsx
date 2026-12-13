@@ -39,9 +39,11 @@ function formatSeconds(totalSeconds: number): string {
 
 export function MusicLiteratureExercise({ clip }: { clip?: MusicLiteratureClipConfig }) {
   const [playerOpen, setPlayerOpen] = useState(false);
+  const [audioFailed, setAudioFailed] = useState(false);
   const [selected, setSelected] = useState<AnswerId | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const headingId = useId();
+  const audioDescriptionId = useId();
   const playerId = useId();
   const radioName = useId();
   const firstRadio = useRef<HTMLInputElement>(null);
@@ -80,15 +82,31 @@ export function MusicLiteratureExercise({ clip }: { clip?: MusicLiteratureClipCo
             Ludvigs van Bēthovens: 5. simfonija do minorā, op. 67
           </h2>
           <CardDescription>
-            I daļa: <span lang="it">Allegro con brio</span><br />
-            Frankfurtes Radio simfoniskais orķestris, diriģents Andrés Orozco-Estrada
+            I daļa: <span lang="it">Allegro con brio</span>
           </CardDescription>
         </CardHeader>
 
         <form onSubmit={checkAnswer}>
           <CardContent className="space-y-5 pb-4">
             <div className="space-y-3 rounded-lg border bg-muted/30 p-3 sm:p-4">
-              <p>Klausies pirmās daļas sākumu.</p>
+              <p>Klausies pirmās daļas sākuma motīvu.</p>
+              <audio
+                aria-label="Atskaņot Bēthovena simfonijas sākuma motīvu"
+                aria-describedby={audioDescriptionId}
+                controls
+                preload="none"
+                className="w-full min-w-0"
+                src="/maestro-audio/beethoven5-opening.mp3"
+                onError={() => setAudioFailed(true)}
+              />
+              <p id={audioDescriptionId} className="text-xs text-muted-foreground">
+                Maestro sintezēts fragments. Zemāk vari noklausīties arī orķestra ierakstu.
+              </p>
+              {audioFailed && (
+                <p role="status" className="text-sm text-destructive">
+                  Fragmentu neizdevās atskaņot. Vari noklausīties orķestra ierakstu, izmantojot saiti zemāk.
+                </p>
+              )}
               {range && (
                 <p className="text-xs text-muted-foreground">
                   Fragments: {formatSeconds(range.start)}–{formatSeconds(range.end)}
@@ -102,6 +120,9 @@ export function MusicLiteratureExercise({ clip }: { clip?: MusicLiteratureClipCo
                   Orķestra oficiālais ieraksts
                 </a>
               </div>
+              <p className="text-xs text-muted-foreground">
+                Ierakstā spēlē Frankfurtes Radio simfoniskais orķestris, diriģē Andrés Orozco-Estrada.
+              </p>
 
               {clip?.embeddingEnabled && (
                 <>
