@@ -10,26 +10,49 @@ import {
   compareIntervals,
   createTraining,
   demo,
+  finishRound,
   freshRound,
   intervals,
   retryRound,
+  scoreTraining,
   type Interval,
   type NotePair,
+  type RoundResult,
   type Tuning,
 } from "@/lib/ear-training";
 import { translate, type Language } from "@/lib/i18n";
 
 const choices: Interval[] = [3, 4, 5, 7];
+const reviewCopy = {
+  lv: {
+    next: "Tālāk", recorded: "Atbildēti uzdevumi", incorrect: "Nepareizi ar pirmo mēģinājumu",
+    corrected: "Izlaboti pēc atkārtojuma", fixed: "Izlabots atkārtojumā", review: "Apskatīt atbildes",
+    first: "Tava pirmā atbilde", expected: "Pareizā atbilde",
+    retryHint: "Nepareizi. Vari noklausīties salīdzinājumu, mēģināt vēlreiz vai iet tālāk.",
+  },
+  en: {
+    next: "Next", recorded: "Exercises answered", incorrect: "Incorrect on the first attempt",
+    corrected: "Corrected on retry", fixed: "Corrected on retry", review: "Review answers",
+    first: "Your first answer", expected: "Correct answer",
+    retryHint: "Not quite. Listen to the comparison, try again or go to the next exercise.",
+  },
+  ru: {
+    next: "Далее", recorded: "Задания с ответом", incorrect: "Неправильно с первой попытки",
+    corrected: "Исправлено при повторе", fixed: "Исправлено со следующей попытки", review: "Посмотреть ответы",
+    first: "Твой первый ответ", expected: "Правильный ответ",
+    retryHint: "Неверно. Можно послушать сравнение, попробовать ещё раз или продолжить.",
+  },
+} satisfies Record<Language, Record<string, string>>;
 
 export function EarTraining({ language }: { language: Language }) {
   const tr = (message: string) => translate(language, message);
+  const labels = reviewCopy[language];
   const [exercises, setExercises] = useState<ReturnType<typeof createTraining>>([]);
-  const [index, setIndex] = useState(0);
+  const [results, setResults] = useState<RoundResult[]>([]);
+  const index = results.length;
   const [round, setRound] = useState(freshRound);
-  const [score, setScore] = useState(0);
   const [tuning, setTuning] = useState<Tuning>(440);
   const [heard, setHeard] = useState(false);
-  const [compared, setCompared] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [audioError, setAudioError] = useState(false);
   const audioRef = useRef<EarTrainingAudio | null>(null);
@@ -45,6 +68,7 @@ export function EarTraining({ language }: { language: Language }) {
   const practicing = exercises.length === 0;
   const finished = !practicing && !exercise;
   const incorrect = round.outcome?.correct === false ? round.outcome : null;
+  const answered = round.firstSelected !== null;
 
   function stopAudio() {
     audioRef.current?.stop();
@@ -52,14 +76,14 @@ export function EarTraining({ language }: { language: Language }) {
     setAudioError(false);
   }
 
-  async function play(pairs: readonly [NotePair, ...NotePair[]], onComplete: () => void) {
+  async function play(pairs: readonly [NotePair, ...NotePair[]], onComplete?: () => void) {
     const audio = audioRef.current ??= new EarTrainingAudio();
     setPlaying(true);
     setAudioError(false);
     try {
       if (await audio.play(pairs, tuning)) {
         setPlaying(false);
-        onComplete();
+        onComplete?.();
       }
     } catch {
       setPlaying(false);
@@ -70,23 +94,24 @@ export function EarTraining({ language }: { language: Language }) {
   function begin(nextExercises: ReturnType<typeof createTraining>) {
     stopAudio();
     setExercises(nextExercises);
-    setIndex(0);
-    setScore(0);
+    setResults([]);
     setRound(freshRound);
     setHeard(false);
-    setCompared(false);
     headingRef.current?.focus();
   }
 
   function next() {
+    if (!exercise) return;
+    const result = finishRound(round, exercise.interval);
+    if (!result) return;
     stopAudio();
-    if (round.firstCorrect) setScore((previous) => previous + 1);
-    setIndex(index + 1);
+    setResults((previous) => previous.length === index ? [...previous, result] : previous);
     setRound(freshRound);
     setHeard(false);
-    setCompared(false);
     headingRef.current?.focus();
   }
+
+  const score = scoreTraining(results);
 
   return (
     <Card className="max-w-2xl">
@@ -105,7 +130,6 @@ export function EarTraining({ language }: { language: Language }) {
               stopAudio();
               setTuning(event.currentTarget.value === "442" ? 442 : 440);
               setHeard(false);
-              setCompared(false);
             }}
           >
             <option value="440">440 Hz</option>
@@ -118,10 +142,31 @@ export function EarTraining({ language }: { language: Language }) {
             ? tr("Treniņš pabeigts")
             : tr("Uzdevums {current} no {total}").replace("{current}", String(index + 1)).replace("{total}", String(exercises.length))}
         </h2>
+        {!practicing && (
+          <p role="status" className="text-sm text-muted-foreground">
+            {labels.recorded}: {results.length + (answered ? 1 : 0)} / {exercises.length}
+          </p>
+        )}
 
         {finished ? (
           <>
-            <p>{tr("Pareizi ar pirmo mēģinājumu: {score} no {total}").replace("{score}", String(score)).replace("{total}", String(exercises.length))}</p>
+            <div className="space-y-1">
+              <p className="font-semibold">{tr("Pareizi ar pirmo mēģinājumu: {score} no {total}").replace("{score}", String(score.firstCorrect)).replace("{total}", String(exercises.length))}</p>
+              <p>{labels.incorrect}: {score.firstIncorrect}</p>
+              {score.corrected > 0 && <p>{labels.corrected}: {score.corrected}</p>}
+            </div>
+            <details className="rounded-xl border border-border p-3">
+              <summary className="cursor-pointer rounded text-sm font-semibold focus-visible:outline-2 focus-visible:outline-ring">{labels.review}</summary>
+              <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
+                {results.map(({ firstSelected, expected, corrected }, i) => (
+                  <li key={i}>
+                    {labels.first}: <strong>{tr(intervals[firstSelected])}</strong>.
+                    {" "}{labels.expected}: <strong>{tr(intervals[expected])}</strong>.
+                    {corrected && <span className="block text-xs text-muted-foreground">{labels.fixed}</span>}
+                  </li>
+                ))}
+              </ol>
+            </details>
             <Button type="button" onClick={() => begin([])}>{tr("Trenēties vēlreiz")}</Button>
           </>
         ) : (
@@ -169,19 +214,17 @@ export function EarTraining({ language }: { language: Language }) {
 
                 <div role="status">
                   {round.outcome?.correct && <p>{tr("Pareizi!")} {tr(intervals[exercise.interval])}.</p>}
-                  {incorrect && <p>{tr("Noklausies savu izvēli un pēc tam pareizo intervālu. Abi sākas ar vienu un to pašu noti.")}</p>}
+                  {incorrect && <p>{labels.retryHint}</p>}
                 </div>
 
                 {incorrect && (
                   <div className="flex flex-wrap gap-2">
-                    <Button type="button" variant="secondary" onClick={() => void play(compareIntervals(exercise, incorrect.selected), () => setCompared(true))}>{tr("Atskaņot salīdzinājumu")}</Button>
+                    <Button type="button" variant="secondary" onClick={() => void play(compareIntervals(exercise, incorrect.selected))}>{tr("Atskaņot salīdzinājumu")}</Button>
                     <Button
                       type="button"
-                      disabled={!compared || playing}
                       onClick={() => {
                         stopAudio();
                         setRound(retryRound);
-                        setCompared(false);
                         setHeard(false);
                         playRef.current?.focus();
                       }}
@@ -191,9 +234,9 @@ export function EarTraining({ language }: { language: Language }) {
                   </div>
                 )}
 
-                {round.outcome?.correct && (
-                  <Button type="button" onClick={next}>
-                    {tr(index + 1 === exercises.length ? "Skatīt rezultātu" : "Nākamais uzdevums")}
+                {answered && (
+                  <Button type="button" onClick={next} className="min-h-11">
+                    {index + 1 === exercises.length ? tr("Skatīt rezultātu") : labels.next}
                   </Button>
                 )}
               </>

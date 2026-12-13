@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {
-  answerRound, compareIntervals, createTraining, freshRound, midiToFrequency, retryRound,
+  answerRound, compareIntervals, createTraining, finishRound, freshRound, midiToFrequency, retryRound, scoreTraining,
 } from "../lib/ear-training";
 
 for (const tuning of [440, 442] as const) {
@@ -25,11 +25,20 @@ for (let seed = 0; seed < 100; seed++) {
     assert.deepEqual(played, [actual[0], actual[0] + incorrect]);
     assert.deepEqual(actual, exercise.notes);
     const first = answerRound(freshRound, exercise.interval, incorrect);
-    assert.equal(first.firstCorrect, false);
+    assert.equal(first.firstSelected, incorrect);
+    assert.equal(finishRound(freshRound, exercise.interval), null);
+    assert.deepEqual(finishRound(first, exercise.interval), {
+      firstSelected: incorrect, expected: exercise.interval, corrected: false,
+    });
+    assert.deepEqual(finishRound(retryRound(first), exercise.interval), finishRound(first, exercise.interval));
     assert.equal(answerRound(first, exercise.interval, exercise.interval), first);
     assert.deepEqual(answerRound(retryRound(first), exercise.interval, exercise.interval), {
-      firstCorrect: false, outcome: { correct: true },
+      firstSelected: incorrect, outcome: { correct: true },
     });
+    const correct = finishRound(answerRound(freshRound, exercise.interval, exercise.interval), exercise.interval)!;
+    const corrected = finishRound(answerRound(retryRound(first), exercise.interval, exercise.interval), exercise.interval)!;
+    const skippedRetry = finishRound(first, exercise.interval)!;
+    assert.deepEqual(scoreTraining([correct, corrected, skippedRetry]), { firstCorrect: 1, firstIncorrect: 2, corrected: 1 });
   }
 }
 

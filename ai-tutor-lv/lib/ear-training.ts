@@ -46,23 +46,47 @@ export function createTraining(random = Math.random) {
 }
 
 export type Round = {
-  firstCorrect: boolean | null;
+  firstSelected: Interval | null;
   outcome: { correct: true } | { correct: false; selected: Interval } | null;
 };
 
-export const freshRound: Round = { firstCorrect: null, outcome: null };
+export const freshRound: Round = { firstSelected: null, outcome: null };
 
 export function answerRound(round: Round, expected: Interval, selected: Interval): Round {
   if (round.outcome) return round;
   const correct = expected === selected;
   return {
-    firstCorrect: round.firstCorrect ?? correct,
+    firstSelected: round.firstSelected ?? selected,
     outcome: correct ? { correct: true } : { correct: false, selected },
   };
 }
 
 export function retryRound(round: Round): Round {
   return round.outcome?.correct === false ? { ...round, outcome: null } : round;
+}
+
+export type RoundResult = {
+  firstSelected: Interval;
+  expected: Interval;
+  corrected: boolean;
+};
+
+export function finishRound(round: Round, expected: Interval): RoundResult | null {
+  if (round.firstSelected === null) return null;
+  return {
+    firstSelected: round.firstSelected,
+    expected,
+    corrected: round.firstSelected !== expected && round.outcome?.correct === true,
+  };
+}
+
+export function scoreTraining(results: readonly RoundResult[]) {
+  const firstCorrect = results.filter(({ firstSelected, expected }) => firstSelected === expected).length;
+  return {
+    firstCorrect,
+    firstIncorrect: results.length - firstCorrect,
+    corrected: results.filter(({ corrected }) => corrected).length,
+  };
 }
 
 export function compareIntervals(exercise: Exercise, selected: Interval): readonly [NotePair, NotePair] {
