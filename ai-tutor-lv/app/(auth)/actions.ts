@@ -62,6 +62,7 @@ export async function login(previousState: AuthActionResult, formData: FormData)
   }
   if (authError) return { error: formatAuthError(authError.message) };
 
+  (await cookies()).delete(GUEST_COOKIE_NAME);
   revalidatePath("/", "layout");
   redirect("/chat");
 }
@@ -108,6 +109,7 @@ export async function signup(previousState: AuthActionResult, formData: FormData
     return { message: SIGNUP_STATUS_MESSAGE, email };
   }
 
+  (await cookies()).delete(GUEST_COOKIE_NAME);
   redirect("/onboarding");
 }
 

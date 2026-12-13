@@ -433,7 +433,7 @@ export function ChatInterface({
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm">
               <Sparkles className="h-7 w-7 stroke-[1.5]" />
             </div>
-            <h2 className="mt-5 text-2xl font-semibold tracking-tight">{tr("Sveiks,")} {session?.displayName}!</h2>
+            <h2 className="mt-5 text-2xl font-semibold tracking-tight">{tr("Sveiks,")} <span data-junior-redact>{session?.displayName}!</span></h2>
             <p className="mt-1 max-w-md text-sm text-muted-foreground">
               {tr("Turpini mācīties sev ērtā tempā. Izvēlies priekšmetu vai uzdod jautājumu palīgam.")}
             </p>
@@ -460,7 +460,7 @@ export function ChatInterface({
               <h3 className="mb-3 text-left text-sm font-semibold">{tr("Treniņi un atkārtošana")}</h3>
               <div className="grid gap-3 text-left sm:grid-cols-3">
                 {[
-                  { href: "/quiz", icon: Zap, title: "Sāc zibens-viktorīnu", description: "Pieci īsi jautājumi" },
+                  { href: "/quiz", icon: Zap, title: "Sāc zibens-viktorīnu", description: "Īss zināšanu tests" },
                   { href: "/flashcards", icon: Layers, title: "Mūzikas kartītes", description: "Atkārto terminus un akordus" },
                   { href: "/learning-path", icon: Map, title: "Mācību ceļvedis", description: "Turpini pa līmeņiem" },
                 ].map(({ href, icon: Icon, title, description }) => (

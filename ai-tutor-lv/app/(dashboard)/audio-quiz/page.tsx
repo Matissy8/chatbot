@@ -13,6 +13,8 @@ import { fetchJson } from "@/lib/fetch-json";
 import { useAppSession } from "@/components/providers/app-provider";
 import { translate } from "@/lib/i18n";
 import { TopicQuiz } from "@/components/learning/TopicQuiz";
+import { EarTraining } from "@/components/learning/EarTraining";
+import { MusicLiteratureExercise } from "@/components/learning/MusicLiteratureExercise";
 
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
 const acceptedExtensions = new Set(["mp3", "wav", "ogg", "flac", "aac", "aiff", "aif"]);
@@ -29,13 +31,15 @@ export default function AudioQuizPage() {
   const { language, session } = useAppSession();
   const tr = (text: string) => translate(language, text);
   const isGuest = Boolean(session?.isGuest);
-  const [mode, setMode] = useState<"audio" | "topics">("audio");
+  const [mode, setMode] = useState<"audio" | "topics" | "ear" | "literature">("audio");
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-4 p-4 sm:p-6">
-      <div className="flex gap-2" role="group" aria-label={tr("Viktorīnas režīms")}>
+      <div className="flex flex-wrap gap-2" role="group" aria-label={tr("Viktorīnas režīms")}>
         <Button type="button" size="sm" variant={mode === "audio" ? "default" : "outline"} aria-pressed={mode === "audio"} onClick={() => setMode("audio")}>{tr("Audio analīze")}</Button>
         <Button type="button" size="sm" variant={mode === "topics" ? "default" : "outline"} aria-pressed={mode === "topics"} onClick={() => setMode("topics")}>{tr("Tēmu viktorīna")}</Button>
+        <Button type="button" size="sm" variant={mode === "ear" ? "default" : "outline"} aria-pressed={mode === "ear"} onClick={() => setMode("ear")}>{tr("Dzirdes treniņš")}</Button>
+        <Button type="button" size="sm" variant={mode === "literature" ? "default" : "outline"} aria-pressed={mode === "literature"} onClick={() => setMode("literature")}>{tr("Mūzikas literatūra")}</Button>
       </div>
       {isGuest && mode === "audio" && (
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-foreground" role="status">
@@ -45,7 +49,10 @@ export default function AudioQuizPage() {
           </Link>
         </div>
       )}
-      {mode === "audio" ? <AudioAnalysis /> : <TopicQuiz />}
+      {mode === "audio" && <AudioAnalysis />}
+      {mode === "topics" && <TopicQuiz />}
+      {mode === "ear" && <EarTraining language={language} />}
+      {mode === "literature" && <MusicLiteratureExercise />}
     </div>
   );
 }
@@ -65,10 +72,13 @@ function AudioAnalysis() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const analysisRequest = useRef<AbortController | null>(null);
 
   useEffect(() => () => {
     if (audioUrl) URL.revokeObjectURL(audioUrl);
   }, [audioUrl]);
+
+  useEffect(() => () => analysisRequest.current?.abort(), []);
 
   useEffect(() => {
     if (timerState !== "running") return;
@@ -85,9 +95,15 @@ function AudioAnalysis() {
     return () => window.clearInterval(interval);
   }, [timerState]);
 
-  function chooseFile(next?: File) {
-    setError("");
+  function resetAnalysis() {
+    analysisRequest.current?.abort();
+    analysisRequest.current = null;
+    setLoading(false);
     setAnswer("");
+    setError("");
+  }
+
+  function chooseFile(next?: File) {
     if (!next) return;
     const extension = next.name.split(".").pop()?.toLowerCase() ?? "";
     if (!acceptedExtensions.has(extension)) {
@@ -98,15 +114,22 @@ function AudioAnalysis() {
       setError(tr("Audio failam jābūt mazākam par 8 MB."));
       return;
     }
+    resetAnalysis();
+    if (file) {
+      setGuess("");
+      setQuestion("");
+    }
     setAudioUrl(URL.createObjectURL(next));
     setFile(next);
     setTimerState("idle");
   }
 
   function removeFile() {
+    resetAnalysis();
     setAudioUrl("");
     setFile(null);
-    setAnswer("");
+    setGuess("");
+    setQuestion("");
     setTimerState("idle");
   }
 
@@ -133,7 +156,9 @@ function AudioAnalysis() {
   }
 
   async function submit() {
-    if (isGuest || !file || loading) return;
+    if (isGuest || !file || analysisRequest.current) return;
+    const request = new AbortController();
+    analysisRequest.current = request;
     const timedOut = timerState === "expired";
     setTimerState("idle");
     setLoading(true);
@@ -145,12 +170,19 @@ function AudioAnalysis() {
       data.set("question", question);
       data.set("guess", guess);
       data.set("timedOut", timedOut ? "1" : "0");
-      const result = await fetchJson<{ response?: string }>("/api/audio-quiz", { method: "POST", body: data, timeoutMs: 65_000 });
-      setAnswer(result.response ?? tr("Analīze nav pieejama."));
+      const result = await fetchJson<{ response?: string }>("/api/audio-quiz", {
+        method: "POST", body: data, timeoutMs: 65_000, signal: request.signal,
+      });
+      if (analysisRequest.current === request) setAnswer(result.response ?? tr("Analīze nav pieejama."));
     } catch (cause) {
-      setError(tr(cause instanceof Error ? cause.message : "Neizdevās analizēt audio. Mēģini vēlreiz."));
+      if (analysisRequest.current === request) {
+        setError(tr(cause instanceof Error ? cause.message : "Neizdevās analizēt audio. Mēģini vēlreiz."));
+      }
     } finally {
-      setLoading(false);
+      if (analysisRequest.current === request) {
+        analysisRequest.current = null;
+        setLoading(false);
+      }
     }
   }
 
@@ -186,7 +218,7 @@ function AudioAnalysis() {
                 <Button type="button" variant="outline" size="sm" onClick={() => fileInputRef.current?.click()} className="gap-2"><Upload className="h-4 w-4" /> {tr("Izvēlēties failu")}</Button>
               </div>
             )}
-            <Input ref={fileInputRef} type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/flac,audio/aac,audio/aiff,.mp3,.wav,.ogg,.flac,.aac,.aiff,.aif" onChange={onFileChange} className="sr-only" aria-label={tr("Izvēlies audio failu")} />
+            <input ref={fileInputRef} type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/flac,audio/aac,audio/aiff,.mp3,.wav,.ogg,.flac,.aac,.aiff,.aif" onChange={onFileChange} hidden />
             <p className="text-xs text-muted-foreground">{tr("🔒 Audio fails tiek nosūtīts konfigurētajam AI pakalpojumam tikai analīzei un lietotnē netiek saglabāts. Izmanto materiālus atbilstoši skolas un autortiesību nosacījumiem.")}</p>
 
             <fieldset className="space-y-2">

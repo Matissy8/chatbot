@@ -32,6 +32,8 @@ export function AuthForm({
   const [oauthError, setOauthError] = useState<string | null>(null);
   const [languageError, setLanguageError] = useState("");
   const [consentAccepted, setConsentAccepted] = useState(false);
+  const [email, setEmail] = useState("");
+  const [displayName, setDisplayName] = useState("");
 
   async function selectLanguage(next: Language) {
     setLanguageError("");
@@ -68,12 +70,12 @@ export function AuthForm({
             {!isLogin && (
               <div className="space-y-2">
                 <Label htmlFor="display_name">{tr("Vārds vai segvārds")}</Label>
-                <Input id="display_name" name="display_name" autoComplete="name" placeholder={tr("Anna")} maxLength={80} />
+                <Input id="display_name" name="display_name" autoComplete="name" placeholder={tr("Anna")} maxLength={80} value={displayName} onChange={(event) => setDisplayName(event.target.value)} />
               </div>
             )}
             <div className="space-y-2">
               <Label htmlFor="email">{tr("E-pasts")}</Label>
-              <Input id="email" name="email" type="email" autoComplete="email" placeholder={tr("tavs@epasts.lv")} required />
+              <Input id="email" name="email" type="email" autoComplete="email" placeholder={tr("tavs@epasts.lv")} value={email} onChange={(event) => setEmail(event.target.value)} required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">{tr("Parole")}</Label>

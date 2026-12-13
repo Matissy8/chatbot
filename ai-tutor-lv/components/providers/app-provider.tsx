@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -96,9 +97,12 @@ type AppContextValue = {
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 export function AppProvider({ children, initialGuestMode = false }: { children: React.ReactNode; initialGuestMode?: boolean }) {
+  const pathname = usePathname();
+  const onAuthEntry = pathname === "/login" || pathname === "/register" || pathname === "/forgot-password";
   const [session, setSession] = useState<AppSession | null>(() => initialGuestMode ? createGuestSession() : null);
   const [language, setLanguage] = useState<Language>("lv");
   const [loading, setLoading] = useState(() => !initialGuestMode && isSupabaseConfigured());
+  const [checkedAuthEntry, setCheckedAuthEntry] = useState<boolean | null>(null);
   // True when the user is signed in but the profile could not be loaded; distinct from being signed out.
   const [profileError, setProfileError] = useState(false);
 
@@ -180,6 +184,7 @@ export function AppProvider({ children, initialGuestMode = false }: { children: 
         setSession(null);
         setProfileError(false);
         setLoading(false);
+        setCheckedAuthEntry(onAuthEntry);
         return;
       }
 
@@ -198,7 +203,10 @@ export function AppProvider({ children, initialGuestMode = false }: { children: 
             setProfileError(true);
           }
         }).finally(() => {
-          if (active) setLoading(false);
+          if (active) {
+            setLoading(false);
+            setCheckedAuthEntry(onAuthEntry);
+          }
         });
       }, 0);
     });
@@ -207,7 +215,9 @@ export function AppProvider({ children, initialGuestMode = false }: { children: 
       active = false;
       subscription.unsubscribe();
     };
-  }, [initialGuestMode]);
+  // Server actions can set new cookies without notifying the browser client's existing listener.
+  // Subscribe again at the auth boundary so INITIAL_SESSION reads the updated cookie.
+  }, [initialGuestMode, onAuthEntry]);
 
   const logout = useCallback(async () => {
     if (session?.isGuest) {
@@ -223,16 +233,17 @@ export function AppProvider({ children, initialGuestMode = false }: { children: 
     await supabase.auth.signOut();
   }, [session?.isGuest]);
 
+  const loadingSession = loading || (!initialGuestMode && !session && isSupabaseConfigured() && checkedAuthEntry !== onAuthEntry);
   const value = useMemo<AppContextValue>(() => ({
     session,
     language,
-    loading,
+    loading: loadingSession,
     profileError,
     onboardingComplete: Boolean(session?.onboardingComplete),
     changeLanguage,
     refreshSession,
     logout,
-  }), [session, language, loading, profileError, changeLanguage, refreshSession, logout]);
+  }), [session, language, loadingSession, profileError, changeLanguage, refreshSession, logout]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

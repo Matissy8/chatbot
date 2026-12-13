@@ -108,12 +108,12 @@ export function SidebarFooter({
         >
           <div className="min-w-0">
             {userName && (
-              <p className="truncate text-xs font-semibold leading-4 text-foreground" title={userName}>
+              <p className="truncate text-xs font-semibold leading-4 text-foreground" title={userName} data-junior-redact>
                 {userName}
               </p>
             )}
             {userEmail && (
-              <p className="truncate text-[11px] leading-4 text-muted-foreground" title={userEmail}>
+              <p className="truncate text-[11px] leading-4 text-muted-foreground" title={userEmail} data-junior-redact>
                 {userEmail}
               </p>
             )}
