@@ -9,26 +9,32 @@ import { fetchJson } from "@/lib/fetch-json";
 import { flashcards, isLatvianOnlyFlashcard, type Flashcard } from "@/lib/flashcards-catalog";
 import { cardsInChapter, flashcardChapters, flashcardTopicLabel, type FlashcardSelection } from "@/lib/flashcard-chapters";
 import TermDuel from "@/components/learning/TermDuel";
+import { FlashcardLookup, FlashcardSearchBox } from "@/components/learning/FlashcardLookup";
+import { normalizeMusicSearch, searchMusicCards } from "@/lib/flashcard-glossary";
 import { translate, type Language } from "@/lib/i18n";
 
 
 type CardProgress = { known_count: number; review_count: number };
 type ProgressResult = { progress: { card_id: string; known_count: number; review_count: number }[] };
 
-const TAB_LABELS: Record<"cards" | "duel", Record<Language, string>> = {
+const TABS = ["cards", "glossary", "duel"] as const;
+type FlashcardsTab = (typeof TABS)[number];
+type DeckTab = Exclude<FlashcardsTab, "duel">;
+const TAB_LABELS: Record<FlashcardsTab, Record<Language, string>> = {
   cards: { lv: "Kartītes", en: "Flashcards", ru: "Карточки" },
+  glossary: { lv: "Vārdnīca", en: "Glossary", ru: "Словарь" },
   duel: { lv: "Terminu duelis", en: "Term duel", ru: "Дуэль терминов" },
 };
 
 export default function FlashcardsPage() {
   const { language } = useAppSession();
-  const [tab, setTab] = useState<"cards" | "duel">("cards");
-  const tabButtons = useRef<Partial<Record<"cards" | "duel", HTMLButtonElement | null>>>({});
+  const [tab, setTab] = useState<FlashcardsTab>("cards");
+  const tabButtons = useRef<Partial<Record<FlashcardsTab, HTMLButtonElement | null>>>({});
 
   return (
     <div className="space-y-4">
-      <div role="tablist" aria-label={translate(language, "Mūzikas kartītes")} className="mx-auto flex w-full max-w-3xl gap-2 rounded-2xl border border-border bg-card p-1.5">
-        {(["cards", "duel"] as const).map((key) => (
+      <div role="tablist" aria-label={translate(language, "Mūzikas kartītes")} className="mx-auto flex w-full max-w-3xl gap-1 rounded-2xl border border-border bg-card p-1.5 sm:gap-2">
+        {TABS.map((key, index) => (
           <button
             key={key}
             type="button"
@@ -41,12 +47,14 @@ export default function FlashcardsPage() {
             onKeyDown={(event) => {
               if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
               event.preventDefault();
-              const next = event.key === "Home" ? "cards" : event.key === "End" ? "duel" : key === "cards" ? "duel" : "cards";
+              const direction = event.key === "ArrowRight" ? 1 : -1;
+              const next = event.key === "Home" ? TABS[0] : event.key === "End" ? TABS[TABS.length - 1]
+                : TABS[(index + direction + TABS.length) % TABS.length];
               setTab(next);
               tabButtons.current[next]?.focus();
             }}
             onClick={() => setTab(key)}
-            className={`min-h-[44px] flex-1 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+            className={`min-h-11 min-w-0 flex-1 rounded-xl px-1.5 py-2 text-xs font-semibold leading-tight transition [overflow-wrap:anywhere] sm:px-4 sm:text-sm ${
               tab === key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
@@ -55,7 +63,7 @@ export default function FlashcardsPage() {
         ))}
       </div>
       <div role="tabpanel" id="flashcard-practice-panel" aria-labelledby={`flashcard-tab-${tab}`}>
-        {tab === "cards" ? <FlashcardsDeck /> : <TermDuel language={language} />}
+        {tab === "duel" ? <TermDuel language={language} /> : <FlashcardsDeck mode={tab} onView={setTab} />}
       </div>
     </div>
   );
@@ -63,7 +71,10 @@ export default function FlashcardsPage() {
 
 const BATCH_SIZE = 20;
 type Progress = Partial<Record<string, CardProgress>>;
-type DeckSelection = { chapter: FlashcardSelection; category: string; batch: number; shuffled: Flashcard[] | null };
+type DeckSelection = {
+  chapter: FlashcardSelection; category: string; batch: number; shuffled: Flashcard[] | null;
+  results?: { title: string; cards: Flashcard[]; returnTo: DeckTab };
+};
 
 const copy = {
   lv: {
@@ -73,7 +84,7 @@ const copy = {
     prompt: "Jautājums", finished: "Komplekts pabeigts", nextBatch: "Nākamais komplekts",
     restart: "Atkārtot šo komplektu", saveFailed: "Vērtējums nav saglabāts profilā. Vari mēģināt vēlreiz vai turpināt bez saglabāšanas.",
     skipSave: "Turpināt bez saglabāšanas", contentLanguage: "", guest: "Viesa režīmā kartīšu rezultāti profilā netiek saglabāti.",
-    position: "Kartīte",
+    position: "Kartīte", searchBack: "Atpakaļ pie meklējuma", glossaryIntro: "Atrodi nozīmi, piemēru un kartītes, ar kurām trenēties.",
   },
   en: {
     chapters: "Study chapters", choose: "Choose a chapter and practise 20 cards at a time.",
@@ -82,7 +93,7 @@ const copy = {
     prompt: "Question", finished: "Set complete", nextBatch: "Next set",
     restart: "Repeat this set", saveFailed: "This review was not saved to your profile. You can try again or continue without saving.",
     skipSave: "Continue without saving", contentLanguage: "This card is in Latvian.", guest: "Guest results are not saved to a profile.",
-    position: "Card",
+    position: "Card", searchBack: "Back to search", glossaryIntro: "Look up a definition, see an example and find relevant practice cards.",
   },
   ru: {
     chapters: "Учебные разделы", choose: "Выбери раздел и учи по 20 карточек за раз.",
@@ -91,7 +102,7 @@ const copy = {
     prompt: "Вопрос", finished: "Набор завершён", nextBatch: "Следующий набор",
     restart: "Повторить набор", saveFailed: "Оценка не сохранена. Можно повторить попытку или продолжить без сохранения.",
     skipSave: "Продолжить без сохранения", contentLanguage: "Эта карточка на латышском языке.", guest: "В гостевом режиме результаты не сохраняются в профиле.",
-    position: "Карточка",
+    position: "Карточка", searchBack: "Назад к поиску", glossaryIntro: "Найди определение, пример и карточки для тренировки.",
   },
 } satisfies Record<Language, Record<string, string>>;
 
@@ -104,11 +115,15 @@ function shuffledDeck(cards: readonly Flashcard[]) {
   return result;
 }
 
-function FlashcardsDeck() {
+function FlashcardsDeck({ mode, onView }: { mode: DeckTab; onView: (view: DeckTab) => void }) {
   const { refreshSession, session, language } = useAppSession();
   const tr = (message: string) => translate(language, message);
   const labels = copy[language];
   const [selection, setSelection] = useState<DeckSelection | null>(null);
+  const [query, setQuery] = useState("");
+  const searching = Boolean(normalizeMusicSearch(query));
+  const results = useMemo(() => searchMusicCards(query), [query]);
+  const dictionary = mode === "glossary";
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [progress, setProgress] = useState<Progress>({});
@@ -123,9 +138,10 @@ function FlashcardsDeck() {
   const heading = useRef<HTMLHeadingElement>(null);
 
   const chapterId = selection?.chapter;
+  const targeted = selection?.results;
   const category = selection?.category ?? "";
   const chapter = flashcardChapters.find(({ id }) => id === chapterId);
-  const chapterCards = useMemo(() => chapterId ? cardsInChapter(chapterId) : [], [chapterId]);
+  const chapterCards = useMemo(() => targeted?.cards ?? (chapterId ? cardsInChapter(chapterId) : []), [chapterId, targeted]);
   const categories = useMemo(() => [...new Set(chapterCards.map((item) => item.category))]
     .sort((a, b) => a.localeCompare(b, "lv")), [chapterCards]);
   const filtered = useMemo(() => category ? chapterCards.filter((item) => item.category === category) : chapterCards, [category, chapterCards]);
@@ -163,7 +179,7 @@ function FlashcardsDeck() {
       focusHeading.current = false;
       heading.current?.focus();
     }
-  }, [chapterId, batch, complete]);
+  }, [chapterId, batch, complete, mode, targeted]);
 
   function changeDeck(next: DeckSelection | null, focus = false) {
     if (pending.current) return;
@@ -177,6 +193,18 @@ function FlashcardsDeck() {
 
   function start(next: FlashcardSelection) {
     changeDeck({ chapter: next, category: "", batch: 0, shuffled: next === "all" ? shuffledDeck(flashcards) : null }, true);
+  }
+
+  function practiceResults(title: string, cards: Flashcard[]) {
+    if (pending.current || !cards.length) return;
+    changeDeck({ chapter: "all", category: "", batch: 0, shuffled: null, results: { title, cards, returnTo: mode } }, true);
+    onView("cards");
+  }
+
+  function goBack() {
+    if (pending.current) return;
+    changeDeck(null, true);
+    if (targeted) onView(targeted.returnTo);
   }
 
   function moveTo(next: number) {
@@ -249,14 +277,18 @@ function FlashcardsDeck() {
     </>
   );
 
-  if (!selection) {
+  if (!selection || dictionary) {
     return (
       <div className="mx-auto w-full max-w-5xl space-y-5">
         <header className="space-y-2">
-          <p className="text-sm font-medium text-muted-foreground">{flashcards.length.toLocaleString(language === "lv" ? "lv-LV" : language)} {labels.cards} · {flashcardChapters.length} {labels.chapters.toLocaleLowerCase(language)}</p>
-          <h1 ref={heading} tabIndex={-1} className="text-3xl font-bold tracking-tight">{tr("Mūzikas kartītes")}</h1>
-          <p className="max-w-2xl text-sm text-muted-foreground">{labels.choose}</p>
+          {!dictionary && <p className="text-sm font-medium text-muted-foreground">{flashcards.length.toLocaleString(language === "lv" ? "lv-LV" : language)} {labels.cards} · {flashcardChapters.length} {labels.chapters.toLocaleLowerCase(language)}</p>}
+          <h1 ref={heading} tabIndex={-1} className="text-3xl font-bold tracking-tight">{dictionary ? TAB_LABELS.glossary[language] : tr("Mūzikas kartītes")}</h1>
+          <p className="max-w-2xl text-sm text-muted-foreground">{dictionary ? labels.glossaryIntro : labels.choose}</p>
         </header>
+        <FlashcardSearchBox query={query} onChange={setQuery} language={language} showSuggestions={dictionary} />
+        {dictionary || searching ? (
+          <FlashcardLookup key={query} language={language} query={query} result={results} dictionary={dictionary} onPractice={practiceResults} />
+        ) : <>
         {progressState}
         <section aria-label={labels.chapters} className="grid gap-3 sm:grid-cols-2">
           {flashcardChapters.map((item, position) => {
@@ -282,14 +314,15 @@ function FlashcardsDeck() {
         <Button type="button" variant="outline" onClick={() => start("all")} className="gap-2">
           <Shuffle aria-hidden="true" className="size-4" /> {labels.mixed}
         </Button>
+        </>}
       </div>
     );
   }
 
-  const chapterTitle = chapter?.label[language] ?? labels.mixed;
-  const controls = (
+  const chapterTitle = targeted?.title ?? chapter?.label[language] ?? labels.mixed;
+  const controls = !targeted || filtered.length > 1 ? (
     <div className="flex flex-wrap items-end gap-3">
-      {categories.length > 1 && (
+      {!targeted && categories.length > 1 && (
         <label className="flex min-w-0 max-w-full flex-col gap-1 text-sm font-medium">
           <span>{labels.topic}</span>
           <select
@@ -323,12 +356,12 @@ function FlashcardsDeck() {
         <Shuffle aria-hidden="true" className="size-4" /> {labels.shuffle}
       </Button>
     </div>
-  );
+  ) : null;
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4">
-      <Button type="button" variant="ghost" disabled={saving} onClick={() => changeDeck(null, true)} className="-ml-2 gap-2">
-        <ArrowLeft className="size-4" aria-hidden="true" /> {labels.back}
+      <Button type="button" variant="ghost" disabled={saving} onClick={goBack} className="-ml-2 gap-2">
+        <ArrowLeft className="size-4" aria-hidden="true" /> {targeted ? labels.searchBack : labels.back}
       </Button>
       <header className="space-y-1">
         <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold tracking-tight sm:text-3xl">
