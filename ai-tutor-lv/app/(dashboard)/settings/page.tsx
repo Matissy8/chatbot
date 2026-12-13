@@ -104,13 +104,14 @@ export default function SettingsPage() {
                 disabled={isGuest}
                 placeholder={tr("Piemēram, Anna")}
                 value={displayName}
+                data-junior-redact
                 onChange={(event) => { setDisplayName(event.target.value); setSaved(false); }}
               />
             </div>
             {session?.email && (
               <div className="space-y-2">
                 <Label htmlFor="settings-email">{tr("E-pasts")}</Label>
-                <Input id="settings-email" type="email" value={session.email} disabled readOnly />
+                <Input id="settings-email" type="email" value={session.email} disabled readOnly data-junior-redact />
               </div>
             )}
             <div>
