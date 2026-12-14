@@ -1,6 +1,6 @@
 import {
   choicesByLevel, compareIntervals, createTraining, demo, type EarAnswer, type EarTrainingLevel,
-  type NotePair, type AudioGroup,
+  type NotePair, type AudioGroup, type RoundResult,
 } from "./ear-training";
 
 export const chordVoicings = {
@@ -86,6 +86,13 @@ function makeChord(chord: ChordQuality, key: TonalKey | null, root: number, inve
 
 export function exerciseAnswer(exercise: EarExercise): EarAnswer {
   return exercise.kind === "interval" ? exercise.interval : exercise.chord;
+}
+
+export function missedEarExercises(exercises: readonly EarExercise[], results: readonly RoundResult[]): EarExercise[] {
+  return exercises.filter((_, index) => {
+    const result = results[index];
+    return result !== undefined && result.firstSelected !== result.expected;
+  });
 }
 
 export function trainingOptions(settings: EarSettings): readonly EarAnswer[] {

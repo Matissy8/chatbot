@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   chordNotes, chordVoicings, earDemo, exerciseAnswer, exerciseAudio,
-  isInKey, makeEarTraining, tonicCadence, trainingOptions, type EarSettings,
+  isInKey, makeEarTraining, missedEarExercises, tonicCadence, trainingOptions, type EarSettings,
 } from "../lib/ear-training-modes";
 import { answerRound, finishRound, freshRound, retryRound, scoreTraining } from "../lib/ear-training";
 
@@ -81,4 +81,27 @@ test("a chord answer corrected on retry remains incorrect in the first answer ta
   assert.deepEqual(scoreTraining([finishRound(answerRound(retryRound(wrong),"minor","minor"),"minor")!]), {
     firstCorrect: 0, firstIncorrect: 1, corrected: 1,
   });
+});
+
+
+test("mistake review keeps exactly the original missed exercises, even if corrected on retry", () => {
+  for (const settings of [
+    { subject: "chords", context: "tonal", level: "hard" },
+    { subject: "intervals", context: "free", level: "easy" },
+  ] as const satisfies readonly EarSettings[]) {
+    const [first, second, third, fourth] = makeEarTraining(settings, rng(18));
+    const exercises = [first, second, third, fourth];
+    const results = [first, second, third].map((exercise, index) => {
+      const expected = exerciseAnswer(exercise);
+      const wrong = trainingOptions(settings).find(option => option !== expected)!;
+      const attempt = answerRound(freshRound, expected, index === 1 ? expected : wrong);
+      return finishRound(index === 2 ? answerRound(retryRound(attempt), expected, expected) : attempt, expected)!;
+    });
+    const review = missedEarExercises(exercises, results);
+    assert.deepEqual(review, [first, third]);
+    assert.equal(review[0], first);
+    assert.deepEqual(exerciseAudio(review[1]), exerciseAudio(third));
+    assert.deepEqual(scoreTraining(results), { firstCorrect: 1, firstIncorrect: 2, corrected: 1 });
+    assert.deepEqual(missedEarExercises([second], [results[1]]), []);
+  }
 });

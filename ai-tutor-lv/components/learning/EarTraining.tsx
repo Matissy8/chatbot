@@ -17,7 +17,7 @@ import {
   type Tuning,
 } from "@/lib/ear-training";
 import {
-  earDemo, exerciseAnswer, exerciseAudio, makeEarTraining, trainingOptions,
+  earDemo, exerciseAnswer, exerciseAudio, makeEarTraining, missedEarExercises, trainingOptions,
   type ChordQuality, type EarExercise, type EarSettings, type TonalKey,
 } from "@/lib/ear-training-modes";
 import { translate, type Language } from "@/lib/i18n";
@@ -38,6 +38,10 @@ const reviewCopy = {
     next: "Tālāk", recorded: "Atbildēti uzdevumi", incorrect: "Nepareizi ar pirmo mēģinājumu",
     corrected: "Izlaboti pēc atkārtojuma", fixed: "Izlabots atkārtojumā", review: "Apskatīt atbildes",
     first: "Tava pirmā atbilde", expected: "Pareizā atbilde",
+    reviewRound: "Kļūdu raunds", reviewHelp: "Atkārto tikai uzdevumus, kuros pirmā atbilde bija nepareiza.",
+    retryMissed: "Atkārtot kļūdas", originalScore: "Sākotnējais rezultāts", newRound: "Sākt jaunu treniņu",
+    compareHint: "Vispirms skan tava pirmā atbilde, pēc tam pareizā.",
+    replayOne: "Noklausīties {number}. uzdevumu", compareOne: "Salīdzināt {number}. uzdevuma atbildes",
     retryHint: "Nepareizi. Vari noklausīties salīdzinājumu, mēģināt vēlreiz vai iet tālāk.",
   },
   en: {
@@ -55,6 +59,10 @@ const reviewCopy = {
     next: "Next", recorded: "Exercises answered", incorrect: "Incorrect on the first attempt",
     corrected: "Corrected on retry", fixed: "Corrected on retry", review: "Review answers",
     first: "Your first answer", expected: "Correct answer",
+    reviewRound: "Mistake review", reviewHelp: "Repeat only the exercises you missed on your first attempt.",
+    retryMissed: "Practise missed exercises", originalScore: "Original score", newRound: "Start a new session",
+    compareHint: "Hear your first answer, then the correct answer.",
+    replayOne: "Replay exercise {number}", compareOne: "Compare answers for exercise {number}",
     retryHint: "Not quite. Listen to the comparison, try again or go to the next exercise.",
   },
   ru: {
@@ -72,6 +80,10 @@ const reviewCopy = {
     next: "Далее", recorded: "Задания с ответом", incorrect: "Неправильно с первой попытки",
     corrected: "Исправлено при повторе", fixed: "Исправлено со следующей попытки", review: "Посмотреть ответы",
     first: "Твой первый ответ", expected: "Правильный ответ",
+    reviewRound: "Работа над ошибками", reviewHelp: "Повтори только те задания, в которых первый ответ был неверным.",
+    retryMissed: "Повторить задания с ошибками", originalScore: "Исходный результат", newRound: "Начать новую тренировку",
+    compareHint: "Сначала звучит твой первый ответ, затем правильный.",
+    replayOne: "Прослушать задание {number}", compareOne: "Сравнить ответы задания {number}",
     retryHint: "Неверно. Можно послушать сравнение, попробовать ещё раз или продолжить.",
   },
 } satisfies Record<Language, Record<string, string>>;
@@ -97,6 +109,7 @@ export function EarTraining({ language }: { language: Language }) {
   const { level, subject, context } = settings;
   const [exercises, setExercises] = useState<EarExercise[]>([]);
   const [results, setResults] = useState<RoundResult[]>([]);
+  const [original, setOriginal] = useState<{ correct: number; total: number } | null>(null);
   const index = results.length;
   const [round, setRound] = useState(freshRound);
   const [tuning, setTuning] = useState<Tuning>(440);
@@ -144,8 +157,9 @@ export function EarTraining({ language }: { language: Language }) {
     }
   }
 
-  function begin(nextExercises: EarExercise[]) {
+  function begin(nextExercises: EarExercise[], originalScore: typeof original = null) {
     stopAudio();
+    setOriginal(originalScore);
     setExercises(nextExercises);
     setResults([]);
     setRound(freshRound);
@@ -165,12 +179,14 @@ export function EarTraining({ language }: { language: Language }) {
   }
 
   const score = scoreTraining(results);
+  const missed = finished ? missedEarExercises(exercises, results) : [];
+  const formattedOriginal = original && `${labels.originalScore}: ${original.correct} / ${original.total}`;
 
   return (
     <Card className="max-w-2xl">
       <CardHeader>
         <h1 className="text-2xl font-bold tracking-tight">{tr("Dzirdes treniņš")}</h1>
-        <p className="text-muted-foreground">{subject === "chords" ? labels[level === "hard" ? "hardChords" : "easyChords"] : labels[level === "hard" ? "hardDescription" : "easyDescription"]}</p>
+        <p className="text-muted-foreground">{original ? labels.reviewHelp : subject === "chords" ? labels[level === "hard" ? "hardChords" : "easyChords"] : labels[level === "hard" ? "hardDescription" : "easyDescription"]}</p>
       </CardHeader>
       <CardContent className="space-y-4">
         {practicing ? (
@@ -194,6 +210,7 @@ export function EarTraining({ language }: { language: Language }) {
             ))}
           </div>
         ) : <p className="text-sm font-medium">{labels[subject]} · {labels[context]} · {labels[level]}</p>}
+        {original && <p className="text-sm font-medium">{labels.reviewRound} · {formattedOriginal}</p>}
         {!finished && (
           <p className="text-sm text-muted-foreground">
             {labels[context === "tonal" ? "tonalHelp" : "freeHelp"]}
@@ -237,17 +254,38 @@ export function EarTraining({ language }: { language: Language }) {
             </div>
             <details className="rounded-xl border border-border p-3">
               <summary className="cursor-pointer rounded text-sm font-semibold focus-visible:outline-2 focus-visible:outline-ring">{labels.review}</summary>
-              <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
-                {results.map(({ firstSelected, expected, corrected }, i) => (
-                  <li key={i}>
-                    {labels.first}: <strong>{answerText(firstSelected)}</strong>.
-                    {" "}{labels.expected}: <strong>{answerText(expected)}</strong>.
-                    {corrected && <span className="block text-xs text-muted-foreground">{labels.fixed}</span>}
-                  </li>
-                ))}
+              {missed.length > 0 && <p className="mt-2 text-sm text-muted-foreground">{labels.compareHint}</p>}
+              <ol className="mt-2 list-decimal space-y-3 pl-5 text-sm">
+                {results.map(({ firstSelected, expected, corrected }, i) => {
+                  const comparison = firstSelected !== expected ? firstSelected : undefined;
+                  const task = exercises[i];
+                  return (
+                    <li key={i}>
+                      {labels.first}: <strong>{answerText(firstSelected)}</strong>.
+                      {" "}{labels.expected}: <strong>{answerText(expected)}</strong>.
+                      {corrected && <span className="block text-xs text-muted-foreground">{labels.fixed}</span>}
+                      <div>
+                        <Button type="button" variant="outline" size="sm" className="mt-1 min-h-11 max-w-full whitespace-normal text-left" disabled={playing}
+                          onClick={() => void play(task, undefined, comparison)}>
+                          <Play aria-hidden="true" />
+                          {(comparison === undefined ? labels.replayOne : labels.compareOne).replace("{number}", String(i + 1))}
+                        </Button>
+                      </div>
+                    </li>
+                  );
+                })}
               </ol>
             </details>
-            <Button type="button" onClick={() => begin([])}>{tr("Trenēties vēlreiz")}</Button>
+            <div className="flex flex-wrap gap-2">
+              {missed.length > 0 && (
+                <Button type="button" className="min-h-11" onClick={() => begin(missed, original ?? { correct: score.firstCorrect, total: exercises.length })}>
+                  {labels.retryMissed} ({missed.length})
+                </Button>
+              )}
+              <Button type="button" className="min-h-11" variant={missed.length ? "outline" : "default"} onClick={() => begin([])}>
+                {labels.newRound}
+              </Button>
+            </div>
           </>
         ) : (
           <>
