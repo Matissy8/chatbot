@@ -1,0 +1,209 @@
+{
+  "deb-fille": [
+    {
+      "id": "im-02",
+      "path": "/maestro-listening/impressionism/im-02.mp3",
+      "credit": "Claude Debussy, piano: Mike Ambrose · CC BY-SA 3.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Girl_with_the_Flaxen_Hair.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "deb-serenade": [
+    {
+      "id": "im-03",
+      "path": "/maestro-listening/impressionism/im-03.mp3",
+      "credit": "Claude Debussy, piano: Patrizia Prati · CC BY-SA 4.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_I_Livre_Prelude_IX..._%28...La_serenade_interrompue%29_-_Patrizia_Prati.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "deb-nuages-outer": [
+    {
+      "id": "im-08",
+      "path": "/maestro-listening/impressionism/im-08.mp3",
+      "credit": "Claude Debussy, virtual orchestration: Reinhold Behringer · CC BY-SA 3.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Debussy_Nocturnes1Nuages_VPO.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "deb-sirenes": [
+    {
+      "id": "im-12",
+      "path": "/maestro-listening/impressionism/im-12.mp3",
+      "credit": "Claude Debussy • Maestro digital piano reduction · CC0 digital realization; public-domain score · excerpt, faded and encoded as MP3",
+      "url": "https://imslp.org/wiki/Nocturnes,_CD_98_(Debussy,_Claude)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "deb-fetes-outer": [
+    {
+      "id": "im-10",
+      "path": "/maestro-listening/impressionism/im-10.mp3",
+      "credit": "Claude Debussy • Maestro digital piano reduction · CC0 digital realization; public-domain score · excerpt, faded and encoded as MP3",
+      "url": "https://imslp.org/wiki/Nocturnes,_CD_98_(Debussy,_Claude)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "deb-voiles": [
+    {
+      "id": "im-01",
+      "path": "/maestro-listening/impressionism/im-01.mp3",
+      "credit": "Claude Debussy, engraver Knute Snortum / Mutopia; Maestro digital piano render with FreePats CC0 · CC BY-SA 4.0 · excerpt, faded and encoded as MP3",
+      "url": "https://www.mutopiaproject.org/ftp/DebussyC/L117/debussy-L117-prels/debussy-L117-prels-a4.pdf",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "deb-nuages-middle": [
+    {
+      "id": "im-09",
+      "path": "/maestro-listening/impressionism/im-09.mp3",
+      "credit": "Claude Debussy, virtual orchestration: Reinhold Behringer · CC BY-SA 3.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Debussy_Nocturnes1Nuages_VPO.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "deb-cathedrale-main": [
+    {
+      "id": "im-04",
+      "path": "/maestro-listening/impressionism/im-04.mp3",
+      "credit": "Claude Debussy, piano: Ivan Ilić · CC BY 3.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Cath%C3%A9drale_engloutie_-_Claude_Debussy_-_performed_by_Ivan_Ilic.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  ],
+  "deb-cathedrale-middle": [
+    {
+      "id": "im-05",
+      "path": "/maestro-listening/impressionism/im-05.mp3",
+      "credit": "Claude Debussy, piano: Ivan Ilić · CC BY 3.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Cath%C3%A9drale_engloutie_-_Claude_Debussy_-_performed_by_Ivan_Ilic.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  ],
+  "deb-faune-main": [
+    {
+      "id": "im-06",
+      "path": "/maestro-listening/impressionism/im-06.mp3",
+      "credit": "Claude Debussy, Midwest Young Artists Conservatory · CC BY 3.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Debussy_-_Prelude_to_the_Afternoon_of_a_Faun_-_Symphony_Orchestra.webm",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  ],
+  "deb-faune-middle": [
+    {
+      "id": "im-07",
+      "path": "/maestro-listening/impressionism/im-07.mp3",
+      "credit": "Claude Debussy, Midwest Young Artists Conservatory · CC BY 3.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Debussy_-_Prelude_to_the_Afternoon_of_a_Faun_-_Symphony_Orchestra.webm",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  ],
+  "rav-jeux": [
+    {
+      "id": "im-13",
+      "path": "/maestro-listening/impressionism/im-13.mp3",
+      "credit": "Maurice Ravel, Anna Sutyagina (piano), 2016 · CC BY 3.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Ravel%27s_Jeux_d%27eau,_M._30_-_Anna_Sutyagina.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  ],
+  "rav-pavane": [
+    {
+      "id": "im-14",
+      "path": "/maestro-listening/impressionism/im-14.mp3",
+      "credit": "Maurice Ravel, Thérèse Dussaut (piano), Glenn White (recording), 1976 · CC BY-SA 2.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_-_Th%C3%A9r%C3%A8se_Dussaut_-_Pavane_pour_une_infante_d%C3%A9funte.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  ],
+  "rav-sonatine-1": [
+    {
+      "id": "im-15",
+      "path": "/maestro-listening/impressionism/im-15.mp3",
+      "credit": "Maurice Ravel, Irene Posviatovska (piano) · CC BY-SA 3.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_-_Sonatine_-_1._Mod%C3%A9r%C3%A9.flac",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "rav-gibet": [
+    {
+      "id": "im-16",
+      "path": "/maestro-listening/impressionism/im-16.mp3",
+      "credit": "Maurice Ravel · CC BY-SA 4.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel-_Gaspard_de_la_Nuit-_II_Le_Gibet.flac",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "rav-scarbo": [
+    {
+      "id": "im-17",
+      "path": "/maestro-listening/impressionism/im-17.mp3",
+      "credit": "Maurice Ravel, Andriy Makarevych (piano) · CC BY-SA 3.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_-_Gaspard_de_la_nuit_-_3._Scarbo.flac",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "rav-bolero-1": [
+    {
+      "id": "im-24",
+      "path": "/maestro-listening/impressionism/im-24.mp3",
+      "credit": "Maurice Ravel, Omega13a (MuseScore/MuseSounds orchestral realization) · CC BY 4.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Bol%C3%A9ro_%E2%80%93_Maurice_Ravel.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "rav-bolero-2": [
+    {
+      "id": "im-25",
+      "path": "/maestro-listening/impressionism/im-25.mp3",
+      "credit": "Maurice Ravel, Omega13a (MuseScore/MuseSounds orchestral realization) · CC BY 4.0 · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Bol%C3%A9ro_%E2%80%93_Maurice_Ravel.ogg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "rav-daphnis-dawn": [
+    {
+      "id": "im-28",
+      "path": "/maestro-listening/impressionism/im-28.mp3",
+      "credit": "Maurice Ravel, transcription: Lawrence Odom, United States Air Force Band / Lowell Graham · Public domain (U.S. Air Force recording) · excerpt, faded and encoded as MP3",
+      "url": "https://commons.wikimedia.org/wiki/File:Daphnis_et_Chlo%C3%A9_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  ],
+  "rav-rapsodie-nuit": [
+    {
+      "id": "im-18",
+      "path": "/maestro-listening/impressionism/im-18.mp3",
+      "credit": "Maurice Ravel • Maestro digital piano rendition of Ravel’s four-hand score · Public-domain score; CC0 FreePats piano sample · excerpt, faded and encoded as MP3",
+      "url": "https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemId=17187&versionNumber=1",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "rav-rapsodie-malag-1": [
+    {
+      "id": "im-19",
+      "path": "/maestro-listening/impressionism/im-19.mp3",
+      "credit": "Maurice Ravel • Maestro digital piano rendition of Ravel’s four-hand score · Public-domain score; CC0 FreePats piano sample · excerpt, faded and encoded as MP3",
+      "url": "https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemId=17187&versionNumber=1",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "rav-rapsodie-habanera": [
+    {
+      "id": "im-21",
+      "path": "/maestro-listening/impressionism/im-21.mp3",
+      "credit": "Maurice Ravel • Maestro digital piano rendition of Ravel’s four-hand score · Public-domain score; CC0 FreePats piano sample · excerpt, faded and encoded as MP3",
+      "url": "https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemId=17187&versionNumber=1",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "rav-rapsodie-fete-main": [
+    {
+      "id": "im-22",
+      "path": "/maestro-listening/impressionism/im-22.mp3",
+      "credit": "Maurice Ravel • Maestro digital piano rendition of Ravel’s four-hand score · Public-domain score; CC0 FreePats piano sample · excerpt, faded and encoded as MP3",
+      "url": "https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemId=17187&versionNumber=1",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}

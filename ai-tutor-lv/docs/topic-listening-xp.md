@@ -1,0 +1,10 @@
+# Listening quiz levels and XP
+
+- Easy: two choices; correct answers count 0.6 points.
+- Medium: up to four plausible choices, including movements/themes; correct answers count 0.8 points.
+- Hard: write the full composer and work, plus the movement/theme where requested. When no detail is tested, the maximums are 0.4 (composer) and 0.6 (work). When a detail is tested, there are 0.3 for composer, 0.4 for work, and 0.3 for the movement or theme (0.2 plus 0.1 when both are requested). Standard spellings in the three UI languages and published title aliases are accepted; a listed incomplete name can lose 0.1 with the exact breakdown shown. Missing or wrong fields score zero.
+- Sum the round before multiplying by 5 XP. Round up at .65 or higher, not .50. For example, 3.7 points × 5 = 18.5 XP → 18 XP.
+- Only a signed-in round can save XP. Guest and locally recovered rounds display a calculation, not an award. Raw written answers are assessed by the app and are not stored in the XP table or logged. A technical audio skip does not count towards available points.
+- The API reconstructs each round and calculates the result with a short-lived account-bound signed token. It never uses an award amount supplied by the browser. The service-only SQL function calculates XP independently and applies it in one transaction at most once per signed round. It does not change streak or other quiz modes.
+- Deploy `supabase/schema_topic_listening_xp.sql` after the existing chat/XP schema. The Next.js server uses its existing Supabase service role key; a separate `TOPIC_QUIZ_SIGNING_SECRET` is optional and server-only. Until the migration has run, the quiz can be used but cannot persist XP. Do not send either key to the browser. Rollback by reverting the app changes; keep the additive table and earned transaction history.
+- The repertoire catalogue includes all 28 target themes. A missing file never enters a scored round. See [the audio source inventory](impressionism-listening-sources.md) for what can be played in Maestro. Links on study-only entries go to the publisher or performer.
