@@ -31,7 +31,7 @@ const paidPreviews = [
     extra: ["Pielāgojami izmēģinājuma pārbaudes darbi ar punktiem pa tēmām", "Custom mock exams with scores by topic", "Настраиваемые пробные экзамены с баллами по темам"],
   },
   {
-    name: "Maestro Studija", price: "29,99", daily: 120, monthly: 1200,
+    name: "Maestro Studija", price: "24,99", daily: 120, monthly: 1200,
     audience: ["Privātskolotājiem, kas veido savus materiālus", "For private teachers creating their own materials", "Для преподавателей, которые создают свои материалы"],
     includes: ["Viss Pro plānā", "Everything in Pro", "Всё из Pro"],
     extra: ["Saglabājami stundu komplekti un drukājamas darba lapas ar atbilžu lapu", "Reusable lesson packs and printable worksheets with answer keys", "Сохраняемые комплекты уроков и рабочие листы с ответами"],
