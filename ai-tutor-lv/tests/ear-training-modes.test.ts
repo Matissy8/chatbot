@@ -1,0 +1,84 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  chordNotes, chordVoicings, earDemo, exerciseAnswer, exerciseAudio,
+  isInKey, makeEarTraining, tonicCadence, trainingOptions, type EarSettings,
+} from "../lib/ear-training-modes";
+import { answerRound, finishRound, freshRound, retryRound, scoreTraining } from "../lib/ear-training";
+
+const rng = (seed: number) => () => {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  return seed / 2 ** 32;
+};
+const mod = (midi: number) => ((midi % 12) + 12) % 12;
+
+test("all eight configurations are balanced, provide honest tonal context and have no immediate duplicate", () => {
+  for (const level of ["easy", "hard"] as const) {
+    for (const subject of ["intervals", "chords"] as const) {
+      for (const context of ["tonal", "free"] as const) {
+        const settings = { level, subject, context };
+        for (const random of [() => 0, () => .99999, ...Array.from({ length: 60 }, (_, i) => rng(i+1))]) {
+          const deck = makeEarTraining(settings, random);
+          assert.equal(deck.length, level === "hard" ? 14 : 8);
+          assert.ok(trainingOptions(settings).every(entry => deck.filter(t => exerciseAnswer(t) === entry).length === 2));
+          for (const [i, task] of deck.entries()) {
+            assert.notEqual(i && exerciseAnswer(deck[i - 1]), exerciseAnswer(task));
+            assert.equal(!!task.key, context === "tonal");
+            const events = exerciseAudio(task);
+            assert.equal(events.length, (task.key ? 4 : 0) + (subject === "intervals" ? 2 : 1));
+            const offset = task.key ? 4 : 0;
+            assert.equal(events[offset].at, task.key ? 2.05 : 0);
+            if (task.kind === "interval") {
+              assert.equal(Math.abs(task.notes[1] - task.notes[0]), task.interval);
+              if (level === "easy") assert.ok(task.notes[0] < task.notes[1]);
+              if (task.key) assert.ok(task.notes.every(n => isInKey(n, task.key!)));
+            } else {
+              assert.deepEqual(task.notes, chordNotes(task.root, task.chord, task.inversion));
+              assert.deepEqual(task.notes.map(n => mod(n-task.root)).toSorted((a,b) => a-b), chordVoicings[task.chord]);
+              assert.ok(task.notes.every((n, i) => i === 0 || n > task.notes[i - 1]));
+              assert.ok(task.notes.length === 3 || task.notes.length === 4);
+              if (level === "easy") assert.equal(task.inversion, 0);
+              if (task.key && task.chord === "dominant7") assert.equal(mod(task.root - task.key.tonic), 7);
+              if (task.key && task.chord === "augmented") assert.equal(task.key.mode, "minor");
+              if (task.key) {
+                const expected = task.key.mode === "minor" ? [[0,2,3,5,7,8,10],[0,2,3,5,7,8,11]] : [[0,2,4,5,7,9,11]];
+                assert.ok(expected.some(scale => task.notes.every(n => scale.includes(mod(n-task.key!.tonic)))));
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+});
+
+test("minor and major cadences have a major V and begin and end on the correct tonic", () => {
+  const tones = makeEarTraining({ level: "hard", subject: "chords", context: "tonal" }, rng(31));
+  const distinct = new Set(tones.map(t => t.key?.mode));
+  assert.deepEqual(distinct, new Set(["minor","major"]));
+  for (const { key } of tones) {
+    assert.ok(key);
+    const cadence = tonicCadence(key);
+    assert.deepEqual(cadence[0], cadence[3]);
+    assert.deepEqual(cadence[2].map(n => mod(n-(key.tonic+7))).toSorted((a,b) => a-b), [0,4,7]);
+  }
+});
+
+test("audio comparison shares the key once and preserves the actual chord construction", () => {
+  const settings = { level: "hard", subject: "chords", context: "tonal" } satisfies EarSettings;
+  const chord = makeEarTraining(settings, rng(124)).find(c => c.kind === "chord" && c.chord !== "minor")!;
+  assert.ok(chord.kind === "chord");
+  const events = exerciseAudio(chord,"minor");
+  assert.equal(events.length, 6);
+  assert.deepEqual(events[4].notes, chordNotes(chord.root, "minor", chord.inversion));
+  assert.deepEqual(events[5].notes, chord.notes);
+  assert.ok(events[5].at > events[4].at + events[4].duration);
+  assert.equal(exerciseAudio(earDemo({ ...settings, context:"free" })).length, 1);
+});
+
+test("a chord answer corrected on retry remains incorrect in the first answer tally", () => {
+  const wrong = answerRound(freshRound, "minor", "major");
+  assert.deepEqual(scoreTraining([finishRound(answerRound(retryRound(wrong),"minor","minor"),"minor")!]), {
+    firstCorrect: 0, firstIncorrect: 1, corrected: 1,
+  });
+});
