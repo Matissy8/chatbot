@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, Music2, X } from "lucide-react";
+import Image from "next/image";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface SidebarHeaderProps {
@@ -36,9 +37,7 @@ export function SidebarHeader({
           collapsed && "md:hidden",
         )}
       >
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <Music2 className="h-5 w-5 stroke-[1.75]" />
-        </div>
+        <Image src="/maestro-mark.svg" width={36} height={36} alt="" className="shrink-0" />
         <div className="overflow-hidden">
           <h1 className="text-base font-semibold leading-none tracking-tight text-foreground">
             Maestro
