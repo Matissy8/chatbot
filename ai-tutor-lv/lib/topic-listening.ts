@@ -1,7 +1,7 @@
+import { DEBUSSY } from "./impressionism-listening";
+import { listeningAnswer as answer, listeningText as name, type ListeningTarget } from "./topic-listening-engine";
 import type { Language } from "./i18n";
 
-export type ListeningMode = "mixed" | "work" | "composer" | "feature";
-type QuestionKind = Exclude<ListeningMode, "mixed">;
 type Text = Readonly<Record<Language, string>>;
 const text = (lv: string, en: string, ru: string): Text => ({ lv, en, ru });
 
@@ -41,27 +41,36 @@ export const TOPIC_PIECES = [
 ] as const;
 
 export type TopicPiece = typeof TOPIC_PIECES[number];
-const kinds: readonly QuestionKind[] = ["work", "composer", "feature"];
-
-function shuffled<T>(arr: readonly T[], random: () => number) {
-  const values = [...arr];
-  for (let i = values.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [values[i], values[j]] = [values[j], values[i]];
-  }
-  return values;
-}
-
-export type PieceQuestion = { piece: TopicPiece; kind: QuestionKind; choices: TopicPiece[] };
-export function createPieceRound(mode: ListeningMode, random = Math.random): PieceQuestion[] {
-  const order = shuffled(TOPIC_PIECES, random);
-  const modalities = shuffled<QuestionKind>([...kinds, "work"], random);
-  return order.map((piece, index) => ({
-    piece, kind: mode === "mixed" ? modalities[index] : mode,
-    choices: shuffled(TOPIC_PIECES, random),
-  }));
-}
-
 export function clipPath(piece: TopicPiece) {
   return `/maestro-listening/clip-${piece.id}.mp3`;
 }
+
+const BASE_COMPOSERS = [
+  DEBUSSY,
+  answer("johann-sebastian-bach", TOPIC_PIECES[1].composer, ["Johann S. Bach", "J. S. Bach", "J. S. Bahs", "Johans Sebastians Bahs"], ["Bahs", "Bach", "Бах"]),
+  answer("ludwig-van-beethoven", TOPIC_PIECES[2].composer, ["L. van Beethoven", "L. van Bēthovens", "Ludwig Beethoven"], ["Bēthovens", "Beethoven", "Бетховен"]),
+  answer("wolfgang-amadeus-mozart", TOPIC_PIECES[3].composer, ["W. A. Mozart", "V. A. Mocarts", "Wolfgang Mozart", "В. А. Моцарт"], ["Mocarts", "Mozart", "Моцарт"]),
+] as const;
+const FIRST_MOVEMENT = answer("first", name("I daļa", "First movement", "I часть"), ["1", "I", "1. daļa", "pirmā daļa", "movement 1", "1 часть"]);
+const BASE_WORKS = [
+  answer("debussy-moonlight", TOPIC_PIECES[0].work, ["Clair de lune", "Mēnessgaisma", "Mēness gaisma", "Moonlight", "Лунный свет"]),
+  answer("bach-bwv846", TOPIC_PIECES[1].work, ["BWV 846", "Prelūdija Do mažorā", "Prelūdija C dur", "Prelude in C major", "Прелюдия до мажор"]),
+  answer("beethoven-symphony5", name("5. simfonija", "Symphony No. 5", "Симфония № 5"), ["Piektā simfonija", "5 simfonija 1 daļa", "Symphony No. 5 first movement", "5th symphony", "Пятая симфония"], ["simfonija", "symphony"]),
+  answer("mozart-k525", name("Mazā nakts mūzika (K. 525)", "Eine kleine Nachtmusik (K. 525)", "Маленькая ночная серенада (K. 525)"), ["Mazā nakts mūzika", "Eine kleine Nachtmusik", "A Little Night Music", "K 525", "Маленькая ночная серенада"]),
+] as const;
+
+export const CLASSIC_TARGETS: readonly ListeningTarget[] = TOPIC_PIECES.map((piece, index) => ({
+  id: piece.id,
+  composer: BASE_COMPOSERS[index],
+  work: BASE_WORKS[index],
+  ...(index >= 2 ? { section: FIRST_MOVEMENT } : {}),
+  feature: answer(`legacy-feature-${piece.id}`, piece.feature),
+  explanation: piece.explanation,
+  clips: [{
+    id: piece.id,
+    path: clipPath(piece),
+    url: piece.source,
+    credit: `${piece.edition}; Maestro piano render, FreePats Upright Piano KW (CC0)`,
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+  }],
+}));
