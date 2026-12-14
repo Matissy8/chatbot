@@ -1,17 +1,28 @@
 export const intervals = {
+  1: "Maza sekunda",
+  2: "Liela sekunda",
   3: "Maza terca",
   4: "Liela terca",
   5: "Tīra kvarta",
+  6: "Tritons",
   7: "Tīra kvinta",
+  8: "Maza seksta",
+  9: "Liela seksta",
 } as const;
 
 export type Interval = keyof typeof intervals;
+export type EarTrainingLevel = "easy" | "hard";
 export type Tuning = 440 | 442;
 export type NotePair = readonly [start: number, end: number];
 
 type Exercise = { notes: NotePair; interval: Interval };
 
 export const demo: NotePair = [60, 64];
+export const choicesByLevel = {
+  easy: [3, 4, 5, 7],
+  hard: [1, 2, 5, 6, 7, 8, 9],
+} as const satisfies Record<EarTrainingLevel, readonly Interval[]>;
+
 const firstExercises: readonly Exercise[] = [
   { notes: [69, 72], interval: 3 },
   { notes: [62, 66], interval: 4 },
@@ -34,7 +45,35 @@ function shuffle(exercises: readonly Exercise[], random: () => number) {
   return result;
 }
 
-export function createTraining(random = Math.random) {
+function variedExercises(random: () => number) {
+  const rising = choicesByLevel.hard.map((interval) => {
+    const root = 55 + Math.floor(random() * 15);
+    return { notes: [root, root + interval], interval } satisfies Exercise;
+  });
+  const falling = choicesByLevel.hard.map((interval) => {
+    const root = 64 + Math.floor(random() * 15);
+    return { notes: [root, root - interval], interval } satisfies Exercise;
+  });
+  // Mix directions within a deck, keeping one of each direction for every answer.
+  const mixed = shuffle([...rising, ...falling], random);
+  const result: Exercise[] = [];
+  while (mixed.length) {
+    const next = mixed.findIndex((item) => item.interval !== result.at(-1)?.interval);
+    if (next === -1) {
+      // The sole remaining interval would repeat; insert it at a different boundary.
+      const last = mixed.shift()!;
+      const other = result.findIndex((item, index) =>
+        item.interval !== last.interval && result[index - 1]?.interval !== last.interval);
+      result.splice(other < 0 ? 0 : other, 0, last);
+    } else {
+      result.push(mixed.splice(next, 1)[0]);
+    }
+  }
+  return result;
+}
+
+export function createTraining(random = Math.random, level: EarTrainingLevel = "easy") {
+  if (level === "hard") return variedExercises(random);
   const first = shuffle(firstExercises, random);
   const followUp = shuffle(followUpExercises, random);
   const [firstFollowUp] = followUp;
@@ -90,8 +129,8 @@ export function scoreTraining(results: readonly RoundResult[]) {
 }
 
 export function compareIntervals(exercise: Exercise, selected: Interval): readonly [NotePair, NotePair] {
-  const [start] = exercise.notes;
-  return [[start, start + selected], exercise.notes];
+  const [start, end] = exercise.notes;
+  return [[start, start + Math.sign(end - start) * selected], exercise.notes];
 }
 
 export function midiToFrequency(midi: number, tuning: Tuning = 440): number {
