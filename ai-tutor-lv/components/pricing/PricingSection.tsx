@@ -19,19 +19,19 @@ type LanguageCopy = readonly [string, string, string];
 
 const paidPreviews = [
   {
-    name: "Maestro Plus", price: "4,99", daily: 25, monthly: 200,
+    name: "Maestro Plus", price: "4,99", daily: 30, monthly: 200,
     audience: ["Īsām mācību sesijām pēc stundām", "For short study sessions after class", "Для коротких занятий после уроков"],
     includes: ["Viss bezmaksas plānā", "Everything in Free", "Всё из бесплатного плана"],
     extra: ["Treniņi no kļūdām vairākās tēmās", "Practice past mistakes across topics", "Работа над ошибками по разным темам"],
   },
   {
-    name: "Maestro Pro", price: "9,99", daily: 50, monthly: 500, recommended: true,
+    name: "Maestro Pro", price: "9,99", daily: 60, monthly: 500, recommended: true,
     audience: ["Patstāvīgai gatavošanai pārbaudes darbiem", "For independent exam preparation", "Для самостоятельной подготовки к экзаменам"],
     includes: ["Viss Plus plānā", "Everything in Plus", "Всё из Plus"],
     extra: ["Pielāgojami izmēģinājuma pārbaudes darbi ar punktiem pa tēmām", "Custom mock exams with scores by topic", "Настраиваемые пробные экзамены с баллами по темам"],
   },
   {
-    name: "Maestro Studija", price: "29,99", daily: 100, monthly: 1200,
+    name: "Maestro Studija", price: "29,99", daily: 120, monthly: 1200,
     audience: ["Privātskolotājiem, kas veido savus materiālus", "For private teachers creating their own materials", "Для преподавателей, которые создают свои материалы"],
     includes: ["Viss Pro plānā", "Everything in Pro", "Всё из Pro"],
     extra: ["Saglabājami stundu komplekti un drukājamas darba lapas ar atbilžu lapu", "Reusable lesson packs and printable worksheets with answer keys", "Сохраняемые комплекты уроков и рабочие листы с ответами"],
@@ -122,7 +122,7 @@ export function PricingSection({ plan, used, usageError }: { plan: Plan; used?: 
                   <span className="text-muted-foreground">/ {tr("mēnesī")}</span>
                 </p>
                 <p className="rounded-lg bg-muted px-3 py-2 text-sm font-medium">
-                  {copy([`Līdz ${tier.daily} AI jautājumiem dienā un ${number.format(tier.monthly)} mēnesī`, `Up to ${tier.daily} AI questions a day and ${number.format(tier.monthly)} a month`, `До ${tier.daily} вопросов к ИИ в день и ${number.format(tier.monthly)} в месяц`])}
+                  {copy([`Līdz ${tier.daily} AI jautājumiem dienā · ${number.format(tier.monthly)} papildu jautājumi mēnesī`, `Up to ${tier.daily} AI questions a day · ${number.format(tier.monthly)} extra questions a month`, `До ${tier.daily} вопросов к ИИ в день · ${number.format(tier.monthly)} дополнительных вопросов в месяц`])}
                 </p>
                 <ul className="space-y-3 text-sm">
                   {[tier.includes, tier.extra].map((feature) => (
@@ -141,7 +141,7 @@ export function PricingSection({ plan, used, usageError }: { plan: Plan; used?: 
         ))}
       </div>
       <p className="mt-6 text-sm text-muted-foreground">
-        {copy(["Kartītes, duelis un gatavie dzirdes uzdevumi netērē AI jautājumus. Atsevišķie failu un audio ierobežojumi šajā priekšskatījumā netiek mainīti.", "Flashcards, duels and ready-made ear training do not use AI questions. Separate file and audio limits are unchanged in this preview.", "Карточки, дуэли и готовые упражнения для слуха не расходуют вопросы к ИИ. Отдельные лимиты файлов и аудио не меняются."])}
+        {copy(["Papildu jautājumi tērējas tikai pēc 20 dienas pamatjautājumiem. Kartītes, duelis un gatavie dzirdes uzdevumi netērē AI jautājumus. Atsevišķie failu un audio ierobežojumi šajā priekšskatījumā netiek mainīti.", "The extra allowance is used only after the 20 daily base questions. Flashcards, duels and ready-made ear training do not use AI questions. Separate file and audio limits are unchanged in this preview.", "Дополнительный лимит расходуется только после 20 базовых вопросов за день. Карточки, дуэли и готовые упражнения для слуха не расходуют вопросы к ИИ. Отдельные лимиты файлов и аудио не меняются."])}
       </p>
     </div>
   );
