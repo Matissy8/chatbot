@@ -15,24 +15,53 @@ const freeFeatures = [
   "Limits atjaunojas katru dienu pēc Latvijas laika",
 ];
 
-const proFeatures = [
-  "Neierobežots AI jautājumu skaits",
-  "Viss, kas iekļauts bezmaksas plānā",
-];
+type LanguageCopy = readonly [string, string, string];
+
+const paidPreviews = [
+  {
+    name: "Maestro Plus", price: "4,99", daily: 25, monthly: 200,
+    audience: ["Īsām mācību sesijām pēc stundām", "For short study sessions after class", "Для коротких занятий после уроков"],
+    includes: ["Viss bezmaksas plānā", "Everything in Free", "Всё из бесплатного плана"],
+    extra: ["Treniņi no kļūdām vairākās tēmās", "Practice past mistakes across topics", "Работа над ошибками по разным темам"],
+  },
+  {
+    name: "Maestro Pro", price: "9,99", daily: 50, monthly: 500, recommended: true,
+    audience: ["Patstāvīgai gatavošanai pārbaudes darbiem", "For independent exam preparation", "Для самостоятельной подготовки к экзаменам"],
+    includes: ["Viss Plus plānā", "Everything in Plus", "Всё из Plus"],
+    extra: ["Pielāgojami izmēģinājuma pārbaudes darbi ar punktiem pa tēmām", "Custom mock exams with scores by topic", "Настраиваемые пробные экзамены с баллами по темам"],
+  },
+  {
+    name: "Maestro Studija", price: "29,99", daily: 100, monthly: 1200,
+    audience: ["Privātskolotājiem, kas veido savus materiālus", "For private teachers creating their own materials", "Для преподавателей, которые создают свои материалы"],
+    includes: ["Viss Pro plānā", "Everything in Pro", "Всё из Pro"],
+    extra: ["Saglabājami stundu komplekti un drukājamas darba lapas ar atbilžu lapu", "Reusable lesson packs and printable worksheets with answer keys", "Сохраняемые комплекты уроков и рабочие листы с ответами"],
+  },
+] as const satisfies readonly {
+  name: string; price: string; daily: number; monthly: number; recommended?: boolean;
+  audience: LanguageCopy; includes: LanguageCopy; extra: LanguageCopy;
+}[];
 
 export function PricingSection({ plan, used, usageError }: { plan: Plan; used?: number | null; usageError?: string }) {
   const isPro = plan === "pro";
   const { language } = useAppSession();
   const tr = (text: string) => translate(language, text);
 
+  const copy = ([lv, en, ru]: LanguageCopy) => language === "en" ? en : language === "ru" ? ru : lv;
+  const number = new Intl.NumberFormat(language === "en" ? "en-GB" : language === "ru" ? "ru-LV" : "lv-LV");
+
   return (
-    <div className="mx-auto w-full max-w-4xl py-4 sm:py-8">
+    <div className="mx-auto w-full max-w-6xl py-4 sm:py-8">
       <div className="text-center">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{tr("Izvēlies savu Maestro plānu")}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{tr("Mācies mūziku un skolas priekšmetus ar AI atbalstu.")}</p>
       </div>
 
-      <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2">
+      <p className="mt-4 rounded-lg bg-muted p-3 text-center text-sm text-muted-foreground">
+        {copy(["Maksas plāni ir priekšskatījums. Cenas, limiti un papildiespējas ir plānoti; maksājumi nav pieejami.", "Paid plans are a preview. Prices, limits and extra features are proposals; payment is unavailable.", "Платные планы показаны для ознакомления. Цены, лимиты и функции предварительные; оплата недоступна."])}
+      </p>
+      {isPro && <p className="mt-3 text-center text-sm">{copy(["Tavs pašreizējais PRO konts nemainās.", "Your existing PRO account is unchanged.", "Ваш текущий аккаунт PRO не меняется."])}</p>}
+
+      <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2 2xl:grid-cols-4">
         <Card className="justify-between">
           <div className="space-y-4">
             <CardHeader>
@@ -77,40 +106,43 @@ export function PricingSection({ plan, used, usageError }: { plan: Plan; used?: 
           </CardFooter>
         </Card>
 
-        <Card className="justify-between ring-2 ring-primary">
-          <div className="space-y-4">
-            <CardHeader>
-              <div className="flex items-center justify-between gap-2">
-                <CardTitle className="text-lg">Maestro PRO</CardTitle>
-                <Badge>{tr("Atlaide -17%")}</Badge>
-              </div>
-              <CardDescription>{tr("Nopietnai, ikdienas mācīšanās praksei")}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-5">
-              <p className="flex flex-wrap items-baseline gap-x-2">
-                <span className="text-4xl font-semibold tracking-tight">$24.99</span>
-                <span className="sr-only">{tr("Iepriekšējā cena:")}</span>
-                <del className="text-lg text-muted-foreground">$30.00</del>
-                <span className="text-muted-foreground">/ {tr("mēnesī")}</span>
-              </p>
-              <ul className="space-y-3 text-sm">
-                {proFeatures.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    {tr(feature)}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </div>
-          <CardFooter className="flex-col items-stretch gap-2 border-t-0 bg-transparent">
-            <Button size="lg" disabled className="h-10 w-full">
-              {tr(isPro ? "Pašreizējais plāns" : "Drīzumā")}
-            </Button>
-            {!isPro && <p className="text-center text-xs text-muted-foreground">{tr("Maksājumi vēl nav pieejami.")}</p>}
-          </CardFooter>
-        </Card>
+        {paidPreviews.map((tier) => (
+          <Card key={tier.name} className={("recommended" in tier && tier.recommended) ? "min-w-0 justify-between ring-2 ring-primary" : "min-w-0 justify-between"}>
+            <div className="space-y-4">
+              <CardHeader>
+                {"recommended" in tier && tier.recommended && <Badge className="mb-1 w-fit">
+                  {copy(["Pārbaudes darbiem", "For exam prep", "Для подготовки"])}
+                </Badge>}
+                <CardTitle className="text-lg">{tier.name}</CardTitle>
+                <CardDescription>{copy(tier.audience)}</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="text-4xl font-semibold tracking-tight">{number.format(Number(tier.price.replace(",", ".")))} €</span>
+                  <span className="text-muted-foreground">/ {tr("mēnesī")}</span>
+                </p>
+                <p className="rounded-lg bg-muted px-3 py-2 text-sm font-medium">
+                  {copy([`Līdz ${tier.daily} AI jautājumiem dienā un ${number.format(tier.monthly)} mēnesī`, `Up to ${tier.daily} AI questions a day and ${number.format(tier.monthly)} a month`, `До ${tier.daily} вопросов к ИИ в день и ${number.format(tier.monthly)} в месяц`])}
+                </p>
+                <ul className="space-y-3 text-sm">
+                  {[tier.includes, tier.extra].map((feature) => (
+                    <li key={feature[0]} className="flex items-start gap-2.5">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      {copy(feature)}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </div>
+            <CardFooter className="border-t-0 bg-transparent">
+              <span className="text-xs text-muted-foreground">{copy(["Plānots", "Planned", "В планах"])}</span>
+            </CardFooter>
+          </Card>
+        ))}
       </div>
+      <p className="mt-6 text-sm text-muted-foreground">
+        {copy(["Kartītes, duelis un gatavie dzirdes uzdevumi netērē AI jautājumus. Atsevišķie failu un audio ierobežojumi šajā priekšskatījumā netiek mainīti.", "Flashcards, duels and ready-made ear training do not use AI questions. Separate file and audio limits are unchanged in this preview.", "Карточки, дуэли и готовые упражнения для слуха не расходуют вопросы к ИИ. Отдельные лимиты файлов и аудио не меняются."])}
+      </p>
     </div>
   );
 }
