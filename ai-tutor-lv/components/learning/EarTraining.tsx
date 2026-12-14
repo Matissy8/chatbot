@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
   EarTrainingAudio,
   answerRound,
+  choicesByLevel,
   compareIntervals,
   createTraining,
   demo,
@@ -15,28 +16,36 @@ import {
   intervals,
   retryRound,
   scoreTraining,
-  type Interval,
+  type EarTrainingLevel,
   type NotePair,
   type RoundResult,
   type Tuning,
 } from "@/lib/ear-training";
 import { translate, type Language } from "@/lib/i18n";
 
-const choices: Interval[] = [3, 4, 5, 7];
 const reviewCopy = {
   lv: {
+    difficulty: "Grūtības pakāpe", easy: "Viegla", hard: "Grūta",
+    easyDescription: "8 uzdevumi. Abas notis vienmēr skan augšupejoši. Atšķir tercas, tīru kvartu un tīru kvintu.",
+    hardDescription: "14 uzdevumi. Notis skan augšupejoši vai lejupejoši. Atšķir, piemēram, mazu un lielu sekundu vai sekstu.",
     next: "Tālāk", recorded: "Atbildēti uzdevumi", incorrect: "Nepareizi ar pirmo mēģinājumu",
     corrected: "Izlaboti pēc atkārtojuma", fixed: "Izlabots atkārtojumā", review: "Apskatīt atbildes",
     first: "Tava pirmā atbilde", expected: "Pareizā atbilde",
     retryHint: "Nepareizi. Vari noklausīties salīdzinājumu, mēģināt vēlreiz vai iet tālāk.",
   },
   en: {
+    difficulty: "Difficulty", easy: "Easy", hard: "Hard",
+    easyDescription: "8 exercises with ascending notes. Identify thirds, the perfect fourth and the perfect fifth.",
+    hardDescription: "14 exercises with ascending or descending notes. Tell apart intervals such as minor and major seconds or sixths.",
     next: "Next", recorded: "Exercises answered", incorrect: "Incorrect on the first attempt",
     corrected: "Corrected on retry", fixed: "Corrected on retry", review: "Review answers",
     first: "Your first answer", expected: "Correct answer",
     retryHint: "Not quite. Listen to the comparison, try again or go to the next exercise.",
   },
   ru: {
+    difficulty: "Уровень сложности", easy: "Лёгкий", hard: "Сложный",
+    easyDescription: "8 заданий с восходящими звуками. Определи терции, чистую кварту и чистую квинту.",
+    hardDescription: "14 заданий с восходящими или нисходящими звуками. Различай, например, малые и большие секунды или сексты.",
     next: "Далее", recorded: "Задания с ответом", incorrect: "Неправильно с первой попытки",
     corrected: "Исправлено при повторе", fixed: "Исправлено со следующей попытки", review: "Посмотреть ответы",
     first: "Твой первый ответ", expected: "Правильный ответ",
@@ -47,6 +56,7 @@ const reviewCopy = {
 export function EarTraining({ language }: { language: Language }) {
   const tr = (message: string) => translate(language, message);
   const labels = reviewCopy[language];
+  const [level, setLevel] = useState<EarTrainingLevel>("easy");
   const [exercises, setExercises] = useState<ReturnType<typeof createTraining>>([]);
   const [results, setResults] = useState<RoundResult[]>([]);
   const index = results.length;
@@ -69,6 +79,7 @@ export function EarTraining({ language }: { language: Language }) {
   const finished = !practicing && !exercise;
   const incorrect = round.outcome?.correct === false ? round.outcome : null;
   const answered = round.firstSelected !== null;
+  const choices = choicesByLevel[level];
 
   function stopAudio() {
     audioRef.current?.stop();
@@ -117,9 +128,22 @@ export function EarTraining({ language }: { language: Language }) {
     <Card className="max-w-2xl">
       <CardHeader>
         <h1 className="text-2xl font-bold tracking-tight">{tr("Dzirdes treniņš")}</h1>
-        <p className="text-muted-foreground">{tr("Noklausies divas augšupejošas notis un nosaki intervālu.")}</p>
+        <p className="text-muted-foreground">{labels[level === "hard" ? "hardDescription" : "easyDescription"]}</p>
       </CardHeader>
       <CardContent className="space-y-4">
+        {practicing && (
+          <fieldset className="space-y-2">
+            <legend className="font-medium">{labels.difficulty}</legend>
+            <div className="flex flex-wrap gap-2">
+              {(["easy", "hard"] as const).map((value) => (
+                <label key={value} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-input px-3 has-checked:border-primary has-checked:bg-primary/10">
+                  <input type="radio" name="ear-training-level" checked={level === value} onChange={() => setLevel(value)} className="accent-primary focus-visible:ring-2 focus-visible:ring-ring" />
+                  {labels[value]}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
         <div className="flex flex-wrap items-center gap-2">
           <label htmlFor="ear-training-tuning" className="font-medium">{tr("Skaņojums (A4)")}</label>
           <select
@@ -184,7 +208,7 @@ export function EarTraining({ language }: { language: Language }) {
             {practicing && (
               <div className="space-y-3">
                 <p role="status">{heard ? tr("Piemērā skanēja liela terca.") : tr("Vispirms noklausies piemēru.")}</p>
-                <Button type="button" disabled={!heard || playing} onClick={() => begin(createTraining())}>{tr("Sākt treniņu")}</Button>
+                <Button type="button" disabled={!heard || playing} onClick={() => begin(createTraining(Math.random, level))}>{tr("Sākt treniņu")}</Button>
               </div>
             )}
 
