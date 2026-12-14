@@ -1,3 +1,5 @@
+/* The app shell locks body scrolling; the public homepage uses normal page flow. */
+:global(body):has(.landing){height:auto;overflow:visible;}
 .landing{--ink:#221b36;--paper:#fbf9f4;--violet:#5742c5;--deep:#25194c;--soft:#e6dfff;--lime:#e9ff9d;--muted:#514969;--line:#ded8e8;min-height:100dvh;background:var(--paper);color:var(--ink);font-synthesis:none;}
 .landing :focus-visible{outline:2px solid currentColor;outline-offset:4px;}
 .landing main:focus{outline:none;}
