@@ -3,23 +3,30 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import { Headphones, Layers, ListMusic } from "lucide-react";
+import { ArrowDown, ArrowRight, AudioLines, BookOpen, Check, Layers, ListMusic, Music2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { GUEST_COOKIE_NAME, isGuestModeEnabled } from "@/lib/guest-mode";
 import { SITE_URL } from "@/lib/site";
 import { IntervalDemo } from "@/components/landing/IntervalDemo";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Dzirdes treniņi, solfedžo un mūzikas teorija",
-  description: "Trenē muzikālo dzirdi, atkārto mūzikas terminus un atpazīsti skaņdarbus pēc dzirdes. Izmēģini pirmo intervālu bez reģistrācijas.",
+  description: "Trenē muzikālo dzirdi, atkārto mūzikas terminus un atpazīsti skaņdarbus pēc dzirdes. Izmēģini trīs intervālus bez reģistrācijas.",
   alternates: { canonical: SITE_URL },
 };
 
-const features = [
-  { icon: Headphones, title: "Trenē dzirdi", description: "Noklausies divas notis, atpazīsti intervālu un uzreiz pārbaudi atbildi." },
-  { icon: Layers, title: "Iemācies apzīmējumus", description: "Atrodi termina nozīmi vārdnīcā un nostiprini to ar kartītēm vai itāļu terminu dueli." },
-  { icon: ListMusic, title: "Atpazīsti skaņdarbus", description: "Klausies tēmas un mācies tās atšķirt. Sāc, piemēram, ar Debisī un Ravelu." },
+const paths = [
+  { icon: AudioLines, theme: "ear", label: "SOLFEDŽO", title: "Sadzirdi intervālu", description: "Atšķir mazu tercu no lielas un tīru kvartu no kvintas. Noklausies vēlreiz, ja šaubies.", example: "Divas notis → viena atbilde" },
+  { icon: Layers, theme: "terms", label: "MŪZIKAS TEORIJA", title: "Atceries terminus", description: "Trenē itāļu apzīmējumus ar kartītēm un dueli. Ja jūk piano un pianissimo, meklē nozīmi vārdnīcā.", example: "piano → klusi" },
+  { icon: ListMusic, theme: "works", label: "MŪZIKAS LITERATŪRA", title: "Atpazīsti skaņdarbu", description: "Atceries komponistu, skaņdarbu un tēmu pēc dzirdētā fragmenta. Sāc, piemēram, ar Debisī un Ravelu.", example: "Fragments → komponists un darbs" },
+] as const;
+
+const questions = [
+  { question: "Vai vajag kontu?", answer: "Nē, sākumlapā vari izpildīt visus trīs parauga uzdevumus bez konta. Lai saglabātu savu progresu, izveido bezmaksas kontu." },
+  { question: "Vai vajag mikrofonu?", answer: "Šim paraugam mikrofonu nevajag. Maestro tikai atskaņo notis. Ieslēdz skaņu vai izmanto austiņas." },
+  { question: "Kam Maestro paredzēts?", answer: "Galvenokārt mūzikas skolu audzēkņiem, kuri grib atkārtot solfedžo, mūzikas teoriju un literatūru arī starp stundām. Pamēģināt var ikviens." },
 ];
 
 export default async function HomePage() {
@@ -39,59 +46,92 @@ export default async function HomePage() {
     }
   }
 
+
   return (
-    <div className="min-h-dvh bg-background text-foreground">
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link href="/" className="inline-flex items-center gap-2.5 rounded-lg text-xl font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-primary" aria-label="Maestro sākumlapa">
+    <div className={styles.landing} lang="lv">
+      <a className={styles.skip} href="#galvenais">Pāriet uz saturu</a>
+      <header className={styles.header}>
+        <div className={styles.shell + " " + styles.headerInner}>
+          <Link href="/" className={styles.brand} aria-label="Maestro sākumlapa">
             <Image src="/maestro-mark.svg" width={38} height={38} alt="" priority />
             Maestro
           </Link>
-          <Link href="/login" className="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary">
-            Pieslēgties
-          </Link>
+          <nav aria-label="Sākumlapas navigācija" className={styles.nav}>
+            <a href="#trenini">Treniņi</a>
+            <a href="#jautajumi">Biežākie jautājumi</a>
+          </nav>
+          <Link href="/login" className={styles.login}>Pieslēgties <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 pb-12 sm:px-8">
-        <section className="grid items-center gap-8 py-12 md:grid-cols-[1.15fr_1fr] md:gap-12 md:py-18">
-          <div className="space-y-5">
-            <p className="text-sm font-semibold text-primary">Solfedžo un mūzikas teorija latviski</p>
-            <h1 className="max-w-[13ch] text-4xl font-bold leading-[1.06] tracking-tight sm:text-6xl">
-              Trenē dzirdi arī starp stundām
-            </h1>
-            <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Atpazīsti intervālus un skaņdarbus, atkārto terminus un gatavojies mūzikas skolas pārbaudes darbiem savā tempā.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#izmegini" className="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                Izmēģini vienu intervālu
-              </a>
-              <Link href="/register" className="rounded-xl px-5 py-3 text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary">
-                Izveido bezmaksas kontu
-              </Link>
+      <main id="galvenais" tabIndex={-1}>
+        <section className={styles.hero} aria-labelledby="landing-heading">
+          <div className={styles.shell + " " + styles.heroInner}>
+            <div className={styles.intro}>
+              <p className={styles.eyebrow}><Music2 size={16} aria-hidden="true" /> Mūzikas skolas treniņi latviski</p>
+              <h1 id="landing-heading">Trenē dzirdi.<br /><span>Atpazīsti mūziku.</span></h1>
+              <p className={styles.lead}>Atšķir intervālus, atkārto itāļu apzīmējumus un mācies atpazīt skaņdarbus pēc dzirdes. Sāc ar trim īsiem uzdevumiem savā tempā.</p>
+              <a className={styles.primary} href="#izmegini">Izmēģini dzirdes treniņu <ArrowDown size={18} aria-hidden="true" /></a>
+              <ul className={styles.proofList}>
+                <li><Check size={17} aria-hidden="true" /> Bez konta</li>
+                <li><Check size={17} aria-hidden="true" /> Bez mikrofona</li>
+                <li><Check size={17} aria-hidden="true" /> Savā tempā</li>
+              </ul>
             </div>
+            <IntervalDemo />
           </div>
-          <IntervalDemo />
         </section>
 
-        <section className="border-t border-border pt-9" aria-labelledby="features-heading">
-          <h2 id="features-heading" className="text-2xl font-semibold tracking-tight">Ko vari trenēt Maestro?</h2>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {features.map(({ icon: Icon, title, description }) => (
-              <article key={title} className="min-w-0 rounded-2xl border border-border bg-card p-5 text-card-foreground">
-                <Icon className="mb-3 size-5 text-primary" aria-hidden="true" />
-                <h3 className="font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <section id="trenini" className={styles.shell + " " + styles.paths} aria-labelledby="paths-heading">
+          <p className={styles.kicker}>01 / TRENIŅI</p>
+          <h2 id="paths-heading">Ko atkārtosi šodien?</h2>
+          <p className={styles.sectionLead}>Izvēlies pēc tā, kas šobrīd jūk, nevis pēc tā, cik daudz laika tev ir.</p>
+          <div className={styles.cards}>
+            {paths.map(({ icon: Icon, theme, label, title, description, example }) => (
+              <article key={theme} className={styles.card} data-theme={theme}>
+                <div className={styles.cardIcon}><Icon size={22} aria-hidden="true" /></div>
+                <p className={styles.cardLabel}>{label}</p>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <p className={styles.example}>{example}</p>
               </article>
             ))}
           </div>
         </section>
+
+        <section id="jautajumi" className={styles.faq} aria-labelledby="faq-heading">
+          <div className={styles.shell + " " + styles.faqInner}>
+            <div>
+              <p className={styles.kicker}>02 / PIRMS SĀC</p>
+              <h2 id="faq-heading">Biežākie jautājumi</h2>
+            </div>
+            <div>
+              {questions.map(({ question, answer }) => (
+                <details key={question}>
+                  <summary>{question}</summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.shell + " " + styles.closing} aria-labelledby="closing-heading">
+          <div className={styles.closingCard}>
+            <div>
+              <p className={styles.closingLabel}><BookOpen size={16} aria-hidden="true" /> Nākamais solis</p>
+              <h2 id="closing-heading">Gribi turpināt pēc parauga?</h2>
+              <p>Izveido bezmaksas kontu, lai piekļūtu treniņiem un saglabātu progresu.</p>
+            </div>
+            <Link href="/register" className={styles.primary}>Izveido bezmaksas kontu <ArrowRight size={18} aria-hidden="true" /></Link>
+          </div>
+        </section>
       </main>
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-sm text-muted-foreground sm:px-8">
+
+      <footer className={styles.footer}>
+        <div className={styles.shell + " " + styles.footerInner}>
           <span>Maestro · Skolēnu mācību uzņēmuma projekts</span>
-          <Link className="underline underline-offset-4" href="/privacy">Privātuma politika</Link>
+          <Link href="/privacy">Privātuma politika</Link>
         </div>
       </footer>
     </div>
