@@ -13,6 +13,7 @@ import {
   retryRound,
   scoreTraining,
   type EarAnswer,
+  type EarGuess,
   type RoundResult,
   type Tuning,
 } from "@/lib/ear-training";
@@ -20,11 +21,12 @@ import {
   earDemo, exerciseAnswer, exerciseAudio, makeEarTraining, makeMistakeTraining, missedEarExercises, trainingOptions,
   type ChordQuality, type EarExercise, type EarSettings, type TonalKey,
 } from "@/lib/ear-training-modes";
+import { parseIntervalAnswer } from "@/lib/ear-training-answers";
 import { translate, type Language } from "@/lib/i18n";
 
 const reviewCopy = {
   lv: {
-    difficulty: "Grūtības pakāpe", easy: "Viegla", hard: "Grūta",
+    difficulty: "Grūtības pakāpe", easy: "Viegla", medium: "Vidēja", hard: "Grūta",
     subject: "Uzdevuma veids", intervals: "Intervāli", chords: "Akordi",
     context: "Skaņkārtas orientieris", tonal: "Tonalitātē", free: "Bez tonalitātes",
     tonalHelp: "Vispirms skan kadence, pēc tam intervāls vai akords.",
@@ -33,8 +35,11 @@ const reviewCopy = {
     hardChords: "14 uzdevumi. Ir vairāk akordu veidu, un tie var skanēt apvērsumos.",
     playChord: "Atskaņot akordu", whichChord: "Kāds akords skanēja?", example: "Piemēra atbilde:",
     key: "Tonalitāte",
-    easyDescription: "8 uzdevumi. Abas notis vienmēr skan augšupejoši. Atšķir tercas, tīru kvartu un tīru kvintu.",
-    hardDescription: "14 uzdevumi. Notis skan augšupejoši vai lejupejoši. Atšķir, piemēram, mazu un lielu sekundu vai sekstu.",
+    easyDescription: "8 izvēles uzdevumi no tīras prīmas līdz tīrai kvintai, ieskaitot tritonu. Dažāda augstuma notis skan augšup.",
+    mediumDescription: "13 uzdevumi no tīras prīmas līdz tīrai oktāvai. Intervāla nosaukumu ieraksti pats.",
+    hardDescription: "17 uzdevumi no tīras prīmas līdz lielai decīmai. Intervāla nosaukumu ieraksti pats.",
+    typeLabel: "Intervāla nosaukums", typeHint: "Ieraksti nosaukumu vai apzīmējumu, piemēram, m3.", submit: "Pārbaudīt",
+    listenCorrect: "Noklausīties pareizo intervālu", unrecognized: "Neatpazīts apzīmējums. Vari noklausīties pareizo intervālu, mēģināt vēlreiz vai turpināt.",
     next: "Tālāk", recorded: "Atbildēti uzdevumi", incorrect: "Nepareizi ar pirmo mēģinājumu",
     corrected: "Izlaboti pēc atkārtojuma", fixed: "Izlabots atkārtojumā", review: "Apskatīt atbildes",
     first: "Tava pirmā atbilde", expected: "Pareizā atbilde",
@@ -45,7 +50,7 @@ const reviewCopy = {
     retryHint: "Nepareizi. Vari noklausīties salīdzinājumu, mēģināt vēlreiz vai iet tālāk.",
   },
   en: {
-    difficulty: "Difficulty", easy: "Easy", hard: "Hard",
+    difficulty: "Difficulty", easy: "Easy", medium: "Medium", hard: "Hard",
     subject: "Exercise type", intervals: "Intervals", chords: "Chords",
     context: "Tonal reference", tonal: "In a key", free: "Without a key",
     tonalHelp: "Hear a cadence first, then the interval or chord.",
@@ -54,8 +59,11 @@ const reviewCopy = {
     hardChords: "14 exercises. More chord types, including inversions.",
     playChord: "Play the chord", whichChord: "Which chord did you hear?", example: "Example answer:",
     key: "Key",
-    easyDescription: "8 exercises with ascending notes. Identify thirds, the perfect fourth and the perfect fifth.",
-    hardDescription: "14 exercises with ascending or descending notes. Tell apart intervals such as minor and major seconds or sixths.",
+    easyDescription: "8 multiple-choice exercises from perfect unison to perfect fifth, including the tritone. Different pitches ascend.",
+    mediumDescription: "13 exercises from perfect unison to perfect octave. Type the interval name.",
+    hardDescription: "17 exercises from perfect unison to major tenth. Type the interval name.",
+    typeLabel: "Interval name", typeHint: "Enter the name or abbreviation, such as m3.", submit: "Check answer",
+    listenCorrect: "Hear the correct interval", unrecognized: "Unrecognized name. Hear the correct interval, try again or continue.",
     next: "Next", recorded: "Exercises answered", incorrect: "Incorrect on the first attempt",
     corrected: "Corrected on retry", fixed: "Corrected on retry", review: "Review answers",
     first: "Your first answer", expected: "Correct answer",
@@ -66,7 +74,7 @@ const reviewCopy = {
     retryHint: "Not quite. Listen to the comparison, try again or go to the next exercise.",
   },
   ru: {
-    difficulty: "Уровень сложности", easy: "Лёгкий", hard: "Сложный",
+    difficulty: "Уровень сложности", easy: "Лёгкий", medium: "Средний", hard: "Сложный",
     subject: "Вид задания", intervals: "Интервалы", chords: "Аккорды",
     context: "Тональность", tonal: "В тональности", free: "Без тональности",
     tonalHelp: "Сначала звучит каденция, затем интервал или аккорд.",
@@ -75,8 +83,11 @@ const reviewCopy = {
     hardChords: "14 заданий. Больше видов аккордов, в том числе в обращениях.",
     playChord: "Воспроизвести аккорд", whichChord: "Какой аккорд прозвучал?", example: "Ответ в примере:",
     key: "Тональность",
-    easyDescription: "8 заданий с восходящими звуками. Определи терции, чистую кварту и чистую квинту.",
-    hardDescription: "14 заданий с восходящими или нисходящими звуками. Различай, например, малые и большие секунды или сексты.",
+    easyDescription: "8 заданий с выбором ответа: от чистой примы до чистой квинты, включая тритон. Разные ноты звучат вверх.",
+    mediumDescription: "13 заданий от чистой примы до чистой октавы. Введи название интервала.",
+    hardDescription: "17 заданий от чистой примы до большой децимы. Введи название интервала.",
+    typeLabel: "Название интервала", typeHint: "Введи название или обозначение, например m3.", submit: "Проверить ответ",
+    listenCorrect: "Прослушать верный интервал", unrecognized: "Обозначение не распознано. Можно послушать верный интервал, попробовать ещё раз или продолжить.",
     next: "Далее", recorded: "Задания с ответом", incorrect: "Неправильно с первой попытки",
     corrected: "Исправлено при повторе", fixed: "Исправлено со следующей попытки", review: "Посмотреть ответы",
     first: "Твой первый ответ", expected: "Правильный ответ",
@@ -100,7 +111,8 @@ const chordLabels = {
 } satisfies Record<Language, Record<ChordQuality, string>>;
 
 const tonalDominant = { lv: "Dominantseptakords (D7)", en: "Dominant seventh (V7)", ru: "Доминантсептаккорд (D7)" };
-const settingsKeys = [ ["subject", ["intervals", "chords"]], ["context", ["free", "tonal"]], ["level", ["easy", "hard"]] ] as const;
+const intervalStages = ["easy", "medium", "hard"] as const;
+const chordStages = ["easy", "hard"] as const;
 
 export function EarTraining({ language }: { language: Language }) {
   const tr = (message: string) => translate(language, message);
@@ -108,6 +120,8 @@ export function EarTraining({ language }: { language: Language }) {
   const [settings, setSettings] = useState<EarSettings>({ subject: "intervals", context: "free", level: "easy" });
   const { level, subject, context } = settings;
   const [exercises, setExercises] = useState<EarExercise[]>([]);
+  const [typed, setTyped] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
   const [results, setResults] = useState<RoundResult[]>([]);
   const [original, setOriginal] = useState<{ exercises: EarExercise[]; results: RoundResult[] } | null>(null);
   const index = results.length;
@@ -131,6 +145,8 @@ export function EarTraining({ language }: { language: Language }) {
   const incorrect = round.outcome?.correct === false ? round.outcome : null;
   const answered = round.firstSelected !== null;
   const choices = trainingOptions(settings);
+  const typing = subject === "intervals" && level !== "easy";
+  const settingsKeys = [ ["subject", ["intervals", "chords"]], ["context", ["free", "tonal"]], ["level", subject === "intervals" ? intervalStages : chordStages] ] as const;
   const target = exercise ?? earDemo(settings);
   const keyName = (key: TonalKey) => language === "en" ? key.english : language === "ru" ? key.russian : key.name;
   const answerText = (answer: EarAnswer) => typeof answer === "number" ? tr(intervals[answer])
@@ -163,6 +179,7 @@ export function EarTraining({ language }: { language: Language }) {
     setExercises(nextExercises);
     setResults([]);
     setRound(freshRound);
+    setTyped("");
     setHeard(false);
     headingRef.current?.focus();
   }
@@ -180,8 +197,16 @@ export function EarTraining({ language }: { language: Language }) {
     stopAudio();
     setResults((previous) => previous.length === index ? [...previous, result] : previous);
     setRound(freshRound);
+    setTyped("");
     setHeard(false);
     headingRef.current?.focus();
+  }
+
+  function respond(choice: EarGuess, input?: string) {
+    if (!exercise || !heard || playing || round.outcome) return;
+    stopAudio();
+    setRound((previous) => answerRound(previous, exerciseAnswer(exercise), choice, input));
+    playRef.current?.focus();
   }
 
   const score = scoreTraining(results);
@@ -193,7 +218,7 @@ export function EarTraining({ language }: { language: Language }) {
     <Card className="max-w-2xl">
       <CardHeader>
         <h1 className="text-2xl font-bold tracking-tight">{tr("Dzirdes treniņš")}</h1>
-        <p className="text-muted-foreground">{original ? labels.reviewHelp : subject === "chords" ? labels[level === "hard" ? "hardChords" : "easyChords"] : labels[level === "hard" ? "hardDescription" : "easyDescription"]}</p>
+        <p className="text-muted-foreground">{original ? labels.reviewHelp : subject === "chords" ? labels[level === "hard" ? "hardChords" : "easyChords"] : labels[level === "hard" ? "hardDescription" : level === "medium" ? "mediumDescription" : "easyDescription"]}</p>
       </CardHeader>
       <CardContent className="space-y-4">
         {practicing ? (
@@ -207,7 +232,14 @@ export function EarTraining({ language }: { language: Language }) {
                       <input type="radio" name={`ear-training-${name}`} checked={settings[name] === value} onChange={() => {
                         stopAudio();
                         setHeard(false);
-                        setSettings((current) => ({ ...current, [name]: value }));
+                        setSettings((current) => {
+                          if (name === "subject") return value === "chords"
+                            ? { ...current, subject: "chords", level: current.level === "medium" ? "easy" : current.level }
+                            : { ...current, subject: "intervals" };
+                          if (name === "context") return { ...current, context: value === "tonal" ? "tonal" : "free" };
+                          if (current.subject === "chords") return { ...current, level: value === "hard" ? "hard" : "easy" };
+                          return { ...current, level: value === "hard" || value === "medium" ? value : "easy" };
+                        });
                       }} className="accent-primary focus-visible:ring-2 focus-visible:ring-ring" />
                       {labels[value]}
                     </label>
@@ -263,12 +295,12 @@ export function EarTraining({ language }: { language: Language }) {
               <summary className="cursor-pointer rounded text-sm font-semibold focus-visible:outline-2 focus-visible:outline-ring">{labels.review}</summary>
               {missed.length > 0 && <p className="mt-2 text-sm text-muted-foreground">{labels.compareHint}</p>}
               <ol className="mt-2 list-decimal space-y-3 pl-5 text-sm">
-                {results.map(({ firstSelected, expected, corrected }, i) => {
-                  const comparison = firstSelected !== expected ? firstSelected : undefined;
+                {results.map(({ firstSelected, firstInput, expected, corrected }, i) => {
+                  const comparison = firstSelected !== expected && firstSelected !== "unrecognized" ? firstSelected : undefined;
                   const task = exercises[i];
                   return (
                     <li key={i}>
-                      {labels.first}: <strong>{answerText(firstSelected)}</strong>.
+                      {labels.first}: <strong>{firstInput ?? (firstSelected === "unrecognized" ? labels.unrecognized : answerText(firstSelected))}</strong>.
                       {" "}{labels.expected}: <strong>{answerText(expected)}</strong>.
                       {corrected && <span className="block text-xs text-muted-foreground">{labels.fixed}</span>}
                       <div>
@@ -300,7 +332,7 @@ export function EarTraining({ language }: { language: Language }) {
               ref={playRef}
               type="button"
               variant="secondary"
-              onClick={() => void play(target, () => setHeard(true))}
+              onClick={() => void play(target, () => { setHeard(true); if (typing && exercise && !round.outcome) requestAnimationFrame(() => inputRef.current?.focus()); })}
             >
               <Play aria-hidden="true" />
               {heard || playing ? tr("Atskaņot vēlreiz") : subject === "chords" ? labels.playChord : tr("Atskaņot intervālu")}
@@ -315,7 +347,22 @@ export function EarTraining({ language }: { language: Language }) {
 
             {exercise && (
               <>
-                <fieldset disabled={!heard || playing || Boolean(round.outcome)} className="space-y-2">
+                {typing ? (
+                  <form className="space-y-2" onSubmit={(event) => {
+                    event.preventDefault();
+                    if (!typed.trim()) return;
+                    respond(parseIntervalAnswer(typed) ?? "unrecognized", typed);
+                  }}>
+                    <label className="block font-medium" htmlFor="ear-interval-answer">{labels.typeLabel}</label>
+                    <p id="ear-interval-answer-hint" className="text-sm text-muted-foreground">{labels.typeHint}</p>
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <input ref={inputRef} id="ear-interval-answer" type="text" value={typed} onChange={(event) => setTyped(event.currentTarget.value)}
+                        maxLength={100} disabled={!heard || playing || Boolean(round.outcome)} autoComplete="off" spellCheck={false}
+                        aria-describedby="ear-interval-answer-hint" className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-base disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-ring" />
+                      <Button type="submit" className="min-h-11" disabled={!heard || playing || Boolean(round.outcome) || !typed.trim()}>{labels.submit}</Button>
+                    </div>
+                  </form>
+                ) : <fieldset disabled={!heard || playing || Boolean(round.outcome)} className="space-y-2">
                   <legend className="font-medium">{subject === "chords" ? labels.whichChord : tr("Kāds intervāls skanēja?")}</legend>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {choices.map((choice) => (
@@ -325,31 +372,30 @@ export function EarTraining({ language }: { language: Language }) {
                         disabled={!heard || playing || Boolean(round.outcome)}
                         variant="outline"
                         className="min-h-11 whitespace-normal"
-                        onClick={() => {
-                          stopAudio();
-                          setRound((previous) => answerRound(previous, exerciseAnswer(exercise), choice));
-                          playRef.current?.focus();
-                        }}
+                        onClick={() => respond(choice)}
                       >
                         {answerText(choice)}
                       </Button>
                     ))}
                   </div>
-                </fieldset>
+                </fieldset>}
 
                 <div role="status">
                   {round.outcome?.correct && <p>{tr("Pareizi!")} {answerText(exerciseAnswer(exercise))}.</p>}
-                  {incorrect && <p>{labels.retryHint}</p>}
+                  {incorrect && <p>{incorrect.selected === "unrecognized" ? labels.unrecognized : labels.retryHint}</p>}
                 </div>
 
                 {incorrect && (
                   <div className="flex flex-wrap gap-2">
-                    <Button type="button" variant="secondary" onClick={() => void play(exercise, undefined, incorrect.selected)}>{tr("Atskaņot salīdzinājumu")}</Button>
+                    <Button type="button" variant="secondary" onClick={() => void play(exercise, undefined, incorrect.selected === "unrecognized" ? undefined : incorrect.selected)}>
+                      {incorrect.selected === "unrecognized" ? labels.listenCorrect : tr("Atskaņot salīdzinājumu")}
+                    </Button>
                     <Button
                       type="button"
                       onClick={() => {
                         stopAudio();
                         setRound(retryRound);
+                        setTyped("");
                         setHeard(false);
                         playRef.current?.focus();
                       }}
