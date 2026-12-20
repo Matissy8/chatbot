@@ -134,58 +134,33 @@ const ACCIDENTAL_OFFSET: Record<"" | "#" | "b" | "##" | "bb", number> = {
   bb: -2,
 };
 
-export const KEY_SIGNATURE_ACCIDENTALS: Record<
-  string,
-  Partial<Record<DiatonicStep, "#" | "b">>
-> = {
-  C: {},
-  Am: {},
-  G: { F: "#" },
-  Em: { F: "#" },
-  D: { F: "#", C: "#" },
-  Bm: { F: "#", C: "#" },
-  A: { F: "#", C: "#", G: "#" },
-  "F#m": { F: "#", C: "#", G: "#" },
-  E: { F: "#", C: "#", G: "#", D: "#" },
-  "C#m": { F: "#", C: "#", G: "#", D: "#" },
-  B: { F: "#", C: "#", G: "#", D: "#", A: "#" },
-  "G#m": { F: "#", C: "#", G: "#", D: "#", A: "#" },
-  F: { H: "b" },
-  Dm: { H: "b" },
-  Bb: { H: "b", E: "b" },
-  Gm: { H: "b", E: "b" },
-  Eb: { H: "b", E: "b", A: "b" },
-  Cm: { H: "b", E: "b", A: "b" },
-  Ab: { H: "b", E: "b", A: "b", D: "b" },
-  Fm: { H: "b", E: "b", A: "b", D: "b" },
-  Db: { H: "b", E: "b", A: "b", D: "b", G: "b" },
-  Bbm: { H: "b", E: "b", A: "b", D: "b", G: "b" },
-};
+const PERIOD_KEYS = [
+  ["C-dur", "C", 0], ["a-moll", "Am", 0],
+  ["G-dur", "G", 1], ["e-moll", "Em", 1], ["F-dur", "F", -1], ["d-moll", "Dm", -1],
+  ["D-dur", "D", 2], ["h-moll", "Bm", 2], ["B-dur", "Bb", -2], ["g-moll", "Gm", -2],
+  ["A-dur", "A", 3], ["fis-moll", "F#m", 3], ["Es-dur", "Eb", -3], ["c-moll", "Cm", -3],
+  ["E-dur", "E", 4], ["cis-moll", "C#m", 4], ["As-dur", "Ab", -4], ["f-moll", "Fm", -4],
+  ["H-dur", "B", 5], ["gis-moll", "G#m", 5], ["Des-dur", "Db", -5], ["b-moll", "Bbm", -5],
+  ["Fis-dur", "F#", 6], ["dis-moll", "D#m", 6], ["Ges-dur", "Gb", -6], ["es-moll", "Ebm", -6],
+  ["Cis-dur", "C#", 7], ["ais-moll", "A#m", 7], ["Ces-dur", "Cb", -7], ["as-moll", "Abm", -7],
+] as const;
 
-const LV_KEY_TO_VEXFLOW: Record<string, string> = {
-  "C-dur": "C",
-  "a-moll": "Am",
-  "G-dur": "G",
-  "e-moll": "Em",
-  "D-dur": "D",
-  "h-moll": "Bm",
-  "A-dur": "A",
-  "fis-moll": "F#m",
-  "E-dur": "E",
-  "cis-moll": "C#m",
-  "H-dur": "B",
-  "gis-moll": "G#m",
-  "F-dur": "F",
-  "d-moll": "Dm",
-  "B-dur": "Bb",
-  "g-moll": "Gm",
-  "Es-dur": "Eb",
-  "c-moll": "Cm",
-  "As-dur": "Ab",
-  "f-moll": "Fm",
-  "Des-dur": "Db",
-  "b-moll": "Bbm",
-};
+export const PERIOD_KEY_OPTIONS = PERIOD_KEYS.map(([name]) => name);
+
+const sharps: DiatonicStep[] = ["F", "C", "G", "D", "A", "E", "H"];
+const flats: DiatonicStep[] = ["H", "E", "A", "D", "G", "C", "F"];
+export const KEY_SIGNATURE_ACCIDENTALS: Record<
+  string, Partial<Record<DiatonicStep, "#" | "b">>
+> = Object.fromEntries(PERIOD_KEYS.map(([, key, count]) => [
+  key,
+  Object.fromEntries((count < 0 ? flats : sharps).slice(0, Math.abs(count)).map(
+    step => [step, count < 0 ? "b" : "#"]
+  )),
+]));
+
+const LV_KEY_TO_VEXFLOW: Record<string, string> = Object.fromEntries(
+  PERIOD_KEYS.map(([name, key]) => [name, key])
+);
 
 export function mapLatvianKeyToVexFlow(
   keyNameLv: string,
@@ -282,6 +257,7 @@ export function getScaleTonicPitchClass(vexflowKeySignature: string): {
 
   const map: Record<string, number> = {
     C: 0,
+    Cb: 11,
     "C#": 1,
     Db: 1,
     D: 2,

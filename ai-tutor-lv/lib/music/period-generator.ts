@@ -1,5 +1,8 @@
+import { composeCheckedPeriod } from "./period-composer";
+import { PHRASE_ENDING_DESCRIPTION, readPeriodConditions } from "./period-conditions";
 import { GoogleGenAI, Type, type Schema } from "@google/genai";
-import { validateMusicalPeriod } from "./harmony-validator";
+import { checkRequestedPeriodConditions, validateMusicalPeriod } from "./harmony-validator";
+import { createSatbStudyExample, matchesSatbStudyExample, matchesSatbStudyResult } from "./satb-study-example";
 import {
   mapLatvianKeyToVexFlow,
   type PeriodMeasure,
@@ -11,6 +14,7 @@ import {
 
 const MAX_SELF_CORRECTION_ATTEMPTS = 3;
 const ATTEMPT_TIMEOUT_MS = 25_000;
+const EXAMPLE_ATTEMPT_TIMEOUT_MS = 12_000;
 // The API route allows 60 s; a new correction round is only started while enough time is left for it.
 const NEW_ATTEMPT_DEADLINE_MS = 30_000;
 
@@ -96,6 +100,7 @@ const PERIOD_RESPONSE_SCHEMA: Schema = {
 };
 
 function buildSystemInstruction(req: PeriodRequirements): string {
+  const conditions = readPeriodConditions(req);
   const modeDesc =
     req.mode === "soprano_only"
       ? "TIKAI SOPRĀNA MELODIJA: aizpildi tikai lauku 'soprano' (vijoles atslēga, C4–G5). Laukiem alto, tenor, bass jāpaliek tukšiem. Pie galvenajiem punktiem var norādīt ieteicamo funkciju laukā harmonicFunction."
@@ -114,16 +119,10 @@ NOŠU KODĒŠANAS NOTEIKUMI:
    - Minora dominantē obligāti paaugstini VII pakāpi (piem., a-moll -> G#, d-moll -> C#).
 2. Taktsmērs un ilgumi: katras aktīvās balss ilgumu summai katrā taktī precīzi jāatbilst taktsmēram (${req.timeSignature ?? "4/4"}).
 3. Kadences:
-   - Pirmā teikuma beigās (${(req.lengthBars ?? 8) / 2}. taktī): pusbeigu kadence (K6/4 -> D vai T -> D).
-   - Otrā teikuma beigās (${req.lengthBars ?? 8}. taktī): ${
-     req.cadenceType === "plagal"
-       ? "plagālā kadence (S -> T)"
-       : req.cadenceType === "deceptive"
-         ? "pārtrauktā kadence (D/D7 -> VI)"
-         : req.includeSeventhChords === false
-           ? "pilnā autentiskā kadence (K6/4 -> D -> T)"
-           : "pilnā autentiskā kadence (K6/4 -> D7 -> T)"
-   }.
+   - Pirmā teikuma beigās (${(req.lengthBars ?? 8) / 2}. taktī): ${PHRASE_ENDING_DESCRIPTION[conditions.middle]}.
+   - Otrā teikuma beigās (${req.lengthBars ?? 8}. taktī): ${PHRASE_ENDING_DESCRIPTION[conditions.final]}.
+   - Saglabā abas kadences faktiskajās notīs, ne tikai aprakstā. Ja ir tikai soprāns vai bass, raksti prasītajai harmonijai atbilstošu melodisko līniju.
+   ${conditions.tetrachord ? `- Iekļauj vienā balsī${conditions.tetrachordVoice ? ` (${conditions.tetrachordVoice})` : ""} četras blakus skaņupakāpes: pustonis–tonis–tonis augšup vai tonis–tonis–pustonis lejup. Neuzskatīt frīģisko tetrahordu par frīģisku kadenci.` : ""}
 4. Tekstā (descriptionLv) nekad nelieto LaTeX ($...$, \\frac, ^). Raksti T5/3, K6/4, D7, VII7, H, B tīrā tekstā.
 5. ${modeDesc}`;
 }
@@ -174,8 +173,27 @@ function parsePeriod(rawText: string, requirements: PeriodRequirements): Musical
 
 export async function generateValidatedPeriod(
   requirements: PeriodRequirements,
-  apiKey: string
+  apiKey: string | undefined
 ): Promise<PeriodGenerationResult> {
+  const conditions = readPeriodConditions(requirements);
+  const canUseExample = matchesSatbStudyExample(requirements);
+  const studyExample = (attemptsUsed: number): PeriodGenerationResult => {
+    const period = createSatbStudyExample();
+    const validation = validateMusicalPeriod(period, requirements);
+    if (!validation.isValid) throw new Error("Saglabātais SATB paraugs nav derīgs.");
+    return { period, validation, attemptsUsed };
+  };
+
+  if (!canUseExample) {
+    const period = composeCheckedPeriod(requirements, true);
+    if (period) return { period, validation: validateMusicalPeriod(period, requirements), attemptsUsed: 0 };
+  }
+
+  if (!apiKey) {
+    if (canUseExample) return studyExample(0);
+    throw new Error("Serverī nav konfigurēta GEMINI_API_KEY.");
+  }
+
   const ai = new GoogleGenAI({ apiKey });
   const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
   const startedAt = Date.now();
@@ -185,7 +203,8 @@ export async function generateValidatedPeriod(
 - Tonalitāte: ${requirements.keyNameLv ?? "C-dur"}
 - Taktsmērs: ${requirements.timeSignature ?? "4/4"}
 - Taktu skaits: ${requirements.lengthBars ?? 8}
-- Beigu kadence: ${requirements.cadenceType ?? "authentic"}
+- Vidus kadence: ${PHRASE_ENDING_DESCRIPTION[conditions.middle]}
+- Beigu kadence: ${PHRASE_ENDING_DESCRIPTION[conditions.final]} (JSON cadenceType: ${conditions.final})
 - Grūtības līmenis: ${requirements.level ?? "intermediate"}
 - Septakordi: ${requirements.includeSeventhChords !== false ? "iekļauj D7 un vismaz vienu tā apvērsumu (D6/5, D4/3 vai D2); II7 un VII7 nav obligāti" : "tikai trijskaņi un to apvērumi"}
 ${requirements.customPrompt ? `- Papildu prasības: ${requirements.customPrompt}` : ""}`;
@@ -209,7 +228,7 @@ ${requirements.customPrompt ? `- Papildu prasības: ${requirements.customPrompt}
           responseMimeType: "application/json",
           responseSchema: PERIOD_RESPONSE_SCHEMA,
           temperature: attempt === 1 ? 0.45 : 0.2,
-          httpOptions: { timeout: ATTEMPT_TIMEOUT_MS },
+          httpOptions: { timeout: canUseExample ? EXAMPLE_ATTEMPT_TIMEOUT_MS : ATTEMPT_TIMEOUT_MS },
         },
       });
 
@@ -220,17 +239,31 @@ ${requirements.customPrompt ? `- Papildu prasības: ${requirements.customPrompt}
       period = parsePeriod(rawText, requirements);
     } catch (error) {
       // A later correction round that fails should not discard an earlier usable (if imperfect) result.
+      if (canUseExample) {
+        console.warn("SATB provider response unavailable; using a validated study example.");
+        return studyExample(attemptsUsed);
+      }
       if (lastPeriod && lastValidation) break;
       throw error;
     }
 
     const validation = validateMusicalPeriod(period, requirements);
+    if (period.cadenceType !== conditions.final) {
+      validation.errors.push({ severity: "error", code: "CADENCE_TYPE", measureNumber: period.lengthBars, messageLv: "Perioda cadenceType jāatbilst prasītajai beigu kadencei." });
+    }
+    for (const issue of checkRequestedPeriodConditions(period, requirements, conditions)) {
+      (issue.severity === "error" ? validation.errors : validation.warnings).push(issue);
+    }
+    validation.isValid = validation.errors.length === 0;
     lastPeriod = period;
     lastValidation = validation;
 
-    if (validation.isValid) {
+    if (validation.isValid && (!canUseExample || matchesSatbStudyResult(period))) {
       return { period, validation, attemptsUsed };
     }
+
+    // Do not wait for multiple AI correction rounds when a verified exact-match example exists.
+    if (canUseExample) return studyExample(attemptsUsed);
 
     const errorLines = validation.errors
       .slice(0, 12)

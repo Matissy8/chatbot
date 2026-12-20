@@ -1,3 +1,4 @@
+import { containsPhrygianTetrachord, PHRASE_ENDING_DESCRIPTION, readPeriodConditions } from "./period-conditions";
 import {
   DURATION_TICKS,
   TIME_SIGNATURE_TICKS,
@@ -80,6 +81,20 @@ function getFunctionPitchClasses(
   );
 
   const normalized = harmonicFunction.toUpperCase().replace(/\s+/g, "");
+  if (normalized === "♭VII" || normalized === "BVII") {
+    const bVII = (tonicPc + 10) % 12;
+    return { allowed: new Set([bVII, II, IV]), requiredBass: bVII };
+  }
+  if (normalized === "♭VI" || normalized === "BVI") {
+    const bVI = (tonicPc + 8) % 12;
+    return { allowed: new Set([bVI, I, (tonicPc + 3) % 12]), requiredBass: bVI };
+  }
+  if (/^VI(?:5\/3|53)?$/.test(normalized)) {
+    return { allowed: new Set([VI, I, III]), requiredBass: VI };
+  }
+  if (/^(?:IV|S)(?:5\/3|53)?$/.test(normalized)) {
+    return { allowed: new Set([IV, VI, I]), requiredBass: IV };
+  }
   if (normalized.startsWith("K")) {
     return { allowed: new Set([I, III, V]), requiredBass: V };
   }
@@ -127,7 +142,7 @@ function extractVerticalSlices(data: MusicalPeriodData): VerticalSlice[] {
       let cursor = 0;
       for (const n of m[voice] ?? []) {
         const len = DURATION_TICKS[n.duration] ?? 0;
-        if (!n.isRest && len > 0) {
+        if (len > 0) {
           result.push({ start: cursor, end: cursor + len, note: n });
         }
         cursor += len;
@@ -148,7 +163,7 @@ function extractVerticalSlices(data: MusicalPeriodData): VerticalSlice[] {
     const sortedTicks = Array.from(boundaries).sort((x, y) => x - y);
     for (const tick of sortedTicks) {
       const atTick = (arr: typeof sArr) =>
-        arr.find((e) => e.start <= tick && e.end > tick)?.note;
+        arr.find((e) => !e.note.isRest && e.start <= tick && e.end > tick)?.note;
 
       slices.push({
         measureNumber: m.measureNumber,
@@ -347,7 +362,7 @@ export function validateMusicalPeriod(
   const midMeasure = data.measures.find((m) => m.measureNumber === midBarNumber);
   const lastMeasure = data.measures.find((m) => m.measureNumber === data.lengthBars);
 
-  if (midMeasure && data.mode !== "soprano_only") {
+  if (midMeasure && data.mode !== "soprano_only" && (!requirements || readPeriodConditions(requirements).middle === "half")) {
     const midFunctions = (midMeasure.bass ?? [])
       .map((n) => n.harmonicFunction ?? "")
       .join(" ");
@@ -663,4 +678,97 @@ export function validateMusicalPeriod(
     warnings,
     checkedMeasures: data.measures.length,
   };
+}
+
+/** Enforce requested phrase endings against pitches, not against cadence labels. */
+export function checkRequestedPeriodConditions(
+  data: MusicalPeriodData,
+  requirements: PeriodRequirements,
+  conditions: ReturnType<typeof readPeriodConditions>
+): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  const issue = (code: string, measureNumber: number, messageLv: string, severity: "error" | "warning" = "error") =>
+    issues.push({ code, measureNumber, messageLv, severity });
+  const expectedKey = mapLatvianKeyToVexFlow(requirements.keyNameLv ?? "C-dur");
+  if (data.keyNameLv.trim().toLowerCase() !== (requirements.keyNameLv ?? "C-dur").toLowerCase() || data.vexflowKeySignature !== expectedKey) {
+    issue("REQUESTED_KEY", 1, `Periodam jābūt tonalitātē ${requirements.keyNameLv ?? "C-dur"}.`);
+  }
+  if (requirements.level && requirements.level !== data.level) {
+    issue("REQUESTED_LEVEL", 1, "Periodam jāsaglabā izvēlētais grūtības līmenis.");
+  }
+  if (conditions.hasOtherText) {
+    issue("CUSTOM_NOT_FULLY_VERIFIED", 1, "Pārējos brīvā teksta nosacījumus Maestro nevar pārbaudīt automātiski. Pārbaudi tos partitūrā.", "warning");
+  }
+  if (conditions.tetrachord) {
+    const voices: VoiceName[] = conditions.tetrachordVoice ? [conditions.tetrachordVoice] : ["soprano", "alto", "tenor", "bass"];
+    const hasTetrachord = voices.some(voice => containsPhrygianTetrachord(data.measures.flatMap(measure => measure[voice] ?? [])));
+    if (!hasTetrachord) issue("PHRYGIAN_TETRACHORD", 1, "Prasītajā balsī nav frīģiskā tetrahorda: pustonis–tonis–tonis augšup vai apgrieztā secībā lejup.");
+  }
+  const { tonicPc, isMinor } = getScaleTonicPitchClass(expectedKey);
+  const mid = (requirements.lengthBars ?? data.lengthBars) / 2;
+  const last = mid * 2;
+  const slices = extractVerticalSlices(data);
+  const pc = (note: PeriodNote) => (toMidi(note) - tonicPc + 120) % 12;
+  const third = isMinor ? 3 : 4;
+  const sixth = isMinor ? 8 : 9;
+  const getPitches = (slice?: VerticalSlice) => [slice?.bass, slice?.tenor, slice?.alto, slice?.soprano];
+  const chordMatches = (slice: VerticalSlice | undefined, root: number, required: number[], optional: number[] = []) => {
+    const notes = getPitches(slice);
+    if (!notes.every((note): note is PeriodNote => Boolean(note))) return false;
+    const pitches = notes.map(pc);
+    return pitches[0] === root && required.every(p => pitches.includes(p))
+      && pitches.every(p => required.includes(p) || optional.includes(p));
+  };
+  const dominant = (slice?: VerticalSlice) =>
+    chordMatches(slice, 7, [7, 11, 2]) || chordMatches(slice, 7, [7, 11, 5], [2]);
+  const tonic = (slice?: VerticalSlice) => chordMatches(slice, 0, [0, third], [7]);
+  const subdominant = (slice?: VerticalSlice) => chordMatches(slice, 5, [5, sixth, 0]);
+  const submediant = (slice?: VerticalSlice) => chordMatches(slice, sixth, [sixth, 0, third]);
+  if (data.mode === "satb_period" && requirements.includeSeventhChords !== undefined) {
+    const hasSeventh = (s: VerticalSlice, role: number) => {
+      const notes = getPitches(s);
+      if (!notes.every((note): note is PeriodNote => Boolean(note))) return false;
+      const pitches = notes.map(pc);
+      return pitches[0] === role && [7, 11, 5].every(p => pitches.includes(p))
+        && pitches.every(p => [7, 11, 5, 2].includes(p))
+        && (role === 7 || pitches.includes(2));
+    };
+    if (requirements.includeSeventhChords &&
+        (!slices.some(s => hasSeventh(s, 7)) || !slices.some(s => [11, 2, 5].some(root => hasSeventh(s, root))))) {
+      issue("REQUESTED_SEVENTHS", 1, "Periodā jāskan D7 pamatstāvoklī un vismaz vienam tā apvērsumam.");
+    }
+  }
+  const midpointLabel = "1. teikuma beigās";
+  const endingLabel = "perioda beigās";
+  for (const [bar, firstBar, ending, label] of [
+    [mid, 1, conditions.middle, midpointLabel],
+    [last, mid + 1, conditions.final, endingLabel],
+  ] as const) {
+    if (data.mode !== "satb_period") {
+      // A single line does not establish a four-part cadence. Only enforce an
+      // explicitly requested midpoint anchor when the bass is supplied.
+      const lastBass = (data.measures.find(m => m.measureNumber === bar)?.bass ?? []).at(-1);
+      const target = ending === "half" ? 7 : ending === "deceptive" ? sixth : 0;
+      if (data.mode === "bass_only" && (bar === last || conditions.explicitMiddle) &&
+        (!lastBass || lastBass.isRest || pc(lastBass) !== target)) {
+        issue("BASS_CADENCE_ANCHOR", bar, `Basam ${label} jāatbilst kadencei: ${PHRASE_ENDING_DESCRIPTION[ending]}.`);
+      }
+      continue;
+    }
+    const phrase = slices.filter(s => s.measureNumber >= firstBar && s.measureNumber <= bar);
+    const end = phrase.at(-1);
+    const signature = (s?: VerticalSlice) => {
+      const notes = getPitches(s);
+      return notes[0] ? [pc(notes[0]), ...Array.from(new Set(notes.filter((n): n is PeriodNote => Boolean(n)).map(pc))).sort()].join() : "";
+    };
+    const previous = phrase.slice(0, -1).reverse().find(s => signature(s) !== signature(end));
+    const valid = end?.measureNumber === bar && (
+      ending === "half" ? dominant(end) && !!previous && !dominant(previous) :
+      ending === "authentic" ? dominant(previous) && tonic(end) && !!end.soprano && pc(end.soprano) === 0 :
+      ending === "plagal" ? subdominant(previous) && tonic(end) :
+      dominant(previous) && submediant(end)
+    );
+    if (!valid) issue(bar === mid ? "REQUESTED_MID_CADENCE" : "REQUESTED_FINAL_CADENCE", bar, `Jāskan ${label}: ${PHRASE_ENDING_DESCRIPTION[ending]}.`);
+  }
+  return issues;
 }

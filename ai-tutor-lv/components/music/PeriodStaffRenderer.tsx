@@ -584,7 +584,7 @@ export function PeriodStaffRenderer({
               <>
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>
-                  Pārbaudīts: atbilst klasiskās harmonijas un perioda likumiem.
+                  Automātiskās harmonijas pārbaudes izturētas.
                 </span>
               </>
             ) : (
@@ -596,6 +596,9 @@ export function PeriodStaffRenderer({
               </>
             )}
           </div>
+          {validation.warnings.filter(item => item.code === "CUSTOM_NOT_FULLY_VERIFIED").map(item => (
+            <p key={item.code} className="pl-5">{item.messageLv}</p>
+          ))}
           {validation.errors.slice(0, 4).map((err, i) => (
             <p key={i} className="pl-5">
               • {err.messageLv}
