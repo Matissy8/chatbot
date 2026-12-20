@@ -95,6 +95,16 @@ function getFunctionPitchClasses(
   if (/^(?:IV|S)(?:5\/3|53)?$/.test(normalized)) {
     return { allowed: new Set([IV, VI, I]), requiredBass: IV };
   }
+  if (normalized === "DD" || normalized === "DD7") {
+    const raisedFourth = (tonicPc + 6) % 12;
+    const raisedSixth = (tonicPc + 9) % 12;
+    return {
+      allowed: new Set(normalized === "DD7" ? [II, raisedFourth, raisedSixth, I] : [II, raisedFourth, raisedSixth]),
+      requiredBass: II,
+    };
+  }
+  if (normalized === "II6") return { allowed: new Set([II, IV, VI]), requiredBass: IV };
+  if (/^II6\/?5$/.test(normalized)) return { allowed: new Set([II, IV, VI, I]), requiredBass: IV };
   if (normalized.startsWith("K")) {
     return { allowed: new Set([I, III, V]), requiredBass: V };
   }
@@ -259,6 +269,9 @@ export function validateMusicalPeriod(
     });
   }
 
+  if (data.measures.some((measure, index) => measure.measureNumber !== index + 1)) {
+    issues.push({ severity: "error", code: "MEASURE_ORDER", measureNumber: 1, messageLv: "Taktis jāsakārto no pirmās līdz pēdējai bez pārlēcieniem." });
+  }
   const measureNumbers = data.measures
     .map((m) => m.measureNumber)
     .filter((number) => Number.isInteger(number));

@@ -25,8 +25,8 @@ interface PeriodGeneratorPanelProps {
 }
 
 const MODE_OPTIONS = [
-  { id: "soprano_only", label: "Tikai soprāns", sub: "Melodija harmonizācijai" },
-  { id: "bass_only", label: "Tikai bass", sub: "Bass ar cipariem un funkcijām" },
+  { id: "soprano_only", label: "Tikai soprāns", sub: "No pārbaudītas četrbalsības" },
+  { id: "bass_only", label: "Tikai bass", sub: "No četrbalsības, ar funkcijām un cipariem" },
   { id: "satb_period", label: "Pilns SATB periods", sub: "Visas 4 balsis akolādē" },
 ] as const;
 
@@ -203,7 +203,7 @@ export function PeriodGeneratorPanel({
         >
           <option value="elementary">Pamatskola (5.–8. kl.)</option>
           <option value="intermediate">Vidusskola I–II kurss</option>
-          <option value="high_school">Vidusskola III–IV kurss</option>
+          <option value="high_school">Vidusskola III–IV kurss (padziļināti)</option>
         </select>
       </div>
 

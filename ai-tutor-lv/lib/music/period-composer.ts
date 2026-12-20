@@ -1,3 +1,4 @@
+import { fullPeriodRequirements, projectPeriod } from "./period-projection";
 import { checkRequestedPeriodConditions, validateMusicalPeriod } from "./harmony-validator";
 import { readPeriodConditions, type PhraseEnding } from "./period-conditions";
 import { DURATION_TICKS, TIME_SIGNATURE_TICKS, getScaleTonicPitchClass, mapLatvianKeyToVexFlow, toDiatonicIndex, toMidi,
@@ -14,8 +15,8 @@ const ACCIDENTALS = ["bb", "b", "", "#", "##"] as const;
 const DURATIONS = Object.keys(DURATION_TICKS) as NoteDuration[];
 const MIDI = (voice: Voicing) => voice.map(toMidi);
 const mod = (n: number) => ((n % 12) + 12) % 12;
-const offsets = (minor: boolean) => [0, 2, minor ? 3 : 4, 5, 7, minor ? 8 : 9, 11, 10, 8, 3];
-const letterAt = [0, 1, 2, 3, 4, 5, 6, 6, 5, 2];
+const offsets = (minor: boolean) => [0, 2, minor ? 3 : 4, 5, 7, minor ? 8 : 9, 11, 10, 8, 3, 6, 9];
+const letterAt = [0, 1, 2, 3, 4, 5, 6, 6, 5, 2, 3, 5];
 
 function chord(label: string, degrees: number[], bass = degrees[0]): Chord {
   return { label, degrees, bass };
@@ -23,6 +24,11 @@ function chord(label: string, degrees: number[], bass = degrees[0]): Chord {
 const I = chord("T", [0, 2, 4]);
 const I6 = chord("T6", [0, 2, 4], 2);
 const IV = chord("S", [3, 5, 0]);
+const IV6 = chord("S6", [3, 5, 0], 5);
+const II6 = chord("II6", [1, 3, 5], 3);
+const II65 = chord("II6/5", [1, 3, 5, 0], 3);
+const DD = chord("DD", [1, 10, 11]);
+const DD7 = chord("DD7", [1, 10, 11, 0]);
 const V = chord("D", [4, 6, 1]);
 const V7 = chord("D7", [4, 6, 1, 3]);
 const V65 = chord("D6/5", [4, 6, 1, 3], 6);
@@ -79,7 +85,7 @@ function spellVoicings(spec: Chord, tonic: number, rootLetter: number, minor: bo
       (spec.label === "D7" && degrees.filter(p => p === 4).length === 2);
     if (!spec.degrees.every(degree => degrees.includes(degree) ||
       (omittedFifth && degree === spec.degrees[2]))) continue;
-    if (degrees.filter(p => p === 6).length > 1) continue;
+    if ([6, 10].some(d => degrees.filter(p => p === d).length > 1)) continue;
     result.push([b.note, t.note, a.note, s.note]);
   }
   return result;
@@ -93,6 +99,11 @@ function motion(a: Voicing, b: Voicing, prev: Chord, next: Chord, tonic: number,
   for (let i = 0; i < 4; i++) {
     if (Math.abs(delta[i]) > (i === 0 ? 9 : 7)) return Infinity;
     if (Math.abs(toDiatonicIndex(a[i]) - toDiatonicIndex(b[i])) === 1 && Math.abs(delta[i]) === 3) return Infinity;
+    if (prev === DD || prev === DD7) {
+      if ((mod(ap[i] - tonic) === 6 && delta[i] !== 1) ||
+          (prev === DD7 && mod(ap[i] - tonic) === 0 && delta[i] !== -1)) return Infinity;
+    }
+    if (prev === II65 && mod(ap[i] - tonic) === 0 && ![-1, -2, 0].includes(delta[i])) return Infinity;
     if (prev.label.startsWith("D") && (next.label === "T" || next.label === "VI")) {
       // The leading tone and seventh resolve in the very voices in which they occur.
       if (mod(ap[i] - tonic) === 11 && delta[i] !== 1) return Infinity;
@@ -116,7 +127,8 @@ function planPhrase(prefix: Chord[], end: Chord[], start: number, size: number, 
     bars.push([c === bars.at(-1)?.at(-1) ? I : c]);
   }
   while (bars.length > size - 1) {
-    const index = bars.findIndex(bar => bar.length === 1);
+    const index = bars.slice(0, -1).reduce((best, bar, i) =>
+      bar.length + bars[i + 1].length < bars[best].length + bars[best + 1].length ? i : best, 0);
     bars[index].push(...bars.splice(index + 1, 1)[0]);
   }
   bars.push(end);
@@ -129,10 +141,21 @@ function planPhrase(prefix: Chord[], end: Chord[], start: number, size: number, 
 export function canComposePeriod(req: PeriodRequirements): boolean {
   const conditions = readPeriodConditions(req);
   return !conditions.hasOtherText && conditions.final !== "half" && (!conditions.tetrachord ||
-    ((!conditions.tetrachordVoice || conditions.tetrachordVoice === "bass") && req.mode !== "soprano_only"));
+    !conditions.tetrachordVoice || conditions.tetrachordVoice === "bass");
 }
 
 export function composeCheckedPeriod(req: PeriodRequirements, vary = false): MusicalPeriodData | undefined {
+  const full = fullPeriodRequirements(req);
+  if (!canComposePeriod(full)) return;
+  const high = full.level === "high_school";
+  const styles = high ? (vary && Math.random() < 0.5 ? [4, 3, 2, 1] : [3, 4, 1, 2]) : [0];
+  for (const style of styles) {
+    const score = composeFullPeriod(full, style, vary);
+    if (score) return projectPeriod(score, req.mode);
+  }
+}
+
+function composeFullPeriod(req: PeriodRequirements, style: number, vary: boolean): MusicalPeriodData | undefined {
   if (!canComposePeriod(req)) return;
   const conditions = readPeriodConditions(req);
   if (conditions.final === "half") return;
@@ -145,7 +168,7 @@ export function composeCheckedPeriod(req: PeriodRequirements, vary = false): Mus
   const sevenths = req.includeSeventhChords !== false;
   const scaleBass = [I, { ...bVII, linkedBass: -2 }, { ...bVI, linkedBass: -2 }, { ...V, linkedBass: -1 }];
   const tetrAtEnd = conditions.tetrachord && ["half", "authentic", "deceptive"].includes(conditions.middle);
-  const firstPrefix = conditions.tetrachord ?
+  let firstPrefix = conditions.tetrachord ?
     (tetrAtEnd ? scaleBass.slice(0, 3) : scaleBass) : [I, I6, IV];
   const firstClose = phraseClose(conditions.middle, conditions.tetrachord && sevenths);
   if (tetrAtEnd) {
@@ -155,6 +178,27 @@ export function composeCheckedPeriod(req: PeriodRequirements, vary = false): Mus
   }
   let secondPrefix = sevenths ? [I, V65, I, IV] : [I, I6, IV];
   if (sevenths && conditions.final === "plagal") secondPrefix = [I, V65, I, V7, I, IV];
+
+  if (style) {
+    const introType = style % 2;
+    if (!conditions.tetrachord) firstPrefix = introType === 1
+      ? [I, I6, IV6, II6]
+      : [I, IV, I6, II6];
+    if (style >= 3 && !conditions.tetrachord) {
+      firstPrefix = introType === 1 ? [I, sevenths ? DD7 : DD, V, I6, IV6, II6]
+        : [I, IV, I6, sevenths ? DD7 : DD, V, I, II6];
+    }
+    const predominant = sevenths ? II65 : II6;
+    if (conditions.final === "authentic") {
+      secondPrefix = sevenths
+        ? (introType === 1 ? [I, V65, I, IV6, predominant, K] : [I6, V65, I, predominant, K])
+        : (introType === 1 ? [I, I6, IV6, predominant, K] : [I6, IV, I6, predominant, K]);
+    } else if (conditions.final === "deceptive") {
+      secondPrefix = sevenths ? [I, V65, I, predominant, K] : [I, I6, IV6, predominant, K];
+    } else {
+      secondPrefix = sevenths ? [I, V65, I, predominant, V7, I, IV6] : [I, I6, predominant, V, I, IV6];
+    }
+  }
 
   const timeline = [
     ...planPhrase(firstPrefix, firstClose, 1, length / 2, TIME_SIGNATURE_TICKS[signature]),
@@ -192,13 +236,13 @@ export function composeCheckedPeriod(req: PeriodRequirements, vary = false): Mus
       index = routes[i][index].previous;
     }
     const measures: PeriodMeasure[] = Array.from({ length }, (_, i) => ({ measureNumber: i + 1 }));
-    const active = req.mode === "satb_period" ? VOICES : [req.mode === "bass_only" ? "bass" : "soprano"] as const;
+
     for (const [i, event] of timeline.entries()) {
       const measure = measures[event.measure - 1];
-      for (const voice of active) {
+      for (const voice of VOICES) {
         const pitch = voicings[i][VOICES.indexOf(voice)];
         const label = event.chord.label;
-        const figuredBass = label === "T6" ? "6" : label === "K6/4" ? "6/4" : label === "D6/5" ? "6/5" : label === "D7" ? "7" : "5/3";
+        const figuredBass = ["T6", "S6", "II6"].includes(label) ? "6" : label === "K6/4" ? "6/4" : ["D6/5", "II6/5"].includes(label) ? "6/5" : ["D7", "DD7"].includes(label) ? "7" : "5/3";
         (measure[voice] ??= []).push({
           ...pitch, duration: event.duration,
           ...(voice === "bass" ? { harmonicFunction: label, figuredBass } : {}),
@@ -211,6 +255,9 @@ export function composeCheckedPeriod(req: PeriodRequirements, vary = false): Mus
       cadenceType: conditions.final, level: req.level ?? "intermediate", measures,
       descriptionLv: [
         "Pēc izvēlētajiem iestatījumiem veidots un automātiski pārbaudīts harmonijas vingrinājums.",
+        style ? "Padziļināts variants ar II pakāpes akordu, apvērsumiem un blīvāku harmonijas maiņu." : "",
+        timeline.some(event => event.chord === DD || event.chord === DD7)
+          ? "Pirmajā teikumā dubultdominante atrisinās dominantē." : "",
         conditions.tetrachord ? "Basā iekļauts lejupejošs frīģiskais tetrahords." : "",
       ].filter(Boolean).join(" "),
     };
