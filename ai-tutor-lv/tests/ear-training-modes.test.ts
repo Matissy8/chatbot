@@ -19,10 +19,11 @@ test("all eight configurations are balanced, provide honest tonal context and ha
         const settings = { level, subject, context };
         for (const random of [() => 0, () => .99999, ...Array.from({ length: 60 }, (_, i) => rng(i+1))]) {
           const deck = makeEarTraining(settings, random);
-          assert.equal(deck.length, level === "hard" ? 14 : 8);
-          assert.ok(trainingOptions(settings).every(entry => deck.filter(t => exerciseAnswer(t) === entry).length === 2));
+          const once = subject === "intervals";
+          assert.equal(deck.length, subject === "intervals" && level === "hard" ? 17 : level === "hard" ? 14 : 8);
+          assert.ok(trainingOptions(settings).every(entry => deck.filter(t => exerciseAnswer(t) === entry).length === (once ? 1 : 2)));
           for (const [i, task] of deck.entries()) {
-            assert.notEqual(i && exerciseAnswer(deck[i - 1]), exerciseAnswer(task));
+            if (i > 0) assert.notEqual(exerciseAnswer(deck[i - 1]), exerciseAnswer(task));
             assert.equal(!!task.key, context === "tonal");
             const events = exerciseAudio(task);
             assert.equal(events.length, (task.key ? 4 : 0) + (subject === "intervals" ? 2 : 1));
@@ -30,7 +31,7 @@ test("all eight configurations are balanced, provide honest tonal context and ha
             assert.equal(events[offset].at, task.key ? 2.05 : 0);
             if (task.kind === "interval") {
               assert.equal(Math.abs(task.notes[1] - task.notes[0]), task.interval);
-              if (level === "easy") assert.ok(task.notes[0] < task.notes[1]);
+              if (level === "easy") assert.ok(task.notes[0] <= task.notes[1]);
               if (task.key) assert.ok(task.notes.every(n => isInKey(n, task.key!)));
             } else {
               assert.deepEqual(task.notes, chordNotes(task.root, task.chord, task.inversion));
@@ -165,4 +166,48 @@ test("mixed interval/chord input keeps each error's own subject and can omit una
     ...chord, root: 49 + i, notes: chordNotes(49 + i, chord.chord, chord.inversion),
   }));
   assert.deepEqual(makeMistakeTraining(pool, [results[1]]), []);
+});
+
+test("hard tonal and free decks can review prīma and decīma with new audible notes", () => {
+  for (const context of ["tonal", "free"] as const) {
+    for (let seed = 1; seed <= 50; seed++) {
+      const settings = { level: "hard", subject: "intervals", context } as const;
+      const source = makeEarTraining(settings, rng(seed));
+      const results = source.map(task => {
+        const answer = exerciseAnswer(task);
+        const first = answer === 0 ? 1 : answer === 16 ? 0 : answer;
+        return finishRound(answerRound(freshRound, answer, first), answer)!;
+      });
+      const review = makeMistakeTraining(source, results, rng(seed + 100));
+      assert.deepEqual(review.map(exerciseAnswer).sort(), [0, 16]);
+      for (const task of review) {
+        assert.ok(task.kind === "interval");
+        const original = source.find(candidate => exerciseAnswer(candidate) === task.interval);
+        assert.ok(original?.kind === "interval");
+        assert.ok(!source.some(candidate => candidate.notes.join() === task.notes.join()));
+        assert.equal(Math.abs(task.notes[1]-task.notes[0]), task.interval);
+        assert.equal(Math.sign(task.notes[1]-task.notes[0]), Math.sign(original.notes[1]-original.notes[0]));
+        if (context === "tonal") assert.ok(task.key && task.notes.every(note => isInKey(note, task.key!)));
+        else assert.equal(task.key, null);
+        const audio = exerciseAudio(task);
+        assert.deepEqual(audio.slice(-2).map(event => event.notes[0]), task.notes);
+        assert.notEqual(audio.at(-1)?.at, audio.at(-2)?.at);
+      }
+    }
+  }
+});
+
+test("medium tonal and free modes each produce all thirteen sizes once", () => {
+  for (const context of ["tonal", "free"] as const) {
+    const settings = { subject: "intervals", level: "medium", context } as const;
+    for (let seed = 0; seed < 100; seed++) {
+      const tasks = makeEarTraining(settings, rng(seed));
+      assert.deepEqual(tasks.map(exerciseAnswer).sort((a,b) => Number(a) - Number(b)), Array.from({ length: 13 }, (_, n) => n));
+      for (const task of tasks) {
+        assert.ok(task.kind === "interval");
+        assert.equal(!!task.key, context === "tonal");
+        if (task.key) assert.ok(task.notes.every(note => isInKey(note, task.key!)));
+      }
+    }
+  }
 });

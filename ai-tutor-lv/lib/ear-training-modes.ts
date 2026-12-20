@@ -11,12 +11,15 @@ export const chordVoicings = {
 export const chordChoices = {
   easy: ["major", "minor", "diminished", "dominant7"],
   hard: ["major", "minor", "diminished", "augmented", "dominant7", "major7", "minor7"],
-} as const satisfies Record<EarTrainingLevel, readonly ChordQuality[]>;
+} as const satisfies Record<"easy" | "hard", readonly ChordQuality[]>;
 
 export type ChordQuality = keyof typeof chordVoicings;
 export type EarSubject = "intervals" | "chords";
 export type EarContext = "free" | "tonal";
-export type EarSettings = { level: EarTrainingLevel; subject: EarSubject; context: EarContext };
+export type EarSettings = { context: EarContext } & (
+  | { subject: "intervals"; level: EarTrainingLevel }
+  | { subject: "chords"; level: "easy" | "hard" }
+);
 export type TonalKey = { tonic: number; name: string; english: string; russian: string; mode: "major" | "minor" };
 export type EarExercise =
   | { kind: "interval"; interval: Extract<EarAnswer, number>; notes: NotePair; key: TonalKey | null }
@@ -162,7 +165,7 @@ export function makeEarTraining(settings: EarSettings, random = Math.random): Ea
 export function earDemo(settings: EarSettings): EarExercise {
   const key = settings.context === "tonal" ? keys[0] : null;
   if (settings.subject === "chords") return makeChord("major", key, 60, 0);
-  return settings.level === "hard" ? { kind: "interval", interval: 2, notes: [60, 62], key }
+  return settings.level !== "easy" ? { kind: "interval", interval: 2, notes: [60, 62], key }
     : { kind: "interval", interval: 4, notes: demo, key };
 }
 

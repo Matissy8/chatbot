@@ -1,6 +1,7 @@
 import type { ChordQuality } from "./ear-training-modes";
 
 export const intervals = {
+  0: "Tīra prīma",
   1: "Maza sekunda",
   2: "Liela sekunda",
   3: "Maza terca",
@@ -10,12 +11,20 @@ export const intervals = {
   7: "Tīra kvinta",
   8: "Maza seksta",
   9: "Liela seksta",
+  10: "Maza septīma",
+  11: "Liela septīma",
+  12: "Tīra oktāva",
+  13: "Maza nona",
+  14: "Liela nona",
+  15: "Maza decīma",
+  16: "Liela decīma",
 } as const;
 
 export type Interval = keyof typeof intervals;
 export type EarAnswer = Interval | ChordQuality;
+export type EarGuess = EarAnswer | "unrecognized";
 export type AudioGroup = { notes: readonly number[]; at: number; duration: number };
-export type EarTrainingLevel = "easy" | "hard";
+export type EarTrainingLevel = "easy" | "medium" | "hard";
 export type Tuning = 440 | 442;
 export type NotePair = readonly [start: number, end: number];
 
@@ -23,24 +32,12 @@ type Exercise = { notes: NotePair; interval: Interval };
 
 export const demo: NotePair = [60, 64];
 export const choicesByLevel = {
-  easy: [3, 4, 5, 7],
-  hard: [1, 2, 5, 6, 7, 8, 9],
+  easy: [0, 1, 2, 3, 4, 5, 6, 7],
+  medium: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  hard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
 } as const satisfies Record<EarTrainingLevel, readonly Interval[]>;
 
-const firstExercises: readonly Exercise[] = [
-  { notes: [69, 72], interval: 3 },
-  { notes: [62, 66], interval: 4 },
-  { notes: [64, 69], interval: 5 },
-  { notes: [67, 74], interval: 7 },
-];
-const followUpExercises: readonly Exercise[] = [
-  { notes: [64, 67], interval: 3 },
-  { notes: [67, 71], interval: 4 },
-  { notes: [69, 74], interval: 5 },
-  { notes: [60, 67], interval: 7 },
-];
-
-function shuffle(exercises: readonly Exercise[], random: () => number) {
+function shuffle<T>(exercises: readonly T[], random: () => number) {
   const result = [...exercises];
   for (let index = result.length - 1; index > 0; index--) {
     const other = Math.floor(random() * (index + 1));
@@ -49,57 +46,33 @@ function shuffle(exercises: readonly Exercise[], random: () => number) {
   return result;
 }
 
-function variedExercises(random: () => number) {
-  const rising = choicesByLevel.hard.map((interval) => {
-    const root = 55 + Math.floor(random() * 15);
-    return { notes: [root, root + interval], interval } satisfies Exercise;
-  });
-  const falling = choicesByLevel.hard.map((interval) => {
-    const root = 64 + Math.floor(random() * 15);
-    return { notes: [root, root - interval], interval } satisfies Exercise;
-  });
-  // Mix directions within a deck, keeping one of each direction for every answer.
-  const mixed = shuffle([...rising, ...falling], random);
-  const result: Exercise[] = [];
-  while (mixed.length) {
-    const next = mixed.findIndex((item) => item.interval !== result.at(-1)?.interval);
-    if (next === -1) {
-      // The sole remaining interval would repeat; insert it at a different boundary.
-      const last = mixed.shift()!;
-      const other = result.findIndex((item, index) =>
-        item.interval !== last.interval && result[index - 1]?.interval !== last.interval);
-      result.splice(other < 0 ? 0 : other, 0, last);
-    } else {
-      result.push(mixed.splice(next, 1)[0]);
-    }
-  }
-  return result;
-}
-
 export function createTraining(random = Math.random, level: EarTrainingLevel = "easy") {
-  if (level === "hard") return variedExercises(random);
-  const first = shuffle(firstExercises, random);
-  const followUp = shuffle(followUpExercises, random);
-  const [firstFollowUp] = followUp;
-  if (firstFollowUp && first.at(-1)?.interval === firstFollowUp.interval) {
-    followUp.shift();
-    followUp.push(firstFollowUp);
-  }
-  return [...first, ...followUp];
+  const options: readonly Interval[] = choicesByLevel[level];
+  const directional = options.filter(interval => interval !== 0);
+  const descending = new Set(level === "easy" ? []
+    : shuffle(directional, random).slice(0, directional.length / 2));
+  const exercises = options.map((interval): Exercise => {
+    const low = 54 + Math.floor(random() * (25 - interval));
+    const high = low + interval;
+    return { interval, notes: interval !== 0 && descending.has(interval) ? [high, low] : [low, high] };
+  });
+  return shuffle(exercises, random);
 }
 
 export type Round = {
-  firstSelected: EarAnswer | null;
-  outcome: { correct: true } | { correct: false; selected: EarAnswer } | null;
+  firstSelected: EarGuess | null;
+  firstInput?: string;
+  outcome: { correct: true } | { correct: false; selected: EarGuess } | null;
 };
 
 export const freshRound: Round = { firstSelected: null, outcome: null };
 
-export function answerRound(round: Round, expected: EarAnswer, selected: EarAnswer): Round {
+export function answerRound(round: Round, expected: EarAnswer, selected: EarGuess, input?: string): Round {
   if (round.outcome) return round;
   const correct = expected === selected;
   return {
     firstSelected: round.firstSelected ?? selected,
+    ...(round.firstSelected === null && input !== undefined ? { firstInput: input } : round.firstInput !== undefined ? { firstInput: round.firstInput } : {}),
     outcome: correct ? { correct: true } : { correct: false, selected },
   };
 }
@@ -109,7 +82,8 @@ export function retryRound(round: Round): Round {
 }
 
 export type RoundResult = {
-  firstSelected: EarAnswer;
+  firstSelected: EarGuess;
+  firstInput?: string;
   expected: EarAnswer;
   corrected: boolean;
 };
@@ -118,6 +92,7 @@ export function finishRound(round: Round, expected: EarAnswer): RoundResult | nu
   if (round.firstSelected === null) return null;
   return {
     firstSelected: round.firstSelected,
+    ...(round.firstInput !== undefined ? { firstInput: round.firstInput } : {}),
     expected,
     corrected: round.firstSelected !== expected && round.outcome?.correct === true,
   };
@@ -134,7 +109,7 @@ export function scoreTraining(results: readonly RoundResult[]) {
 
 export function compareIntervals(exercise: Exercise, selected: Interval): readonly [NotePair, NotePair] {
   const [start, end] = exercise.notes;
-  return [[start, start + Math.sign(end - start) * selected], exercise.notes];
+  return [[start, start + (end < start ? -1 : 1) * selected], exercise.notes];
 }
 
 export function midiToFrequency(midi: number, tuning: Tuning = 440): number {
