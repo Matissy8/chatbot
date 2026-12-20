@@ -60,17 +60,41 @@ async function run() {
     globalThis.fetch = async () => respond("malformed period");
     assert.equal((await generateValidatedPeriod(request, "local-test-key")).period.title, stored.title);
 
-    const fresh = createSatbStudyExample();
-    fresh.title = "Jauns testa variants";
-    globalThis.fetch = async () => respond(JSON.stringify({ ...fresh, measures: [] }));
+    const candidate = createSatbStudyExample();
+    candidate.title = "Derīgs imitēts Gemini variants";
+    candidate.descriptionLv = "Atšķirīgs pirmās takts ritms testa atbildē.";
+    for (const voice of ["bass", "tenor", "alto", "soprano"] as const) {
+      const first = candidate.measures[0][voice]![0];
+      candidate.measures[0][voice] = [{ ...first, duration: "h" }, { ...first, duration: "h" }];
+    }
+    assert.notDeepEqual(candidate.measures, stored.measures);
+    assert.deepEqual(validateMusicalPeriod(candidate, request).errors, []);
+
+    const withoutPitch = [
+      { label: "midpoint D without H", bar: 3, voice: "tenor", at: 0, replacement: { step: "G", octave: 3 } },
+      { label: "D6/5 without F", bar: 5, voice: "alto", at: 0, replacement: { step: "G", octave: 4 } },
+      { label: "terminal D7 without F", bar: 7, voice: "alto", at: 1, replacement: { step: "G", octave: 4 } },
+    ] as const;
+    for (const { label, bar, voice, at, replacement } of withoutPitch) {
+      const malformed = structuredClone(stored);
+      malformed.title = label;
+      Object.assign(malformed.measures[bar][voice]![at], replacement);
+      assert.equal(validateMusicalPeriod(malformed, request).isValid, true, `general validator reproduced the gap: ${label}`);
+      assert.equal(matchesSatbStudyResult(malformed), false, label);
+      globalThis.fetch = async () => respond(JSON.stringify(malformed));
+      const recovered = await generateValidatedPeriod(request, "local-test-key");
+      assert.deepEqual(recovered.period, stored, label);
+      assert.equal(recovered.validation.isValid, true);
+    }
+    globalThis.fetch = async () => respond(JSON.stringify({ ...candidate, measures: [] }));
     assert.equal((await generateValidatedPeriod(request, "local-test-key")).period.title, stored.title);
-    globalThis.fetch = async () => respond(JSON.stringify({ ...fresh, measures: fresh.measures.slice(0, 7) }));
+    globalThis.fetch = async () => respond(JSON.stringify({ ...candidate, measures: candidate.measures.slice(0, 7) }));
     assert.equal((await generateValidatedPeriod(request, "local-test-key")).period.title, stored.title);
-    globalThis.fetch = async () => respond(JSON.stringify({ ...fresh, keyNameLv: "a-moll" }));
+    globalThis.fetch = async () => respond(JSON.stringify({ ...candidate, keyNameLv: "a-moll" }));
     assert.equal((await generateValidatedPeriod(request, "local-test-key")).period.title, stored.title);
 
-    globalThis.fetch = async () => respond(JSON.stringify(fresh));
-    assert.equal((await generateValidatedPeriod(request, "local-test-key")).period.title, fresh.title);
+    globalThis.fetch = async () => respond(JSON.stringify(candidate));
+    assert.equal((await generateValidatedPeriod(request, "local-test-key")).period.title, candidate.title);
 
     await assert.rejects(() => generateValidatedPeriod({ ...request, timeSignature: "2/4" }, undefined), /GEMINI_API_KEY/);
   } finally {

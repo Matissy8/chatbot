@@ -1,4 +1,5 @@
 import {
+  DURATION_TICKS,
   toMidi,
   type DiatonicStep,
   type MusicalPeriodData,
@@ -78,7 +79,42 @@ export function createSatbStudyExample(): MusicalPeriodData {
   };
 }
 
-/** Check settings/cadence that the general harmony validator does not require. */
+const normalize = (label?: string) => (label ?? "").toUpperCase().replace(/[\s/]+/g, "");
+const INVERSIONS = new Set(["D65", "D43", "D42", "D2"]);
+
+function timedNotes(notes: PeriodNote[] = []) {
+  let start = 0;
+  return notes.map((note) => {
+    const end = start + (DURATION_TICKS[note.duration] ?? 0);
+    const event = { start, end, note };
+    start = end;
+    return event;
+  });
+}
+
+/** Read the sounding notes, including held notes; labels alone cannot prove a chord. */
+function bassHarmonies(measure: PeriodMeasure) {
+  const upper = [measure.tenor, measure.alto, measure.soprano].map(timedNotes);
+  return timedNotes(measure.bass).filter(({ note }) => !note.isRest).map((bass) => {
+    const boundaries = [bass.start, ...upper.flatMap((voice) => voice.flatMap(({ start, end }) =>
+      [start, end].filter((tick) => tick > bass.start && tick < bass.end)
+    ))];
+    const sounding = boundaries.map((tick) => {
+      const voices = upper.map((voice) => voice.find(({ start, end, note }) =>
+        start <= tick && tick < end && !note.isRest
+      )?.note);
+      if (voices.some((note) => !note)) return new Set<number>();
+      return new Set([bass.note, ...voices as PeriodNote[]].map((note) => toMidi(note) % 12));
+    });
+    return { label: normalize(bass.note.harmonicFunction), pitch: toMidi(bass.note) % 12, sounding };
+  });
+}
+
+function hasPitches(sounding: ReadonlySet<number>[], required: number[]) {
+  return sounding.some((slice) => required.every((pitch) => slice.has(pitch)));
+}
+
+/** Check settings and sounding cadences not required by the general harmony validator. */
 export function matchesSatbStudyResult(data: MusicalPeriodData): boolean {
   if (
     data.keyNameLv !== "C-dur" || data.cadenceType !== "authentic" ||
@@ -86,16 +122,30 @@ export function matchesSatbStudyResult(data: MusicalPeriodData): boolean {
     data.timeSignature !== "4/4" || data.lengthBars !== 8
   ) return false;
 
-  const normalize = (label?: string) => (label ?? "").toUpperCase().replace(/[\s/]+/g, "");
-  const functions = data.measures.flatMap((measure) => (measure.bass ?? [])
-    .filter((pitch) => !pitch.isRest)
-    .map((pitch) => normalize(pitch.harmonicFunction))
-    .filter(Boolean));
-  const ending = functions.filter((label, index) => label !== functions[index - 1]).slice(-3);
-  const midBass = data.measures[3]?.bass?.filter((pitch) => !pitch.isRest).at(-1);
+  const harmoniesByBar = data.measures.map(bassHarmonies);
+  const mid = harmoniesByBar[3]?.at(-1);
+  if (!mid || mid.pitch !== 7 || !["D", "D53"].includes(mid.label) || !hasPitches(mid.sounding, [7, 11])) {
+    return false;
+  }
+
+  const harmonies = harmoniesByBar.flat().filter(({ label }) => label);
+  const inversions = harmonies.filter(({ label }) => INVERSIONS.has(label));
+  if (!inversions.length || inversions.some(({ sounding }) => !hasPitches(sounding, [7, 11, 5]))) {
+    return false;
+  }
+
+  // Group adjacent repeated labels, allowing a chord to last multiple bass notes.
+  const groups: (typeof harmonies)[] = [];
+  for (const harmony of harmonies) {
+    const last = groups.at(-1);
+    if (last?.[0].label === harmony.label) last.push(harmony);
+    else groups.push([harmony]);
+  }
+  const [preparation, dominant, tonic] = groups.slice(-3);
   const finalSoprano = data.measures.at(-1)?.soprano?.filter((pitch) => !pitch.isRest).at(-1);
-  return functions.some((label) => ["D65", "D43", "D42", "D2"].includes(label))
-    && ending[0] === "K64" && ending[1] === "D7" && ["T", "T53"].includes(ending[2])
-    && !!midBass && toMidi(midBass) % 12 === 7 && ["D", "D53"].includes(normalize(midBass.harmonicFunction))
+  return preparation?.[0].label === "K64"
+    && dominant?.[0].label === "D7"
+    && dominant.some(({ pitch, sounding }) => pitch === 7 && hasPitches(sounding, [7, 11, 5]))
+    && ["T", "T53"].includes(tonic?.[0].label ?? "")
     && !!finalSoprano && toMidi(finalSoprano) % 12 === 0;
 }
