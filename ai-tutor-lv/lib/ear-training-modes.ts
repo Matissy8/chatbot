@@ -251,16 +251,35 @@ export function trainingOptions(settings: EarSettings, key?: TonalKey | null): r
   return chordChoices[settings.level].filter(chord => !key || tonalRoots(key, chord).length > 0);
 }
 
+/** Use every available identity before repeating; only requested items draw pitch decks. */
+function extendSequence<T>(ordered: T[], length: number, identity: (item: T) => EarAnswer, random: () => number): T[] {
+  if (!ordered.length) return [];
+  const selected = ordered.slice(0, length);
+  while (selected.length < length) {
+    const block = shuffle(ordered, random);
+    if (block.length > 1 && identity(block[0]) === identity(selected.at(-1)!)) {
+      const swap = 1 + Math.floor(random() * (block.length - 1));
+      [block[0], block[swap]] = [block[swap], block[0]];
+    }
+    selected.push(...block.slice(0, length - selected.length));
+  }
+  return selected;
+}
+
 export function makeEarTraining(
   settings: EarSettings,
   random = Math.random,
   nextLower = createAtonalIntervalTranspositions(random),
   nextTonalPair = createTonalIntervalTranspositions(random),
   nextChordRoot = createChordRootTranspositions(random),
+  sequenceLength?: 3 | 5 | 10,
 ): EarExercise[] {
   const key = settings.context === "tonal" ? selectedTonalKey(settings, random) : null;
   if (settings.subject === "intervals") {
-    return createTraining(random, settings.level).flatMap(({ interval, notes }): EarExercise[] => {
+    const training = createTraining(random, settings.level);
+    const eligible = sequenceLength && key ? training.filter(task => tonalPairs(task.interval, key, false).length) : training;
+    const plan = sequenceLength ? extendSequence(eligible, sequenceLength, task => task.interval, random) : training;
+    return plan.flatMap(({ interval, notes }): EarExercise[] => {
       if (!key) {
         const lower = nextLower(interval);
         const upper = lower + interval;
@@ -271,6 +290,10 @@ export function makeEarTraining(
     });
   }
   const bank = chordChoices[settings.level].filter(chord => !key || tonalRoots(key, chord).length > 0);
+  if (sequenceLength) return extendSequence(shuffle(bank, random), sequenceLength, chord => chord, random).map(chord => {
+    const inversion = settings.level === "hard" ? Math.floor(random() * chordVoicings[chord].length) : 0;
+    return makeChord(chord, key, nextChordRoot(chord, key)!, inversion);
+  });
   if (settings.level === "expert") return shuffle(bank, random).map(chord => makeChord(chord, key, nextChordRoot(chord, key)!, 0));
   const first = shuffle(bank, random);
   const second = shuffle(bank, random);
