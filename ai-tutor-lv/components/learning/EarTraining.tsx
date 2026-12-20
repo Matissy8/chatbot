@@ -18,8 +18,8 @@ import {
   type Tuning,
 } from "@/lib/ear-training";
 import {
-  earDemo, exerciseAnswer, exerciseAudio, makeEarTraining, makeMistakeTraining, missedEarExercises, normalizeEarSettings, trainingOptions,
-  type ChordQuality, type EarExercise, type EarSettings, type TonalKey,
+  defaultTonalFilter, randomTonalSample, tonalKeyPool, exerciseDegrees, earDemo, exerciseAnswer, exerciseAudio, makeEarTraining, makeMistakeTraining, missedEarExercises, trainingOptions,
+  type TonalFilter, type ChordQuality, type EarExercise, type EarSettings, type TonalKey,
 } from "@/lib/ear-training-modes";
 import { parseIntervalAnswer } from "@/lib/ear-training-answers";
 import { translate, type Language } from "@/lib/i18n";
@@ -120,20 +120,33 @@ const chordLabels = {
     major7: "Мажорное трезвучие + большая септима", minor7: "Минорное трезвучие + малая септима" },
 } satisfies Record<Language, Record<ChordQuality, string>>;
 
-const tonalDominant = { lv: "Dominantseptakords (D7)", en: "Dominant seventh (V7)", ru: "Доминантсептаккорд (D7)" };
+
 const intervalStages = ["easy", "medium", "hard"] as const;
-const chordStages = ["easy", "hard"] as const;
+const chordStages = ["easy", "hard", "expert"] as const;
+const tonalCopy = {
+  lv: { max: "Atslēgas zīmju skaits", zero: "Bez atslēgas zīmēm", sign: "Atslēgas zīmju veids", sharps: "Diēzi (♯)", flats: "Bemoli (♭)", both: "Abi", mode: "Skaņkārta", major: "Mažors", minor: "Minors", key: "Tonalitātes izvēle", random: "Nejauša tonalitāte", id: "Atpazīt arī pakāpes", first: "Pirmās nots pakāpe", second: "Otrās nots pakāpe", root: "Akorda pamatskaņas pakāpe", format: "Ieraksti skaitli no 1 līdz 7.", degreeCorrect: "Pakāpes pareizas.", degreeWrong: "Pareizās pakāpes:", degreeScore: "Pareizi noteiktās pakāpes (uzdevumi)", available: "Skaņas bez papildu alterācijas zīmēm; minorā lietots dabiskais minors." },
+  en: { max: "Number of key signature signs", zero: "No key signature signs", sign: "Key signature type", sharps: "Sharps (♯)", flats: "Flats (♭)", both: "Both", mode: "Mode", major: "Major", minor: "Minor", key: "Key selection", random: "Random key", id: "Identify scale degrees too", first: "First note’s degree", second: "Second note’s degree", root: "Chord root degree", format: "Enter a number from 1 to 7.", degreeCorrect: "Correct degrees.", degreeWrong: "Correct degrees:", degreeScore: "Exercises with correct degrees", available: "Only notes in the key signature; minor uses natural minor." },
+  ru: { max: "Число ключевых знаков", zero: "Без ключевых знаков", sign: "Вид ключевых знаков", sharps: "Диезы (♯)", flats: "Бемоли (♭)", both: "Оба вида", mode: "Лад", major: "Мажор", minor: "Минор", key: "Выбор тональности", random: "Случайная тональность", id: "Определять также ступени", first: "Ступень первой ноты", second: "Ступень второй ноты", root: "Ступень основного тона аккорда", format: "Введите число от 1 до 7.", degreeCorrect: "Ступени верны.", degreeWrong: "Правильные ступени:", degreeScore: "Задания с верными ступенями", available: "Только ноты по ключевым знакам; используется натуральный минор." },
+} as const;
 
 export function EarTraining({ language }: { language: Language }) {
   const tr = (message: string) => translate(language, message);
   const labels = { ...reviewCopy[language], ...expertCopy[language] };
   const [settings, setSettings] = useState<EarSettings>({ subject: "intervals", context: "free", level: "easy" });
   const { level, subject, context } = settings;
+  const tonal = settings.tonal ?? defaultTonalFilter;
+  const tc = tonalCopy[language];
+  const [sample, setSample] = useState(randomTonalSample);
+  const [degreeMode, setDegreeMode] = useState(false);
+  const [degrees, setDegrees] = useState(["", ""]);
+  const [degreeMarks, setDegreeMarks] = useState<boolean[]>([]);
+  const degreeOn = context === "tonal" && degreeMode;
+  const degreeReady = !degreeOn || degrees.slice(0, subject === "intervals" ? 2 : 1).every(degree => /^[1-7]$/.test(degree.trim()));
   const [exercises, setExercises] = useState<EarExercise[]>([]);
   const [typed, setTyped] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const [results, setResults] = useState<RoundResult[]>([]);
-  const [original, setOriginal] = useState<{ exercises: EarExercise[]; results: RoundResult[] } | null>(null);
+  const [original, setOriginal] = useState<{ exercises: EarExercise[]; results: RoundResult[]; degreeMarks: boolean[] } | null>(null);
   const index = results.length;
   const [round, setRound] = useState(freshRound);
   const [tuning, setTuning] = useState<Tuning>(440);
@@ -154,13 +167,21 @@ export function EarTraining({ language }: { language: Language }) {
   const finished = !practicing && !exercise;
   const incorrect = round.outcome?.correct === false ? round.outcome : null;
   const answered = round.firstSelected !== null;
-  const choices = trainingOptions(settings);
+  const target = exercise ?? earDemo(settings, () => sample);
+  const choices = trainingOptions(settings, target.key);
+  const intro = subject === "chords" ? labels[level === "expert" ? "expertChords" : level === "hard" ? "hardChords" : "easyChords"] :
+    labels[level === "hard" ? "hardDescription" : level === "medium" ? "mediumDescription" : "easyDescription"];
+  const count = choices.length * (subject === "chords" && level !== "expert" ? 2 : 1);
+  const tonalIntro = subject === "chords" && level === "expert" ?
+    { lv: `${count} uzdevumi: tonalitātē pieejamie trijskaņi un septakordi pamatstāvoklī. Nosaki akorda veidu.`,
+      en: `${count} exercises: the key’s available triads and seventh chords in root position. Identify the chord quality.`,
+      ru: `${count} заданий: доступные в тональности трезвучия и септаккорды в основном виде. Определи вид аккорда.` }[language] :
+    intro.replace(/^\d+/, String(count));
   const typing = subject === "intervals" && level !== "easy";
-  const settingsKeys = [ ["subject", ["intervals", "chords"]], ["context", ["free", "tonal"]], ["level", subject === "intervals" ? intervalStages : context === "free" ? [...chordStages, "expert"] as const : chordStages] ] as const;
-  const target = exercise ?? earDemo(settings);
+  const settingsKeys = [ ["subject", ["intervals", "chords"]], ["context", ["free", "tonal"]], ["level", subject === "intervals" ? intervalStages : chordStages] ] as const;
   const keyName = (key: TonalKey) => language === "en" ? key.english : language === "ru" ? key.russian : key.name;
   const answerText = (answer: EarAnswer) => typeof answer === "number" ? tr(intervals[answer])
-    : answer === "dominant7" && context === "tonal" ? tonalDominant[language] : chordLabels[language][answer];
+    : chordLabels[language][answer];
 
   function stopAudio() {
     audioRef.current?.stop();
@@ -188,8 +209,10 @@ export function EarTraining({ language }: { language: Language }) {
     setOriginal(originalRound);
     setExercises(nextExercises);
     setResults([]);
+    setDegreeMarks([]);
     setRound(freshRound);
     setTyped("");
+    setDegrees(["", ""]);
     setHeard(false);
     headingRef.current?.focus();
   }
@@ -198,6 +221,7 @@ export function EarTraining({ language }: { language: Language }) {
     if (!original) return;
     begin(original.exercises);
     setResults(original.results);
+    setDegreeMarks(original.degreeMarks);
   }
 
   function next() {
@@ -205,20 +229,31 @@ export function EarTraining({ language }: { language: Language }) {
     const result = finishRound(round, exerciseAnswer(exercise));
     if (!result) return;
     stopAudio();
+    if (degreeOn) setDegreeMarks(previous => [...previous, degreeCorrect]);
     setResults((previous) => previous.length === index ? [...previous, result] : previous);
     setRound(freshRound);
     setTyped("");
+    setDegrees(["", ""]);
     setHeard(false);
     headingRef.current?.focus();
   }
 
   function respond(choice: EarGuess, input?: string) {
-    if (!exercise || !heard || playing || round.outcome) return;
+    if (!exercise || !heard || playing || round.outcome || !degreeReady) return;
     stopAudio();
     setRound((previous) => answerRound(previous, exerciseAnswer(exercise), choice, input));
     playRef.current?.focus();
   }
 
+  const expectedDegrees = exercise ? exerciseDegrees(exercise) : [];
+  const degreeCorrect = expectedDegrees.every((degree, i) => Number(degrees[i]) === degree);
+  const selectClass = "min-h-11 w-full rounded-md border border-input bg-background px-2";
+  function changeFilter(filter: TonalFilter, nextSample: number) {
+    stopAudio();
+    setHeard(false);
+    setSample(nextSample);
+    setSettings(current => ({ ...current, tonal: filter }));
+  }
   const score = scoreTraining(results);
   const missed = finished ? missedEarExercises(exercises, results) : [];
   const review = finished && !original ? makeMistakeTraining(exercises, results, () => 0) : [];
@@ -228,7 +263,7 @@ export function EarTraining({ language }: { language: Language }) {
     <Card className="max-w-2xl">
       <CardHeader>
         <h1 className="text-2xl font-bold tracking-tight">{tr("Dzirdes treniņš")}</h1>
-        <p className="text-muted-foreground">{original ? labels.reviewHelp : subject === "chords" ? labels[level === "expert" ? "expertChords" : level === "hard" ? "hardChords" : "easyChords"] : labels[level === "hard" ? "hardDescription" : level === "medium" ? "mediumDescription" : "easyDescription"]}</p>
+        <p className="text-muted-foreground">{original ? labels.reviewHelp : context === "tonal" ? tonalIntro : intro}</p>
       </CardHeader>
       <CardContent className="space-y-4">
         {practicing ? (
@@ -246,8 +281,8 @@ export function EarTraining({ language }: { language: Language }) {
                           if (name === "subject") return value === "chords"
                             ? { ...current, subject: "chords", level: current.level === "medium" ? "easy" : current.level }
                             : { ...current, subject: "intervals", level: current.level === "expert" ? "hard" : current.level };
-                          if (name === "context") return normalizeEarSettings({ ...current, context: value === "tonal" ? "tonal" : "free" });
-                          if (current.subject === "chords") return { ...current, level: value === "expert" && current.context === "free" ? "expert" : value === "hard" ? "hard" : "easy" };
+                          if (name === "context") return { ...current, context: value === "tonal" ? "tonal" : "free" };
+                          if (current.subject === "chords") return { ...current, level: value === "expert" ? "expert" : value === "hard" ? "hard" : "easy" };
                           return { ...current, level: value === "hard" || value === "medium" ? value : "easy" };
                         });
                       }} className="accent-primary focus-visible:ring-2 focus-visible:ring-ring" />
@@ -259,6 +294,24 @@ export function EarTraining({ language }: { language: Language }) {
             ))}
           </div>
         ) : <p className="text-sm font-medium">{labels[subject]} · {labels[context]} · {labels[level]}</p>}
+        {practicing && context === "tonal" && (
+          <fieldset className="grid gap-3 sm:grid-cols-2">
+            <label>{tc.max}<select className={selectClass} value={tonal.max} onChange={event => changeFilter({ ...tonal, max: Number(event.currentTarget.value), keyId: undefined }, randomTonalSample())}>
+              <option value={0}>{tc.zero}</option>{[1, 2, 3, 4, 5, 6, 7].map(n => <option value={n} key={n}>≤ {n}</option>)}
+            </select></label>
+            <label>{tc.sign}<select className={selectClass} disabled={!tonal.max} value={tonal.sign} onChange={event => changeFilter({ ...tonal, sign: event.currentTarget.value as TonalFilter["sign"], keyId: undefined }, randomTonalSample())}>
+              <option value="both">{tc.both}</option><option value="sharp">{tc.sharps}</option><option value="flat">{tc.flats}</option>
+            </select></label>
+            <label>{tc.mode}<select className={selectClass} value={tonal.mode} onChange={event => changeFilter({ ...tonal, mode: event.currentTarget.value as TonalFilter["mode"], keyId: undefined }, randomTonalSample())}>
+              <option value="both">{tc.both}</option><option value="major">{tc.major}</option><option value="minor">{tc.minor}</option>
+            </select></label>
+            <label>{tc.key}<select className={selectClass} value={tonal.keyId ?? ""} onChange={event => changeFilter({ ...tonal, keyId: event.currentTarget.value || undefined }, randomTonalSample())}>
+              <option value="">{tc.random}</option>{tonalKeyPool(tonal).map(key => <option value={key.id} key={key.id}>{keyName(key)}{key.signature ? " (" + Math.abs(key.signature) + (key.signature > 0 ? "♯" : "♭") + ")" : ""}</option>)}
+            </select></label>
+            <label className="sm:col-span-2"><input type="checkbox" checked={degreeMode} onChange={event => setDegreeMode(event.currentTarget.checked)} className="mr-2" />{tc.id}</label>
+            <p className="text-sm text-muted-foreground sm:col-span-2">{tc.available}</p>
+          </fieldset>
+        )}
         {original && <p className="text-sm font-medium">{labels.reviewRound} · {formattedOriginal}</p>}
         {!finished && (
           <p className="text-sm text-muted-foreground">
@@ -325,13 +378,14 @@ export function EarTraining({ language }: { language: Language }) {
                 })}
               </ol>
             </details>
+            {degreeOn && <p>{tc.degreeScore}: {degreeMarks.filter(Boolean).length} / {exercises.length}</p>}
             <div className="flex flex-wrap gap-2">
               {review.length > 0 && (
-                <Button type="button" className="min-h-11" onClick={() => begin(review, { exercises, results })}>
+                <Button type="button" className="min-h-11" onClick={() => begin(review, { exercises, results, degreeMarks })}>
                   {review.length === 1 ? labels.oneMistake : labels.retryMissed.replace("{count}", String(review.length))}
                 </Button>
               )}
-              <Button type="button" className="min-h-11" variant={review.length || original ? "outline" : "default"} onClick={() => begin([])}>
+              <Button type="button" className="min-h-11" variant={review.length || original ? "outline" : "default"} onClick={() => { setSample(randomTonalSample()); begin([]); }}>
                 {labels.newRound}
               </Button>
             </div>
@@ -351,12 +405,23 @@ export function EarTraining({ language }: { language: Language }) {
             {practicing && (
               <div className="space-y-3">
                 <p role="status">{heard ? `${labels.example} ${answerText(exerciseAnswer(target))}.` : tr("Vispirms noklausies piemēru.")}</p>
-                <Button type="button" disabled={!heard || playing} onClick={() => begin(makeEarTraining(settings))}>{tr("Sākt treniņu")}</Button>
+                <Button type="button" disabled={!heard || playing} onClick={() => begin(makeEarTraining(target.key ? { ...settings, tonal: { ...tonal, keyId: target.key.id } } : settings))}>{tr("Sākt treniņu")}</Button>
               </div>
             )}
 
             {exercise && (
               <>
+                {degreeOn && (
+                  <fieldset disabled={!heard || playing || answered} className="grid gap-2 sm:grid-cols-2">
+                    {expectedDegrees.map((_, i) => (
+                      <label key={i}>{subject === "chords" ? tc.root : i === 0 ? tc.first : tc.second}
+                        {level === "easy" ? <select className={selectClass} value={degrees[i]} onChange={event => setDegrees(degrees.map((degree, j) => i === j ? event.currentTarget.value : degree))}>
+                          <option value="">–</option>{[1, 2, 3, 4, 5, 6, 7].map(n => <option key={n}>{n}</option>)}
+                        </select> : <input className={selectClass} value={degrees[i]} inputMode="numeric" maxLength={1} placeholder={tc.format} onChange={event => setDegrees(degrees.map((degree, j) => i === j ? event.currentTarget.value : degree))} />}
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
                 {typing ? (
                   <form className="space-y-2" onSubmit={(event) => {
                     event.preventDefault();
@@ -369,7 +434,7 @@ export function EarTraining({ language }: { language: Language }) {
                       <input ref={inputRef} id="ear-interval-answer" type="text" value={typed} onChange={(event) => setTyped(event.currentTarget.value)}
                         maxLength={100} disabled={!heard || playing || Boolean(round.outcome)} autoComplete="off" spellCheck={false}
                         aria-describedby="ear-interval-answer-hint" className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-base disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-ring" />
-                      <Button type="submit" className="min-h-11" disabled={!heard || playing || Boolean(round.outcome) || !typed.trim()}>{labels.submit}</Button>
+                      <Button type="submit" className="min-h-11" disabled={!heard || playing || Boolean(round.outcome) || !typed.trim() || !degreeReady}>{labels.submit}</Button>
                     </div>
                   </form>
                 ) : <fieldset disabled={!heard || playing || Boolean(round.outcome)} className="space-y-2">
@@ -379,7 +444,7 @@ export function EarTraining({ language }: { language: Language }) {
                       <Button
                         key={choice}
                         type="button"
-                        disabled={!heard || playing || Boolean(round.outcome)}
+                        disabled={!heard || playing || Boolean(round.outcome) || !degreeReady}
                         variant="outline"
                         className="min-h-11 whitespace-normal"
                         onClick={() => respond(choice)}
@@ -391,6 +456,7 @@ export function EarTraining({ language }: { language: Language }) {
                 </fieldset>}
 
                 <div role="status">
+                  {degreeOn && answered && <p>{degreeCorrect ? tc.degreeCorrect : tc.degreeWrong + " " + expectedDegrees.join(" → ")}</p>}
                   {round.outcome?.correct && <p>{tr("Pareizi!")} {answerText(exerciseAnswer(exercise))}.</p>}
                   {incorrect && <p>{incorrect.selected === "unrecognized" ? labels.unrecognized : labels.retryHint}</p>}
                 </div>
@@ -406,6 +472,7 @@ export function EarTraining({ language }: { language: Language }) {
                         stopAudio();
                         setRound(retryRound);
                         setTyped("");
+    setDegrees(["", ""]);
                         setHeard(false);
                         playRef.current?.focus();
                       }}
