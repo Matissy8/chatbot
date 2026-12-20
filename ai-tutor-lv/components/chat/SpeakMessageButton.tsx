@@ -9,6 +9,8 @@ import { cleanTextForSpeech, getMessageSpeechText, splitCloudSpeech } from "@/li
 import type { AzureVoice } from "@/lib/azure-speech";
 
 type Voice = AzureVoice | "device";
+const gender = { lv: ["sieviešu", "vīriešu"], en: ["female", "male"], ru: ["женский", "мужской"] } as const;
+const azureNames = { lv: ["Everita", "Nils"], en: ["Jenny", "Guy"], ru: ["Svetlana", "Dmitry"] } as const;
 let stopActiveCloud: (() => void) | null = null;
 
 const copy = {
@@ -77,7 +79,7 @@ export function SpeakMessageButton({ text, bodyRef, fallbackLanguage = "lv", isG
         const response = await fetch("/api/tts", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: chunk, voice: cloudVoice }),
+          body: JSON.stringify({ text: chunk, voice: cloudVoice, language: detectedLanguage }),
           signal: abort.signal,
         });
         if (response.status === 429) {
@@ -135,8 +137,8 @@ export function SpeakMessageButton({ text, bodyRef, fallbackLanguage = "lv", isG
           className="min-h-11 max-w-full rounded-lg border border-border bg-background px-2 text-xs"
         >
           <option value="device">{labels.device}</option>
-          <option value="female">{labels.female}</option>
-          <option value="male">{labels.male}</option>
+          <option value="female">{azureNames[detectedLanguage][0]} ({gender[fallbackLanguage][0]})</option>
+          <option value="male">{azureNames[detectedLanguage][1]} ({gender[fallbackLanguage][1]})</option>
         </select>
       )}
       <button
