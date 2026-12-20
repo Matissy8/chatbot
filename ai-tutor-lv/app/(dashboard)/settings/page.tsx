@@ -11,6 +11,7 @@ import { useAppSession } from "@/components/providers/app-provider";
 import { gradeLabel } from "@/lib/grade-levels";
 import { translate } from "@/lib/i18n";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { VoiceReadAloudSettings } from "@/components/settings/VoiceReadAloudSettings";
 import { PrivacyDataControls } from "@/components/settings/PrivacyDataControls";
 import { LegalAndPolicySection } from "@/components/settings/LegalAndPolicySection";
 
@@ -169,6 +170,8 @@ export default function SettingsPage() {
           </div>
         </CardContent>
       </Card>
+
+      <VoiceReadAloudSettings accountId={session?.id ?? null} isGuest={isGuest} language={language} />
 
       <div className="space-y-6">
         <LegalAndPolicySection />
