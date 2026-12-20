@@ -1,3 +1,5 @@
+import { canComposePeriod } from "@/lib/music/period-composer";
+import { readPeriodConditions } from "@/lib/music/period-conditions";
 import { apiErrorResponse } from "@/lib/api-error";
 import {
   getGeminiApiKey,
@@ -5,6 +7,8 @@ import {
   resolveOwnedChatId,
 } from "@/lib/music/api-helpers";
 import { generateValidatedPeriod } from "@/lib/music/period-generator";
+import { matchesSatbStudyExample } from "@/lib/music/satb-study-example";
+import { PERIOD_KEY_OPTIONS } from "@/lib/music/period-types";
 import type {
   CadenceType,
   MusicLevel,
@@ -24,7 +28,6 @@ const MODES = ["soprano_only", "bass_only", "satb_period"] as const;
 const TIME_SIGNATURES: readonly TimeSignature[] = ["2/4", "3/4", "4/4", "3/8", "6/8"];
 const CADENCES: readonly CadenceType[] = ["authentic", "plagal", "deceptive"];
 const LEVELS: readonly MusicLevel[] = ["elementary", "intermediate", "high_school"];
-const KEY_NAME_PATTERN = /^[A-Za-z]{1,3}-(dur|moll)$/;
 
 function pick<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
   return allowed.includes(value as T) ? (value as T) : fallback;
@@ -37,11 +40,6 @@ export async function POST(req: Request) {
     );
     if (auth instanceof Response) return auth;
     const { supabase, user } = auth;
-
-    const apiKey = getGeminiApiKey();
-    if (!apiKey) {
-      return Response.json({ error: "Serverī nav konfigurēta GEMINI_API_KEY." }, { status: 503 });
-    }
 
     let body: Record<string, unknown>;
     try {
@@ -61,7 +59,7 @@ export async function POST(req: Request) {
     const requirements: PeriodRequirements = {
       mode,
       keyNameLv:
-        typeof body.keyNameLv === "string" && KEY_NAME_PATTERN.test(body.keyNameLv)
+        typeof body.keyNameLv === "string" && PERIOD_KEY_OPTIONS.includes(body.keyNameLv as (typeof PERIOD_KEY_OPTIONS)[number])
           ? body.keyNameLv
           : "C-dur",
       timeSignature: pick(body.timeSignature, TIME_SIGNATURES, "4/4"),
@@ -75,6 +73,14 @@ export async function POST(req: Request) {
           : undefined,
     };
 
+    if (readPeriodConditions(requirements).final === "half") {
+      return Response.json({ error: "Puskadenci pašlaik vari prasīt perioda vidū. Beigām izvēlies autentisko, plagālo vai pārtraukto kadenci." }, { status: 422 });
+    }
+    const apiKey = getGeminiApiKey();
+    if (!apiKey && !matchesSatbStudyExample(requirements) && !canComposePeriod(requirements)) {
+      return Response.json({ error: "Serverī nav konfigurēta GEMINI_API_KEY." }, { status: 503 });
+    }
+
     const chatId = await resolveOwnedChatId(supabase, body.chatId);
 
     const reservation = await reserveDailyUsage(user.id);
@@ -85,6 +91,13 @@ export async function POST(req: Request) {
     try {
       const result = await generateValidatedPeriod(requirements, apiKey);
 
+      if (!result.validation.isValid && (mode === "satb_period" || requirements.customPrompt)) {
+        const first = result.validation.errors.find(issue => /CADENCE|PHRYGIAN|REQUESTED/.test(issue.code)) ?? result.validation.errors[0];
+        return Response.json(
+          { error: `Neizdevās izveidot derīgu periodu. ${first?.messageLv ?? "Mēģini vēlreiz."}` },
+          { status: 422, headers: { "Cache-Control": "no-store" } }
+        );
+      }
       if (reservationId) {
         if (!(await confirmReservation(admin, reservationId))) {
           return Response.json(

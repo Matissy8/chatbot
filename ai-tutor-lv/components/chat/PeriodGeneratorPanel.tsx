@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Music, Sparkles, Loader2, AlertCircle } from "lucide-react";
+import { PERIOD_KEY_OPTIONS } from "@/lib/music/period-types";
 import type {
   CadenceType,
   MusicalPeriodData,
@@ -28,19 +29,6 @@ const MODE_OPTIONS = [
   { id: "bass_only", label: "Tikai bass", sub: "Bass ar cipariem un funkcijām" },
   { id: "satb_period", label: "Pilns SATB periods", sub: "Visas 4 balsis akolādē" },
 ] as const;
-
-const KEY_OPTIONS = [
-  "C-dur",
-  "a-moll",
-  "G-dur",
-  "e-moll",
-  "D-dur",
-  "h-moll",
-  "F-dur",
-  "d-moll",
-  "B-dur",
-  "g-moll",
-];
 
 const SELECT_CLASS =
   "w-full min-h-[44px] rounded-xl border border-border bg-background px-3 text-base text-foreground md:text-sm";
@@ -148,7 +136,7 @@ export function PeriodGeneratorPanel({
             onChange={(e) => setKeyNameLv(e.target.value)}
             className={SELECT_CLASS}
           >
-            {KEY_OPTIONS.map((key) => (
+            {PERIOD_KEY_OPTIONS.map((key) => (
               <option key={key} value={key}>
                 {key}
               </option>
@@ -224,7 +212,8 @@ export function PeriodGeneratorPanel({
         value={customPrompt}
         onChange={(e) => setCustomPrompt(e.target.value)}
         maxLength={300}
-        placeholder="Papildu prasības (piem., iekļaut K6/4 un neapoliešu sekstakordu)"
+        aria-label="Papildu prasības periodam"
+        placeholder="Papildu prasības, piem., vidū puskadence, frīģiskais tetrahords basā"
         className="min-h-[44px] w-full rounded-xl border border-border bg-background px-3.5 py-2 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
       />
 
