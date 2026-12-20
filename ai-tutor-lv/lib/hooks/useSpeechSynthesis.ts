@@ -2,13 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-export type TtsLanguage = "lv" | "en" | "ru";
+import { cleanTextForSpeech } from "@/lib/speech-text";
 
-const LANG_MAP: Record<TtsLanguage, string> = {
-  lv: "lv-LV",
-  en: "en-US",
-  ru: "ru-RU",
-};
+import { pickLocalVoice, speechLocale, type TtsLanguage } from "@/lib/speech-voice";
+export type { TtsLanguage } from "@/lib/speech-voice";
 
 // Chrome cuts off long utterances after roughly 15 seconds, so text is read in short chunks.
 const MAX_CHUNK_LENGTH = 190;
@@ -49,52 +46,6 @@ function subscribeVoices(listener: () => void) {
 
 const subscribeNothing = () => () => undefined;
 
-function normalizeLang(lang: string) {
-  return lang.replace("_", "-").toLowerCase();
-}
-
-function matchingVoices(voices: SpeechSynthesisVoice[], language: TtsLanguage) {
-  return voices.filter((voice) => normalizeLang(voice.lang).startsWith(language));
-}
-
-function getNameHint(voices: SpeechSynthesisVoice[], language: TtsLanguage) {
-  if (language === "lv") return undefined;
-  if (language === "ru") {
-    return voices.find((voice) =>
-      /russian|russia|рус|ru/i.test(`${voice.name} ${voice.lang}`)
-    );
-  }
-  return voices.find((voice) =>
-    /english|united states|great britain|en/i.test(`${voice.name} ${voice.lang}`)
-  );
-}
-
-// Prefers an on-device voice of the exact locale: it works offline and avoids Chrome's stalls with network voices.
-function pickVoice(voices: SpeechSynthesisVoice[], language: TtsLanguage): SpeechSynthesisVoice | undefined {
-  const candidates = matchingVoices(voices, language);
-  const locale = LANG_MAP[language].toLowerCase();
-  return (
-    getNameHint(voices, language) ??
-    candidates.find((voice) => normalizeLang(voice.lang) === locale && voice.localService) ??
-    candidates.find((voice) => voice.localService) ??
-    candidates.find((voice) => normalizeLang(voice.lang) === locale) ??
-    candidates[0]
-  );
-}
-
-function cleanTextForSpeech(raw: string): string {
-  return raw
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`([^`]+)`/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/^\s*#{1,6}\s+/gm, "")
-    .replace(/^\s*[-*+]\s+/gm, "")
-    .replace(/[*_~>|]/g, " ")
-    .replace(/([^.!?…:;\s])[ \t]*\r?\n+[ \t]*/g, "$1. ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function splitIntoSpeechChunks(text: string): string[] {
   // No regex lookbehind: Safari before 16.4 fails to parse it.
   const sentences = text.match(/[^.!?…]+(?:[.!?…]+|$)\s*/g) ?? [text];
@@ -128,14 +79,14 @@ function splitIntoSpeechChunks(text: string): string[] {
 
 export function useSpeechSynthesis(language: TtsLanguage = "lv") {
   const supported = useSyncExternalStore(subscribeNothing, () => getSynth() !== null, () => false);
-  // Until the browser has loaded its voices the answer is unknown, so no warning is shown.
+  // Do not assume the browser default is local while its voice list loads.
   const hasPreferredVoice = useSyncExternalStore(
     subscribeVoices,
     () => {
       const voices = getSynth()?.getVoices() ?? [];
-      return voices.length === 0 || matchingVoices(voices, language).length > 0;
+      return Boolean(pickLocalVoice(voices, language));
     },
-    () => true
+    () => false
   );
   const [speaking, setSpeaking] = useState(false);
   const ownsSpeechRef = useRef(false);
@@ -157,9 +108,10 @@ export function useSpeechSynthesis(language: TtsLanguage = "lv") {
   }, []);
 
   const speak = useCallback(
-    (rawText: string) => {
+    (rawText: string, onError?: () => void) => {
       const synth = getSynth();
-      if (!synth) return;
+      const voice = synth && pickLocalVoice(synth.getVoices(), language);
+      if (!synth || !voice) { onError?.(); return; }
 
       const chunks = splitIntoSpeechChunks(cleanTextForSpeech(rawText));
       if (chunks.length === 0) return;
@@ -171,12 +123,13 @@ export function useSpeechSynthesis(language: TtsLanguage = "lv") {
 
       // cancel() before speak() unsticks Chrome's queue after an interrupted utterance.
       synth.cancel();
-      const voice = pickVoice(synth.getVoices(), language);
 
-      const finish = () => {
+      const finish = (failed = false) => {
         if (token !== sessionToken) return;
+        sessionToken += 1;
         resetActiveButton?.();
         resetActiveButton = null;
+        if (failed) onError?.();
       };
 
       const speakChunk = (index: number) => {
@@ -187,12 +140,12 @@ export function useSpeechSynthesis(language: TtsLanguage = "lv") {
         }
 
         const utterance = new SpeechSynthesisUtterance(chunks[index]);
-        utterance.lang = LANG_MAP[language];
+        utterance.lang = speechLocale[language];
         utterance.rate = 1; // Chrome freezes above 2
-        if (voice) utterance.voice = voice;
+        utterance.voice = voice;
         utterance.onend = () => speakChunk(index + 1);
-        utterance.onerror = finish;
-        synth.speak(utterance);
+        utterance.onerror = () => finish(true);
+        try { synth.speak(utterance); } catch { finish(true); }
       };
 
       speakChunk(0);
