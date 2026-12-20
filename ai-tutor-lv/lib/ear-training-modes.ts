@@ -131,6 +131,40 @@ function tonalPairs(interval: number, key: TonalKey, descending: boolean): NoteP
   });
 }
 
+/**
+ * Per-written-key and per-interval cycle of eligible lower pitch classes.
+ * The same two degrees count as one transposition even if the melody reverses
+ * direction or the octave changes. A singleton cycle necessarily repeats.
+ */
+export function createTonalIntervalTranspositions(random = Math.random) {
+  type Deck = { remaining: number[]; last?: number };
+  const decks = new Map<string, Deck>();
+  return (key: TonalKey, interval: Interval, descending: boolean): NotePair | undefined => {
+    const pairs = tonalPairs(interval, key, descending);
+    if (!pairs.length) return undefined;
+    const groups = new Map<number, NotePair[]>();
+    for (const pair of pairs) {
+      const pc = pitchClass(Math.min(...pair) - key.tonic);
+      const group = groups.get(pc);
+      if (group) group.push(pair);
+      else groups.set(pc, [pair]);
+    }
+    const id = key.id + ":" + interval;
+    const deck: Deck = decks.get(id) ?? { remaining: [] };
+    if (!deck.remaining.length) {
+      deck.remaining = shuffle([...groups.keys()], random);
+      if (deck.remaining.length > 1 && deck.remaining[0] === deck.last) {
+        const swap = 1 + Math.floor(random() * (deck.remaining.length - 1));
+        [deck.remaining[0], deck.remaining[swap]] = [deck.remaining[swap], deck.remaining[0]];
+      }
+      decks.set(id, deck);
+    }
+    const lowerClass = deck.remaining.shift()!;
+    deck.last = lowerClass;
+    return choose(groups.get(lowerClass)!, random);
+  };
+}
+
 function selectedTonalKey(settings: EarSettings, random: () => number) {
   const keys = tonalKeyPool(settings.tonal);
   return keys.find(key => key.id === settings.tonal?.keyId) ?? choose(keys, random);
@@ -196,6 +230,7 @@ export function makeEarTraining(
   settings: EarSettings,
   random = Math.random,
   nextLower = createAtonalIntervalTranspositions(random),
+  nextTonalPair = createTonalIntervalTranspositions(random),
 ): EarExercise[] {
   const key = settings.context === "tonal" ? selectedTonalKey(settings, random) : null;
   if (settings.subject === "intervals") {
@@ -205,8 +240,8 @@ export function makeEarTraining(
         const upper = lower + interval;
         return [{ kind: "interval", interval, notes: notes[0] > notes[1] ? [upper, lower] : [lower, upper], key: null }];
       }
-      const pairs = tonalPairs(interval, key, notes[0] > notes[1]);
-      return pairs.length ? [{ kind: "interval", interval, notes: choose(pairs, random), key }] : [];
+      const pair = nextTonalPair(key, interval, notes[0] > notes[1]);
+      return pair ? [{ kind: "interval", interval, notes: pair, key }] : [];
     });
   }
   const bank = chordChoices[settings.level].filter(chord => !key || tonalRoots(key, chord).length > 0);
