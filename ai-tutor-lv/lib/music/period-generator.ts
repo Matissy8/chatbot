@@ -1,3 +1,4 @@
+import { fullPeriodRequirements, projectPeriod } from "./period-projection";
 import { composeCheckedPeriod } from "./period-composer";
 import { PHRASE_ENDING_DESCRIPTION, readPeriodConditions } from "./period-conditions";
 import { GoogleGenAI, Type, type Schema } from "@google/genai";
@@ -101,12 +102,8 @@ const PERIOD_RESPONSE_SCHEMA: Schema = {
 
 function buildSystemInstruction(req: PeriodRequirements): string {
   const conditions = readPeriodConditions(req);
-  const modeDesc =
-    req.mode === "soprano_only"
-      ? "TIKAI SOPRĀNA MELODIJA: aizpildi tikai lauku 'soprano' (vijoles atslēga, C4–G5). Laukiem alto, tenor, bass jāpaliek tukšiem. Pie galvenajiem punktiem var norādīt ieteicamo funkciju laukā harmonicFunction."
-      : req.mode === "bass_only"
-        ? "TIKAI BASA LĪNIJA: aizpildi tikai lauku 'bass' (basa atslēga, E2–D4). Laukiem soprano, alto, tenor jāpaliek tukšiem. OBLIGĀTI pie harmonijas maiņām norādi funkciju laukā harmonicFunction (piem., T5/3, S6, K6/4, D7, D6/5, T6) un ciparu basa apzīmējumu laukā figuredBass."
-        : "PILNS ČETRBALSĪGS PERIODS (SATB): aizpildi visas 4 balsis ('soprano', 'alto', 'tenor', 'bass') katrā taktī. Stingri ievēro klasisko harmoniju: nekādu paralēlu kvintu, oktāvu vai prīmu; nekādas balsu krustošanās; S-A un A-T attālums <= 12 pustoņi; D7 septīma atrisinās lejup; VII pakāpe (minorā paaugstināta!) atrisinās tonikā. Pie basa notīm norādi harmonicFunction.";
+  const voiceRules = "PILNS ČETRBALSĪGS PERIODS (SATB): aizpildi visas 4 balsis ('soprano', 'alto', 'tenor', 'bass') katrā taktī. Pie basa notīm norādi harmonisko funkciju (harmonicFunction) un ciparu basa apzīmējumu (figuredBass). Nepārkrusto balsis, nepieļauj paralēlas kvintas, oktāvas un prīmas. S–A un A–T atstarpe ne lielāka par oktāvu. Atrisini septīmu lejup un dominantes vadošo toni uz toniku. Ja izmanto DD vai DD7, dubultdominantes vadošais tonis atrisinās augšup dominantes pamattonī; DD7 septīma virzās lejup.";
+
 
   return `Tu esi Latvijas mūzikas skolas un mūzikas vidusskolas harmonijas un solfedžo pedagogs.
 Izveido precīzu, muzikālu ${req.lengthBars ?? 8} taktu periodu (4+4 vai 8+8 taktis).
@@ -124,7 +121,7 @@ NOŠU KODĒŠANAS NOTEIKUMI:
    - Saglabā abas kadences faktiskajās notīs, ne tikai aprakstā. Ja ir tikai soprāns vai bass, raksti prasītajai harmonijai atbilstošu melodisko līniju.
    ${conditions.tetrachord ? `- Iekļauj vienā balsī${conditions.tetrachordVoice ? ` (${conditions.tetrachordVoice})` : ""} četras blakus skaņupakāpes: pustonis–tonis–tonis augšup vai tonis–tonis–pustonis lejup. Neuzskatīt frīģisko tetrahordu par frīģisku kadenci.` : ""}
 4. Tekstā (descriptionLv) nekad nelieto LaTeX ($...$, \\frac, ^). Raksti T5/3, K6/4, D7, VII7, H, B tīrā tekstā.
-5. ${modeDesc}`;
+5. ${voiceRules}`;
 }
 
 export interface PeriodGenerationResult {
@@ -175,8 +172,19 @@ export async function generateValidatedPeriod(
   requirements: PeriodRequirements,
   apiKey: string | undefined
 ): Promise<PeriodGenerationResult> {
+  const fullReq = fullPeriodRequirements(requirements);
+  const result = await generateFullPeriod(fullReq, apiKey, matchesSatbStudyExample(requirements));
+  return result.validation.isValid
+    ? { ...result, period: projectPeriod(result.period, requirements.mode) }
+    : result;
+}
+
+async function generateFullPeriod(
+  requirements: PeriodRequirements,
+  apiKey: string | undefined,
+  canUseExample: boolean
+): Promise<PeriodGenerationResult> {
   const conditions = readPeriodConditions(requirements);
-  const canUseExample = matchesSatbStudyExample(requirements);
   const studyExample = (attemptsUsed: number): PeriodGenerationResult => {
     const period = createSatbStudyExample();
     const validation = validateMusicalPeriod(period, requirements);
@@ -206,6 +214,7 @@ export async function generateValidatedPeriod(
 - Vidus kadence: ${PHRASE_ENDING_DESCRIPTION[conditions.middle]}
 - Beigu kadence: ${PHRASE_ENDING_DESCRIPTION[conditions.final]} (JSON cadenceType: ${conditions.final})
 - Grūtības līmenis: ${requirements.level ?? "intermediate"}
+${requirements.level === "high_school" ? "- Veido attīstītu, kontrastējošu otro teikumu, izmanto II6 vai II6/5, K6/4, un vairāk nekā vienu harmonijas maiņu vismaz dažās taktīs. Ja izvirzītās prasības nesaskan, priekšroka lietotāja izvēlētajai kadencei un akordiem." : ""}
 - Septakordi: ${requirements.includeSeventhChords !== false ? "iekļauj D7 un vismaz vienu tā apvērsumu (D6/5, D4/3 vai D2); II7 un VII7 nav obligāti" : "tikai trijskaņi un to apvērumi"}
 ${requirements.customPrompt ? `- Papildu prasības: ${requirements.customPrompt}` : ""}`;
 

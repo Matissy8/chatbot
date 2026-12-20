@@ -91,7 +91,7 @@ export async function POST(req: Request) {
     try {
       const result = await generateValidatedPeriod(requirements, apiKey);
 
-      if (!result.validation.isValid && (mode === "satb_period" || requirements.customPrompt)) {
+      if (!result.validation.isValid) {
         const first = result.validation.errors.find(issue => /CADENCE|PHRYGIAN|REQUESTED/.test(issue.code)) ?? result.validation.errors[0];
         return Response.json(
           { error: `Neizdevās izveidot derīgu periodu. ${first?.messageLv ?? "Mēģini vēlreiz."}` },
