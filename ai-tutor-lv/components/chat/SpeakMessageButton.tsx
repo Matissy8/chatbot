@@ -9,6 +9,11 @@ import { cleanTextForSpeech, getMessageSpeechText, splitCloudSpeech } from "@/li
 import type { AzureVoice } from "@/lib/azure-speech";
 
 type Voice = AzureVoice | "device";
+const deviceMessages = {
+  lv: { unavailable: "Šai valodai nav lokālas ierīces balss", retry: "Ierīces balss neatskanēja. Mēģini vēlreiz." },
+  en: { unavailable: "No local device voice for this language", retry: "Device playback failed. Try again." },
+  ru: { unavailable: "Для этого языка нет локального голоса", retry: "Не удалось воспроизвести голос устройства. Попробуйте ещё раз." },
+};
 const gender = { lv: ["sieviešu", "vīriešu"], en: ["female", "male"], ru: ["женский", "мужской"] } as const;
 const azureNames = { lv: ["Everita", "Nils"], en: ["Jenny", "Guy"], ru: ["Svetlana", "Dmitry"] } as const;
 let stopActiveCloud: (() => void) | null = null;
@@ -41,7 +46,7 @@ export function SpeakMessageButton({ text, bodyRef, fallbackLanguage = "lv", isG
   const pointerText = useRef<string | null>(null);
   const ownCloud = useRef<(() => void) | null>(null);
   const active = speaking || cloudSpeaking;
-  const deviceUnavailable = !supported || (detectedLanguage === "lv" && !hasPreferredVoice);
+  const deviceUnavailable = !supported || !hasPreferredVoice;
 
   useEffect(() => () => ownCloud.current?.(), []);
 
@@ -119,8 +124,8 @@ export function SpeakMessageButton({ text, bodyRef, fallbackLanguage = "lv", isG
 
   const label = tr(active ? "Apturēt nolasīšanu" : "Nolasīt atbildi balsī");
   const unavailable = !active && voice === "device" && deviceUnavailable;
-  const unavailableLabel = detectedLanguage === "lv" ? tr("Latviešu balss šajā ierīcē nav pieejama") : labels.device;
-  const display = unavailable && detectedLanguage === "lv" ? tr("LV balss nav pieejama") : tr(active ? "Apturēt" : "Nolasīt");
+  const unavailableLabel = deviceMessages[fallbackLanguage].unavailable;
+  const display = unavailable ? unavailableLabel : tr(active ? "Apturēt" : "Nolasīt");
 
   return (
     <div className="flex max-w-full flex-wrap items-center gap-1">
@@ -160,7 +165,7 @@ export function SpeakMessageButton({ text, bodyRef, fallbackLanguage = "lv", isG
           }
           if (voice === "device" || !azureAvailable) {
             stopActiveCloud?.();
-            speak(selected);
+            speak(selected, () => setError(deviceMessages[fallbackLanguage].retry));
           } else {
             void playCloud(selected, voice).catch(() => setError(labels.error));
           }
