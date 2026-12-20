@@ -4,6 +4,8 @@ import {
   Crown,
   GraduationCap,
   Headphones,
+  House,
+  CircleHelp,
   Layers,
   Laptop,
   Map,
@@ -70,6 +72,8 @@ export const navGroups: {
   {
     label: "Rīki un konts",
     items: [
+      { href: "/sakumlapa", label: "Sākumlapa", icon: House },
+      { href: "/help", label: "Pamācība", icon: CircleHelp },
       { href: "/profile", label: "Profils", icon: UserRound },
       { href: "/pricing", label: "Plāni", icon: Crown },
       { href: "/settings", label: "Iestatījumi", icon: Settings },

@@ -57,3 +57,11 @@
 .footer a{font-weight:700;text-decoration:underline;text-underline-offset:.2em;padding-block:.5rem;}
 @media(max-width:800px){.heroInner,.faqInner{grid-template-columns:minmax(0,1fr);}.heroInner{max-width:43rem;}.cards{grid-template-columns:minmax(0,1fr);}.faqInner{gap:1rem;}}
 @media(max-width:600px){.nav{display:none;}.headerInner{min-height:4rem;}.brand img{width:32px;height:32px;}.heroInner{padding-block:1.9rem 2.3rem;}.intro h1{margin-top:.55rem;}.proofList{gap:.4rem .65rem;}}
+
+.headerActions{display:flex;align-items:center;justify-content:flex-end;gap:.45rem;flex-wrap:wrap;}
+.helpLink{display:inline-flex;align-items:center;min-height:2.75rem;padding:.4rem .55rem;font-size:.88rem;font-weight:700;}
+.helpLink:hover{text-decoration:underline;text-underline-offset:.2em;}
+@media(max-width:420px){.headerInner{gap:.35rem;}.headerActions{gap:.25rem;}.brand{gap:.35rem;font-size:1.15rem;}.login,.helpLink{padding-inline:.4rem;font-size:.81rem;}.login svg{display:none;}}
+
+:global(body):has(.helpPage){height:auto;overflow:visible;}
+.helpPage .skip{color:var(--foreground);background:var(--background);}
