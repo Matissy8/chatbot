@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  exerciseDegrees, tonalKeyPool, chordNotes, chordVoicings, earDemo, exerciseAnswer, exerciseAudio,
+  exerciseDegrees, tonalKeyPool, createAtonalIntervalTranspositions, chordNotes, chordVoicings, earDemo, exerciseAnswer, exerciseAudio,
   isInKey, makeEarTraining, makeMistakeTraining, missedEarExercises, tonicCadence, trainingOptions, type EarSettings,
 } from "../lib/ear-training-modes";
 import { answerRound, finishRound, freshRound, retryRound, scoreTraining } from "../lib/ear-training";
@@ -252,5 +252,59 @@ test("filters include thirty accurately spelled keys; zero remains tonal and sev
       const results = deck.map(task => finishRound(answerRound(freshRound, exerciseAnswer(task), "unrecognized"), exerciseAnswer(task))!);
       assert.ok(makeMistakeTraining(deck, results, rng(19)).every(task => task.key?.id === key.id && !deck.some(original => original.notes.join() === task.notes.join())));
     }
+  }
+});
+
+test("each atonal interval covers all twelve lower pitch classes before reshuffling", () => {
+  for (const seed of [0, 1, 23, 415, 900]) {
+    const draw = createAtonalIntervalTranspositions(rng(seed));
+    const random = rng(seed + 1);
+    const bySize: number[][] = Array.from({ length: 17 }, () => []);
+    for (let round = 0; round < 36; round++) {
+      const deck = makeEarTraining({ subject: "intervals", level: "hard", context: "free" }, random, draw);
+      assert.equal(deck.length, 17);
+      assert.equal(deck.filter(task => task.notes[0] > task.notes[1]).length, 8);
+      assert.equal(deck.filter(task => task.notes[0] < task.notes[1]).length, 8);
+      for (const task of deck) {
+        assert.equal(task.kind, "interval");
+        if (task.kind !== "interval") assert.fail("Expected interval");
+        assert.equal(Math.abs(task.notes[0] - task.notes[1]), task.interval);
+        assert.equal(task.key, null);
+        const lower = Math.min(...task.notes);
+        assert.ok(lower >= 54 && lower <= 65);
+        assert.ok(Math.max(...task.notes) <= 81);
+        assert.deepEqual(exerciseAudio(task).map(group => group.notes[0]), task.notes);
+        bySize[task.interval].push(mod(lower));
+      }
+    }
+    for (const sequence of bySize) {
+      assert.equal(sequence.length, 36);
+      for (let start = 0; start < sequence.length; start += 12) {
+        assert.deepEqual(sequence.slice(start, start + 12).toSorted((a,b) => a-b), [0,1,2,3,4,5,6,7,8,9,10,11]);
+        if (start > 0) assert.notEqual(sequence[start-1], sequence[start]);
+      }
+    }
+  }
+});
+
+test("tonal rounds, chord rounds and mistake review do not consume the atonal draw across mixed levels", () => {
+  const draw = createAtonalIntervalTranspositions(rng(19));
+  const baseline = createAtonalIntervalTranspositions(rng(19));
+  const blocked = () => assert.fail("Atonal transposition deck consumed out of scope");
+  const random = rng(20);
+  makeEarTraining({ subject: "intervals", context: "tonal", level: "hard" }, random, blocked);
+  makeEarTraining({ subject: "chords", context: "free", level: "expert" }, random, blocked);
+  for (const level of ["easy", "medium", "hard"] as const) {
+    const tasks = makeEarTraining({ subject: "intervals", context: "free", level }, random, draw);
+    assert.deepEqual(tasks.map(task => Math.min(...task.notes)), tasks.map(task => {
+      if (task.kind !== "interval") assert.fail("Expected interval");
+      return baseline(task.interval);
+    }));
+    const first = tasks[0];
+    const expected = exerciseAnswer(first);
+    const result = finishRound(answerRound(freshRound, expected, "unrecognized"), expected)!;
+    const review = makeMistakeTraining(tasks, [result], rng(31));
+    assert.equal(review.length, 1);
+    assert.ok(!tasks.some(task => task.notes.join() === review[0].notes.join()));
   }
 });
