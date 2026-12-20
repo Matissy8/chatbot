@@ -79,3 +79,12 @@ test("localized chord names and unambiguous symbols grade without confusing m7 a
   assert.equal(parseChordAnswer("53",globalNames),undefined);
   assert.equal(parseChordAnswer("used to be minor",globalNames),undefined);
 });
+
+test("Maestro school chord shorthand preserves case and excludes ambiguous symbols", () => {
+  const aliases = {
+    M53: "major", m53: "minor", pm53: "diminished", pl53: "augmented",
+    mM7: "dominant7", lM7: "major7", mm7: "minor7", lm7: "minorMajor7",
+  } as const;
+  for (const [shorthand, expected] of Object.entries(aliases)) assert.equal(parseChordAnswer(shorthand, globalNames), expected);
+  for (const shorthand of ["MM7", "PL53", "D7", "plM7", "plm7", "pmM7", "pmm7"]) assert.equal(parseChordAnswer(shorthand, globalNames), undefined);
+});

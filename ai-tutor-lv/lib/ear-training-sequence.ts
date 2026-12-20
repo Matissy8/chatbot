@@ -22,6 +22,8 @@ export function earSequenceAudio(tasks: readonly EarExercise[]): AudioGroup[] {
 const chordSymbols: Readonly<Record<string, ChordQuality>> = {
   maj: "major", min: "minor", dim: "diminished", aug: "augmented",
   "7": "dominant7", maj7: "major7", M7: "major7", m7: "minor7",
+  M53: "major", m53: "minor", pm53: "diminished", pl53: "augmented",
+  mM7: "dominant7", lM7: "major7", mm7: "minor7", lm7: "minorMajor7",
   "m(maj7)": "minorMajor7", aug7: "augmentedMinor7", "aug(maj7)": "augmentedMajor7",
   m7b5: "halfDiminished7", "ø7": "halfDiminished7", dim7: "diminished7", "°7": "diminished7",
 };
