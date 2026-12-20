@@ -1,3 +1,5 @@
+export type PeriodStage = 1 | 2 | 3 | 4;
+
 export type PeriodMode = "soprano_only" | "bass_only" | "satb_period";
 
 export type DiatonicStep = "C" | "D" | "E" | "F" | "G" | "A" | "H";
@@ -44,11 +46,13 @@ export interface MusicalPeriodData {
   cadenceType: CadenceType;
   level: MusicLevel;
   descriptionLv: string;
+  generationStage?: PeriodStage;
   measures: PeriodMeasure[];
 }
 
 export interface PeriodRequirements {
   mode: PeriodMode;
+  generationStage?: PeriodStage;
   keyNameLv?: string;
   timeSignature?: TimeSignature;
   lengthBars?: 8 | 16;
