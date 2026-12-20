@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { MaestroJunior } from "@/components/chat/MaestroJunior";
@@ -102,6 +103,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
           </div>
         </header>
+        <div className="flex min-h-11 shrink-0 items-center gap-3 border-b border-border bg-background px-3 text-xs font-medium md:hidden print:hidden">
+          <Link href="/sakumlapa" className="inline-flex min-h-11 items-center rounded-md px-2 text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring">{tr("Sākumlapa")}</Link>
+          <Link href="/help" className="inline-flex min-h-11 items-center rounded-md px-2 text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring">{tr("Pamācība")}</Link>
+        </div>
         <main className={`min-h-0 flex-1 overflow-y-auto p-3 sm:p-5 print:overflow-visible print:p-0 ${pathname.startsWith("/chat") ? "" : "pb-20 md:pb-5"}`}>{children}</main>
         <MobileNav onOpenMenu={openSidebar} />
         {!session.isGuest && <MaestroJunior />}
