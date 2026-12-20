@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     const bucket = process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.AZURE_TTS_CACHE_ENABLED === "1"
       ? createAdminClient().storage.from(bucketName)
       : null;
-    const hash = createHash("sha256").update(JSON.stringify(["v1-24k-48-mp3", input.voice, input.text])).digest("hex");
+    const hash = createHash("sha256").update(JSON.stringify(["v2-24k-48-mp3", input.language, input.voice, input.text])).digest("hex");
     const path = user.id + "/" + hash + ".mp3";
     if (bucket) {
       const cached = await bucket.download(path).then(({ data, error }) => error ? null : data, () => null);
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     if (error || !Array.isArray(data) || !data[0] || typeof data[0].allowed !== "boolean") return failed(503);
     if (!data[0].allowed) return failed(429);
 
-    const audio = await synthesizeSpeech(config, input.text, input.voice);
+    const audio = await synthesizeSpeech(config, input.text, input.voice, fetch, input.language);
     if (bucket) await bucket.upload(path, audio, { contentType: "audio/mpeg", upsert: false }).catch(() => undefined);
     return audioResponse(audio);
   } catch {

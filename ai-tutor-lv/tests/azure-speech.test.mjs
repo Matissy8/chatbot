@@ -17,7 +17,7 @@ test("opt in is required; region is constrained to an Azure region label", () =>
 });
 
 test("request requires an allowlisted voice, a bounded body, and valid speech text", async () => {
-  assert.deepEqual(await readSpeechRequest(req({ voice: "female", text: " Ā \u0000B " })), { voice: "female", text: "Ā B" });
+  assert.deepEqual(await readSpeechRequest(req({ voice: "female", text: " Ā \u0000B " })), { voice: "female", text: "Ā B", language: "lv" });
   for (const body of [{ voice: "other", text: "Ā" }, { voice: "male", text: " " }, { voice: "male", text: "x".repeat(4_001) }, { voice: "male", text: "x".repeat(40_001) }]) {
     assert.equal(await readSpeechRequest(req(body)), null);
   }
@@ -57,4 +57,22 @@ test("whole long messages split losslessly without cutting emoji", () => {
   const chunks = splitCloudSpeech(content);
   assert.ok(chunks.every((chunk) => chunk.length <= 4000));
   assert.equal(chunks.join(""), content);
+});
+
+test("all six voices use the correct SSML locale and reject a foreign language code", async () => {
+  const cases = {
+    lv: ["lv-LV", "Everita", "Nils"],
+    en: ["en-US", "Jenny", "Guy"],
+    ru: ["ru-RU", "Svetlana", "Dmitry"],
+  };
+  for (const [language, [locale, female, male]] of Object.entries(cases)) {
+    for (const [voice, name] of [["female", female], ["male", male]]) {
+      const input = await readSpeechRequest(req({ voice, language, text: "Sample" }));
+      assert.equal(input.language, language);
+      const markup = speechMarkup(input.text, input.voice, input.language);
+      assert.ok(markup.includes('xml:lang="' + locale + '"'));
+      assert.ok(markup.includes('name="' + locale + "-" + name + 'Neural"'));
+    }
+  }
+  assert.equal(await readSpeechRequest(req({ voice: "male", language: "de", text: "Sample" })), null);
 });

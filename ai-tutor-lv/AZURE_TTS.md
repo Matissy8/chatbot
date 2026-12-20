@@ -1,6 +1,6 @@
-# Latvian Azure voices in Maestro
+# Azure read-aloud in Maestro
 
-Device speech remains the default. Signed-in users can choose Everita or Nils, select text within one assistant response and press Nolasīt. With no selection, Nolasīt reads that response. Cross-message selections are refused. Azure choices are Latvian; keep Device voice for other languages. Guests use the existing device playback only.
+Device speech remains the default. Signed-in users can choose a supported Azure voice, select text within one assistant response and press Play. With no selection, Play reads that response. Cross-message selections are refused. Maestro detects reply language (Latvian, English, or Russian), then offers Everita/Nils, Jenny/Guy, or Svetlana/Dmitry respectively. Guests use the existing device playback only.
 
 1. For a test or a separately approved release, verify the target Supabase project independently in the environment dashboard. As a trusted administrator, review and run only `supabase/manual/schema_azure_tts_quota.sql` on that target. It preserves existing usage rows, sets read-own access and hardens the quota RPC. It does not configure audio storage or run the rest of the app schema. It is not run by the main-branch schema workflow. Do not copy production data into a test project.
 2. Set the server-only `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` (for example `swedencentral`, matching the Speech resource). Store the key as a secret in the intended environment only; never put it in chat, git, or a `NEXT_PUBLIC` variable. Use a confirmed pricing tier and budget before enabling in a live environment.

@@ -44,7 +44,7 @@ const sections = [
     title: "Atbilžu nolasīšana balsī",
     icon: Music,
     paragraphs: [
-      "Ierīces balss tiek izmantota pēc noklusējuma. Ja izvēlies Everitas vai Nila Azure balsi un nospied nolasīšanas pogu, Maestro nosūta Microsoft Azure Speech tikai nolasāmo tekstu: atlasīto fragmentu vai, ja nekas nav atlasīts, šo atbildi. Maestro kopā ar tekstu nesūta tavu konta identifikatoru vai e-pasta adresi.",
+      "Ierīces balss tiek izmantota pēc noklusējuma. Ja izvēlies Azure balsi un nospied nolasīšanas pogu, Maestro nosūta Microsoft Azure Speech tikai nolasāmo tekstu: atlasīto fragmentu vai, ja nekas nav atlasīts, šo atbildi. Maestro kopā ar tekstu nesūta tavu konta identifikatoru vai e-pasta adresi.",
       "Maestro datubāzē uzskaita nolasīto rakstzīmju skaitu katram kontam, lai piemērotu dienas limitu. Ja nevēlies nosūtīt tekstu Microsoft, izmanto ierīces balsi.",
     ],
   },
