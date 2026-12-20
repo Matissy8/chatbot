@@ -53,7 +53,7 @@ export default async function HomePage() {
       <header className={styles.header}>
         <div className={styles.shell + " " + styles.headerInner}>
           <Link href="/" className={styles.brand} aria-label="Maestro sākumlapa">
-            <Image src="/maestro-mark.svg" width={38} height={38} alt="" priority />
+            <Image src="/maestro-app-icon.png" width={38} height={38} alt="" priority />
             Maestro
           </Link>
           <nav aria-label="Sākumlapas navigācija" className={styles.nav}>
