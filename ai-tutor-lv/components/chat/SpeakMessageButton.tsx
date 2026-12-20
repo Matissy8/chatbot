@@ -8,7 +8,8 @@ import { detectTextLanguage } from "@/lib/music/detect-language";
 import { cleanTextForSpeech, getMessageSpeechText, splitCloudSpeech } from "@/lib/speech-text";
 import type { AzureVoice } from "@/lib/azure-speech";
 
-type Voice = AzureVoice | "device";
+import { useVoicePreference } from "@/lib/hooks/useVoicePreference";
+import { canChooseAzureVoice, resolveVoicePreference, type VoicePreference } from "@/lib/voice-preference";
 const deviceMessages = {
   lv: { unavailable: "Šai valodai nav lokālas ierīces balss", retry: "Ierīces balss neatskanēja. Mēģini vēlreiz." },
   en: { unavailable: "No local device voice for this language", retry: "Device playback failed. Try again." },
@@ -29,18 +30,18 @@ interface SpeakMessageButtonProps {
   bodyRef: RefObject<HTMLDivElement | null>;
   fallbackLanguage?: TtsLanguage;
   isGuest?: boolean;
+  accountId?: string | null;
 }
 
-export function SpeakMessageButton({ text, bodyRef, fallbackLanguage = "lv", isGuest = false }: SpeakMessageButtonProps) {
-  const hasEnglishOverride = /\b(the|this|that|what|how|please|explain|answer|english)\b/i.test(text);
-  const detectedLanguage = fallbackLanguage === "lv" && !/[āčēģīķļņšūžА-яЁё]/i.test(text) && !hasEnglishOverride
-    ? "lv"
-    : detectTextLanguage(text, fallbackLanguage);
+export function SpeakMessageButton({ text, bodyRef, fallbackLanguage = "lv", isGuest = false, accountId = null }: SpeakMessageButtonProps) {
+  const detectedLanguage = detectTextLanguage(text, fallbackLanguage);
   const { supported, speaking, hasPreferredVoice, speak, stop } = useSpeechSynthesis(detectedLanguage);
   const tr = (value: string) => translate(fallbackLanguage, value);
   const labels = copy[fallbackLanguage];
-  const azureAvailable = !isGuest && process.env.NEXT_PUBLIC_AZURE_TTS_ENABLED === "1";
-  const [voice, setVoice] = useState<Voice>("device");
+  const azureAvailable = canChooseAzureVoice(accountId, isGuest, process.env.NEXT_PUBLIC_AZURE_TTS_ENABLED);
+  const { preference } = useVoicePreference(azureAvailable ? accountId : null);
+  const [override, setOverride] = useState<{ accountId: string | null; voice: VoicePreference }>();
+  const voice = resolveVoicePreference(azureAvailable, preference, override?.accountId === accountId ? override.voice : undefined);
   const [cloudSpeaking, setCloudSpeaking] = useState(false);
   const [error, setError] = useState("");
   const pointerText = useRef<string | null>(null);
@@ -137,7 +138,7 @@ export function SpeakMessageButton({ text, bodyRef, fallbackLanguage = "lv", isG
             if (speaking) stop();
             ownCloud.current?.();
             setError("");
-            setVoice(event.target.value as Voice);
+            setOverride({ accountId, voice: event.target.value as VoicePreference });
           }}
           className="min-h-11 max-w-full rounded-lg border border-border bg-background px-2 text-xs"
         >
