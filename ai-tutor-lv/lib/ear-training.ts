@@ -1,3 +1,5 @@
+import type { ChordQuality } from "./ear-training-modes";
+
 export const intervals = {
   1: "Maza sekunda",
   2: "Liela sekunda",
@@ -11,6 +13,8 @@ export const intervals = {
 } as const;
 
 export type Interval = keyof typeof intervals;
+export type EarAnswer = Interval | ChordQuality;
+export type AudioGroup = { notes: readonly number[]; at: number; duration: number };
 export type EarTrainingLevel = "easy" | "hard";
 export type Tuning = 440 | 442;
 export type NotePair = readonly [start: number, end: number];
@@ -85,13 +89,13 @@ export function createTraining(random = Math.random, level: EarTrainingLevel = "
 }
 
 export type Round = {
-  firstSelected: Interval | null;
-  outcome: { correct: true } | { correct: false; selected: Interval } | null;
+  firstSelected: EarAnswer | null;
+  outcome: { correct: true } | { correct: false; selected: EarAnswer } | null;
 };
 
 export const freshRound: Round = { firstSelected: null, outcome: null };
 
-export function answerRound(round: Round, expected: Interval, selected: Interval): Round {
+export function answerRound(round: Round, expected: EarAnswer, selected: EarAnswer): Round {
   if (round.outcome) return round;
   const correct = expected === selected;
   return {
@@ -105,12 +109,12 @@ export function retryRound(round: Round): Round {
 }
 
 export type RoundResult = {
-  firstSelected: Interval;
-  expected: Interval;
+  firstSelected: EarAnswer;
+  expected: EarAnswer;
   corrected: boolean;
 };
 
-export function finishRound(round: Round, expected: Interval): RoundResult | null {
+export function finishRound(round: Round, expected: EarAnswer): RoundResult | null {
   if (round.firstSelected === null) return null;
   return {
     firstSelected: round.firstSelected,
@@ -152,7 +156,8 @@ export class EarTrainingAudio {
     this.context = null;
   }
 
-  async play(pairs: readonly [NotePair, ...NotePair[]], tuning: Tuning): Promise<boolean> {
+  async play(groups: readonly AudioGroup[], tuning: Tuning): Promise<boolean> {
+    if (!groups.length) return false;
     this.stop();
     const playback = new AbortController();
     this.playback = playback;
@@ -165,20 +170,19 @@ export class EarTrainingAudio {
       if (context.state !== "running") throw new Error("Audio context is not running");
 
       const start = context.currentTime + 0.03;
-      const tones = pairs.flatMap((pair, pairIndex) =>
-        pair.map((midi, noteIndex) => ({
-          frequency: midiToFrequency(midi, tuning),
-          time: start + pairIndex * 1.65 + noteIndex * 0.55,
-        })),
-      );
+      const tones = groups.flatMap(({ notes, at, duration }) => notes.map((midi) => ({
+        frequency: midiToFrequency(midi, tuning),
+        time: start + at, duration, volume: .15 / Math.sqrt(notes.length),
+      })));
 
       return await new Promise<boolean>((resolve) => {
         signal.addEventListener("abort", () => resolve(false), { once: true });
 
-        tones.forEach(({ frequency, time }, index) => {
+        let remaining = tones.length;
+        tones.forEach(({ frequency, time, duration, volume }) => {
           const oscillator = context.createOscillator();
           const gain = context.createGain();
-          const end = time + 0.43;
+          const end = time + duration;
 
           function disconnect() {
             signal.removeEventListener("abort", cancel);
@@ -193,14 +197,14 @@ export class EarTrainingAudio {
 
           oscillator.frequency.setValueAtTime(frequency, time);
           gain.gain.setValueAtTime(0, time);
-          gain.gain.linearRampToValueAtTime(0.15, time + 0.03);
-          gain.gain.linearRampToValueAtTime(0.15, end - 0.05);
+          gain.gain.linearRampToValueAtTime(volume, time + 0.03);
+          gain.gain.linearRampToValueAtTime(volume, end - 0.05);
           gain.gain.linearRampToValueAtTime(0, end);
           oscillator.connect(gain);
           gain.connect(context.destination);
           oscillator.onended = () => {
             disconnect();
-            if (index === tones.length - 1) resolve(!signal.aborted);
+            if (--remaining === 0) resolve(!signal.aborted);
           };
           oscillator.start(time);
           signal.addEventListener("abort", cancel, { once: true });
