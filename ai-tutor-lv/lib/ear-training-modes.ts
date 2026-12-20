@@ -95,6 +95,47 @@ export function missedEarExercises(exercises: readonly EarExercise[], results: r
   });
 }
 
+function variantsFor(task: EarExercise): EarExercise[] {
+  const keyOptions = task.key ? [task.key, ...keys.filter(key => key.name !== task.key?.name)] : [null];
+  return keyOptions.flatMap((key): EarExercise[] => {
+    if (task.kind === "interval") {
+      const descending = task.notes[0] > task.notes[1];
+      return Array.from({ length: 25 - task.interval }, (_, i) => 54 + i).flatMap(low => {
+        const high = low + task.interval;
+        if (key && (!isInKey(low, key) || !isInKey(high, key))) return [];
+        const notes: NotePair = descending ? [high, low] : [low, high];
+        return [{ kind: "interval", interval: task.interval, notes, key }];
+      });
+    }
+    const roots = key ? tonalRoots(key, task.chord).map(degree => key.tonic - 12 + degree)
+      : Array.from({ length: 17 }, (_, i) => 49 + i);
+    return roots.map(root => makeChord(task.chord, key, root, task.inversion));
+  });
+}
+
+/** At most three new sounds; use only genuinely missed first answers, without changing their result. */
+export function makeMistakeTraining(
+  exercises: readonly EarExercise[],
+  results: readonly RoundResult[],
+  random = Math.random,
+): EarExercise[] {
+  // Ignore the key in the signature: hearing the same notes with a different cadence alone isn't new.
+  const signature = (exercise: EarExercise) => exercise.notes.join(",");
+  const excluded = new Set(exercises.map(signature));
+  const review: EarExercise[] = [];
+  for (const task of missedEarExercises(exercises, results)) {
+    const alternatives = variantsFor(task).filter(variant => !excluded.has(signature(variant)));
+    const sameKey = alternatives.filter(variant => variant.key?.name === task.key?.name);
+    const available = sameKey.length ? sameKey : alternatives;
+    if (!available.length) continue;
+    const variant = choose(available, random);
+    review.push(variant);
+    excluded.add(signature(variant));
+    if (review.length === 3) break;
+  }
+  return review;
+}
+
 export function trainingOptions(settings: EarSettings): readonly EarAnswer[] {
   return settings.subject === "intervals" ? choicesByLevel[settings.level] : chordChoices[settings.level];
 }
