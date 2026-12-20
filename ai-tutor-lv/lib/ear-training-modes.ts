@@ -170,6 +170,31 @@ function selectedTonalKey(settings: EarSettings, random: () => number) {
   return keys.find(key => key.id === settings.tonal?.keyId) ?? choose(keys, random);
 }
 
+/** Ordinary chord rounds draw by root (never by inversion bass). */
+export function createChordRootTranspositions(random = Math.random) {
+  type Deck = { remaining: number[]; last?: number };
+  const decks = new Map<string, Deck>();
+  return (quality: ChordQuality, key: TonalKey | null): number | undefined => {
+    const roots = key
+      ? tonalRoots(key, quality).map(degree => key.tonic - 12 + degree)
+      : Array.from({ length: 12 }, (_, slot) => 49 + slot);
+    if (!roots.length) return undefined;
+    const id = (key ? key.id : "free") + ":" + quality;
+    const deck: Deck = decks.get(id) ?? { remaining: [] };
+    if (!deck.remaining.length) {
+      deck.remaining = shuffle(roots, random);
+      if (deck.remaining.length > 1 && deck.remaining[0] === deck.last) {
+        const swap = 1 + Math.floor(random() * (deck.remaining.length - 1));
+        [deck.remaining[0], deck.remaining[swap]] = [deck.remaining[swap], deck.remaining[0]];
+      }
+      decks.set(id, deck);
+    }
+    const root = deck.remaining.shift()!;
+    deck.last = root;
+    return root;
+  };
+}
+
 function makeChord(chord: ChordQuality, key: TonalKey | null, root: number, inversion: number): EarExercise {
   return { kind: "chord", chord, root, inversion, notes: chordNotes(root, chord, inversion), key };
 }
@@ -231,6 +256,7 @@ export function makeEarTraining(
   random = Math.random,
   nextLower = createAtonalIntervalTranspositions(random),
   nextTonalPair = createTonalIntervalTranspositions(random),
+  nextChordRoot = createChordRootTranspositions(random),
 ): EarExercise[] {
   const key = settings.context === "tonal" ? selectedTonalKey(settings, random) : null;
   if (settings.subject === "intervals") {
@@ -245,13 +271,12 @@ export function makeEarTraining(
     });
   }
   const bank = chordChoices[settings.level].filter(chord => !key || tonalRoots(key, chord).length > 0);
-  if (settings.level === "expert") return shuffle(bank, random).map(chord => makeChord(chord, key,
-    key ? key.tonic - 12 + choose(tonalRoots(key, chord), random) : 49 + Math.floor(random() * 17), 0));
+  if (settings.level === "expert") return shuffle(bank, random).map(chord => makeChord(chord, key, nextChordRoot(chord, key)!, 0));
   const first = shuffle(bank, random);
   const second = shuffle(bank, random);
   if (first.at(-1) === second[0]) second.push(second.shift()!);
   return [...first, ...second].map(chord => {
-    const root = key ? key.tonic - 12 + choose(tonalRoots(key, chord), random) : 49 + Math.floor(random() * 17);
+    const root = nextChordRoot(chord, key)!;
     const inversion = settings.level === "hard" ? Math.floor(random() * chordVoicings[chord].length) : 0;
     return makeChord(chord, key, root, inversion);
   });

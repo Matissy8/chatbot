@@ -18,7 +18,7 @@ import {
   type Tuning,
 } from "@/lib/ear-training";
 import {
-  createAtonalIntervalTranspositions, createTonalIntervalTranspositions, defaultTonalFilter, randomTonalSample, tonalKeyPool, exerciseDegrees, earDemo, exerciseAnswer, exerciseAudio, makeEarTraining, makeMistakeTraining, missedEarExercises, trainingOptions,
+  createAtonalIntervalTranspositions, createChordRootTranspositions, createTonalIntervalTranspositions, defaultTonalFilter, randomTonalSample, tonalKeyPool, exerciseDegrees, earDemo, exerciseAnswer, exerciseAudio, makeEarTraining, makeMistakeTraining, missedEarExercises, trainingOptions,
   type TonalFilter, type ChordQuality, type EarExercise, type EarSettings, type TonalKey,
 } from "@/lib/ear-training-modes";
 import { parseIntervalAnswer } from "@/lib/ear-training-answers";
@@ -147,6 +147,7 @@ export function EarTraining({ language }: { language: Language }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const atonalTranspositions = useRef<ReturnType<typeof createAtonalIntervalTranspositions> | null>(null);
   const tonalTranspositions = useRef<ReturnType<typeof createTonalIntervalTranspositions> | null>(null);
+  const chordTranspositions = useRef<ReturnType<typeof createChordRootTranspositions> | null>(null);
   const [results, setResults] = useState<RoundResult[]>([]);
   const [original, setOriginal] = useState<{ exercises: EarExercise[]; results: RoundResult[]; degreeMarks: boolean[] } | null>(null);
   const index = results.length;
@@ -235,7 +236,8 @@ export function EarTraining({ language }: { language: Language }) {
       const nextPair = tonalTranspositions.current ??= createTonalIntervalTranspositions();
       begin(makeEarTraining(roundSettings, undefined, undefined, nextPair));
     } else {
-      begin(makeEarTraining(roundSettings));
+      const nextRoot = chordTranspositions.current ??= createChordRootTranspositions();
+      begin(makeEarTraining(roundSettings, undefined, undefined, undefined, nextRoot));
     }
   }
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  exerciseDegrees, tonalKeyPool, createAtonalIntervalTranspositions, createTonalIntervalTranspositions, chordNotes, chordVoicings, earDemo, exerciseAnswer, exerciseAudio,
+  exerciseDegrees, tonalKeyPool, createAtonalIntervalTranspositions, createChordRootTranspositions, createTonalIntervalTranspositions, chordNotes, chordVoicings, earDemo, exerciseAnswer, exerciseAudio,
   isInKey, makeEarTraining, makeMistakeTraining, missedEarExercises, tonicCadence, trainingOptions, type EarSettings,
 } from "../lib/ear-training-modes";
 import { answerRound, finishRound, freshRound, retryRound, scoreTraining } from "../lib/ear-training";
@@ -374,4 +374,95 @@ test("enharmonic written keys have separate decks; chord, atonal and review audi
     const [review] = makeMistakeTraining(tasks, [result], constant);
     assert.ok(review && review.key?.id === key.id && !tasks.some(task => task.notes.join() === review.notes.join()));
   }
+});
+
+test("each of twelve atonal qualities covers every root class; repeated Easy/Hard appearances draw separately", () => {
+  for (const seed of [0, 1, 21, 879]) {
+    const draw = createChordRootTranspositions(rng(seed));
+    const random = rng(seed + 1);
+    const byQuality = new Map<string, number[]>();
+    for (let i=0;i<36;i++) {
+      const tasks=makeEarTraining({ subject:"chords",level:"expert",context:"free" },random,undefined,undefined,draw);
+      assert.equal(tasks.length,12);
+      for(const task of tasks) {
+        if(task.kind!=="chord") assert.fail("Expected chord");
+        assert.equal(task.inversion,0);
+        assert.equal(task.notes[0],task.root);
+        const roots=byQuality.get(task.chord)??[];
+        roots.push(mod(task.root));
+        byQuality.set(task.chord,roots);
+      }
+    }
+    assert.equal(byQuality.size,12);
+    for(const sequence of byQuality.values()) {
+      assert.equal(sequence.length,36);
+      for(let start=0;start<36;start+=12) {
+        assert.deepEqual(sequence.slice(start,start+12).toSorted((a,b)=>a-b),[0,1,2,3,4,5,6,7,8,9,10,11]);
+        if(start>0) assert.notEqual(sequence[start-1],sequence[start]);
+      }
+    }
+    for(const level of ["easy","hard"] as const) {
+      const tasks=makeEarTraining({subject:"chords",level,context:"free"},random,undefined,undefined,draw);
+      for(const quality of new Set(tasks.map(exerciseAnswer))) {
+        const two=tasks.filter(task=>task.kind==="chord"&&task.chord===quality);
+        assert.equal(two.length,2);
+        assert.ok(two[0].kind==="chord"&&two[1].kind==="chord");
+        assert.notEqual(mod(two[0].root),mod(two[1].root));
+      }
+    }
+  }
+});
+
+test("tonal chord cycles exhaust only the eligible diatonic roots in all thirty written keys", () => {
+  for(const seed of [1,45,893]) {
+    const draw=createChordRootTranspositions(rng(seed));
+    for(const key of tonalKeyPool()) {
+      const scale=key.mode==="minor"?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11];
+      for(const [quality,voicing] of Object.entries(chordVoicings) as [keyof typeof chordVoicings,readonly number[]][]) {
+        const eligible=scale.filter(root=>voicing.every(step=>scale.includes(mod(root+step))));
+        if(!eligible.length) {
+          assert.equal(draw(quality,key),undefined);
+          continue;
+        }
+        let last:number|undefined;
+        for(let cycle=0;cycle<3;cycle++) {
+          const seen=eligible.map((_,index)=>{
+            const root=mod(draw(quality,key)!-key.tonic);
+            if(index===0&&cycle>0&&eligible.length>1) assert.notEqual(root,last);
+            last=root;
+            return root;
+          });
+          assert.deepEqual(seen.toSorted((a,b)=>a-b),eligible);
+        }
+      }
+      const tonal={keyId:key.id,max:7,sign:"both",mode:key.mode} as const;
+      const tasks=makeEarTraining({subject:"chords",context:"tonal",level:"hard",tonal},rng(seed),undefined,undefined,draw);
+      for(const task of tasks) {
+        if(task.kind!=="chord") assert.fail("Expected chord");
+        assert.equal(task.key?.id,key.id);
+        assert.ok(task.notes.every(note=>scale.includes(mod(note-key.tonic))));
+        assert.deepEqual(task.notes,chordNotes(task.root,task.chord,task.inversion));
+        assert.deepEqual(exerciseDegrees(task),[scale.indexOf(mod(task.root-key.tonic))+1]);
+        if(task.inversion>0) assert.notEqual(mod(task.notes[0]),mod(task.root));
+      }
+    }
+  }
+});
+
+test("written-key chord decks are isolated from atonal decks, intervals, demos and review", () => {
+  const pools=tonalKeyPool(), sharp=pools.find(key=>key.id==="major:F#")!, flat=pools.find(key=>key.id==="major:Gb")!;
+  const draw=createChordRootTranspositions(()=>.5), control=createChordRootTranspositions(()=>.5);
+  const blocked=()=>assert.fail("Chord transposition deck consumed on interval");
+  for(const context of ["free","tonal"] as const) {
+    makeEarTraining({subject:"intervals",context,level:"hard"},rng(81),undefined,undefined,blocked);
+  }
+  for(const key of [sharp,null,flat,sharp,flat,null]) {
+    assert.equal(draw("major",key),control("major",key));
+    const settings={subject:"chords",context:key?"tonal":"free",level:"expert"} as const;
+    earDemo(settings);
+    const tasks=makeEarTraining(settings,rng(21));
+    const correct=exerciseAnswer(tasks[0]);
+    assert.ok(makeMistakeTraining(tasks,[finishRound(answerRound(freshRound,correct,"unrecognized"),correct)!],rng(14)).length);
+  }
+  assert.equal(draw("major",sharp),control("major",sharp));
 });
