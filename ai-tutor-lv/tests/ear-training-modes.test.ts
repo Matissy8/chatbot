@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  chordNotes, chordVoicings, earDemo, exerciseAnswer, exerciseAudio,
+  exerciseDegrees, tonalKeyPool, chordNotes, chordVoicings, earDemo, exerciseAnswer, exerciseAudio,
   isInKey, makeEarTraining, makeMistakeTraining, missedEarExercises, tonicCadence, trainingOptions, type EarSettings,
 } from "../lib/ear-training-modes";
 import { answerRound, finishRound, freshRound, retryRound, scoreTraining } from "../lib/ear-training";
@@ -20,8 +20,10 @@ test("all eight configurations are balanced, provide honest tonal context and ha
         for (const random of [() => 0, () => .99999, ...Array.from({ length: 60 }, (_, i) => rng(i+1))]) {
           const deck = makeEarTraining(settings, random);
           const once = subject === "intervals";
-          assert.equal(deck.length, subject === "intervals" && level === "hard" ? 17 : level === "hard" ? 14 : 8);
-          assert.ok(trainingOptions(settings).every(entry => deck.filter(t => exerciseAnswer(t) === entry).length === (once ? 1 : 2)));
+          const expectedBank = trainingOptions(settings, deck[0].key);
+          assert.equal(deck.length, expectedBank.length * (once ? 1 : 2));
+          if (context === "tonal") assert.equal(new Set(deck.map(task => task.key?.id)).size, 1);
+          assert.ok(expectedBank.every(entry => deck.filter(t => exerciseAnswer(t) === entry).length === (once ? 1 : 2)));
           for (const [i, task] of deck.entries()) {
             if (i > 0) assert.notEqual(exerciseAnswer(deck[i - 1]), exerciseAnswer(task));
             assert.equal(!!task.key, context === "tonal");
@@ -39,7 +41,7 @@ test("all eight configurations are balanced, provide honest tonal context and ha
               assert.ok(task.notes.every((n, i) => i === 0 || n > task.notes[i - 1]));
               assert.ok(task.notes.length === 3 || task.notes.length === 4);
               if (level === "easy") assert.equal(task.inversion, 0);
-              if (task.key && task.chord === "dominant7") assert.equal(mod(task.root - task.key.tonic), 7);
+              if (task.key && task.chord === "dominant7") assert.equal(exerciseDegrees(task)[0], task.key.mode === "minor" ? 7 : 5);
               if (task.key && task.chord === "augmented") assert.equal(task.key.mode, "minor");
               if (task.key) {
                 const expected = task.key.mode === "minor" ? [[0,2,3,5,7,8,10],[0,2,3,5,7,8,11]] : [[0,2,4,5,7,9,11]];
@@ -53,15 +55,13 @@ test("all eight configurations are balanced, provide honest tonal context and ha
   }
 });
 
-test("minor and major cadences have a major V and begin and end on the correct tonic", () => {
-  const tones = makeEarTraining({ level: "hard", subject: "chords", context: "tonal" }, rng(31));
-  const distinct = new Set(tones.map(t => t.key?.mode));
-  assert.deepEqual(distinct, new Set(["minor","major"]));
-  for (const { key } of tones) {
+test("major and natural minor cadences contain only key-signature notes and begin/end on tonic", () => {
+  for (const key of tonalKeyPool()) {
     assert.ok(key);
     const cadence = tonicCadence(key);
     assert.deepEqual(cadence[0], cadence[3]);
-    assert.deepEqual(cadence[2].map(n => mod(n-(key.tonic+7))).toSorted((a,b) => a-b), [0,4,7]);
+    assert.deepEqual(cadence[2].map(n => mod(n-(key.tonic+7))).toSorted((a,b) => a-b), [0,key.mode === "major" ? 4 : 3,7]);
+    assert.ok(cadence.flat().every(note => isInKey(note,key)));
   }
 });
 
@@ -139,7 +139,7 @@ test("short mistake practice offers 0–3 genuinely new sounds without changing 
             } else if (task.kind === "chord" && original.kind === "chord") {
               assert.equal(task.inversion, original.inversion);
               assert.deepEqual(task.notes, chordNotes(task.root, task.chord, task.inversion));
-              if (task.key && task.chord === "dominant7") assert.equal(mod(task.root - task.key.tonic), 7);
+              if (task.key && task.chord === "dominant7") assert.equal(exerciseDegrees(task)[0], task.key.mode === "minor" ? 7 : 5);
             } else assert.fail("Mistake subject changed");
           }
         }
@@ -232,9 +232,25 @@ test("Expert presents exactly four root-position triads and eight distinct seven
   }
 });
 
-test("switching Expert to tonal uses the unchanged Hard chord set", () => {
-  const expert = { subject: "chords", context: "tonal", level: "expert" } as const;
-  const hard = { ...expert, level: "hard" } as const;
-  assert.deepEqual(trainingOptions(expert), trainingOptions(hard));
-  assert.deepEqual(makeEarTraining(expert, rng(18)), makeEarTraining(hard, rng(18)));
+test("filters include thirty accurately spelled keys; zero remains tonal and seven is selectable on either side", () => {
+  assert.equal(tonalKeyPool().length, 30);
+  assert.deepEqual(tonalKeyPool({ max: 0, sign: "flat", mode: "both" }).map(key => key.name), ["C-dur","a-moll"]);
+  assert.equal(tonalKeyPool({ max: 3, sign: "flat", mode: "minor" }).length, 4);
+  for (const key of tonalKeyPool()) {
+    const sign = key.signature < 0 ? "flat" : "sharp";
+    for (const subject of ["chords","intervals"] as const) {
+      const tonal = { max: Math.abs(key.signature), sign, mode: key.mode, keyId: key.id } as const;
+      const settings = subject === "chords" ? { subject, context: "tonal", level: "expert", tonal } as const : { subject, context: "tonal", level: "hard", tonal } as const;
+      const deck = makeEarTraining(settings, rng(18));
+      const demo = earDemo(settings);
+      assert.equal(demo.key?.id, key.id);
+      assert.equal(exerciseAudio(demo).length, subject === "intervals" ? 6 : 5);
+      assert.ok(deck.every(task => task.key?.id === key.id && task.notes.every(note => isInKey(note, key))));
+      assert.ok(deck.every(task => exerciseDegrees(task).every(step => step >= 1 && step <= 7)));
+      assert.equal(deck.length, trainingOptions(settings,key).length);
+      assert.ok(deck.every(task => task.kind === "interval" || task.inversion === 0));
+      const results = deck.map(task => finishRound(answerRound(freshRound, exerciseAnswer(task), "unrecognized"), exerciseAnswer(task))!);
+      assert.ok(makeMistakeTraining(deck, results, rng(19)).every(task => task.key?.id === key.id && !deck.some(original => original.notes.join() === task.notes.join())));
+    }
+  }
 });

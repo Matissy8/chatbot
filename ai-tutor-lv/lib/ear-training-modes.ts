@@ -17,36 +17,57 @@ export const chordChoices = {
     "minorMajor7", "augmentedMinor7", "augmentedMajor7", "halfDiminished7", "diminished7"],
 } as const satisfies Record<"easy" | "hard" | "expert", readonly ChordQuality[]>;
 
-export function normalizeEarSettings(settings: EarSettings): EarSettings {
-  return settings.subject === "chords" && settings.context === "tonal" && settings.level === "expert"
-    ? { ...settings, level: "hard" } : settings;
-}
-
 export type ChordQuality = keyof typeof chordVoicings;
 export type EarSubject = "intervals" | "chords";
 export type EarContext = "free" | "tonal";
-export type EarSettings = { context: EarContext } & (
+export type EarSettings = { context: EarContext; tonal?: TonalFilter } & (
   | { subject: "intervals"; level: EarTrainingLevel }
   | { subject: "chords"; level: "easy" | "hard" | "expert" }
 );
-export type TonalKey = { tonic: number; name: string; english: string; russian: string; mode: "major" | "minor" };
+export type TonalFilter = { max: number; sign: "both" | "sharp" | "flat"; mode: "both" | "major" | "minor"; keyId?: string };
+export const defaultTonalFilter: TonalFilter = { max: 7, sign: "both", mode: "both" };
+export const randomTonalSample = () => Math.random();
+export type TonalKey = { tonic: number; name: string; english: string; russian: string; mode: "major" | "minor"; signature: number; id: string };
 export type EarExercise =
   | { kind: "interval"; interval: Extract<EarAnswer, number>; notes: NotePair; key: TonalKey | null }
   | { kind: "chord"; chord: ChordQuality; root: number; inversion: number; notes: readonly number[]; key: TonalKey | null };
 
-const keys: readonly TonalKey[] = [
-  { tonic: 60, name: "C-dur", english: "C major", russian: "до мажор", mode: "major" },
-  { tonic: 65, name: "F-dur", english: "F major", russian: "фа мажор", mode: "major" },
-  { tonic: 67, name: "G-dur", english: "G major", russian: "соль мажор", mode: "major" },
-  { tonic: 62, name: "D-dur", english: "D major", russian: "ре мажор", mode: "major" },
-  { tonic: 57, name: "a-moll", english: "A minor", russian: "ля минор", mode: "minor" },
-  { tonic: 62, name: "d-moll", english: "D minor", russian: "ре минор", mode: "minor" },
-  { tonic: 64, name: "e-moll", english: "E minor", russian: "ми минор", mode: "minor" },
-  { tonic: 67, name: "g-moll", english: "G minor", russian: "соль минор", mode: "minor" },
-];
+const bySignature = [
+  ["Cb", "Ab", 59, 56], ["Gb", "Eb", 66, 63], ["Db", "Bb", 61, 58],
+  ["Ab", "F", 68, 65], ["Eb", "C", 63, 60], ["Bb", "G", 58, 67], ["F", "D", 65, 62],
+  ["C", "A", 60, 57],
+  ["G", "E", 67, 64], ["D", "B", 62, 59], ["A", "F#", 69, 66],
+  ["E", "C#", 64, 61], ["B", "G#", 59, 68], ["F#", "D#", 66, 63], ["C#", "A#", 61, 58],
+] as const;
+const lvNotes: Record<string, string> = { Cb: "Ces", Gb: "Ges", Db: "Des", Ab: "As", Eb: "Es", Bb: "B", B: "H",
+  "F#": "Fis", "C#": "Cis", "G#": "Gis", "D#": "Dis", "A#": "Ais" };
+const ruNotes: Record<string, string> = { C: "до", D: "ре", E: "ми", F: "фа", G: "соль", A: "ля", B: "си" };
+const keys: readonly TonalKey[] = bySignature.flatMap(([major, minor, m, n], i) =>
+  ([["major", major, m], ["minor", minor, n]] as const).map(([mode, note, tonic]) => {
+    const lv = lvNotes[note] ?? note;
+    const ruSuffix = note.endsWith("b") ? "-бемоль" : note.endsWith("#") ? "-диез" : "";
+    const id = mode + ":" + note;
+    return { tonic, mode, signature: i - 7, id, name: mode === "major" ? lv + "-dur" : lv.toLowerCase() + "-moll",
+      english: note.replace("b", "♭").replace("#", "♯") + " " + mode,
+      russian: ruNotes[note[0]] + ruSuffix + (mode === "major" ? " мажор" : " минор") };
+  }));
+
+export function tonalKeyPool(filter: TonalFilter = defaultTonalFilter): TonalKey[] {
+  return keys.filter(key => Math.abs(key.signature) <= filter.max
+    && (filter.sign === "both" || (filter.sign === "sharp" ? key.signature >= 0 : key.signature <= 0))
+    && (filter.mode === "both" || key.mode === filter.mode));
+}
+
+export function degreeOfPitch(note: number, key: TonalKey): number {
+  return scaleOf(key).indexOf(pitchClass(note - key.tonic)) + 1;
+}
+
+export function exerciseDegrees(task: EarExercise): number[] {
+  if (!task.key) return [];
+  return (task.kind === "interval" ? task.notes : [task.root]).map(note => degreeOfPitch(note, task.key!));
+}
 const majorScale = [0, 2, 4, 5, 7, 9, 11];
 const naturalMinor = [0, 2, 3, 5, 7, 8, 10];
-const harmonicMinor = [0, 2, 3, 5, 7, 8, 11];
 const choose = <T>(options: readonly T[], random: () => number) => options[Math.floor(random() * options.length)]!;
 const pitchClass = (n: number) => ((n % 12) + 12) % 12;
 
@@ -74,22 +95,20 @@ export function chordNotes(root: number, quality: ChordQuality, inversion = 0): 
 }
 
 function tonalRoots(key: TonalKey, quality: ChordQuality) {
-  const scales = key.mode === "major" ? [majorScale] : [naturalMinor, harmonicMinor];
-  const voicing = chordVoicings[quality];
-  // In the tonal context, the dominant seventh is always a V7, not merely a chord of that shape.
-  const degrees = quality === "dominant7" ? [7] : scales[0];
-  return degrees.filter(degree => scales.some(scale =>
-    voicing.every(semitones => scale.includes(pitchClass(degree + semitones)))));
+  const scale = scaleOf(key);
+  return scale.filter(degree => chordVoicings[quality].every(semitones => scale.includes(pitchClass(degree + semitones))));
 }
 
-function tonalInterval(interval: Extract<EarAnswer, number>, descending: boolean, random: () => number, allowedKeys: readonly TonalKey[]): EarExercise {
-  const candidates = allowedKeys.flatMap(key =>
-    Array.from({ length: 25 - interval }, (_, i) => 54 + i).flatMap(low => {
-      const high = low + interval;
-      return isInKey(low, key) && isInKey(high, key) ? [{ key, low, high }] : [];
-    }));
-  const { key, low, high } = choose(candidates, random);
-  return { kind: "interval", interval, notes: descending ? [high, low] : [low, high], key };
+function tonalPairs(interval: number, key: TonalKey, descending: boolean): NotePair[] {
+  return Array.from({ length: 41 - interval }, (_, i) => 46 + i).flatMap(low => {
+    const high = low + interval;
+    return isInKey(low, key) && isInKey(high, key) ? [descending ? [high, low] : [low, high]] : [];
+  });
+}
+
+function selectedTonalKey(settings: EarSettings, random: () => number) {
+  const keys = tonalKeyPool(settings.tonal);
+  return keys.find(key => key.id === settings.tonal?.keyId) ?? choose(keys, random);
 }
 
 function makeChord(chord: ChordQuality, key: TonalKey | null, root: number, inversion: number): EarExercise {
@@ -108,21 +127,16 @@ export function missedEarExercises(exercises: readonly EarExercise[], results: r
 }
 
 function variantsFor(task: EarExercise): EarExercise[] {
-  const keyOptions = task.key ? [task.key, ...keys.filter(key => key.name !== task.key?.name)] : [null];
-  return keyOptions.flatMap((key): EarExercise[] => {
-    if (task.kind === "interval") {
-      const descending = task.notes[0] > task.notes[1];
-      return Array.from({ length: 25 - task.interval }, (_, i) => 54 + i).flatMap(low => {
-        const high = low + task.interval;
-        if (key && (!isInKey(low, key) || !isInKey(high, key))) return [];
-        const notes: NotePair = descending ? [high, low] : [low, high];
-        return [{ kind: "interval", interval: task.interval, notes, key }];
-      });
-    }
-    const roots = key ? tonalRoots(key, task.chord).map(degree => key.tonic - 12 + degree)
-      : Array.from({ length: 17 }, (_, i) => 49 + i);
-    return roots.map(root => makeChord(task.chord, key, root, task.inversion));
-  });
+  const key = task.key;
+  if (task.kind === "interval") {
+    const descending = task.notes[0] > task.notes[1];
+    const variants: NotePair[] = key ? tonalPairs(task.interval, key, descending) :
+      Array.from({ length: 25 - task.interval }, (_, i) => descending ? [54 + i + task.interval, 54 + i] : [54 + i, 54 + i + task.interval]);
+    return variants.map(notes => ({ ...task, notes }));
+  }
+  const roots = key ? [-12, 0, 12].flatMap(octave => tonalRoots(key, task.chord).map(degree => key.tonic + octave + degree)) :
+    Array.from({ length: 17 }, (_, i) => 49 + i);
+  return roots.map(root => makeChord(task.chord, key, root, task.inversion));
 }
 
 /** At most three new sounds; use only genuinely missed first answers, without changing their result. */
@@ -148,43 +162,49 @@ export function makeMistakeTraining(
   return review;
 }
 
-export function trainingOptions(settings: EarSettings): readonly EarAnswer[] {
-  settings = normalizeEarSettings(settings);
-  return settings.subject === "intervals" ? choicesByLevel[settings.level] : chordChoices[settings.level];
+export function trainingOptions(settings: EarSettings, key?: TonalKey | null): readonly EarAnswer[] {
+  if (settings.subject === "intervals") return choicesByLevel[settings.level].filter(size => !key || tonalPairs(size, key, false).length > 0);
+  return chordChoices[settings.level].filter(chord => !key || tonalRoots(key, chord).length > 0);
 }
 
 export function makeEarTraining(settings: EarSettings, random = Math.random): EarExercise[] {
-  settings = normalizeEarSettings(settings);
+  const key = settings.context === "tonal" ? selectedTonalKey(settings, random) : null;
   if (settings.subject === "intervals") {
-    return createTraining(random, settings.level).map(({ interval, notes }) =>
-      settings.context === "free" ? { kind: "interval", interval, notes, key: null }
-        : tonalInterval(interval, notes[0] > notes[1], random, keys));
+    return createTraining(random, settings.level).flatMap(({ interval, notes }): EarExercise[] => {
+      if (!key) return [{ kind: "interval", interval, notes, key: null }];
+      const pairs = tonalPairs(interval, key, notes[0] > notes[1]);
+      return pairs.length ? [{ kind: "interval", interval, notes: choose(pairs, random), key }] : [];
+    });
   }
-  const bank = chordChoices[settings.level];
-  if (settings.level === "expert") return shuffle(bank, random).map(chord => makeChord(chord, null, 49 + Math.floor(random() * 17), 0));
+  const bank = chordChoices[settings.level].filter(chord => !key || tonalRoots(key, chord).length > 0);
+  if (settings.level === "expert") return shuffle(bank, random).map(chord => makeChord(chord, key,
+    key ? key.tonic - 12 + choose(tonalRoots(key, chord), random) : 49 + Math.floor(random() * 17), 0));
   const first = shuffle(bank, random);
   const second = shuffle(bank, random);
   if (first.at(-1) === second[0]) second.push(second.shift()!);
   return [...first, ...second].map(chord => {
-    const keyCandidates = keys.filter(key => tonalRoots(key, chord).length > 0);
-    const key = settings.context === "tonal" ? choose(keyCandidates, random) : null;
     const root = key ? key.tonic - 12 + choose(tonalRoots(key, chord), random) : 49 + Math.floor(random() * 17);
     const inversion = settings.level === "hard" ? Math.floor(random() * chordVoicings[chord].length) : 0;
     return makeChord(chord, key, root, inversion);
   });
 }
 
-export function earDemo(settings: EarSettings): EarExercise {
-  const key = settings.context === "tonal" ? keys[0] : null;
-  if (settings.subject === "chords") return makeChord("major", key, 60, 0);
-  return settings.level !== "easy" ? { kind: "interval", interval: 2, notes: [60, 62], key }
-    : { kind: "interval", interval: 4, notes: demo, key };
+export function earDemo(settings: EarSettings, random = () => .5): EarExercise {
+  const key = settings.context === "tonal" ? selectedTonalKey(settings, random) : null;
+  if (key) {
+    if (settings.subject === "chords") return makeChord(key.mode, key, key.tonic, 0);
+    return { kind: "interval", interval: key.mode === "major" ? 4 : 3, notes: [key.tonic, key.tonic + (key.mode === "major" ? 4 : 3)], key };
+  }
+  if (settings.subject === "chords") return makeChord("major", null, 60, 0);
+  return settings.level !== "easy" ? { kind: "interval", interval: 2, notes: [60, 62], key: null }
+    : { kind: "interval", interval: 4, notes: demo, key: null };
 }
 
 export function tonicCadence(key: TonalKey): readonly number[][] {
   const t = key.tonic;
   const third = key.mode === "major" ? 4 : 3;
-  return [[t - 12, t + third, t + 7], [t - 7, t, t + 5 + third], [t - 5, t + 2, t + 11], [t - 12, t + third, t + 7]];
+  return [[t - 12, t + third, t + 7], [t - 7, t, t + 5 + third],
+    [t - 5, t + 2, t + 7 + third], [t - 12, t + third, t + 7]];
 }
 
 export function exerciseAudio(exercise: EarExercise, comparison?: EarAnswer): readonly AudioGroup[] {
