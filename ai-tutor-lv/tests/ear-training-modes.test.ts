@@ -211,3 +211,30 @@ test("medium tonal and free modes each produce all thirteen sizes once", () => {
     }
   }
 });
+
+test("Expert presents exactly four root-position triads and eight distinct seventh chord formulas", () => {
+  const settings = { subject: "chords", context: "free", level: "expert" } as const;
+  const formulas = ["0,4,7","0,3,7","0,3,6","0,4,8","0,4,7,10","0,4,7,11","0,3,7,10","0,3,7,11","0,4,8,10","0,4,8,11","0,3,6,10","0,3,6,9"].sort();
+  for (const random of [() => 0, () => .99999, ...Array.from({ length: 60 }, (_, i) => rng(i+1))]) {
+    const deck = makeEarTraining(settings, random);
+    assert.deepEqual(new Set(deck.map(exerciseAnswer)), new Set(trainingOptions(settings)));
+    assert.equal(deck.length, 12);
+    assert.equal(deck.filter(e => e.notes.length === 3).length, 4);
+    assert.deepEqual(deck.map(e => e.notes.map(n => n - e.notes[0]).join(",")).sort(), formulas);
+    for (const e of deck) {
+      assert.equal(e.kind, "chord");
+      if (e.kind !== "chord") throw new Error("not a chord");
+      assert.equal(e.notes[0], e.root);
+      assert.equal(e.inversion, 0);
+      assert.equal(e.key, null);
+      assert.equal(exerciseAudio(e).length, 1);
+    }
+  }
+});
+
+test("switching Expert to tonal uses the unchanged Hard chord set", () => {
+  const expert = { subject: "chords", context: "tonal", level: "expert" } as const;
+  const hard = { ...expert, level: "hard" } as const;
+  assert.deepEqual(trainingOptions(expert), trainingOptions(hard));
+  assert.deepEqual(makeEarTraining(expert, rng(18)), makeEarTraining(hard, rng(18)));
+});

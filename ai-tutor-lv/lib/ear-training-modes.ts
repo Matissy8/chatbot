@@ -6,19 +6,28 @@ import {
 export const chordVoicings = {
   major: [0, 4, 7], minor: [0, 3, 7], diminished: [0, 3, 6], augmented: [0, 4, 8],
   dominant7: [0, 4, 7, 10], major7: [0, 4, 7, 11], minor7: [0, 3, 7, 10],
+  minorMajor7: [0, 3, 7, 11], augmentedMinor7: [0, 4, 8, 10], augmentedMajor7: [0, 4, 8, 11],
+  halfDiminished7: [0, 3, 6, 10], diminished7: [0, 3, 6, 9],
 } as const;
 
 export const chordChoices = {
   easy: ["major", "minor", "diminished", "dominant7"],
   hard: ["major", "minor", "diminished", "augmented", "dominant7", "major7", "minor7"],
-} as const satisfies Record<"easy" | "hard", readonly ChordQuality[]>;
+  expert: ["major", "minor", "diminished", "augmented", "dominant7", "major7", "minor7",
+    "minorMajor7", "augmentedMinor7", "augmentedMajor7", "halfDiminished7", "diminished7"],
+} as const satisfies Record<"easy" | "hard" | "expert", readonly ChordQuality[]>;
+
+export function normalizeEarSettings(settings: EarSettings): EarSettings {
+  return settings.subject === "chords" && settings.context === "tonal" && settings.level === "expert"
+    ? { ...settings, level: "hard" } : settings;
+}
 
 export type ChordQuality = keyof typeof chordVoicings;
 export type EarSubject = "intervals" | "chords";
 export type EarContext = "free" | "tonal";
 export type EarSettings = { context: EarContext } & (
   | { subject: "intervals"; level: EarTrainingLevel }
-  | { subject: "chords"; level: "easy" | "hard" }
+  | { subject: "chords"; level: "easy" | "hard" | "expert" }
 );
 export type TonalKey = { tonic: number; name: string; english: string; russian: string; mode: "major" | "minor" };
 export type EarExercise =
@@ -140,16 +149,19 @@ export function makeMistakeTraining(
 }
 
 export function trainingOptions(settings: EarSettings): readonly EarAnswer[] {
+  settings = normalizeEarSettings(settings);
   return settings.subject === "intervals" ? choicesByLevel[settings.level] : chordChoices[settings.level];
 }
 
 export function makeEarTraining(settings: EarSettings, random = Math.random): EarExercise[] {
+  settings = normalizeEarSettings(settings);
   if (settings.subject === "intervals") {
     return createTraining(random, settings.level).map(({ interval, notes }) =>
       settings.context === "free" ? { kind: "interval", interval, notes, key: null }
         : tonalInterval(interval, notes[0] > notes[1], random, keys));
   }
   const bank = chordChoices[settings.level];
+  if (settings.level === "expert") return shuffle(bank, random).map(chord => makeChord(chord, null, 49 + Math.floor(random() * 17), 0));
   const first = shuffle(bank, random);
   const second = shuffle(bank, random);
   if (first.at(-1) === second[0]) second.push(second.shift()!);
