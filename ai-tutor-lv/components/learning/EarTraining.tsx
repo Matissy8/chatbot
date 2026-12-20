@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
+import { EarSequenceRound, sequenceCopy } from "./EarSequenceRound";
+import { sequenceLengths, type SequenceLength } from "@/lib/ear-training-sequence";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
@@ -132,6 +134,10 @@ const tonalCopy = {
 export function EarTraining({ language }: { language: Language }) {
   const tr = (message: string) => translate(language, message);
   const labels = { ...reviewCopy[language], ...expertCopy[language] };
+  const sequenceLabels = sequenceCopy[language];
+  const [format, setFormat] = useState<"single" | "sequence">("single");
+  const [sequenceLength, setSequenceLength] = useState<SequenceLength>(3);
+  const [sequenceTasks, setSequenceTasks] = useState<EarExercise[] | null>(null);
   const [settings, setSettings] = useState<EarSettings>({ subject: "intervals", context: "free", level: "easy" });
   const { level, subject, context } = settings;
   const tonal = settings.tonal ?? defaultTonalFilter;
@@ -167,6 +173,7 @@ export function EarTraining({ language }: { language: Language }) {
 
   const exercise = exercises[index];
   const practicing = exercises.length === 0;
+  const configuring = practicing && !sequenceTasks;
   const finished = !practicing && !exercise;
   const incorrect = round.outcome?.correct === false ? round.outcome : null;
   const answered = round.firstSelected !== null;
@@ -228,16 +235,25 @@ export function EarTraining({ language }: { language: Language }) {
   }
 
   function startRound() {
+    const length = format === "sequence" ? sequenceLength : undefined;
+    function open(tasks: EarExercise[]) {
+      if (length) {
+        stopAudio();
+        setSequenceTasks(tasks);
+      } else {
+        begin(tasks);
+      }
+    }
     const roundSettings = target.key ? { ...settings, tonal: { ...tonal, keyId: target.key.id } } : settings;
     if (settings.context === "free" && settings.subject === "intervals") {
       const nextLower = atonalTranspositions.current ??= createAtonalIntervalTranspositions();
-      begin(makeEarTraining(roundSettings, undefined, nextLower));
+      open(makeEarTraining(roundSettings, undefined, nextLower, undefined, undefined, length));
     } else if (settings.context === "tonal" && settings.subject === "intervals") {
       const nextPair = tonalTranspositions.current ??= createTonalIntervalTranspositions();
-      begin(makeEarTraining(roundSettings, undefined, undefined, nextPair));
+      open(makeEarTraining(roundSettings, undefined, undefined, nextPair, undefined, length));
     } else {
       const nextRoot = chordTranspositions.current ??= createChordRootTranspositions();
-      begin(makeEarTraining(roundSettings, undefined, undefined, undefined, nextRoot));
+      open(makeEarTraining(roundSettings, undefined, undefined, undefined, nextRoot, length));
     }
   }
 
@@ -280,10 +296,10 @@ export function EarTraining({ language }: { language: Language }) {
     <Card className="max-w-2xl">
       <CardHeader>
         <h1 className="text-2xl font-bold tracking-tight">{tr("Dzirdes treniņš")}</h1>
-        <p className="text-muted-foreground">{original ? labels.reviewHelp : context === "tonal" ? tonalIntro : intro}</p>
+        <p className="text-muted-foreground">{format === "sequence" ? sequenceLabels.intro : original ? labels.reviewHelp : context === "tonal" ? tonalIntro : intro}</p>
       </CardHeader>
       <CardContent className="space-y-4">
-        {practicing ? (
+        {configuring ? (
           <div className="grid gap-3 sm:grid-cols-2">
             {settingsKeys.map(([name, values]) => (
               <fieldset key={name} className="min-w-0 space-y-2">
@@ -311,7 +327,24 @@ export function EarTraining({ language }: { language: Language }) {
             ))}
           </div>
         ) : <p className="text-sm font-medium">{labels[subject]} · {labels[context]} · {labels[level]}</p>}
-        {practicing && context === "tonal" && (
+        {configuring && (
+          <fieldset className="space-y-2">
+            <legend className="font-medium">{sequenceLabels.mode}</legend>
+            <div className="flex flex-wrap gap-2">
+              {(["single", "sequence"] as const).map(mode => <label key={mode} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-input px-3 has-checked:border-primary has-checked:bg-primary/10">
+                <input type="radio" name="ear-training-format" checked={format === mode} onChange={() => { stopAudio(); setHeard(false); setFormat(mode); }} />
+                {sequenceLabels[mode]}
+              </label>)}
+            </div>
+            {format === "sequence" && <label className="block max-w-56">{sequenceLabels.length}
+              <select className={selectClass} value={sequenceLength} onChange={event => {
+                const value = Number(event.currentTarget.value);
+                if (value === 3 || value === 5 || value === 10) setSequenceLength(value);
+              }}>{sequenceLengths.map(number => <option key={number}>{number}</option>)}</select>
+            </label>}
+          </fieldset>
+        )}
+        {configuring && context === "tonal" && (
           <fieldset className="grid gap-3 sm:grid-cols-2">
             <label>{tc.max}<select className={selectClass} value={tonal.max} onChange={event => changeFilter({ ...tonal, max: Number(event.currentTarget.value), keyId: undefined }, randomTonalSample())}>
               <option value={0}>{tc.zero}</option>{[1, 2, 3, 4, 5, 6, 7].map(n => <option value={n} key={n}>≤ {n}</option>)}
@@ -325,14 +358,15 @@ export function EarTraining({ language }: { language: Language }) {
             <label>{tc.key}<select className={selectClass} value={tonal.keyId ?? ""} onChange={event => changeFilter({ ...tonal, keyId: event.currentTarget.value || undefined }, randomTonalSample())}>
               <option value="">{tc.random}</option>{tonalKeyPool(tonal).map(key => <option value={key.id} key={key.id}>{keyName(key)}{key.signature ? " (" + Math.abs(key.signature) + (key.signature > 0 ? "♯" : "♭") + ")" : ""}</option>)}
             </select></label>
-            <label className="sm:col-span-2"><input type="checkbox" checked={degreeMode} onChange={event => setDegreeMode(event.currentTarget.checked)} className="mr-2" />{tc.id}</label>
+            {format === "single" ? <label className="sm:col-span-2"><input type="checkbox" checked={degreeMode} onChange={event => setDegreeMode(event.currentTarget.checked)} className="mr-2" />{tc.id}</label> :
+              <p className="text-sm text-muted-foreground sm:col-span-2">{sequenceLabels.degrees}</p>}
             <p className="text-sm text-muted-foreground sm:col-span-2">{tc.available}</p>
           </fieldset>
         )}
         {original && <p className="text-sm font-medium">{labels.reviewRound} · {formattedOriginal}</p>}
         {!finished && (
           <p className="text-sm text-muted-foreground">
-            {labels[context === "tonal" ? "tonalHelp" : "freeHelp"]}
+            {format === "sequence" ? (target.key ? sequenceLabels.keyHelp : null) : labels[context === "tonal" ? "tonalHelp" : "freeHelp"]}
             {target.key && <> <span className="font-medium">{labels.key}: {keyName(target.key)}.</span></>}
           </p>
         )}
@@ -342,6 +376,7 @@ export function EarTraining({ language }: { language: Language }) {
             id="ear-training-tuning"
             className="min-h-11 rounded-md border border-input bg-background px-2 focus-visible:outline-2 focus-visible:outline-ring"
             value={tuning}
+            disabled={Boolean(sequenceTasks)}
             onChange={(event) => {
               stopAudio();
               setTuning(event.currentTarget.value === "442" ? 442 : 440);
@@ -364,7 +399,11 @@ export function EarTraining({ language }: { language: Language }) {
           </p>
         )}
 
-        {finished ? (
+        {format === "sequence" ? sequenceTasks ?
+          <EarSequenceRound tasks={sequenceTasks} language={language} tuning={tuning} subject={subject} chordNames={chordLabels}
+            answerText={answerText} onBack={() => { setSequenceTasks(null); setSample(randomTonalSample()); }} /> :
+          <Button type="button" className="min-h-11" onClick={startRound}>{sequenceLabels.start}</Button> :
+          finished ? (
           <>
             <div className="space-y-1">
               <p className="font-semibold">{tr("Pareizi ar pirmo mēģinājumu: {score} no {total}").replace("{score}", String(score.firstCorrect)).replace("{total}", String(exercises.length))}</p>
