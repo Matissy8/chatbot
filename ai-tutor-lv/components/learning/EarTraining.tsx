@@ -18,7 +18,7 @@ import {
   type Tuning,
 } from "@/lib/ear-training";
 import {
-  earDemo, exerciseAnswer, exerciseAudio, makeEarTraining, makeMistakeTraining, missedEarExercises, trainingOptions,
+  earDemo, exerciseAnswer, exerciseAudio, makeEarTraining, makeMistakeTraining, missedEarExercises, normalizeEarSettings, trainingOptions,
   type ChordQuality, type EarExercise, type EarSettings, type TonalKey,
 } from "@/lib/ear-training-modes";
 import { parseIntervalAnswer } from "@/lib/ear-training-answers";
@@ -99,13 +99,23 @@ const reviewCopy = {
   },
 } satisfies Record<Language, Record<string, string>>;
 
+const expertNames = {
+  lv: { minorMajor7: "Minora trijskanis + liela septīma", augmentedMinor7: "Palielināts trijskanis + maza septīma", augmentedMajor7: "Palielināts trijskanis + liela septīma", halfDiminished7: "Pamazināts trijskanis + maza septīma", diminished7: "Pamazināts trijskanis + pamazināta septīma" },
+  en: { minorMajor7: "Minor triad + major seventh", augmentedMinor7: "Augmented triad + minor seventh", augmentedMajor7: "Augmented triad + major seventh", halfDiminished7: "Diminished triad + minor seventh", diminished7: "Diminished triad + diminished seventh" },
+  ru: { minorMajor7: "Минорное трезвучие + большая септима", augmentedMinor7: "Увеличенное трезвучие + малая септима", augmentedMajor7: "Увеличенное трезвучие + большая септима", halfDiminished7: "Уменьшённое трезвучие + малая септима", diminished7: "Уменьшённое трезвучие + уменьшённая септима" },
+};
+const expertCopy = {
+  lv: { expert: "Eksperts", expertChords: "12 uzdevumi: četri trijskaņi un astoņi septakordi pamatstāvoklī. Nosaki akorda veidu." },
+  en: { expert: "Expert", expertChords: "12 exercises: four triads and eight seventh chords in root position. Identify the chord quality." },
+  ru: { expert: "Эксперт", expertChords: "12 заданий: четыре трезвучия и восемь септаккордов в основном виде. Определи вид аккорда." },
+};
 const chordLabels = {
-  lv: { major: "Mažora trijskanis", minor: "Minora trijskanis", diminished: "Pamazināts trijskanis",
+  lv: { ...expertNames.lv, major: "Mažora trijskanis", minor: "Minora trijskanis", diminished: "Pamazināts trijskanis",
     augmented: "Palielināts trijskanis", dominant7: "Mažora trijskanis + maza septīma",
     major7: "Mažora trijskanis + liela septīma", minor7: "Minora trijskanis + maza septīma" },
-  en: { major: "Major triad", minor: "Minor triad", diminished: "Diminished triad",
+  en: { ...expertNames.en, major: "Major triad", minor: "Minor triad", diminished: "Diminished triad",
     augmented: "Augmented triad", dominant7: "Dominant seventh", major7: "Major seventh", minor7: "Minor seventh" },
-  ru: { major: "Мажорное трезвучие", minor: "Минорное трезвучие", diminished: "Уменьшённое трезвучие",
+  ru: { ...expertNames.ru, major: "Мажорное трезвучие", minor: "Минорное трезвучие", diminished: "Уменьшённое трезвучие",
     augmented: "Увеличенное трезвучие", dominant7: "Мажорное трезвучие + малая септима",
     major7: "Мажорное трезвучие + большая септима", minor7: "Минорное трезвучие + малая септима" },
 } satisfies Record<Language, Record<ChordQuality, string>>;
@@ -116,7 +126,7 @@ const chordStages = ["easy", "hard"] as const;
 
 export function EarTraining({ language }: { language: Language }) {
   const tr = (message: string) => translate(language, message);
-  const labels = reviewCopy[language];
+  const labels = { ...reviewCopy[language], ...expertCopy[language] };
   const [settings, setSettings] = useState<EarSettings>({ subject: "intervals", context: "free", level: "easy" });
   const { level, subject, context } = settings;
   const [exercises, setExercises] = useState<EarExercise[]>([]);
@@ -146,7 +156,7 @@ export function EarTraining({ language }: { language: Language }) {
   const answered = round.firstSelected !== null;
   const choices = trainingOptions(settings);
   const typing = subject === "intervals" && level !== "easy";
-  const settingsKeys = [ ["subject", ["intervals", "chords"]], ["context", ["free", "tonal"]], ["level", subject === "intervals" ? intervalStages : chordStages] ] as const;
+  const settingsKeys = [ ["subject", ["intervals", "chords"]], ["context", ["free", "tonal"]], ["level", subject === "intervals" ? intervalStages : context === "free" ? [...chordStages, "expert"] as const : chordStages] ] as const;
   const target = exercise ?? earDemo(settings);
   const keyName = (key: TonalKey) => language === "en" ? key.english : language === "ru" ? key.russian : key.name;
   const answerText = (answer: EarAnswer) => typeof answer === "number" ? tr(intervals[answer])
@@ -218,7 +228,7 @@ export function EarTraining({ language }: { language: Language }) {
     <Card className="max-w-2xl">
       <CardHeader>
         <h1 className="text-2xl font-bold tracking-tight">{tr("Dzirdes treniņš")}</h1>
-        <p className="text-muted-foreground">{original ? labels.reviewHelp : subject === "chords" ? labels[level === "hard" ? "hardChords" : "easyChords"] : labels[level === "hard" ? "hardDescription" : level === "medium" ? "mediumDescription" : "easyDescription"]}</p>
+        <p className="text-muted-foreground">{original ? labels.reviewHelp : subject === "chords" ? labels[level === "expert" ? "expertChords" : level === "hard" ? "hardChords" : "easyChords"] : labels[level === "hard" ? "hardDescription" : level === "medium" ? "mediumDescription" : "easyDescription"]}</p>
       </CardHeader>
       <CardContent className="space-y-4">
         {practicing ? (
@@ -235,9 +245,9 @@ export function EarTraining({ language }: { language: Language }) {
                         setSettings((current) => {
                           if (name === "subject") return value === "chords"
                             ? { ...current, subject: "chords", level: current.level === "medium" ? "easy" : current.level }
-                            : { ...current, subject: "intervals" };
-                          if (name === "context") return { ...current, context: value === "tonal" ? "tonal" : "free" };
-                          if (current.subject === "chords") return { ...current, level: value === "hard" ? "hard" : "easy" };
+                            : { ...current, subject: "intervals", level: current.level === "expert" ? "hard" : current.level };
+                          if (name === "context") return normalizeEarSettings({ ...current, context: value === "tonal" ? "tonal" : "free" });
+                          if (current.subject === "chords") return { ...current, level: value === "expert" && current.context === "free" ? "expert" : value === "hard" ? "hard" : "easy" };
                           return { ...current, level: value === "hard" || value === "medium" ? value : "easy" };
                         });
                       }} className="accent-primary focus-visible:ring-2 focus-visible:ring-ring" />
