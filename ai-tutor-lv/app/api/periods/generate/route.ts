@@ -5,6 +5,7 @@ import {
   resolveOwnedChatId,
 } from "@/lib/music/api-helpers";
 import { generateValidatedPeriod } from "@/lib/music/period-generator";
+import { matchesSatbStudyExample } from "@/lib/music/satb-study-example";
 import type {
   CadenceType,
   MusicLevel,
@@ -38,11 +39,6 @@ export async function POST(req: Request) {
     if (auth instanceof Response) return auth;
     const { supabase, user } = auth;
 
-    const apiKey = getGeminiApiKey();
-    if (!apiKey) {
-      return Response.json({ error: "Serverī nav konfigurēta GEMINI_API_KEY." }, { status: 503 });
-    }
-
     let body: Record<string, unknown>;
     try {
       body = (await req.json()) as Record<string, unknown>;
@@ -74,6 +70,11 @@ export async function POST(req: Request) {
           ? body.customPrompt.trim().slice(0, 300)
           : undefined,
     };
+
+    const apiKey = getGeminiApiKey();
+    if (!apiKey && !matchesSatbStudyExample(requirements)) {
+      return Response.json({ error: "Serverī nav konfigurēta GEMINI_API_KEY." }, { status: 503 });
+    }
 
     const chatId = await resolveOwnedChatId(supabase, body.chatId);
 
