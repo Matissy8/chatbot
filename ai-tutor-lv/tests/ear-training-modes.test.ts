@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  exerciseDegrees, tonalKeyPool, createAtonalIntervalTranspositions, chordNotes, chordVoicings, earDemo, exerciseAnswer, exerciseAudio,
+  exerciseDegrees, tonalKeyPool, createAtonalIntervalTranspositions, createTonalIntervalTranspositions, chordNotes, chordVoicings, earDemo, exerciseAnswer, exerciseAudio,
   isInKey, makeEarTraining, makeMistakeTraining, missedEarExercises, tonicCadence, trainingOptions, type EarSettings,
 } from "../lib/ear-training-modes";
 import { answerRound, finishRound, freshRound, retryRound, scoreTraining } from "../lib/ear-training";
@@ -306,5 +306,72 @@ test("tonal rounds, chord rounds and mistake review do not consume the atonal dr
     const review = makeMistakeTraining(tasks, [result], rng(31));
     assert.equal(review.length, 1);
     assert.ok(!tasks.some(task => task.notes.join() === review[0].notes.join()));
+  }
+});
+
+test("tonal lower transpositions exhaust the independently computed legal classes for every written key and size", () => {
+  for (const seed of [0, 1, 21, 879]) {
+    const draw = createTonalIntervalTranspositions(rng(seed));
+    for (const key of tonalKeyPool()) {
+      const relative = key.mode === "minor" ? [0,2,3,5,7,8,10] : [0,2,4,5,7,9,11];
+      for (let size = 0 as import("../lib/ear-training").Interval; size <= 16; size++) {
+        const legal = relative.filter(low => relative.includes(mod(low + size)));
+        if (!legal.length) {
+          assert.equal(draw(key, size, false), undefined);
+          continue;
+        }
+        let previous: number | undefined;
+        for (let cycle = 0; cycle < 3; cycle++) {
+          const observed: number[] = [];
+          for (let n = 0; n < legal.length; n++) {
+            const descending = (n + cycle) % 2 === 0;
+            const pair = draw(key, size, descending)!;
+            assert.equal(pair[1] - pair[0], size === 0 ? 0 : descending ? -size : size);
+            assert.ok(pair.every(note => note >= 46 && note <= 86));
+            assert.ok(pair.every(note => relative.includes(mod(note-key.tonic))));
+            const lower = mod(Math.min(...pair) - key.tonic);
+            if (n === 0 && cycle > 0 && legal.length > 1) assert.notEqual(lower, previous);
+            previous = lower;
+            observed.push(lower);
+          }
+          assert.deepEqual(observed.toSorted((a,b) => a-b), legal);
+        }
+      }
+    }
+  }
+});
+
+test("enharmonic written keys have separate decks; chord, atonal and review audio do not consume them", () => {
+  const keys = tonalKeyPool();
+  const sharp = keys.find(key => key.id === "major:F#")!;
+  const flat = keys.find(key => key.id === "major:Gb")!;
+  const constant = () => .5;
+  const draw = createTonalIntervalTranspositions(constant);
+  const blocked = () => assert.fail("Tonal transposition deck consumed out of scope");
+  const notTonal = createAtonalIntervalTranspositions(constant);
+  for (const settings of [
+    { subject: "intervals", level: "hard", context: "free" },
+    { subject: "chords", level: "expert", context: "free" },
+    { subject: "chords", level: "expert", context: "tonal" },
+  ] as const) makeEarTraining(settings, constant, notTonal, blocked);
+  const low = (notes: readonly number[]) => mod(Math.min(...notes));
+  assert.equal(low(draw(sharp, 0, false)!), low(draw(flat, 0, false)!));
+  assert.equal(low(draw(sharp, 0, true)!), low(draw(flat, 0, true)!));
+  const round = (key: typeof sharp) => makeEarTraining({
+    subject: "intervals", level: "hard", context: "tonal",
+    tonal: { max: 7, sign: "both", mode: "major", keyId: key.id },
+  }, constant, undefined, draw);
+  for (const key of [sharp, flat]) {
+    const tasks = round(key);
+    assert.ok(tasks.every(task => task.key?.id === key.id));
+    assert.equal(tasks.length, 17);
+    assert.equal(tasks.filter(task => task.notes[0] > task.notes[1]).length, 8);
+    assert.equal(tasks.filter(task => task.notes[0] < task.notes[1]).length, 8);
+    assert.ok(tasks.every(task => exerciseDegrees(task).every(step => step >= 1 && step <= 7)));
+    const first = tasks[0];
+    const expected = exerciseAnswer(first);
+    const result = finishRound(answerRound(freshRound, expected, "unrecognized"), expected)!;
+    const [review] = makeMistakeTraining(tasks, [result], constant);
+    assert.ok(review && review.key?.id === key.id && !tasks.some(task => task.notes.join() === review.notes.join()));
   }
 });
