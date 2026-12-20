@@ -2,12 +2,14 @@
 
 import React, { useState } from "react";
 import { Music, Sparkles, Loader2, AlertCircle } from "lucide-react";
+import { PERIOD_STAGES } from "@/lib/music/period-stages";
 import { PERIOD_KEY_OPTIONS } from "@/lib/music/period-types";
 import type {
   CadenceType,
   MusicalPeriodData,
   MusicLevel,
   PeriodMode,
+  PeriodStage,
   TimeSignature,
   ValidationReport,
 } from "@/lib/music/period-types";
@@ -25,8 +27,8 @@ interface PeriodGeneratorPanelProps {
 }
 
 const MODE_OPTIONS = [
-  { id: "soprano_only", label: "Tikai soprāns", sub: "Melodija harmonizācijai" },
-  { id: "bass_only", label: "Tikai bass", sub: "Bass ar cipariem un funkcijām" },
+  { id: "soprano_only", label: "Tikai soprāns", sub: "No pārbaudītas četrbalsības" },
+  { id: "bass_only", label: "Tikai bass", sub: "No četrbalsības, ar funkcijām un cipariem" },
   { id: "satb_period", label: "Pilns SATB periods", sub: "Visas 4 balsis akolādē" },
 ] as const;
 
@@ -38,6 +40,8 @@ export function PeriodGeneratorPanel({
   isGuest = false,
   onPeriodGenerated,
 }: PeriodGeneratorPanelProps) {
+  const [generationStage, setGenerationStage] = useState<PeriodStage | 0>(0);
+  const preset = generationStage ? PERIOD_STAGES[generationStage] : undefined;
   const [mode, setMode] = useState<PeriodMode>("satb_period");
   const [keyNameLv, setKeyNameLv] = useState("C-dur");
   const [timeSignature, setTimeSignature] = useState<TimeSignature>("4/4");
@@ -63,13 +67,14 @@ export function PeriodGeneratorPanel({
         body: JSON.stringify({
           chatId,
           mode,
+          ...(generationStage ? { generationStage } : {}),
           keyNameLv,
           timeSignature,
           lengthBars,
           cadenceType,
           level,
           includeSeventhChords,
-          customPrompt,
+          customPrompt: preset ? undefined : customPrompt,
         }),
       });
 
@@ -128,6 +133,23 @@ export function PeriodGeneratorPanel({
         })}
       </div>
 
+      <label className="block space-y-1 text-xs">
+        <span className="font-medium text-muted-foreground">Perioda treniņa pakāpe</span>
+        <select
+          value={generationStage}
+          onChange={event => {
+            const stage = Number(event.target.value);
+            setGenerationStage(stage >= 1 && stage <= 4 ? stage as PeriodStage : 0);
+          }}
+          className={SELECT_CLASS}
+        >
+          <option value={0}>Brīvais režīms</option>
+          {Object.entries(PERIOD_STAGES).map(([stage, item]) =>
+            <option key={stage} value={stage}>{item.label}</option>
+          )}
+        </select>
+        {preset && <p className="text-muted-foreground">{preset.rhythm} {preset.bars} taktis, 4/4; vidū puskadence, beigās pilnā autentiskā kadence.</p>}
+      </label>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <label className="space-y-1 text-xs">
           <span className="font-medium text-muted-foreground">Tonalitāte</span>
@@ -147,7 +169,8 @@ export function PeriodGeneratorPanel({
         <label className="space-y-1 text-xs">
           <span className="font-medium text-muted-foreground">Taktsmērs</span>
           <select
-            value={timeSignature}
+            value={preset ? "4/4" : timeSignature}
+            disabled={Boolean(preset)}
             onChange={(e) => setTimeSignature(e.target.value as TimeSignature)}
             className={SELECT_CLASS}
           >
@@ -161,7 +184,8 @@ export function PeriodGeneratorPanel({
         <label className="space-y-1 text-xs">
           <span className="font-medium text-muted-foreground">Apjoms</span>
           <select
-            value={lengthBars}
+            value={preset ? preset.bars : lengthBars}
+            disabled={Boolean(preset)}
             onChange={(e) => setLengthBars(Number(e.target.value) === 16 ? 16 : 8)}
             className={SELECT_CLASS}
           >
@@ -173,7 +197,8 @@ export function PeriodGeneratorPanel({
         <label className="space-y-1 text-xs">
           <span className="font-medium text-muted-foreground">Kadence</span>
           <select
-            value={cadenceType}
+            value={preset ? "authentic" : cadenceType}
+            disabled={Boolean(preset)}
             onChange={(e) => setCadenceType(e.target.value as CadenceType)}
             className={SELECT_CLASS}
           >
@@ -188,7 +213,8 @@ export function PeriodGeneratorPanel({
         <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-xs text-foreground sm:text-sm">
           <input
             type="checkbox"
-            checked={includeSeventhChords}
+            checked={preset ? generationStage !== 1 : includeSeventhChords}
+            disabled={Boolean(preset)}
             onChange={(e) => setIncludeSeventhChords(e.target.checked)}
             className="h-4 w-4 accent-primary"
           />
@@ -196,24 +222,26 @@ export function PeriodGeneratorPanel({
         </label>
 
         <select
-          value={level}
+          value={preset ? generationStage === 1 ? "intermediate" : "high_school" : level}
+          disabled={Boolean(preset)}
           aria-label="Grūtības līmenis"
           onChange={(e) => setLevel(e.target.value as MusicLevel)}
           className="min-h-[44px] rounded-xl border border-border bg-background px-3 text-base text-foreground md:text-sm"
         >
           <option value="elementary">Pamatskola (5.–8. kl.)</option>
           <option value="intermediate">Vidusskola I–II kurss</option>
-          <option value="high_school">Vidusskola III–IV kurss</option>
+          <option value="high_school">Vidusskola III–IV kurss (padziļināti)</option>
         </select>
       </div>
 
       <input
         type="text"
-        value={customPrompt}
+        value={preset ? "" : customPrompt}
+        disabled={Boolean(preset)}
         onChange={(e) => setCustomPrompt(e.target.value)}
         maxLength={300}
         aria-label="Papildu prasības periodam"
-        placeholder="Papildu prasības, piem., vidū puskadence, frīģiskais tetrahords basā"
+        placeholder={preset ? "Papildu prasības var norādīt brīvajā režīmā" : "Papildu prasības, piem., vidū puskadence, frīģiskais tetrahords basā"}
         className="min-h-[44px] w-full rounded-xl border border-border bg-background px-3.5 py-2 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
       />
 
