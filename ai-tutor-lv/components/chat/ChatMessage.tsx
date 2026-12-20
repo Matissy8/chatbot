@@ -38,7 +38,7 @@ interface ChatMessageProps {
 export const ChatMessage = memo(function ChatMessage({ message, streaming = false, isGuest = false, subjectName, chatId, onRefine }: ChatMessageProps) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const isUser = message.role === "user";
-  const { language } = useAppSession();
+  const { language, session } = useAppSession();
   const { volume, effectiveVolume, isMuted, setVolume, toggleMute } =
     useChordVolume();
   const citations = isUser ? [] : [...message.content.matchAll(/\[Avots:\s*([^\]\r\n]+)\]/gi)].map(([citation]) => citation);
@@ -160,7 +160,7 @@ export const ChatMessage = memo(function ChatMessage({ message, streaming = fals
               )}
               {showActions && (
                 <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-border/60 pt-2">
-                  <SpeakMessageButton text={messageText} bodyRef={bodyRef} fallbackLanguage={language} isGuest={isGuest} />
+                  <SpeakMessageButton text={messageText} bodyRef={bodyRef} fallbackLanguage={language} isGuest={isGuest} accountId={session?.id} />
                   {!isGuest && <SaveNoteButton content={messageText} subject={subjectName} chatId={chatId} />}
                 </div>
               )}
