@@ -197,6 +197,7 @@ export function EarTraining({ language }: { language: Language }) {
     stopAudio();
     setResults((previous) => previous.length === index ? [...previous, result] : previous);
     setRound(freshRound);
+    setTyped("");
     setHeard(false);
     headingRef.current?.focus();
   }
