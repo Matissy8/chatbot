@@ -18,7 +18,7 @@ import {
   type Tuning,
 } from "@/lib/ear-training";
 import {
-  defaultTonalFilter, randomTonalSample, tonalKeyPool, exerciseDegrees, earDemo, exerciseAnswer, exerciseAudio, makeEarTraining, makeMistakeTraining, missedEarExercises, trainingOptions,
+  createAtonalIntervalTranspositions, defaultTonalFilter, randomTonalSample, tonalKeyPool, exerciseDegrees, earDemo, exerciseAnswer, exerciseAudio, makeEarTraining, makeMistakeTraining, missedEarExercises, trainingOptions,
   type TonalFilter, type ChordQuality, type EarExercise, type EarSettings, type TonalKey,
 } from "@/lib/ear-training-modes";
 import { parseIntervalAnswer } from "@/lib/ear-training-answers";
@@ -145,6 +145,7 @@ export function EarTraining({ language }: { language: Language }) {
   const [exercises, setExercises] = useState<EarExercise[]>([]);
   const [typed, setTyped] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const atonalTranspositions = useRef<ReturnType<typeof createAtonalIntervalTranspositions> | null>(null);
   const [results, setResults] = useState<RoundResult[]>([]);
   const [original, setOriginal] = useState<{ exercises: EarExercise[]; results: RoundResult[]; degreeMarks: boolean[] } | null>(null);
   const index = results.length;
@@ -222,6 +223,16 @@ export function EarTraining({ language }: { language: Language }) {
     begin(original.exercises);
     setResults(original.results);
     setDegreeMarks(original.degreeMarks);
+  }
+
+  function startRound() {
+    const roundSettings = target.key ? { ...settings, tonal: { ...tonal, keyId: target.key.id } } : settings;
+    if (settings.context === "free" && settings.subject === "intervals") {
+      const nextLower = atonalTranspositions.current ??= createAtonalIntervalTranspositions();
+      begin(makeEarTraining(roundSettings, undefined, nextLower));
+    } else {
+      begin(makeEarTraining(roundSettings));
+    }
   }
 
   function next() {
@@ -405,7 +416,7 @@ export function EarTraining({ language }: { language: Language }) {
             {practicing && (
               <div className="space-y-3">
                 <p role="status">{heard ? `${labels.example} ${answerText(exerciseAnswer(target))}.` : tr("Vispirms noklausies piemēru.")}</p>
-                <Button type="button" disabled={!heard || playing} onClick={() => begin(makeEarTraining(target.key ? { ...settings, tonal: { ...tonal, keyId: target.key.id } } : settings))}>{tr("Sākt treniņu")}</Button>
+                <Button type="button" disabled={!heard || playing} onClick={startRound}>{tr("Sākt treniņu")}</Button>
               </div>
             )}
 

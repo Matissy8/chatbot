@@ -1,6 +1,6 @@
 import {
   choicesByLevel, compareIntervals, createTraining, demo, type EarAnswer, type EarTrainingLevel,
-  type NotePair, type AudioGroup, type RoundResult,
+  type Interval, type NotePair, type AudioGroup, type RoundResult,
 } from "./ear-training";
 
 export const chordVoicings = {
@@ -78,6 +78,31 @@ function shuffle<T>(input: readonly T[], random: () => number) {
     [values[i], values[j]] = [values[j], values[i]];
   }
   return values;
+}
+
+/**
+ * Per-interval chromatic draws in the open training session. The draw refers to
+ * the lower pitch, not the first note heard, so changing direction cannot
+ * repeat a transposition before its twelve-note cycle is exhausted.
+ */
+export function createAtonalIntervalTranspositions(random = Math.random) {
+  type Deck = { remaining: number[]; last?: number };
+  const decks = new Map<Interval, Deck>();
+  return (interval: Interval): number => {
+    const deck: Deck = decks.get(interval) ?? { remaining: [] };
+    if (!deck.remaining.length) {
+      // F♯3 through F4 covers each pitch class once; a major tenth tops out at A5.
+      deck.remaining = shuffle(Array.from({ length: 12 }, (_, slot) => 54 + slot), random);
+      if (deck.remaining[0] === deck.last) {
+        const swap = 1 + Math.floor(random() * 11);
+        [deck.remaining[0], deck.remaining[swap]] = [deck.remaining[swap], deck.remaining[0]];
+      }
+      decks.set(interval, deck);
+    }
+    const lower = deck.remaining.shift()!;
+    deck.last = lower;
+    return lower;
+  };
 }
 
 function scaleOf(key: TonalKey) {
@@ -167,11 +192,19 @@ export function trainingOptions(settings: EarSettings, key?: TonalKey | null): r
   return chordChoices[settings.level].filter(chord => !key || tonalRoots(key, chord).length > 0);
 }
 
-export function makeEarTraining(settings: EarSettings, random = Math.random): EarExercise[] {
+export function makeEarTraining(
+  settings: EarSettings,
+  random = Math.random,
+  nextLower = createAtonalIntervalTranspositions(random),
+): EarExercise[] {
   const key = settings.context === "tonal" ? selectedTonalKey(settings, random) : null;
   if (settings.subject === "intervals") {
     return createTraining(random, settings.level).flatMap(({ interval, notes }): EarExercise[] => {
-      if (!key) return [{ kind: "interval", interval, notes, key: null }];
+      if (!key) {
+        const lower = nextLower(interval);
+        const upper = lower + interval;
+        return [{ kind: "interval", interval, notes: notes[0] > notes[1] ? [upper, lower] : [lower, upper], key: null }];
+      }
       const pairs = tonalPairs(interval, key, notes[0] > notes[1]);
       return pairs.length ? [{ kind: "interval", interval, notes: choose(pairs, random), key }] : [];
     });
