@@ -16,6 +16,7 @@ import { SaveNoteButton } from "@/components/chat/SaveNoteButton";
 import { ResponseRefineBar } from "@/components/chat/ResponseRefineBar";
 import type { RefineStyle } from "@/lib/music/tutor-modes";
 import { useChordVolume } from "@/lib/hooks/useChordVolume";
+import { StudentHarmonizationPanel } from "@/components/chat/StudentHarmonizationPanel";
 import { ChordVolumeControl } from "@/components/music/ChordVolumeControl";
 
 // VexFlow is large and only needed once a generated period is on screen.
@@ -138,6 +139,9 @@ export const ChatMessage = memo(function ChatMessage({ message, streaming = fals
                     validation={message.validation}
                     highlightedMeasures={message.highlightedMeasures}
                   />
+                  {message.exerciseRequirements && message.period.mode !== "satb_period" && (
+                    <StudentHarmonizationPanel period={message.period} requirements={message.exerciseRequirements} />
+                  )}
                 </div>
               )}
               {noteSequences.length > 0 && (

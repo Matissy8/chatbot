@@ -240,7 +240,7 @@ export function ChatInterface({
     }
   }
 
-  function handlePeriodGenerated({ periodId, period, validation }: GeneratedPeriodPayload) {
+  function handlePeriodGenerated({ periodId, period, validation, exerciseRequirements }: GeneratedPeriodPayload) {
     const request = `Izveido muzikālo periodu: ${PERIOD_MODE_LABELS[period.mode]}, ${period.keyNameLv}, ${period.timeSignature}, ${period.lengthBars} taktis.`;
     setActivePeriodId(periodId);
     setActivePanel(null);
@@ -252,6 +252,7 @@ export function ChatInterface({
         content: `**${period.title}**\n\n${period.descriptionLv}`,
         period,
         validation,
+        exerciseRequirements,
       },
     ]);
   }

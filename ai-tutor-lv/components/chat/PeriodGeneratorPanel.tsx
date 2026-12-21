@@ -8,6 +8,7 @@ import type {
   MusicalPeriodData,
   MusicLevel,
   PeriodMode,
+  PeriodRequirements,
   TimeSignature,
   ValidationReport,
 } from "@/lib/music/period-types";
@@ -16,6 +17,7 @@ export interface GeneratedPeriodPayload {
   periodId: string | null;
   period: MusicalPeriodData;
   validation: ValidationReport;
+  exerciseRequirements?: PeriodRequirements;
 }
 
 interface PeriodGeneratorPanelProps {
@@ -56,21 +58,12 @@ export function PeriodGeneratorPanel({
     setIsLoading(true);
     setError(null);
 
+    const inputs = { mode, keyNameLv, timeSignature, lengthBars, cadenceType, level, includeSeventhChords, customPrompt };
     try {
       const res = await fetch("/api/periods/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chatId,
-          mode,
-          keyNameLv,
-          timeSignature,
-          lengthBars,
-          cadenceType,
-          level,
-          includeSeventhChords,
-          customPrompt,
-        }),
+        body: JSON.stringify({ chatId, ...inputs }),
       });
 
       const payload = await res.json().catch(() => ({}));
@@ -82,6 +75,7 @@ export function PeriodGeneratorPanel({
         periodId: payload.periodId ?? null,
         period: payload.period,
         validation: payload.validation,
+        exerciseRequirements: payload.period?.mode === "soprano_only" || payload.period?.mode === "bass_only" ? inputs : undefined,
       });
     } catch (err) {
       setError(
