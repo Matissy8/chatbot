@@ -70,7 +70,7 @@ async function persistAssistantReply(supabase: ServerClient, chatId: string, use
 // Private QA branch only: fail closed before auth or DB access if deployment or DB does not match.
 const EXPECTED_QA_BRANCH = "dot/theory-qa-private";
 const EXPECTED_QA_DATABASE = "https://oetbpfcoifkrdxdnafay.supabase.co";
-const QA_DAILY_QUESTION_LIMIT = 150;
+const QA_DAILY_QUESTION_LIMIT = 250;
 async function handlePost(request: Request) {
   if (
     process.env.VERCEL_ENV !== "preview" ||
