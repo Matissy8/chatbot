@@ -72,6 +72,24 @@ const EXPECTED_QA_BRANCH = "dot/theory-qa-private";
 const EXPECTED_QA_DATABASE = "https://oetbpfcoifkrdxdnafay.supabase.co";
 const QA_DAILY_QUESTION_LIMIT = 250;
 
+// Add an independent calculation only when both labelled voice transitions are explicit.
+function explicitVoiceMotionCheck(question: string) {
+  if (!/kustīb|balsvedīb|paralēl/i.test(question)) return "";
+  const pattern = String.raw`(do|re|mi|fa|sol|la|si)(##|♯♯|bb|♭♭|#|♯|b|♭)?([0-8])`;
+  const parseVoice = (name: string) => {
+    const m = question.match(new RegExp(name + String.raw`\s*:?[\s]*` + pattern + String.raw`\s*(?:→|->|–|—|-)\s*` + pattern + String.raw`(?![\p{L}\p{N}])`, "iu"));
+    if (!m) return null;
+    const steps = ["do","re","mi","fa","sol","la","si"], pitches = [0,2,4,5,7,9,11];
+    const value = (note: string, accidental: string | undefined, octave: string) => Number(octave)*12 + pitches[steps.indexOf(note.toLowerCase())] + (accidental ? (/[#♯]/.test(accidental) ? accidental.length : -accidental.length) : 0);
+    return value(m[4],m[5],m[6]) - value(m[1],m[2],m[3]);
+  };
+  const b = parseVoice("bass"), s = parseVoice("soprāns");
+  if (b === null || s === null) return "";
+  const direction = (n: number) => n === 0 ? "stāvoša" : n > 0 ? "augšup" : "lejup";
+  const motion = b * s < 0 ? "pretkustība" : b * s > 0 ? "vienvirziena kustība (vai paralēla, jāpārbauda intervāli)" : b !== 0 || s !== 0 ? "sānkustība" : "abas balsis paliek uz vietas";
+  return `Pārbaudīti dotie balsu virzieni: bass ${direction(b)} (${b} pustoņi), soprāns ${direction(s)} (${s} pustoņi). No virzieniem secināmais kustības veids: ${motion}.`;
+}
+
 // Read-only backing calculation for written note pairs with explicit octave numbers.
 function explicitIntervalCheck(question: string) {
   if (!/interv[āa]l|pustoņ/i.test(question)) return "";
@@ -321,6 +339,8 @@ async function handlePost(request: Request) {
       "MAESTRO QA: Atbildi sākumā vienu reizi, tikai pēc pārbaudes; neatstāj atbildē sev pretrunīgu sākotnējo minējumu. Divos soļos nosaki intervālu: skaiti burtu pakāpes ieskaitot abus galus, pēc tam absolūto nošu augstumu starpību. Ja augstumi doti zinātniskajā pierakstā, oktāva mainās pie do, ne pie sākuma nots; ja norāde tiešām divdomīga, piedāvā piemērus ar reāliem oktāvu numuriem vai precizē. Pustonis ir puse toņa; 3 pustoņi ir pusotrs tonis. Vienkāršas lielas sekstas apvērsums ir maza terca. Trijskaņa pamatstāvokli raksti 5/3, piemēram, pm53; neizdomā ciparojumu vai akorda funkciju bez tonalitātes. D7 ir mažora trijskanis ar mazu septīmu, nevis lielais mažora septakords. D2 (V4/2) ir D7 trešais apvērsums: IV pakāpe ir akorda septīma basā, bet pamatskaņa joprojām V; parasti bass soli lejup uz III, iegūst T6. Ievadskaņas atrisināšanu par pustoni nesauc par puskadenci. Ja soprāna noteikšanai trūkst nošu, nepiedēvē tam izdomātu skaņu un neizdari precīzāku secinājumu par kadences pilnīgumu, nekā ļauj dati. Ja par piedevu neesi drošs, izlaid to.",
       "Īsiem teorijas jautājumiem īsi nosauc rezultātu un ne vairāk kā divus pārbaudītus pamatojuma punktus, ja nav prasīts vairāk. Ja pārdomāji, izņem nepareizo atbildi, nevis rādot to līdzās pareizajai. Nelieto izdomātus nosaukumus: D4/3 ir terckvartakords, nav terckvintakords; liela/maza sekunda, ne tīra sekunda; miksolīdiskā ir mažora tipa skaņkārta ar pazeminātu VII, ne minors; minora trijskani ar lielu septīmu raksturo tieši tā, ne kā mazo mažora septakordu. Pirms skaidrojuma pārbaudi, vai uzskaitīji visas skaņas (Do mažora D7 = sol–si–re–fa), un izlaid akorda uzbūvi, ja tā nav vajadzīga. Latvijas mācību materiālos par periodu nošķir S–T plagālu kadenci no S–D–T pilnas noslēguma kadences un melodijas pabeigtību no harmoniskā veida. Ja uzdevumā jau dots konkrēts kadences kritērijs, neliec tam klāt nepateiktus obligātus kritērijus, piemēram, metru.",
       explicitIntervalCheck(lastMessage.content),
+      "Atbildot uz balsvedības piemēru, pārraksti tieši dotās notis un vispirms nosaki katras balss faktisko virzienu; neaizstāj to ar analogu piemēru. Pirmā teikuma beigu kadences nosaukums pēc formas vietas ir viduskadence, perioda beigās noslēguma kadence. Šie nosaukumi paši nepasaka funkcijas, apvērsumu vai pabeigtību. Latvijas perioda analīzē S–T sauc vienkārši par plagālu kadenci, nevis pilnu noslēguma kadenci, kurai izdala S–D–T. Ar vienu gadījuma zīmi nepietiek, lai noteiktu skaņkārtu. SPN do4 ir tradicionālā pirmā oktāva, do5 otrā; numerācijas nejauc. Ja ir dota nošu secība no basa, nesauc to par sakārtojumu tercās, ja tāds tiešām nav. VII pakāpe, kas ceļas pustoni uz I, ir apakšējā jeb augšupejošā ievadskaņa.",
+      explicitVoiceMotionCheck(lastMessage.content),
       LATVIAN_STYLE_RULES,
       buildTutorModeInstruction({ studyMode, explanationStyle, language }),
     ].filter(Boolean).join(" ");
