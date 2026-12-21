@@ -71,6 +71,37 @@ async function persistAssistantReply(supabase: ServerClient, chatId: string, use
 const EXPECTED_QA_BRANCH = "dot/theory-qa-private";
 const EXPECTED_QA_DATABASE = "https://oetbpfcoifkrdxdnafay.supabase.co";
 const QA_DAILY_QUESTION_LIMIT = 250;
+
+// Read-only backing calculation for written note pairs with explicit octave numbers.
+function explicitIntervalCheck(question: string) {
+  if (!/interv[āa]l|pustoņ/i.test(question)) return "";
+  const matches = [...question.normalize("NFC").matchAll(new RegExp(String.raw`(?<![\p{L}\p{N}])(?<step>do|re|mi|fa|sol|la|si|[cdefgah])\s*(?<acc>##|♯♯|bb|♭♭|#|♯|b|♭)?(?<oct>[0-8])(?![\p{L}\p{N}])`, "giu"))];
+  if (matches.length !== 2) return "";
+  const spellings = ["do","re","mi","fa","sol","la","si"];
+  const letters = "cdefgah";
+  const naturals = [0,2,4,5,7,9,11];
+  const parse = (match: RegExpMatchArray) => {
+    const { step, acc, oct } = match.groups!;
+    const i = step.length === 1 ? letters.indexOf(step.toLowerCase()) : spellings.indexOf(step.toLowerCase());
+    const accidental = acc ? ((acc.startsWith("#") || acc.startsWith("♯")) ? acc.length : -acc.length) : 0;
+    return { position: Number(oct) * 7 + i, pitch: Number(oct) * 12 + naturals[i] + accidental };
+  };
+  const [a,b] = matches.map(parse);
+  const delta = b.pitch - a.pitch;
+  if ((delta < 0 && /augšu|augšupejo/i.test(question)) || (delta > 0 && /uz leju|lejupejo/i.test(question))) return "";
+  const degrees = Math.abs(b.position - a.position) + 1;
+  const semitones = Math.abs(delta);
+  const sizeNames = ["prīma","sekunda","terca","kvarta","kvinta","seksta","septīma","oktāva","nona","decīma","undecīma","duodecīma","tercdecīma","kvartdecīma","kvintdecīma"];
+  const baseStep = (degrees - 1) % 7;
+  const diff = semitones - (12 * Math.floor((degrees - 1) / 7) + naturals[baseStep]);
+  const perfect = baseStep === 0 || baseStep === 3 || baseStep === 4;
+  const quality = diff === 0 ? (perfect ? "tīra" : "liela") :
+    diff === -1 ? (perfect ? "pamazināta" : "maza") :
+    diff === -2 && !perfect ? "pamazināta" :
+    diff === 1 ? "palielināta" : "";
+  if (!sizeNames[degrees-1] || !quality || (a.position !== b.position && Math.sign(b.position-a.position) !== Math.sign(delta))) return "";
+  return `Pārbaudīti dati tikai par dotajām notīm (oktāvu numerācija mainās pie do): ${matches[0][0]} → ${matches[1][0]} ir ${quality} ${sizeNames[degrees-1]}, ${degrees} diatoniskās pakāpes, ${semitones} pustoņi. Ja lietotājs prasa pārveidoto intervālu, neuzdod šos sākotnējos datus par atbildi.`;
+}
 async function handlePost(request: Request) {
   if (
     process.env.VERCEL_ENV !== "preview" ||
@@ -288,6 +319,8 @@ async function handlePost(request: Request) {
       "HARMONIJAS KONTROLPĀRBAUDE: pirms raksti papildu skaidrojumu, salīdzini nošu nosaukumus ar konkrētās tonalitātes gammu. Nosauc pakāpi attiecībā pret toniku, nevis pret akorda pamatskaņu. Piemēram, Do mažorā DD7 ir re–fa♯–la–do, fa♯ ir paaugstināta IV pakāpe un DD7 septīma do tipiski virzās uz si, ja seko V (Sol mažora akords). Sol mažora D7 ir re–fa♯–la–do un tā otrais apvērsums ir vienīgi D4/3 (V4/3), ar la basā; basa atrašanās uz II pakāpes nemaina akorda funkciju. Do mažorā D2 var atrisināties T6 ar mi basā; neapgalvo, ka cita skaņa šādā salikumā atrodas basā. Ja nosauc akorda notis, pārbaudi, ka neviena pievienotā skaidrojuma nots nav pretrunā nosauktajam akordam.",
       "KADENCES UN PRECIZITĀTE: ja dota tikai pēdējā melodijas skaņa, kadenci noteikt nevar; paskaidro, kāds akordu, basa un tonalitātes konteksts trūkst. Frīģiskais tetrahords ir četru skaņu secība, nevis sinonīms frīģiskai kadencei. Nošķir puskadenci no viduskadences; Latvijas skolās sastopama autentiskā puskadence uz D un plagālā puskadence uz S, bet OMT half cadence apzīmē frāzes beigas uz V. Neapgalvo, ka jebkura kadence uz T ir pilnā autentiskā kadence. Skaņdarbs bez tonikas centra ne vienmēr ir dodekafonisks. Piebilsti tikai pārbaudītus faktus, kas palīdz atbildēt uz jautājumu.",
       "MAESTRO QA: Atbildi sākumā vienu reizi, tikai pēc pārbaudes; neatstāj atbildē sev pretrunīgu sākotnējo minējumu. Divos soļos nosaki intervālu: skaiti burtu pakāpes ieskaitot abus galus, pēc tam absolūto nošu augstumu starpību. Ja augstumi doti zinātniskajā pierakstā, oktāva mainās pie do, ne pie sākuma nots; ja norāde tiešām divdomīga, piedāvā piemērus ar reāliem oktāvu numuriem vai precizē. Pustonis ir puse toņa; 3 pustoņi ir pusotrs tonis. Vienkāršas lielas sekstas apvērsums ir maza terca. Trijskaņa pamatstāvokli raksti 5/3, piemēram, pm53; neizdomā ciparojumu vai akorda funkciju bez tonalitātes. D7 ir mažora trijskanis ar mazu septīmu, nevis lielais mažora septakords. D2 (V4/2) ir D7 trešais apvērsums: IV pakāpe ir akorda septīma basā, bet pamatskaņa joprojām V; parasti bass soli lejup uz III, iegūst T6. Ievadskaņas atrisināšanu par pustoni nesauc par puskadenci. Ja soprāna noteikšanai trūkst nošu, nepiedēvē tam izdomātu skaņu un neizdari precīzāku secinājumu par kadences pilnīgumu, nekā ļauj dati. Ja par piedevu neesi drošs, izlaid to.",
+      "Īsiem teorijas jautājumiem īsi nosauc rezultātu un ne vairāk kā divus pārbaudītus pamatojuma punktus, ja nav prasīts vairāk. Ja pārdomāji, izņem nepareizo atbildi, nevis rādot to līdzās pareizajai. Nelieto izdomātus nosaukumus: D4/3 ir terckvartakords, nav terckvintakords; liela/maza sekunda, ne tīra sekunda; miksolīdiskā ir mažora tipa skaņkārta ar pazeminātu VII, ne minors; minora trijskani ar lielu septīmu raksturo tieši tā, ne kā mazo mažora septakordu. Pirms skaidrojuma pārbaudi, vai uzskaitīji visas skaņas (Do mažora D7 = sol–si–re–fa), un izlaid akorda uzbūvi, ja tā nav vajadzīga. Latvijas mācību materiālos par periodu nošķir S–T plagālu kadenci no S–D–T pilnas noslēguma kadences un melodijas pabeigtību no harmoniskā veida. Ja uzdevumā jau dots konkrēts kadences kritērijs, neliec tam klāt nepateiktus obligātus kritērijus, piemēram, metru.",
+      explicitIntervalCheck(lastMessage.content),
       LATVIAN_STYLE_RULES,
       buildTutorModeInstruction({ studyMode, explanationStyle, language }),
     ].filter(Boolean).join(" ");
