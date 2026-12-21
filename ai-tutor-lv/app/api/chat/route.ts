@@ -1,11 +1,8 @@
-import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { generateText, type ModelMessage } from "ai";
 import {
   aiRequestOptions,
   LATVIAN_STYLE_RULES,
-  cacheGet,
-  cacheSet,
   generateTutorReply,
   getConfiguredModel,
   hasConfiguredAIProvider,
@@ -21,7 +18,7 @@ import { describeGradeForAI, GRADE_LEVEL_RULES, normalizeGradeLevel } from "@/li
 import { MUSIC_SUBJECTS, MUSIC_SUBJECT_AI_RULES, normalizeMusicSubject } from "@/lib/music-subjects";
 import { buildAutoLanguageInstruction, buildTutorModeInstruction, parseExplanationStyle } from "@/lib/music/tutor-modes";
 import { resolveReplyLanguage, type SupportedLanguage } from "@/lib/music/detect-language";
-import { DAILY_LIMIT_CODE, FREE_DAILY_QUESTION_LIMIT } from "@/lib/plans";
+import { DAILY_LIMIT_CODE } from "@/lib/plans";
 import type { TutorLanguage } from "@/lib/ai-provider";
 import type { ChatImage } from "@/lib/chat-types";
 
@@ -31,7 +28,6 @@ export const maxDuration = 60;
 const MAX_MESSAGES = 50;
 const MAX_MESSAGE_LENGTH = 12_000;
 const AI_TIMEOUT_MS = 40_000;
-const FIRST_TURN_CACHE_TTL_MS = 30 * 60 * 1000;
 const MAX_IMAGE_SIZE_BYTES = 8 * 1024 * 1024;
 const MAX_IMAGE_BASE64_LENGTH = 4 * Math.ceil(MAX_IMAGE_SIZE_BYTES / 3);
 const SUPPORTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"] as const;
@@ -71,7 +67,16 @@ async function persistAssistantReply(supabase: ServerClient, chatId: string, use
   }
 }
 
+// Private QA branch only: fail closed before auth or DB access if deployment or DB does not match.
+const EXPECTED_QA_BRANCH = "dot/theory-qa-private";
+const EXPECTED_QA_DATABASE = "https://oetbpfcoifkrdxdnafay.supabase.co";
+const QA_DAILY_QUESTION_LIMIT = 50;
 async function handlePost(request: Request) {
+  if (
+    process.env.VERCEL_ENV !== "preview" ||
+    process.env.VERCEL_GIT_COMMIT_REF !== EXPECTED_QA_BRANCH ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() !== EXPECTED_QA_DATABASE
+  ) return Response.json({ error: "Izolētā Maestro pārbaude šeit nav pieejama." }, { status: 404 });
   let body: { messages?: unknown; chatId?: unknown; subject?: unknown; language?: unknown; studyMode?: unknown; explanationStyle?: unknown };
   try {
     body = await request.json();
@@ -148,6 +153,12 @@ async function handlePost(request: Request) {
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) return Response.json({ error: "Sesija ir beigusies. Pieslēdzies vēlreiz." }, { status: 401 });
 
+  if (user.id !== "f7f190f3-af2a-46c0-b288-720e02717591") {
+    return Response.json({ error: "Nepieciešams atsevišķais Maestro testa konts." }, { status: 403 });
+  }
+  if (!hasConfiguredAIProvider()) {
+    return Response.json({ error: "Testa vidē nav pieejams aktīvais Gemini savienojums." }, { status: 503 });
+  }
   let admin: ReturnType<typeof createAdminClient>;
   try {
     admin = createAdminClient();
@@ -171,7 +182,7 @@ async function handlePost(request: Request) {
   if (!reservationSettled) {
     const { data: reservationData, error: reservationError } = await admin.rpc("try_reserve_daily_usage", {
       p_user_id: user.id,
-      p_max_limit: FREE_DAILY_QUESTION_LIMIT,
+      p_max_limit: QA_DAILY_QUESTION_LIMIT,
     });
     if (reservationError) {
       console.error("Unable to reserve daily chat usage:", reservationError);
@@ -181,7 +192,7 @@ async function handlePost(request: Request) {
     reservationId = getReservationId(reservationData);
     if (!reservationId) {
       return Response.json(
-        { error: `Šodienas bezmaksas limits (${FREE_DAILY_QUESTION_LIMIT} jautājumi) ir sasniegts.`, code: DAILY_LIMIT_CODE, limit: FREE_DAILY_QUESTION_LIMIT },
+        { error: `Šodienas bezmaksas limits (${QA_DAILY_QUESTION_LIMIT} jautājumi) ir sasniegts.`, code: DAILY_LIMIT_CODE, limit: QA_DAILY_QUESTION_LIMIT },
         { status: 429, headers: { "Cache-Control": "no-store" } }
       );
     }
@@ -277,15 +288,8 @@ async function handlePost(request: Request) {
       buildTutorModeInstruction({ studyMode, explanationStyle, language }),
     ].filter(Boolean).join(" ");
 
-    // Cached first-turn answers are plain explanations, so study mode must never reuse them.
-    const cacheKey = messages.length === 1 && !lastMessage.image && !studyMode
-      ? createHash("sha256")
-          .update(`${replyLang}|${profile?.role}|${profile?.grade_level}|${subject}|${lastMessage.content.trim().toLowerCase()}`)
-          .digest("hex")
-      : undefined;
-    const cached = cacheKey ? cacheGet(cacheKey) : undefined;
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(AI_TIMEOUT_MS)]);
-    let responseText = cached ?? "";
+    let responseText = "";
     // Offline replies come from a canned template, not the AI model, so they must not use up the daily limit or earn XP.
     let usedFallback = false;
 
@@ -323,7 +327,6 @@ async function handlePost(request: Request) {
 
     responseText = stripDollarDelimiters(responseText);
     if (!responseText.trim()) throw new Error("Gemini returned an empty response.");
-    if (cacheKey && !cached && !usedFallback) cacheSet(cacheKey, responseText, FIRST_TURN_CACHE_TTL_MS);
 
     if (reservationId && !usedFallback) {
       const { data: confirmationData, error: confirmationError } = await admin.rpc("confirm_daily_usage", {
@@ -337,7 +340,7 @@ async function handlePost(request: Request) {
     }
 
     await persistAssistantReply(supabase, activeChatId, user.id, responseText, subject, !usedFallback);
-    return new Response(responseText, { headers: { ...BASE_HEADERS, "x-chat-id": activeChatId } });
+    return new Response(responseText, { headers: { ...BASE_HEADERS, "x-chat-id": activeChatId, "x-maestro-qa-response-origin": usedFallback ? "fallback" : "gemini" } });
   } catch (error) {
     console.error("AI chat request failed:", error);
     const timedOut = error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
