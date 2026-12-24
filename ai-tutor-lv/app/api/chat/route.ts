@@ -116,10 +116,52 @@ function explicitIntervalCheck(question: string) {
   const quality = diff === 0 ? (perfect ? "tīra" : "liela") :
     diff === -1 ? (perfect ? "pamazināta" : "maza") :
     diff === -2 && !perfect ? "pamazināta" :
-    diff === 1 ? "palielināta" : "";
-  if (!sizeNames[degrees-1] || !quality || (a.position !== b.position && Math.sign(b.position-a.position) !== Math.sign(delta))) return "";
+    diff === 1 ? "palielināta" : diff === 2 ? "divkārt palielināta" : "";
+  if (!sizeNames[degrees-1] || !quality || (delta !== 0 && a.position !== b.position && Math.sign(b.position-a.position) !== Math.sign(delta))) return "";
   return `Pārbaudīti dati tikai par dotajām notīm (oktāvu numerācija mainās pie do): ${matches[0][0]} → ${matches[1][0]} ir ${quality} ${sizeNames[degrees-1]}, ${degrees} diatoniskās pakāpes, ${semitones} pustoņi. Ja lietotājs prasa pārveidoto intervālu, neuzdod šos sākotnējos datus par atbildi.`;
 }
+
+function explicitSingleIntervalTarget(question: string) {
+  if (!/nots|noti|skaņ/i.test(question)) return "";
+  const q = question.normalize("NFC").toLowerCase();
+  const notes = [...q.matchAll(/(?<![\p{L}\p{N}])(do|re|mi|fa|sol|la|si)(##|♯♯|bb|♭♭|#|♯|b|♭)?([0-8])(?![\p{L}\p{N}])/gu)];
+  const intervals = [...q.matchAll(/(?<![\p{L}])(tīr|liel|maz|palielināt|pamazināt)(?:a|ā|as|ās)\s+(prīm|sekund|terc|kvart|kvint|sekst|septīm|oktāv|non|decīm|undecīm|duodecīm|tercdecīm|kvartdecīm|kvintdecīm)(?:a|ā|as|ās|u)(?![\p{L}])/gu)];
+  const up = /augšup|uz augšu|virs|augšupejo/i.test(q), down = /lejup|uz leju|zem|lejupejo/i.test(q);
+  if (notes.length !== 1 || intervals.length !== 1 || up === down) return "";
+  const [note] = notes, [interval] = intervals;
+  const spellings = ["do","re","mi","fa","sol","la","si"];
+  const sizes = ["prīm","sekund","terc","kvart","kvint","sekst","septīm","oktāv","non","decīm","undecīm","duodecīm","tercdecīm","kvartdecīm","kvintdecīm"];
+  const naturals = [0,2,4,5,7,9,11], start = spellings.indexOf(note[1]);
+  const count = sizes.indexOf(interval[2]) + 1;
+  if (start < 0 || count < 1) return "";
+  const baseStep = (count - 1) % 7, perfect = baseStep === 0 || baseStep === 3 || baseStep === 4;
+  const quality = interval[1];
+  if ((quality === "tīr" && !perfect) || ((quality === "liel" || quality === "maz") && perfect)) return "";
+  const offset = quality === "maz" ? -1 : quality === "pamazināt" ? (perfect ? -1 : -2) : quality === "palielināt" ? 1 : 0;
+  const semitones = 12 * Math.floor((count - 1) / 7) + naturals[baseStep] + offset;
+  if (semitones < 0) return "";
+  const dir = up ? 1 : -1;
+  const sourceAcc = note[2] ? (/[#♯]/.test(note[2]) ? note[2].length : -note[2].length) : 0;
+  const sourcePitch = Number(note[3])*12 + naturals[start] + sourceAcc;
+  const targetPos = Number(note[3])*7 + start + dir*(count-1), targetOct = Math.floor(targetPos/7), targetStep = targetPos - targetOct*7;
+  if (targetOct < 0 || targetOct > 8) return "";
+  const targetPitch = sourcePitch + dir*semitones, acc = targetPitch - (targetOct*12 + naturals[targetStep]);
+  if (Math.abs(acc) > 2) return "";
+  const result = spellings[targetStep] + (acc > 0 ? "♯".repeat(acc) : "♭".repeat(-acc)) + targetOct;
+  return "Neatkarīgi pārbaudīts intervāla mērķis: " + note[0] + " " + (up ? "augšup" : "lejup") + " par " + count + " diatoniskām pakāpēm un " + semitones + " pustoņiem dod " + result + ". Izmanto šo precīzo diatonisko pierakstu, nevis enharmonisku aizstājēju.";
+}
+function explicitSimpleMeasureRemainder(question: string) {
+  const q = question.normalize("NFC").toLowerCase().trim();
+  const m = q.match(/^([1-9]\d?)\/(2|4|8|16|32)\s+taktī\s+ir\s+(viena|divas|trīs|četras|piecas|sešas|septiņas|astoņas|deviņas|desmit|[1-9]\d?)\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ)notis?\s*[.!?]\s*cik\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ)pauzes?\s+jāpieliek,\s*lai\s+piepildītu\s+takti\??$/u);
+  if (!m) return "";
+  const names = ["viena","divas","trīs","četras","piecas","sešas","septiņas","astoņas","deviņas","desmit"];
+  const values: Record<string,number> = {pus:16,ceturtdaļ:8,astotdaļ:4,sešpadsmitdaļ:2,trīsdesmitdivdaļ:1};
+  const count = /^\d+$/.test(m[3]) ? Number(m[3]) : names.indexOf(m[3])+1;
+  const total = Number(m[1])*32/Number(m[2]), used = count*values[m[4]], missing = total-used;
+  if (count < 1 || missing < 0 || missing % values[m[5]]) return "";
+  return "Neatkarīgi pārbaudīts vienkāršas takts atlikums 32daļvērtībās: kopā " + total + ", dotas " + used + ", trūkst " + missing + ". Vajadzīgo paužu skaits: " + missing/values[m[5]] + ". Pirmajam teikumam un gala aprēķinam jāsakrīt.";
+}
+
 async function handlePost(request: Request) {
   if (
     process.env.VERCEL_ENV !== "preview" ||
@@ -339,10 +381,13 @@ async function handlePost(request: Request) {
       "MAESTRO QA: Atbildi sākumā vienu reizi, tikai pēc pārbaudes; neatstāj atbildē sev pretrunīgu sākotnējo minējumu. Divos soļos nosaki intervālu: skaiti burtu pakāpes ieskaitot abus galus, pēc tam absolūto nošu augstumu starpību. Ja augstumi doti zinātniskajā pierakstā, oktāva mainās pie do, ne pie sākuma nots; ja norāde tiešām divdomīga, piedāvā piemērus ar reāliem oktāvu numuriem vai precizē. Pustonis ir puse toņa; 3 pustoņi ir pusotrs tonis. Vienkāršas lielas sekstas apvērsums ir maza terca. Trijskaņa pamatstāvokli raksti 5/3, piemēram, pm53; neizdomā ciparojumu vai akorda funkciju bez tonalitātes. D7 ir mažora trijskanis ar mazu septīmu, nevis lielais mažora septakords. D2 (V4/2) ir D7 trešais apvērsums: IV pakāpe ir akorda septīma basā, bet pamatskaņa joprojām V; parasti bass soli lejup uz III, iegūst T6. Ievadskaņas atrisināšanu par pustoni nesauc par puskadenci. Ja soprāna noteikšanai trūkst nošu, nepiedēvē tam izdomātu skaņu un neizdari precīzāku secinājumu par kadences pilnīgumu, nekā ļauj dati. Ja par piedevu neesi drošs, izlaid to.",
       "Īsiem teorijas jautājumiem īsi nosauc rezultātu un ne vairāk kā divus pārbaudītus pamatojuma punktus, ja nav prasīts vairāk. Ja pārdomāji, izņem nepareizo atbildi, nevis rādot to līdzās pareizajai. Nelieto izdomātus nosaukumus: D4/3 ir terckvartakords, nav terckvintakords; liela/maza sekunda, ne tīra sekunda; miksolīdiskā ir mažora tipa skaņkārta ar pazeminātu VII, ne minors; minora trijskani ar lielu septīmu raksturo tieši tā, ne kā mazo mažora septakordu. Pirms skaidrojuma pārbaudi, vai uzskaitīji visas skaņas (Do mažora D7 = sol–si–re–fa), un izlaid akorda uzbūvi, ja tā nav vajadzīga. Latvijas mācību materiālos par periodu nošķir S–T plagālu kadenci no S–D–T pilnas noslēguma kadences un melodijas pabeigtību no harmoniskā veida. Ja uzdevumā jau dots konkrēts kadences kritērijs, neliec tam klāt nepateiktus obligātus kritērijus, piemēram, metru.",
       explicitIntervalCheck(lastMessage.content),
+      explicitSingleIntervalTarget(lastMessage.content),
+      explicitSimpleMeasureRemainder(lastMessage.content),
       "Atbildot uz balsvedības piemēru, pārraksti tieši dotās notis un vispirms nosaki katras balss faktisko virzienu; neaizstāj to ar analogu piemēru. Pirmā teikuma beigu kadences nosaukums pēc formas vietas ir viduskadence, perioda beigās noslēguma kadence. Šie nosaukumi paši nepasaka funkcijas, apvērsumu vai pabeigtību. Latvijas perioda analīzē S–T sauc vienkārši par plagālu kadenci, nevis pilnu noslēguma kadenci, kurai izdala S–D–T. Ar vienu gadījuma zīmi nepietiek, lai noteiktu skaņkārtu. SPN do4 ir tradicionālā pirmā oktāva, do5 otrā; numerācijas nejauc. Ja ir dota nošu secība no basa, nesauc to par sakārtojumu tercās, ja tāds tiešām nav. VII pakāpe, kas ceļas pustoni uz I, ir apakšējā jeb augšupejošā ievadskaņa.",
       explicitVoiceMotionCheck(lastMessage.content),
       "Pabeigtības vai pilnīguma apzīmējumu lieto tikai tad, ja to prasa un kritēriji ir doti; «S–T» uz jautājumu par veidu pietiek saukt par plagālu, bez vārdiem pilna vai pilnīga. No vienas pazeminātas pakāpes neizsecini visas melodijas skaņkārtu, drīkst tikai norādīt, ka pazīme ar to sader. Oktāvas: do3–do4 ir viena oktāva (12 pustoņi), do3–do5 divas (24 pustoņi, kvintdecīma); saliktiem intervāliem nesamazini izmēru, ja jautājums prasa īsto attālumu. Pagarinājuma saite pagarina vienāda augstuma skaņu, bet starp atšķirīgiem augstumiem var būt tikai loks, ne pagarinājuma saite. Hromatisks pustonis pats par sevi nekad nepierāda kadenci; kadence ir muzikālas domas noslēgums.",
       "Kadences atrašanās vieta (vidus/noslēguma) nav pabeigtības pakāpe: arī perioda noslēguma kadence var būt melodiski nepabeigta; no vietas vien neizsecini obligātu pilnīgumu. Pilnīgai autentiskai kadencei nepieciešami abi D un T pamatstāvoklī un tonikas pamatskaņa soprānā; I soprānā vien nav pietiekams kritērijs. Latvijas formas analīzē S–D–T pilnā noslēguma kadence ir atšķirīgs jēdziens. Pagarinājuma saite pāri taktssvītrai saglabā gadījuma alterāciju piesaistītajā notī; šajā pašā sistēmā to neatkārto, bet tālākai jaunai, nesasaistītai notij attiecīgajā taktī nepieciešamo zīmi vērtē no jauna. Ja akords dots bez tonalitātes, nosauc tā uzbūvi un septīmas kvalitāti, nenosaki pakāpes romiešu ciparu vai T/S/D funkciju bez konteksta. Frīģiskā puskadence minorā ir iv6 (s6, subdominantes trijskanis ar VI pakāpi basā) → V; VI pakāpes trijskanis ir cits akords, ne tonikas sekstakords. Ierobežo skaidrojumu līdz pamatotām prasītajām pazīmēm.",
+      "Ja jautājums prasa atšķirību starp viduskadenci un noslēguma kadenci, sākumā norādi tikai atrašanās vietu un to, ka viena un tā pati T beigu funkcija nenosaka pabeigtību; neapgalvo obligātu pilnīgu perioda noslēgumu. Autentiskā kadencē D pamatstāvoklī var būt D53 vai D7; nepielīdzini pamatstāvokli tikai 53. Dažādi vienas nošu pamatpakāpes alterācijas varianti var atšķirties par vienu, diviem vai vairāk pustoņiem, ne vienmēr par hromatisku pustoni; attālums ir absolūts, no do♭ līdz do♯ divkārt palielināta prīma. Mi minorā T6/4 bass ir si, ne do; VI pakāpes trijskanis ar pamatskaņu basā ir do–mi–sol. Frāzes robeža, nevis nākamais akords viens pats, nosaka puskadenci. Pārbaudi visus piemēros minētos akordus pret faktiski dotajām skaņām. Pārlasi gala atbildi: sākuma atbildei un aprēķinam jāsakrīt; ja aprēķins dod 2, neraksti 1.",
       LATVIAN_STYLE_RULES,
       buildTutorModeInstruction({ studyMode, explanationStyle, language }),
     ].filter(Boolean).join(" ");
