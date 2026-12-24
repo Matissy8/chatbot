@@ -162,6 +162,18 @@ function explicitSimpleMeasureRemainder(question: string) {
   return "Neatkarīgi pārbaudīts vienkāršas takts atlikums 32daļvērtībās: kopā " + total + ", dotas " + used + ", trūkst " + missing + ". Vajadzīgo paužu skaits: " + missing/values[m[5]] + ". Pirmajam teikumam un gala aprēķinam jāsakrīt.";
 }
 
+
+function explicitDottedDurationCheck(question: string) {
+  const q = question.normalize("NFC").toLowerCase().trim();
+  const m = q.match(/^cik\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ)notis?\s+(?:ir|ilgst|ietilpst)\s+vien(?:a|ā)\s+(dubultpunktēt|punktēt)(?:a|ā)\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ)not(?:s|ī)\??$/u);
+  if (!m) return "";
+  const values: Record<string,number> = {pus:16,ceturtdaļ:8,astotdaļ:4,sešpadsmitdaļ:2,trīsdesmitdivdaļ:1};
+  const base = values[m[3]], first = base/2, second = m[2] === "dubultpunktēt" ? base/4 : 0, target = values[m[1]];
+  const total = (base + first + second)/target;
+  if (!Number.isInteger(total)) return "";
+  return "Neatkarīgi pārbaudīts punktētas nots ilgums 32daļvērtībās: pamatnots " + base + ", pirmais punkts " + first + (second ? ", otrais punkts " + second : "") + ". Mērķa nots ilgums " + target + ". Rezultāts ir " + total + " prasītā ilguma notis.";
+}
+
 async function handlePost(request: Request) {
   if (
     process.env.VERCEL_ENV !== "preview" ||
@@ -388,6 +400,7 @@ async function handlePost(request: Request) {
       "Pabeigtības vai pilnīguma apzīmējumu lieto tikai tad, ja to prasa un kritēriji ir doti; «S–T» uz jautājumu par veidu pietiek saukt par plagālu, bez vārdiem pilna vai pilnīga. No vienas pazeminātas pakāpes neizsecini visas melodijas skaņkārtu, drīkst tikai norādīt, ka pazīme ar to sader. Oktāvas: do3–do4 ir viena oktāva (12 pustoņi), do3–do5 divas (24 pustoņi, kvintdecīma); saliktiem intervāliem nesamazini izmēru, ja jautājums prasa īsto attālumu. Pagarinājuma saite pagarina vienāda augstuma skaņu, bet starp atšķirīgiem augstumiem var būt tikai loks, ne pagarinājuma saite. Hromatisks pustonis pats par sevi nekad nepierāda kadenci; kadence ir muzikālas domas noslēgums.",
       "Kadences atrašanās vieta (vidus/noslēguma) nav pabeigtības pakāpe: arī perioda noslēguma kadence var būt melodiski nepabeigta; no vietas vien neizsecini obligātu pilnīgumu. Pilnīgai autentiskai kadencei nepieciešami abi D un T pamatstāvoklī un tonikas pamatskaņa soprānā; I soprānā vien nav pietiekams kritērijs. Latvijas formas analīzē S–D–T pilnā noslēguma kadence ir atšķirīgs jēdziens. Pagarinājuma saite pāri taktssvītrai saglabā gadījuma alterāciju piesaistītajā notī; šajā pašā sistēmā to neatkārto, bet tālākai jaunai, nesasaistītai notij attiecīgajā taktī nepieciešamo zīmi vērtē no jauna. Ja akords dots bez tonalitātes, nosauc tā uzbūvi un septīmas kvalitāti, nenosaki pakāpes romiešu ciparu vai T/S/D funkciju bez konteksta. Frīģiskā puskadence minorā ir iv6 (s6, subdominantes trijskanis ar VI pakāpi basā) → V; VI pakāpes trijskanis ir cits akords, ne tonikas sekstakords. Ierobežo skaidrojumu līdz pamatotām prasītajām pazīmēm.",
       "Ja jautājums prasa atšķirību starp viduskadenci un noslēguma kadenci, sākumā norādi tikai atrašanās vietu un to, ka viena un tā pati T beigu funkcija nenosaka pabeigtību; neapgalvo obligātu pilnīgu perioda noslēgumu. Autentiskā kadencē D pamatstāvoklī var būt D53 vai D7; nepielīdzini pamatstāvokli tikai 53. Dažādi vienas nošu pamatpakāpes alterācijas varianti var atšķirties par vienu, diviem vai vairāk pustoņiem, ne vienmēr par hromatisku pustoni; attālums ir absolūts, no do♭ līdz do♯ divkārt palielināta prīma. Mi minorā T6/4 bass ir si, ne do; VI pakāpes trijskanis ar pamatskaņu basā ir do–mi–sol. Frāzes robeža, nevis nākamais akords viens pats, nosaka puskadenci. Pārbaudi visus piemēros minētos akordus pret faktiski dotajām skaņām. Pārlasi gala atbildi: sākuma atbildei un aprēķinam jāsakrīt; ja aprēķins dod 2, neraksti 1.",
+      "Atbildi tieši uz prasīto; nepievieno minējumus vai liekus piemērus. Alterācijas zīmi nākamajā taktī atkārto tikai, ja to prasa jaunās nesasaistītās nots atslēgas un takts konteksts; atkārtots bekars var būt vienīgi atgādinoša zīme, ne vienmēr obligāts. Frīģiskās puskadences noteikšanai pietiek nosaukt iv6→V un formas robežu; nevajag izdomāt citus akordus. La minorā iv6 ir fa–la–re (trijskanis, ne četru skaņu septakords); mi minorā iv6 ir do–mi–la. Neapgalvo nenorādītu enharmonisko skaņu relatīvo augstumu citā skaņojumā: ārpus vienmērīgas temperācijas tas atkarīgs no sistēmas un konteksta. Noslēguma kadences vieta atšķiras no autentiskās kadences pilnīguma un RDKS pilnās S–D–T kadences jēdziena. Ja jautājums ir tikai par vietu, neizdomā obligātu kadences veidu. Ja jautājums ir par intervālu, nesniedz pretrunīgus pustoņu vai toņu skaitļus.",
       LATVIAN_STYLE_RULES,
       buildTutorModeInstruction({ studyMode, explanationStyle, language }),
     ].filter(Boolean).join(" ");
@@ -414,9 +427,11 @@ async function handlePost(request: Request) {
         }
         return { role: message.role, content: message.content };
       });
+      const computedFact = !lastMessage.image && language === "lv" ? [explicitSingleIntervalTarget(lastMessage.content), explicitSimpleMeasureRemainder(lastMessage.content), explicitDottedDurationCheck(lastMessage.content)].filter(Boolean).join(" ") : "";
+      const verifiedSystem = computedFact ? "Tu esi precīzs latviešu mūzikas teorijas skolotājs. Dotais zemāk ir deterministisks aprēķins no lietotāja jautājuma, nevis minējums. Izmanto tikai šo aprēķinu kā autoritatīvu pamatu: vispirms īsi nosauc rezultātu, tad ne vairāk kā vienā teikumā pamato to, nemainot skaitļus, notis vai mērvienības. Neizdomā papildu piemērus, alternatīvas vai pretrunīgus secinājumus. " + computedFact : system;
       const result = await generateText({
         model: getConfiguredModel(),
-        system,
+        system: verifiedSystem,
         messages: modelMessages,
         ...aiRequestOptions(AI_TIMEOUT_MS, 1200, signal),
       });
