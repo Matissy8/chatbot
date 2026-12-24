@@ -174,6 +174,21 @@ function explicitDottedDurationCheck(question: string) {
   return "Neatkarīgi pārbaudīts punktētas nots ilgums 32daļvērtībās: pamatnots " + base + ", pirmais punkts " + first + (second ? ", otrais punkts " + second : "") + ". Mērķa nots ilgums " + target + ". Rezultāts ir " + total + " prasītā ilguma notis.";
 }
 
+
+function scopedTheoryFact(question: string) {
+  const q = question.normalize("NFC").toLowerCase();
+  if (/pagarinājuma sait/u.test(q) && /alterācij|takt|diēz|bemol|atcēl/u.test(q) && /vienād|atšķirīg|dažād|pāri|pārv/u.test(q)) {
+    return "Noteikums: pagarinājuma saite var sasaistīt tikai identisku skaņas augstumu; atšķirīgas faktiskās skaņas tā nesavieno. Gadījuma alterācija saglabājas piesaistītajai notij pāri taktssvītrai. Jaunai nesasaistītai notij zīmi vērtē pēc atslēgas un jaunās takts, nevis automātiski atkārto vai obligāti lieto bekaru. Viena burta atšķirīgas alterācijas ne vienmēr atšķiras tikai par pustoni. Ja prasīts konkrēts gadījums, izmanto tikai dotās notis un šo noteikumu.";
+  }
+  if (/frīģisk/u.test(q) && /puskadenc/u.test(q) && /bas[asāu]/u.test(q) && /vai|var|pietiek|secin|pierād/u.test(q)) {
+    return "Noteikums: klasiskajā minorā tikai basa VI→V pustonis lejup nepierāda frīģisku puskadenci. Jāpārbauda pārējo balsu akordi (iv6→V pamatstāvoklī) un faktiskā frāzes robeža. Nav jādod izdomāti citi akordu piemēri: paskaidro tikai šos nosacījumus.";
+  }
+  if (/apvērsum/u.test(q) && /septakord/u.test(q) && /bas[asāu]/u.test(q) && !/mažor[āa]|minor[āa]|skaņkārt/u.test(q) && (!/tonalitāt/u.test(q) || /bez tonalitāt/u.test(q))) {
+    return "Septakorda apvērsumu nosaka akorda sastāvdaļa basā: pamatskaņa ir 7 (pamatstāvoklis), terca 6/5, kvinta 4/3 (terckvartakords), septīma 2 jeb 4/2. Bez tonalitātes nevar apgalvot D, S, T funkciju vai romiešu pakāpi; nosauc tikai apvērsumu un akorda sastāvdaļu basā atbilstoši dotajām skaņām.";
+  }
+  return "";
+}
+
 async function handlePost(request: Request) {
   if (
     process.env.VERCEL_ENV !== "preview" ||
@@ -427,8 +442,8 @@ async function handlePost(request: Request) {
         }
         return { role: message.role, content: message.content };
       });
-      const computedFact = !lastMessage.image && language === "lv" ? [explicitSingleIntervalTarget(lastMessage.content), explicitSimpleMeasureRemainder(lastMessage.content), explicitDottedDurationCheck(lastMessage.content)].filter(Boolean).join(" ") : "";
-      const verifiedSystem = computedFact ? "Tu esi precīzs latviešu mūzikas teorijas skolotājs. Dotais zemāk ir deterministisks aprēķins no lietotāja jautājuma, nevis minējums. Izmanto tikai šo aprēķinu kā autoritatīvu pamatu: vispirms īsi nosauc rezultātu, tad ne vairāk kā vienā teikumā pamato to, nemainot skaitļus, notis vai mērvienības. Neizdomā papildu piemērus, alternatīvas vai pretrunīgus secinājumus. " + computedFact : system;
+      const computedFact = !lastMessage.image && language === "lv" ? [explicitSingleIntervalTarget(lastMessage.content), explicitSimpleMeasureRemainder(lastMessage.content), explicitDottedDurationCheck(lastMessage.content), scopedTheoryFact(lastMessage.content)].filter(Boolean).join(" ") : "";
+      const verifiedSystem = computedFact ? "Tu esi precīzs latviešu mūzikas teorijas skolotājs. Dotais zemāk ir pārbaudīts mūzikas teorijas noteikums vai deterministisks aprēķins no lietotāja jautājuma, nevis minējums. Izmanto to kā autoritatīvu pamatu: vispirms īsi nosauc rezultātu, tad ne vairāk kā divos teikumos pamato to, nemainot skaitļus, notis vai mērvienības. Nosauc funkciju tikai tad, ja to ļauj dotais konteksts. Neizdomā papildu piemērus, alternatīvas vai pretrunīgus secinājumus. " + computedFact : system;
       const result = await generateText({
         model: getConfiguredModel(),
         system: verifiedSystem,
