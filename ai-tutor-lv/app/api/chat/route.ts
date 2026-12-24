@@ -159,7 +159,7 @@ function explicitSimpleMeasureRemainder(question: string) {
   const count = /^\d+$/.test(m[3]) ? Number(m[3]) : names.indexOf(m[3])+1;
   const total = Number(m[1])*32/Number(m[2]), used = count*values[m[4]], missing = total-used;
   if (count < 1 || missing < 0 || missing % values[m[5]]) return "";
-  return "Neatkarīgi pārbaudīts vienkāršas takts atlikums 32daļvērtībās: kopā " + total + ", dotas " + used + ", trūkst " + missing + ". Vajadzīgo paužu skaits: " + missing/values[m[5]] + ". Pirmajam teikumam un gala aprēķinam jāsakrīt.";
+  return "Neatkarīgi pārbaudīts vienkāršas takts atlikums trīsdesmitdivdaļvērtībās: kopā " + total + ", dotas " + used + ", trūkst " + missing + ". Vajadzīgo paužu skaits: " + missing/values[m[5]] + ". Pirmajam teikumam un gala aprēķinam jāsakrīt.";
 }
 
 
@@ -171,12 +171,22 @@ function explicitDottedDurationCheck(question: string) {
   const base = values[m[3]], first = base/2, second = m[2] === "dubultpunktēt" ? base/4 : 0, target = values[m[1]];
   const total = (base + first + second)/target;
   if (!Number.isInteger(total)) return "";
-  return "Neatkarīgi pārbaudīts punktētas nots ilgums 32daļvērtībās: pamatnots " + base + ", pirmais punkts " + first + (second ? ", otrais punkts " + second : "") + ". Mērķa nots ilgums " + target + ". Rezultāts ir " + total + " prasītā ilguma notis.";
+  return "Neatkarīgi pārbaudīts punktētas nots ilgums trīsdesmitdivdaļvērtībās: pamatnots " + base + ", pirmais punkts " + first + (second ? ", otrais punkts " + second : "") + ". Mērķa nots ilgums " + target + ". Rezultāts ir " + total + " prasītā ilguma notis.";
 }
 
 
 function scopedTheoryFact(question: string) {
   const q = question.normalize("NFC").toLowerCase();
+  if (/(?:6|9|12)\/(?:4|8|16)/u.test(q) && /cipar|saucēj|skaitītāj|ko nozīmē/u.test(q)) {
+    return "Saliktā trīsdaļu dalījuma metrā 6/8 augšējais skaitlis norāda sešas astotdaļvērtības taktī, apakšējais norāda astotdaļvērtības vienību. Parastais 6/8 pamatpulss ir divi sitieni pa trim astotdaļām (divas punktētas ceturtdaļnotis); 9/8 trīs šādi galvenie sitieni, 12/8 četri. Nošķir pamatpulsu no tā mazākajām dalījuma vienībām; ja saucējs ir cits, attiecīgi maini vienības nosaukumu.";
+  }
+  if (/kadenc/u.test(q) && /soprān/u.test(q) && /melodisk/u.test(q) && /pabeigt/u.test(q)) {
+    return "Robeža perioda beigās nosaka noslēguma kadences vietu, ne melodisko pabeigtību. Ja tonikas soprānā ir III vai V pakāpe, melodiskais noslēgums parasti ir nepabeigts; I soprānā dod melodisku stabilitāti. Pilnīgai autentiskajai kadencei nepieciešami D un T pamatstāvoklī un I soprānā. D–T pamatstāvokļos ar III vai V soprānā nav pilnīga autentiskā kadence.";
+  }
+  if (/rondo/u.test(q) && /refrēn|epizod/u.test(q)) {
+    return "Rondo refrēns (A) ir atpazīstams atkārtots pamatmateriāls, kas mijas ar kontrastējošām epizodēm. Refrēns atkārtojumos var būt variēts, ornamentēts vai saīsināts; tam nav jābūt burtiski nemainīgam. Klasiskās piecdaļu uzbūves piemērs ir ABACA.";
+  }
+
   if (/pagarinājuma sait/u.test(q) && /alterācij|takt|diēz|bemol|atcēl/u.test(q) && /vienād|atšķirīg|dažād|pāri|pārv/u.test(q)) {
     return "Noteikums: pagarinājuma saite var sasaistīt tikai identisku skaņas augstumu; atšķirīgas faktiskās skaņas tā nesavieno. Gadījuma alterācija saglabājas piesaistītajai notij pāri taktssvītrai. Jaunai nesasaistītai notij zīmi vērtē pēc atslēgas un jaunās takts, nevis automātiski atkārto vai obligāti lieto bekaru. Viena burta atšķirīgas alterācijas ne vienmēr atšķiras tikai par pustoni. Ja prasīts konkrēts gadījums, izmanto tikai dotās notis un šo noteikumu.";
   }
