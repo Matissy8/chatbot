@@ -175,8 +175,56 @@ function explicitDottedDurationCheck(question: string) {
 }
 
 
+// Independent backing calculation for an explicitly named major key's secondary dominant.
+function explicitMajorSecondaryDominant(question: string) {
+  const q = question.normalize("NFC").toLowerCase().trim();
+  const m = q.match(/^(do|re|mi|fa|sol|la|si)(?:\s+(diēza|bemola))?\s+mažorā\s+uzraksti\s+dd7\s+skaņas\s+no\s+pamatskaņas\s+un\s+nosauc\s+mērķa\s+dominantes\s+pamatskaņu[.!?]?$/u);
+  if (!m) return "";
+  const names = ["do","re","mi","fa","sol","la","si"], pitches = [0,2,4,5,7,9,11];
+  const tonic = names.indexOf(m[1]), tonicAcc = m[2] === "diēza" ? 1 : m[2] === "bemola" ? -1 : 0;
+  const note = (degree: number, chromaticOffset: number) => {
+    const pos = tonic + degree - 1, step = pos % 7;
+    const naturalPitch = pitches[step] + 12 * Math.floor(pos / 7);
+    const targetPitch = pitches[tonic] + tonicAcc + chromaticOffset;
+    const acc = targetPitch - naturalPitch;
+    if (Math.abs(acc) > 2) return null;
+    return names[step] + (acc > 0 ? "♯".repeat(acc) : "♭".repeat(-acc));
+  };
+  const notes = [note(2,2),note(4,6),note(6,9),names[tonic] + (tonicAcc === 1 ? "♯" : tonicAcc === -1 ? "♭" : "")];
+  const target = note(5,7);
+  if (notes.some(n => !n) || !target) return "";
+  return `Pārbaudīts DD7 konkrētajā mažorā: ${notes.join("–")}. Pamatskaņa ir II, lielā terca ir paaugstinātā IV, kvinta ir VI, mazā septīma ir I pakāpe. Mērķa dominantes pamatskaņa ir ${target} (V). Neizvieto DD7 uz paaugstinātās IV pakāpes, kas ir tā terca, nevis pamatskaņa.`;
+}
+
+function explicitMajorKeySignature(question: string) {
+  const q = question.normalize("NFC").toLowerCase().trim();
+  const m = q.match(/^nosauc\s+(do|re|mi|fa|sol|la|si)(?:\s+(diēza|bemola))?\s+mažora\s+atslēgas\s+zīmju\s+skaitu\s+un\s+pēdējās\s+divas\s+zīmes\s+to\s+parastajā\s+secībā[.!?]?$/u);
+  if (!m) return "";
+  const name = m[1]+(m[2] === "diēza" ? "♯" : m[2] === "bemola" ? "♭" : "");
+  const sharps = ["do","sol","re","la","mi","si","fa♯","do♯"], flats = ["do","fa","si♭","mi♭","la♭","re♭","sol♭","do♭"];
+  const s = sharps.indexOf(name), f = flats.indexOf(name);
+  if (s < 2 && f < 2) return "";
+  const signs = s >= 2 ? ["fa♯","do♯","sol♯","re♯","la♯","mi♯","si♯"].slice(0,s) : ["si♭","mi♭","la♭","re♭","sol♭","do♭","fa♭"].slice(0,f);
+  return `Pārbaudītais atslēgas zīmju skaits: ${signs.length} (${s >= 2 ? "diēzi" : "bemoli"}). Pilnā secība: ${signs.join(", ")}. Tieši pēdējās divas: ${signs.slice(-2).join(", ")}. Nesajauc priekšpēdējo ar trešo no beigām.`;
+}
+
 function scopedTheoryFact(question: string) {
   const q = question.normalize("NFC").toLowerCase();
+  const keyFact = explicitMajorKeySignature(question), ddFact = explicitMajorSecondaryDominant(question);
+  if (keyFact || ddFact) return keyFact || ddFact;
+  if (/mi\s+bemola\s+līdisk/u.test(q) && /iv\s+pakāp/u.test(q)) {
+    return "Mi bemola līdiskās skaņkārtas IV pakāpe ir la bez bemola; parastajā Mi bemola mažorā IV ir la♭. Mi♭–la ir palielināta kvarta (pl4; 6 pustoņi). Lieto latviešu nošu nosaukumus, nejauc si bemola burtu B ar la bemolu.";
+  }
+  if (/polifon/u.test(q) && /oktāv/u.test(q) && /melodij/u.test(q)) {
+    return "Vienas un tās pašas melodijas oktāvas dubultojums bez citām patstāvīgām melodiskām līnijām pats par sevi ir vienbalsīga melodiskā faktūra, ne polifonija. Polifonijai būtiskas ir patstāvīgas melodiskās līnijas; dažviet to ritms var sakrist, tāpēc neprasi obligāti atšķirīgu ritmu katrā vietā. Oktāvas dubultojums nav prīmas unisons.";
+  }
+  if (/kanon/u.test(q) && /brīv/u.test(q) && /imitācij/u.test(q)) {
+    return "Kanonā sekojošā balss atdarina vadošo pēc noteikta stingra principa visā kanoniskajā posmā (var būt apvērsums vai palielinājums). Brīvā imitācijā atdarinājums drīkst būt mainīts intervālos, ritmā vai ilgumā un var aptvert daļu vai visu tēmu; nav prasības atdarināt tikai sākumu. Izšķirošā ir stingra noteikuma ievērošana.";
+  }
+  if (/^ko nozīmē morendo[?!.]?$/u.test(q.trim())) {
+    return "Morendo nozīmē pamirstot, pakāpeniski izdziestot, parasti samazinot skaņas intensitāti un bieži arī tempu. Palēnināšana var būt daļa no izpildījuma, bet nav obligāts vienāds tempa noteikums visos kontekstos.";
+  }
+
   if (/(?:6|9|12)\/(?:4|8|16)/u.test(q) && /cipar|saucēj|skaitītāj|ko nozīmē/u.test(q)) {
     return "Saliktā trīsdaļu dalījuma metrā 6/8 augšējais skaitlis norāda sešas astotdaļvērtības taktī, apakšējais norāda astotdaļvērtības vienību. Parastais 6/8 pamatpulss ir divi sitieni pa trim astotdaļām (divas punktētas ceturtdaļnotis); 9/8 trīs šādi galvenie sitieni, 12/8 četri. Nošķir pamatpulsu no tā mazākajām dalījuma vienībām; ja saucējs ir cits, attiecīgi maini vienības nosaukumu.";
   }
