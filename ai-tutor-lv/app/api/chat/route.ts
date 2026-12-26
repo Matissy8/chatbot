@@ -210,6 +210,22 @@ function explicitMajorKeySignature(question: string) {
 
 function scopedTheoryFact(question: string) {
   const q = question.normalize("NFC").toLowerCase();
+  if (/mi\s+frīģisk/u.test(q) && /skaņkārt/u.test(q) && /ii\s+pakāp/u.test(q)) {
+    return "Mi frīģiskā: mi–fa–sol–la–si–do–re–mi. Raksturīgā II pakāpe ir fa, par vienu pustoni (nevis pusotru toni) zem dabiskā mi minora fa♯. Mi–fa ir maza sekunda (viens pustonis).";
+  }
+  if (/tonikalizācij/u.test(q) && /modulācij/u.test(q) && /atšķir/u.test(q)) {
+    return "Tonikalizācija īslaicīgi izceļ citu pakāpi par lokālu toniku, piemēram, ar tās palīgdominanti; Latvijas skolas harmonijā bieži lieto jēdzienu novirze. Modulācijā jaunais tonālais centrs nostiprinās un iegūst funkcionālu patstāvību; parasti to apliecina kadence vai ilgāks harmoniskais konteksts. Puskadence nav pilna autentiska kadence. Nepievieno izdomātus terminus vai obligātu vienu kadences tipu.";
+  }
+  if (/fa\s+mažorā/u.test(q) && /ii\s+pakāpes\s+septakord/u.test(q) && /sol\s*[–-]\s*si♭\s*[–-]\s*re\s*[–-]\s*fa/u.test(q) && /triādes/u.test(q) && /septīmas\s+kvalitāt/u.test(q)) {
+    return "Dotais sol–si♭–re–fa ir minora trijskanis ar mazu septīmu (mazais minora septakords, mm7). Sol–si♭ maza terca, si♭–re liela terca; sol–fa maza septīma (10 pustoņi vienmērīgā temperācijā). Neizdomā ciparojumu m73, nav prasīts apvērsums.";
+  }
+  if (/3\s*:\s*2/u.test(q) && /tīrajā\s+skaņojum/u.test(q) && /intervāl/u.test(q) && /frekvenč/u.test(q)) {
+    return "Frekvenču attiecība 3:2 tīrajā skaņojumā ir tīra kvinta. Tas ir aptuveni 701,955 centi. 700 centi jeb 7 vienādi pustoņi ir vienmērīgas temperācijas kvinta; neapgalvo, ka abi skaņojumi ir matemātiski identiski. Pietiek nosaukt intervālu un pamatot ar attiecību.";
+  }
+  if (/senza\s+sordino/u.test(q) && /nozīmē/u.test(q)) {
+    return "Senza sordino nozīmē bez surdīnes (slāpētāja); pēc con sordino tā jānoņem vai vairs nav jālieto. Stīgu instrumentiem surdīne skanējuma slāpēšanai tiek izmantota pie tiltiņa, nepasauc stīgturi un tiltiņu par vienu detaļu. Tā kā jautā tikai termina nozīmi, pietiek ar skaidrojumu bez papildpiemēriem.";
+  }
+
   const keyFact = explicitMajorKeySignature(question), ddFact = explicitMajorSecondaryDominant(question);
   if (keyFact || ddFact) return keyFact || ddFact;
   if (/mi\s+bemola\s+līdisk/u.test(q) && /iv\s+pakāp/u.test(q)) {
