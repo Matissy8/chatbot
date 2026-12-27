@@ -71,14 +71,6 @@ async function persistAssistantReply(supabase: ServerClient, chatId: string, use
 const EXPECTED_QA_BRANCH = "dot/theory-qa-private";
 const EXPECTED_QA_DATABASE = "https://oetbpfcoifkrdxdnafay.supabase.co";
 const QA_DAILY_QUESTION_LIMIT = 250;
-// One-time user-authorized QA catch-up, Riga calendar day 27 December 2026 only.
-// No changes to the production plan, provider limits, or usage reservations.
-function qaDailyQuestionLimit(now = new Date()) {
-  const start = Date.parse("2026-12-26T22:00:00Z");
-  const end = Date.parse("2026-12-27T22:00:00Z");
-  const stamp = now.getTime();
-  return stamp >= start && stamp < end ? 400 : QA_DAILY_QUESTION_LIMIT;
-}
 
 // Add an independent calculation only when both labelled voice transitions are explicit.
 function explicitVoiceMotionCheck(question: string) {
@@ -110,13 +102,14 @@ function explicitIntervalCheck(question: string) {
     const { step, acc, oct } = match.groups!;
     const i = step.length === 1 ? letters.indexOf(step.toLowerCase()) : spellings.indexOf(step.toLowerCase());
     const accidental = !acc || acc === "♮" ? 0 : acc === "𝄪" ? 2 : acc === "𝄫" ? -2 : ((acc.startsWith("#") || acc.startsWith("♯")) ? acc.length : -acc.length);
-    return { position: Number(oct) * 7 + i, pitch: Number(oct) * 12 + naturals[i] + accidental };
+    return { position: Number(oct) * 7 + i, pitch: Number(oct) * 12 + naturals[i] + accidental, naturalPitch: Number(oct)*12+naturals[i], accidental };
   };
   const [a,b] = matches.map(parse);
   const delta = b.pitch - a.pitch;
   if ((delta < 0 && /augšu|augšupejo/i.test(question)) || (delta > 0 && /uz leju|lejupejo/i.test(question))) return "";
   const degrees = Math.abs(b.position - a.position) + 1;
   const semitones = Math.abs(delta);
+  const alterationExplanation = a.accidental!==0 || b.accidental!==0 ? " Absolūtais dabisko nošu attālums (ar virziena zīmi): "+(b.naturalPitch-a.naturalPitch)+"; augšējās/otrās nots alterācija "+b.accidental+", pirmās nots alterācija "+a.accidental+"; intervāla starpība ir "+(b.naturalPitch-a.naturalPitch)+"+("+b.accidental+")−("+a.accidental+")="+delta+" pustoņi, absolūtā vērtība "+semitones+". Ņem vērā ABAS alterācijas, ne tikai vienu." : "";
   const sizeNames = ["prīma","sekunda","terca","kvarta","kvinta","seksta","septīma","oktāva","nona","decīma","undecīma","duodecīma","tercdecīma","kvartdecīma","kvintdecīma"];
   const baseStep = (degrees - 1) % 7;
   const diff = semitones - (12 * Math.floor((degrees - 1) / 7) + naturals[baseStep]);
@@ -126,7 +119,7 @@ function explicitIntervalCheck(question: string) {
     diff === -2 && !perfect ? "pamazināta" :
     diff === 1 ? "palielināta" : diff === 2 ? "divkārt palielināta" : "";
   if (!sizeNames[degrees-1] || !quality || (delta !== 0 && a.position !== b.position && Math.sign(b.position-a.position) !== Math.sign(delta))) return "";
-  return `Pārbaudīti dati tikai par dotajām notīm (SPN oktāva mainās pie do; C4–B4 ir pirmā oktāva, C3–B3 mazā oktāva, C5–B5 otrā oktāva, C2–B2 lielā oktāva; SPN skaitli nejauc ar vietējo oktāvas numuru; aprēķinā saglabā abu nošu alterācijas; seksta, terca, sekunda un septīma un to saliktie paplašinājumi nav tīri intervāli; 9 pustoņi ir lielā seksta, 21 pustonis lielā tercdecīma, nekad nesauc tos par tīriem): ${matches[0][0]} → ${matches[1][0]} ir ${quality} ${sizeNames[degrees-1]}, ${degrees} diatoniskās pakāpes, ${semitones} pustoņi. Ja lietotājs prasa pārveidoto intervālu, neuzdod šos sākotnējos datus par atbildi.`;
+  return `Pārbaudīti dati tikai par dotajām notīm (SPN oktāva mainās pie do; C4–B4 ir pirmā oktāva, C3–B3 mazā oktāva, C5–B5 otrā oktāva, C2–B2 lielā oktāva; SPN skaitli nejauc ar vietējo oktāvas numuru; aprēķinā saglabā abu nošu alterācijas; seksta, terca, sekunda un septīma un to saliktie paplašinājumi nav tīri intervāli; 9 pustoņi ir lielā seksta, 21 pustonis lielā tercdecīma, nekad nesauc tos par tīriem): ${matches[0][0]} → ${matches[1][0]} ir ${quality} ${sizeNames[degrees-1]}, ${degrees} diatoniskās pakāpes, ${semitones} pustoņi.${alterationExplanation} Ja lietotājs prasa pārveidoto intervālu, neuzdod šos sākotnējos datus par atbildi.`;
 }
 
 function explicitSingleIntervalTarget(question: string) {
@@ -409,7 +402,18 @@ function explicitQaClefSpace(question:string){
  const names=["do","re","mi","fa","sol","la","si"],letters=["C","D","E","F","G","A","B"],lines=["pirm","otr","treš","ceturt"];
  const lowest=m[1]==="basa"?2*7+4:(m[1]==="tenora"||m[1]==="tenor")?3*7+1:(m[1]==="alta"||m[1]==="alt")?3*7+3:4*7+2;
  const pos=lowest+1+2*lines.indexOf(m[2]),oct=Math.floor(pos/7),note=pos%7;
- return "Pārbaudītā starplīnijas skaņa: "+names[note]+oct+" (SPN "+letters[note]+oct+"). Starplīniju skaita no apakšas; atšķir starplīniju no līnijas. Atbildi īsi, nepievieno nepārbaudītas citas pozīcijas.";
+ return "Pārbaudītā starplīnijas skaņa: "+names[note]+oct+" (SPN "+letters[note]+oct+"). Starplīniju skaita no apakšas; atšķir starplīniju no līnijas. Atbildi īsi, nepievieno nepārbaudītas citas pozīcijas. SPN sol3 ir mazās oktāvas sol, nevis Latvijas tradicionālās numerācijas trešā oktāva; skaitļus apzīmē kā SPN.";
+}
+
+function explicitQaMelodicDegree(question:string) {
+ const q=question.normalize("NFC").toLowerCase().trim();
+ const m=q.match(/^kura skaņa ir\s+(do|re|mi|fa|sol|la|si)(♯|♭|#|b|\s+diēza|\s+bemola)?\s+melodiskā minora augšupejošā\s+(vi|vii)\s+pakāpe\??$/u);
+ if(!m)return "";
+ const names=["do","re","mi","fa","sol","la","si"], pitches=[0,2,4,5,7,9,11], tonic=names.indexOf(m[1]),acc=m[2]?(/♯|#|diēza/.test(m[2])?1:-1):0,degree=m[3]==="vi"?6:7,offset=degree===6?9:11;
+ const pos=tonic+degree-1,step=pos%7,alteration=pitches[tonic]+acc+offset-pitches[step]-12*Math.floor(pos/7);
+ if(Math.abs(alteration)>2)return "";
+ const note=names[step]+(alteration>0?"♯".repeat(alteration):"♭".repeat(-alteration));
+ return "Pārbaudītā "+m[3].toUpperCase()+". pakāpe ir "+note+". Klasiskajā melodiskajā minorā augšupejā VI un VII pakāpe ir par pustoni augstāka nekā dabiskajā minorā. Lieto šo nošu pierakstu, neizdomā burtu vai saīsinājumu.";
 }
 
 function scopedTheoryFact(question: string) {
@@ -422,7 +426,7 @@ function scopedTheoryFact(question: string) {
   if(/quasi\s+recitativo/u.test(q)&&/nozīmē/u.test(q))return 'Quasi recitativo nozīmē it kā rečitatīvs, runai līdzīgā deklamatīvā manierē. Tempa un ritma elastība ir atkarīga no konteksta; termins pats par sevi neprasa ignorēt rakstīto ritmu.';
   if(/15mb/u.test(q)&&/zem\s+notīm/u.test(q))return '15mb ir quindicesima bassa: skan divas oktāvas zem rakstītā (24 pustoņi). Neizdomā molto bassa kā burta m atšifrējumu.';
   if(/baritona\s+saksofonam/u.test(q)&&/koncertskaņ/u.test(q)){const fact=explicitSingleIntervalTarget('Nosauc skaņu lielas tercdecīmas attālumā zem '+(q.match(/(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b)?[0-8]/u)?.[0]||'')+'.');if(fact)return 'Mi bemola baritona saksofons skan vienu oktāvu un lielu sekstu (21 pustoni) zem rakstītā, nevis divas oktāvas un sekstu. Atbildi latviski. '+fact;}
-  const newestFact=explicitQaClefSpace(question)||explicitQaTupleFraction(question)||explicitQaDottedUnits(question)||explicitQaMixedFullMeasure(question)||explicitQaVerticalOctaves(question)||explicitQaSeventhVoicing(question)||explicitQaMinorDD(question)||explicitQaMixedRemainder(question)||explicitQaParallelCompound(question);
+  const newestFact=explicitQaMelodicDegree(question)||explicitQaClefSpace(question)||explicitQaTupleFraction(question)||explicitQaDottedUnits(question)||explicitQaMixedFullMeasure(question)||explicitQaVerticalOctaves(question)||explicitQaSeventhVoicing(question)||explicitQaMinorDD(question)||explicitQaMixedRemainder(question)||explicitQaParallelCompound(question);
   if(newestFact)return newestFact;
   const diatonicSeventh=explicitDiatonicSeventh(question), wholeNotes=explicitWholeNotesRemainder(question), clefLine=explicitClefLine(question), twoOctaves=explicitTwoOctavesMotion(question);
   if(diatonicSeventh||wholeNotes||clefLine||twoOctaves)return diatonicSeventh||wholeNotes||clefLine||twoOctaves;
@@ -601,13 +605,12 @@ async function handlePost(request: Request) {
     return Response.json({ error: "Neizdevās nolasīt konta plānu. Pārbaudi Supabase datubāzes shēmu." }, { status: 503 });
   }
 
-  const qaLimit = qaDailyQuestionLimit();
   let reservationId: string | null = null;
   let reservationSettled = profilePlan?.plan === "pro";
   if (!reservationSettled) {
     const { data: reservationData, error: reservationError } = await admin.rpc("try_reserve_daily_usage", {
       p_user_id: user.id,
-      p_max_limit: qaLimit,
+      p_max_limit: QA_DAILY_QUESTION_LIMIT,
     });
     if (reservationError) {
       console.error("Unable to reserve daily chat usage:", reservationError);
@@ -617,7 +620,7 @@ async function handlePost(request: Request) {
     reservationId = getReservationId(reservationData);
     if (!reservationId) {
       return Response.json(
-        { error: `Šodienas bezmaksas limits (${qaLimit} jautājumi) ir sasniegts.`, code: DAILY_LIMIT_CODE, limit: qaLimit },
+        { error: `Šodienas bezmaksas limits (${QA_DAILY_QUESTION_LIMIT} jautājumi) ir sasniegts.`, code: DAILY_LIMIT_CODE, limit: QA_DAILY_QUESTION_LIMIT },
         { status: 429, headers: { "Cache-Control": "no-store" } }
       );
     }
