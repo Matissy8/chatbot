@@ -101,7 +101,7 @@ function explicitVoiceMotionCheck(question: string) {
 // Read-only backing calculation for written note pairs with explicit octave numbers.
 function explicitIntervalCheck(question: string) {
   if (!/interv[āa]l|pustoņ/i.test(question)) return "";
-  const matches = [...question.normalize("NFC").matchAll(new RegExp(String.raw`(?<![\p{L}\p{N}])(?<step>do|re|mi|fa|sol|la|si|[cdefgah])\s*(?<acc>##|♯♯|bb|♭♭|#|♯|b|♭)?(?<oct>[0-8])(?![\p{L}\p{N}])`, "giu"))];
+  const matches = [...question.normalize("NFC").matchAll(new RegExp(String.raw`(?<![\p{L}\p{N}])(?<step>do|re|mi|fa|sol|la|si|[cdefgah])\s*(?<acc>##|♯♯|bb|♭♭|𝄪|𝄫|♮|#|♯|b|♭)?(?<oct>[0-8])(?![\p{L}\p{N}])`, "giu"))];
   if (matches.length !== 2) return "";
   const spellings = ["do","re","mi","fa","sol","la","si"];
   const letters = "cdefgah";
@@ -109,7 +109,7 @@ function explicitIntervalCheck(question: string) {
   const parse = (match: RegExpMatchArray) => {
     const { step, acc, oct } = match.groups!;
     const i = step.length === 1 ? letters.indexOf(step.toLowerCase()) : spellings.indexOf(step.toLowerCase());
-    const accidental = acc ? ((acc.startsWith("#") || acc.startsWith("♯")) ? acc.length : -acc.length) : 0;
+    const accidental = !acc || acc === "♮" ? 0 : acc === "𝄪" ? 2 : acc === "𝄫" ? -2 : ((acc.startsWith("#") || acc.startsWith("♯")) ? acc.length : -acc.length);
     return { position: Number(oct) * 7 + i, pitch: Number(oct) * 12 + naturals[i] + accidental };
   };
   const [a,b] = matches.map(parse);
@@ -126,7 +126,7 @@ function explicitIntervalCheck(question: string) {
     diff === -2 && !perfect ? "pamazināta" :
     diff === 1 ? "palielināta" : diff === 2 ? "divkārt palielināta" : "";
   if (!sizeNames[degrees-1] || !quality || (delta !== 0 && a.position !== b.position && Math.sign(b.position-a.position) !== Math.sign(delta))) return "";
-  return `Pārbaudīti dati tikai par dotajām notīm (SPN oktāva mainās pie do; C4–B4 ir pirmā oktāva, C3–B3 mazā oktāva; aprēķinā saglabā abu nošu alterācijas; seksta, terca, sekunda un septīma un to saliktie paplašinājumi nav tīri intervāli; 9 pustoņi ir lielā seksta, 21 pustonis lielā tercdecīma, nekad nesauc tos par tīriem): ${matches[0][0]} → ${matches[1][0]} ir ${quality} ${sizeNames[degrees-1]}, ${degrees} diatoniskās pakāpes, ${semitones} pustoņi. Ja lietotājs prasa pārveidoto intervālu, neuzdod šos sākotnējos datus par atbildi.`;
+  return `Pārbaudīti dati tikai par dotajām notīm (SPN oktāva mainās pie do; C4–B4 ir pirmā oktāva, C3–B3 mazā oktāva, C5–B5 otrā oktāva, C2–B2 lielā oktāva; SPN skaitli nejauc ar vietējo oktāvas numuru; aprēķinā saglabā abu nošu alterācijas; seksta, terca, sekunda un septīma un to saliktie paplašinājumi nav tīri intervāli; 9 pustoņi ir lielā seksta, 21 pustonis lielā tercdecīma, nekad nesauc tos par tīriem): ${matches[0][0]} → ${matches[1][0]} ir ${quality} ${sizeNames[degrees-1]}, ${degrees} diatoniskās pakāpes, ${semitones} pustoņi. Ja lietotājs prasa pārveidoto intervālu, neuzdod šos sākotnējos datus par atbildi.`;
 }
 
 function explicitSingleIntervalTarget(question: string) {
@@ -345,7 +345,7 @@ function explicitQaMinorDD(question:string) {
   const names=["do","re","mi","fa","sol","la","si"], pitches=[0,2,4,5,7,9,11], tonic=names.indexOf(m[1]), acc=m[2]?(/♯|#|diēza/.test(m[2])?1:-1):0;
   const note=(degree:number,offset:number)=>{const pos=tonic+degree-1, step=pos%7, alteration=pitches[tonic]+acc+offset-pitches[step]-12*Math.floor(pos/7);return Math.abs(alteration)>2?null:names[step]+(alteration>0?"♯".repeat(alteration):"♭".repeat(-alteration))};
   const notes=[note(2,2),note(4,6),note(6,9),note(1,0)];if(notes.some(v=>!v))return "";
-  return "Pārbaudīts DD7 (V7 no dominantes): "+notes.join("–")+". II, paaugstinātā IV, majoram atbilstošā VI (minorā paaugstināta VI), I pakāpe; struktūra 4+3+3 pustoņi. Nelieto sajauktu vācu B/H pierakstu.";
+  return "Pārbaudīts DD7 (V7 no dominantes): "+notes.join("–")+". II, paaugstinātā IV, majoram atbilstošā VI (minorā paaugstināta VI), I pakāpe; struktūra 4+3+3 pustoņi. Kvalitāte: mažora trijskanis ar mazo septīmu no akorda pamatskaņas (10 pustoņi). Nelieto neskaidru apzīmējumu mažora septakords ar mazo tercīti virsū. Nelieto sajauktu vācu B/H pierakstu.";
 }
 function explicitQaParallelCompound(question:string) {
   const q=question.normalize("NFC").toLowerCase();
@@ -359,9 +359,9 @@ function explicitQaParallelCompound(question:string) {
 }
 
 function explicitQaDottedUnits(q:string) {
- const m=q.normalize("NFC").toLowerCase().trim().match(/^cik\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ)notu\s+ir\s+vienā\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ)notī\s+ar\s+(vienu punktu|diviem punktiem|(?:trīs|trim) punktiem)\??$/u);
+ const m=q.normalize("NFC").toLowerCase().trim().match(/^cik\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ|sešdesmitceturtdaļ|simtdivdesmitastotdaļ)notu\s+ir\s+vienā\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ|sešdesmitceturtdaļ|simtdivdesmitastotdaļ)notī\s+ar\s+(vienu punktu|diviem punktiem|(?:trīs|trim) punktiem)\??$/u);
  if(!m)return "";
- const v:Record<string,number>={pus:16,ceturtdaļ:8,astotdaļ:4,sešpadsmitdaļ:2,trīsdesmitdivdaļ:1};
+ const v:Record<string,number>={pus:16,ceturtdaļ:8,astotdaļ:4,sešpadsmitdaļ:2,trīsdesmitdivdaļ:1,sešdesmitceturtdaļ:0.5,simtdivdesmitastotdaļ:0.25};
  const n=m[3]==="vienu punktu"?1:m[3]==="diviem punktiem"?2:3, total=v[m[2]]*(2-Math.pow(2,-n))/v[m[1]];
  return "Pārbaudīts rezultāts: "+total+" prasītā ilguma notis. Pamatnots un punktu daļas kopā "+v[m[2]]*(2-Math.pow(2,-n))+" trīsdesmitdivdaļvērtības, dalot ar "+v[m[1]]+". Pirmajam teikumam un gala atbildei jābūt vienādiem.";
 }
@@ -388,7 +388,7 @@ function explicitQaLatvian(question:string,uiLanguage:string){
 }
 function explicitQaExactInterval(question:string){
  const q=question.normalize("NFC").toLowerCase().trim();
- if(!/^(?:no\s+)?(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b){0,2}[0-8]\s+(?:uz|līdz)\s+(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b){0,2}[0-8],?\s+kāds intervāls un cik pustoņu\??$/u.test(q))return "";
+ if(!/^(?:no\s+)?(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b|♮|𝄪|𝄫){0,2}[0-8]\s+(?:uz|līdz)\s+(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b|♮|𝄪|𝄫){0,2}[0-8],?\s+kāds intervāls un cik pustoņu\??$/u.test(q))return "";
  return explicitIntervalCheck(question)+" Lieto tikai pārbaudīto intervāla nosaukumu un pustoņu skaitu, nepievieno nepareizu pamatintervāla kvalitāti. Atbildi latviski.";
 }
 function explicitQaTupleFraction(question:string){
