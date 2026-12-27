@@ -71,6 +71,14 @@ async function persistAssistantReply(supabase: ServerClient, chatId: string, use
 const EXPECTED_QA_BRANCH = "dot/theory-qa-private";
 const EXPECTED_QA_DATABASE = "https://oetbpfcoifkrdxdnafay.supabase.co";
 const QA_DAILY_QUESTION_LIMIT = 250;
+// One-time user-authorized QA catch-up, Riga calendar day 27 December 2026 only.
+// No changes to the production plan, provider limits, or usage reservations.
+function qaDailyQuestionLimit(now = new Date()) {
+  const start = Date.parse("2026-12-26T22:00:00Z");
+  const end = Date.parse("2026-12-27T22:00:00Z");
+  const stamp = now.getTime();
+  return stamp >= start && stamp < end ? 400 : QA_DAILY_QUESTION_LIMIT;
+}
 
 // Add an independent calculation only when both labelled voice transitions are explicit.
 function explicitVoiceMotionCheck(question: string) {
@@ -580,12 +588,13 @@ async function handlePost(request: Request) {
     return Response.json({ error: "Neizdevās nolasīt konta plānu. Pārbaudi Supabase datubāzes shēmu." }, { status: 503 });
   }
 
+  const qaLimit = qaDailyQuestionLimit();
   let reservationId: string | null = null;
   let reservationSettled = profilePlan?.plan === "pro";
   if (!reservationSettled) {
     const { data: reservationData, error: reservationError } = await admin.rpc("try_reserve_daily_usage", {
       p_user_id: user.id,
-      p_max_limit: QA_DAILY_QUESTION_LIMIT,
+      p_max_limit: qaLimit,
     });
     if (reservationError) {
       console.error("Unable to reserve daily chat usage:", reservationError);
@@ -595,7 +604,7 @@ async function handlePost(request: Request) {
     reservationId = getReservationId(reservationData);
     if (!reservationId) {
       return Response.json(
-        { error: `Šodienas bezmaksas limits (${QA_DAILY_QUESTION_LIMIT} jautājumi) ir sasniegts.`, code: DAILY_LIMIT_CODE, limit: QA_DAILY_QUESTION_LIMIT },
+        { error: `Šodienas bezmaksas limits (${qaLimit} jautājumi) ir sasniegts.`, code: DAILY_LIMIT_CODE, limit: qaLimit },
         { status: 429, headers: { "Cache-Control": "no-store" } }
       );
     }
