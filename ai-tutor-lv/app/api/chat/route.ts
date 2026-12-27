@@ -249,8 +249,78 @@ function explicitTripleDottedDuration(question: string) {
   return "Pārbaudīts trīspunktētas nots ilgums trīsdesmitdivdaļvērtībās: "+parts.join(" + ")+" = "+parts.reduce((a,b)=>a+b,0)+". Prasītā nots ilgums šajās vienībās ir "+target+"; rezultāts "+total+" prasītā ilguma notis. Ievadā norādi tieši šo rezultātu.";
 }
 
+function explicitDiatonicSeventh(question: string) {
+  const q = question.normalize("NFC").toLowerCase().trim();
+  const m = q.match(/^(?:uzraksti\s+)?(do|re|mi|fa|sol|la|si)(?:\s+(diēza|bemola))?\s+(mažorā|mažora|harmoniskajā\s+minorā|harmoniskā\s+minora|dabiskajā\s+minorā|dabiskā\s+minora)\s+(?:uzraksti\s+)?(vii|vi|iv|iii|ii|v|i)\s+pakāpes\s+septakordu\s+un\s+nosauc\s+kvalitāti[?!.]?$/u);
+  if (!m) return "";
+  const names=["do","re","mi","fa","sol","la","si"], pitches=[0,2,4,5,7,9,11], roman=["i","ii","iii","iv","v","vi","vii"];
+  const tonic=names.indexOf(m[1]), acc=m[2]==="diēza"?1:m[2]==="bemola"?-1:0, degree=roman.indexOf(m[4]);
+  const scale=m[3].startsWith("mažor")?[0,2,4,5,7,9,11]:m[3].startsWith("harmonisk")?[0,2,3,5,7,8,11]:[0,2,3,5,7,8,10];
+  const pitchAt=(i:number)=>pitches[tonic]+acc+scale[i%7]+12*Math.floor(i/7);
+  const spelling=(i:number)=>{
+    const pos=tonic+i, step=pos%7, alteration=pitchAt(i)-pitches[step]-12*Math.floor(pos/7);
+    return Math.abs(alteration)>2?null:names[step]+(alteration>0?"♯".repeat(alteration):"♭".repeat(-alteration));
+  };
+  const indices=[degree,degree+2,degree+4,degree+6], notes=indices.map(spelling);
+  if(notes.some(n=>n===null))return "";
+  const [third,fifth,seventh]=indices.slice(1).map(i=>pitchAt(i)-pitchAt(degree));
+  const triad=third===3&&fifth===6?"pamazināta":third===3&&fifth===7?"minora":third===4&&fifth===7?"mažora":third===4&&fifth===8?"palielināta":"";
+  const seventhName=seventh===9?"pamazināta":seventh===10?"maza":seventh===11?"liela":"";
+  if(!triad||!seventhName)return "";
+  return "Deterministiski aprēķinātas skaņas: "+notes.join("–")+". Triāde "+triad+"; septīma "+seventhName+" ("+seventh+" pustoņi). Lieto latviešu nošu nosaukumus, nevis izdomātus tulkojumus. Katru akorda skaņu izvēlas no tās pašas dotās skaņkārtas ar tercu soli, nevis aizstāj pēdējo ar VII pakāpi.";
+}
+
+function explicitWholeNotesRemainder(question: string) {
+  const q=question.normalize("NFC").toLowerCase().trim();
+  const m=q.match(/^([1-9]\d?)\/(1|2|4|8|16|32)\s+taktī\s+ir\s+(viena|divas|trīs|četras|piecas|sešas|[1-9]\d?)\s+vesel(?:a|as)\s+not(?:s|is)\.\s*cik\s+ceturtdaļnotu\s+vērtību\s+trūkst\s+līdz\s+pilnai\s+taktij\??$/u);
+  if(!m)return "";
+  const names=["viena","divas","trīs","četras","piecas","sešas"], n=/^\d+$/.test(m[3])?Number(m[3]):names.indexOf(m[3])+1;
+  const total=Number(m[1])*4/Number(m[2]), used=n*4, missing=total-used;
+  if(n<1||missing<0||!Number.isInteger(missing))return "";
+  return "Pārbaudīts: "+m[1]+"/"+m[2]+" takts ietilpība ceturtdaļvērtībās ir "+total+" (skaitītājs reizināts ar 4 un dalīts ar saucēju), "+n+" veselas notis ir "+used+" ceturtdaļvērtības. Trūkst "+missing+" ceturtdaļvērtību."+(m[1]==="4"&&m[2]==="2"?" 4/2 nozīmē četras pusnotis, ne četras veselas notis.":"");
+}
+
+function explicitClefLine(question: string) {
+  const q=question.normalize("NFC").toLowerCase().trim();
+  const m=q.match(/^(basa|tenora|alta|vijoles|vijoļ)\s*atslēgā\s+uz\s+(pirmās|otrās|trešās|ceturtās|piektās)\s+līnijas\s+no\s+apakšas:\s*kāda\s+nots\s+un\s+oktāva\s+spn\??$/u);
+  if(!m)return "";
+  const lines=["pirmās","otrās","trešās","ceturtās","piektās"], names=["do","re","mi","fa","sol","la","si"], letters=["C","D","E","F","G","A","B"];
+  const lowest=m[1]==="basa"?2*7+4:m[1]==="tenora"?3*7+1:m[1]==="alta"?3*7+3:4*7+2;
+  const pos=lowest+2*lines.indexOf(m[2]), oct=Math.floor(pos/7), note=pos%7;
+  return "Pārbaudīta līnijas pamatskaņa bez alterācijām: "+names[note]+oct+" (SPN "+letters[note]+oct+"). SPN B nozīmē si bez bemola; B♭ norāda si bemolu. Latvijas/vācu apzīmējums H ir si bez bemola. Neizdomā alterāciju, kas nav dota.";
+}
+
+function explicitTwoOctavesMotion(question: string) {
+  const q=question.normalize("NFC").toLowerCase();
+  if(!/divas\s+oktāvas/u.test(q)||!/abi\s+virzās\s+augšup/u.test(q))return "";
+  const pattern=String.raw`(do|re|mi|fa|sol|la|si)(♯|♭|#|b)?([0-8])`;
+  const parse=(name:string)=>{
+    const m=q.match(new RegExp(name+"\\s+"+pattern+"\\s*→\\s*"+pattern,"u"));
+    if(!m)return null;
+    const steps=["do","re","mi","fa","sol","la","si"], pitches=[0,2,4,5,7,9,11];
+    const value=(n:string,a:string|undefined,o:string)=>Number(o)*12+pitches[steps.indexOf(n)]+(a?(/[♯#]/.test(a)?1:-1):0);
+    return [value(m[1],m[2],m[3]),value(m[4],m[5],m[6])];
+  };
+  const b=parse("bass"),s=parse("soprāns");if(!b||!s)return "";
+  const bm=b[1]-b[0],sm=s[1]-s[0],span=s[1]-b[1];
+  return "Pārbaudīts: bass "+bm+" pustoņi, soprāns "+sm+" pustoņi; beigu intervāls "+span+" pustoņi. "+(bm>0&&sm>0&&span===24?"Jā: abas balsis virzās augšup, un divas oktāvas ir 24 pustoņi.":"Nē, neizpildās abi nosacījumi.")+(bm*sm>0&&Math.abs(bm)!==Math.abs(sm)?" Dažādi soļi vienā virzienā ir vienvirziena kustība, nevis paralēlu intervālu atkārtošanās.":"");
+}
+
 function scopedTheoryFact(question: string) {
   const q = question.normalize("NFC").toLowerCase();
+  const diatonicSeventh=explicitDiatonicSeventh(question), wholeNotes=explicitWholeNotesRemainder(question), clefLine=explicitClefLine(question), twoOctaves=explicitTwoOctavesMotion(question);
+  if(diatonicSeventh||wholeNotes||clefLine||twoOctaves)return diatonicSeventh||wholeNotes||clefLine||twoOctaves;
+  if (/undecīm/u.test(q) && /18\s+pustoņ/u.test(q) && /liel/u.test(q)) {
+    const notes=[...q.matchAll(/(?<![\p{L}\p{N}])(do|re|mi|fa|sol|la|si)(##|♯♯|bb|♭♭|#|♯|b|♭)?([0-8])(?![\p{L}\p{N}])/gu)];
+    const up=/augšup|uz augšu|virs/u.test(q), down=/lejup|uz leju|zem/u.test(q);
+    const target=notes.length===1&&up!==down?explicitSingleIntervalTarget("Nosauc skaņu palielinātas undecīmas attālumā "+(up?"virs ":"zem ")+notes[0][0]+"."):"";
+    return "Undecīma ir kvarta kopā ar oktāvu: 8+4−1=11 diatoniskās pakāpes, ne 1+4=11. 18 pustoņi ir palielināta undecīma, ne liela undecīma. "+target;
+  }
+  if (/^ko nozīmē con sordino[?!.]?$/u.test(q.trim())) return "Con sordino nozīmē ar surdīni (slāpētāju). Pietiek nosaukt nozīmi. Stīgu instrumenta surdīne pie tiltiņa nav tapiņa, un klavieru vēsturiskās sordino norādes nedrīkst automātiski pielīdzināt una corda kreisajam pedālim.";
+  if (/kontrabas/u.test(q) && /rakstīt/u.test(q) && /koncertaugstum/u.test(q)) {
+    const n=q.match(/(?<![\p{L}\p{N}])(do|re|mi|fa|sol|la|si)(♭|♯|b|#)?([1-8])(?![\p{L}\p{N}])/u);
+    if(n)return "Standarta kontrabasa pierakstā reālais skanējums ir oktāvu zem rakstītā: "+n[0]+" skan "+n[1]+(n[2]||"")+(Number(n[3])-1)+". Nav jāpievieno nots atrašanās līnijkopā, ja tā nav prasīta; basa atslēgas ceturtajā līnijā ir fa3, ne sol3.";
+  }
   const voiceFifth = explicitCompoundVoiceFifth(question), tupletRemainder = explicitPulseTupletRemainder(question), tripleDot = explicitTripleDottedDuration(question);
   if (voiceFifth || tupletRemainder || tripleDot) return voiceFifth || tupletRemainder || tripleDot;
   if (/sul\s+ponticello/u.test(q) && /nozīmē/u.test(q)) return "Sul ponticello: lociņš spēlē tuvu tiltiņam (bridge jeb kobiņai), kas rada izteiktāku augsto virstoņu, asāku/metālisku tembru. Stīgturis (tailpiece) ir cita instrumenta detaļa, tā nav tiltiņa sinonīms. Neapvieno tos.";
