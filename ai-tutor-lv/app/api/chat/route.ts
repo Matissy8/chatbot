@@ -208,8 +208,54 @@ function explicitMajorKeySignature(question: string) {
   return `Pārbaudītais atslēgas zīmju skaits: ${signs.length} (${s >= 2 ? "diēzi" : "bemoli"}). Pilnā secība: ${signs.join(", ")}. Tieši pēdējās divas: ${signs.slice(-2).join(", ")}. Nesajauc priekšpēdējo ar trešo no beigām.`;
 }
 
+function explicitCompoundVoiceFifth(question: string) {
+  const q = question.normalize("NFC").toLowerCase();
+  if (!/kvint/u.test(q) || !/salikt/u.test(q) || !/virz|kustīb/u.test(q)) return "";
+  const pattern = String.raw`(do|re|mi|fa|sol|la|si)(##|♯♯|bb|♭♭|#|♯|b|♭)?([0-8])`;
+  const parse = (name: string) => {
+    const m = q.match(new RegExp(name + "\\s*:?\\s*" + pattern + "\\s*(?:→|->|–|—|-)\\s*" + pattern + "(?![\\p{L}\\p{N}])", "u"));
+    if (!m) return null;
+    const steps = ["do","re","mi","fa","sol","la","si"], pitches = [0,2,4,5,7,9,11];
+    const value = (note: string, a: string | undefined, oct: string) => {
+      const i = steps.indexOf(note);
+      return { position: Number(oct)*7+i, pitch: Number(oct)*12+pitches[i]+(a ? (/[#♯]/.test(a) ? a.length : -a.length) : 0) };
+    };
+    return [value(m[1],m[2],m[3]), value(m[4],m[5],m[6])];
+  };
+  const b = parse("bass"), s = parse("soprāns");
+  if (!b || !s || s[0].pitch < b[0].pitch || s[1].pitch < b[1].pitch) return "";
+  const bm = b[1].pitch-b[0].pitch, sm = s[1].pitch-s[0].pitch;
+  const degree = s[1].position-b[1].position+1, chromatic = s[1].pitch-b[1].pitch;
+  const yes = bm*sm>0 && degree>1 && (degree-1)%7===4 && chromatic===12*Math.floor((degree-1)/7)+7;
+  return "Pārbaudīti dati: bass pārvietojas par "+bm+" pustoņiem, soprāns par "+sm+"; beigu intervāls ir "+degree+" diatoniskās pakāpes, "+chromatic+" pustoņi. Atbilde uz jautājumu par vienvirziena kustību uz tīru kvintu saliktā formā: "+(yes ? "jā; tīra kvinta un tās oktāvas paplašinājums (piemēram, tīra duodecīma) šeit ietilpst." : "nē; nav abu prasīto nosacījumu.")+" Neaizstāj skaidri prasīto salikto kvintu ar tikai vienkāršu kvintu.";
+}
+
+function explicitPulseTupletRemainder(question: string) {
+  const q = question.normalize("NFC").toLowerCase().trim();
+  const meter = q.match(/^(6|9|12)\/8\s+taktī/u);
+  const group = q.match(/sešpadsmitdaļnotu\s+sekstole\s+6\s*:\s*([1-6])/u);
+  if (!meter || !group || !/pamatpuls/u.test(q) || !/cik\s+sešpadsmitdaļvērtību\s+pietrūkst/u.test(q)) return "";
+  const used = Number(group[1]), remainder = 6-used;
+  return "Pārbaudīts: viens punkta ceturtdaļnotas pamatpulss 6/8, 9/8 vai 12/8 ilgst 6 sešpadsmitdaļvērtības. Sekstole 6:"+used+" ilgst "+used+" parastās sešpadsmitdaļvērtības. "+6+" mīnus "+used+" = "+remainder+" sešpadsmitdaļvērtības. Atbildi norādi prasītajās sešpadsmitdaļvērtībās, nemaini mērvienību ievadteikumā.";
+}
+
+function explicitTripleDottedDuration(question: string) {
+  const q = question.normalize("NFC").toLowerCase().trim();
+  const m = q.match(/^cik\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ)notis?\s+(?:aizņem|ir|ilgst|ietilpst)\s+viena\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ)nots\s+ar\s+trim\s+punktiem[?!.]?$/u);
+  if (!m) return "";
+  const values: Record<string,number> = {pus:16,ceturtdaļ:8,astotdaļ:4,sešpadsmitdaļ:2,trīsdesmitdivdaļ:1};
+  const base=values[m[2]], target=values[m[1]], parts=[base,base/2,base/4,base/8], total=parts.reduce((a,b)=>a+b,0)/target;
+  if (!Number.isInteger(total)) return "";
+  return "Pārbaudīts trīspunktētas nots ilgums trīsdesmitdivdaļvērtībās: "+parts.join(" + ")+" = "+parts.reduce((a,b)=>a+b,0)+". Prasītā nots ilgums šajās vienībās ir "+target+"; rezultāts "+total+" prasītā ilguma notis. Ievadā norādi tieši šo rezultātu.";
+}
+
 function scopedTheoryFact(question: string) {
   const q = question.normalize("NFC").toLowerCase();
+  const voiceFifth = explicitCompoundVoiceFifth(question), tupletRemainder = explicitPulseTupletRemainder(question), tripleDot = explicitTripleDottedDuration(question);
+  if (voiceFifth || tupletRemainder || tripleDot) return voiceFifth || tupletRemainder || tripleDot;
+  if (/sul\s+ponticello/u.test(q) && /nozīmē/u.test(q)) return "Sul ponticello: lociņš spēlē tuvu tiltiņam (bridge jeb kobiņai), kas rada izteiktāku augsto virstoņu, asāku/metālisku tembru. Stīgturis (tailpiece) ir cita instrumenta detaļa, tā nav tiltiņa sinonīms. Neapvieno tos.";
+  if (/sul\s+tasto/u.test(q) && /nozīmē/u.test(q)) return "Sul tasto: lociņš spēlē virs grifa vai tuvu tam, veidojot maigāku un tumšāku tembru. Sul ponticello ir spēle tuvu tiltiņam, ne stīgturim. Flautando ir saistīta, bet ne vienmēr identiska izpildījuma norāde.";
+  if (/subito\s+forte/u.test(q) && /nozīmē/u.test(q)) return "Subito forte nozīmē pēkšņi skaļi; ja iepriekš bija piano, dinamiku maina uzreiz. Drošs pieraksts ir subito f vai sub. f. Sf (sfz) parasti apzīmē sforzando, tāpēc nepiedāvā sf kā viennozīmīgu subito forte saīsinājumu.";
   if (/mi\s+frīģisk/u.test(q) && /skaņkārt/u.test(q) && /ii\s+pakāp/u.test(q)) {
     return "Mi frīģiskā: mi–fa–sol–la–si–do–re–mi. Raksturīgā II pakāpe ir fa, par vienu pustoni (nevis pusotru toni) zem dabiskā mi minora fa♯. Mi–fa ir maza sekunda (viens pustonis).";
   }
