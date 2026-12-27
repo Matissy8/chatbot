@@ -118,7 +118,7 @@ function explicitIntervalCheck(question: string) {
     diff === -2 && !perfect ? "pamazināta" :
     diff === 1 ? "palielināta" : diff === 2 ? "divkārt palielināta" : "";
   if (!sizeNames[degrees-1] || !quality || (delta !== 0 && a.position !== b.position && Math.sign(b.position-a.position) !== Math.sign(delta))) return "";
-  return `Pārbaudīti dati tikai par dotajām notīm (SPN oktāva mainās pie do; C4–B4 ir pirmā oktāva, C3–B3 mazā oktāva; aprēķinā saglabā abu nošu alterācijas; seksta, terca, sekunda un septīma nav tīri intervāli): ${matches[0][0]} → ${matches[1][0]} ir ${quality} ${sizeNames[degrees-1]}, ${degrees} diatoniskās pakāpes, ${semitones} pustoņi. Ja lietotājs prasa pārveidoto intervālu, neuzdod šos sākotnējos datus par atbildi.`;
+  return `Pārbaudīti dati tikai par dotajām notīm (SPN oktāva mainās pie do; C4–B4 ir pirmā oktāva, C3–B3 mazā oktāva; aprēķinā saglabā abu nošu alterācijas; seksta, terca, sekunda un septīma un to saliktie paplašinājumi nav tīri intervāli; 9 pustoņi ir lielā seksta, 21 pustonis lielā tercdecīma, nekad nesauc tos par tīriem): ${matches[0][0]} → ${matches[1][0]} ir ${quality} ${sizeNames[degrees-1]}, ${degrees} diatoniskās pakāpes, ${semitones} pustoņi. Ja lietotājs prasa pārveidoto intervālu, neuzdod šos sākotnējos datus par atbildi.`;
 }
 
 function explicitSingleIntervalTarget(question: string) {
@@ -308,15 +308,15 @@ function explicitTwoOctavesMotion(question: string) {
 
 function explicitQaMixedRemainder(question:string) {
   const q=question.normalize("NFC").toLowerCase().trim();
-  const m=q.match(/^([1-9]\d?)\/(2|4|8|16|32)\s+taktī\s+ir\s+(.+)\.\s*cik\s+(astotdaļ|sešpadsmitdaļ|ceturtdaļ)(?:u|as?)\s+trūkst\??$/u);
+  const m=q.match(/^([1-9]\d?)\/(2|4|8|16|32)\s+taktī\s+ir\s+(.+)\.\s*cik\s+(astotdaļ|sešpadsmitdaļ|ceturtdaļ)(?:u|as?)\s+(?:trūkst|pietrūkst vai ir par daudz)\??$/u);
   if(!m)return "";
   const units:Record<string,number>={pus:16,ceturtdaļ:8,astotdaļ:4,sešpadsmitdaļ:2};
   const words=["viena","divas","trīs","četras","piecas"];
   const values=m[3].split(/,\s*|\s+un\s+/u).map(part=>{const p=part.trim().match(/^(?:(viena|divas|trīs|četras|piecas)\s+)?(?:(punktot?a|punkto)\s+)?(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ)(?:nots|notis|a|as)(?:\s+ar\s+punktu)?$/u);if(!p)return NaN;return (p[1]?words.indexOf(p[1])+1:1)*units[p[3]]*(p[2]||/ar punktu$/.test(part)?1.5:1)});
   if(values.some(v=>!Number.isFinite(v)))return "";
   const total=Number(m[1])*32/Number(m[2]), used=values.reduce((a,b)=>a+b,0), missing=(total-used)/units[m[4]];
-  if(missing<0||!Number.isInteger(missing))return "";
-  return "Pārbaudīts trīsdesmitdivdaļvērtībās: "+values.join("+")+"="+used+", taktī ietilpst "+total+". Trūkst "+missing+" prasīto vērtību. Saskaiti precīzi un nepārrēķini rezultātu pretrunīgi.";
+  if(!Number.isInteger(missing))return "";
+  return "Pārbaudīts trīsdesmitdivdaļvērtībās: "+values.join("+")+"="+used+", taktī ietilpst "+total+". "+(missing<0?"Par daudz "+(-missing):missing===0?"Takts ir pilna, trūkst 0":"Trūkst "+missing)+" prasīto vērtību. Saskaiti precīzi un nepārrēķini rezultātu pretrunīgi.";
 }
 function explicitQaSeventhVoicing(question: string) {
   const q=question.normalize("NFC").toLowerCase().trim();
@@ -374,11 +374,34 @@ function explicitQaVerticalOctaves(question:string){
  return "Pārbaudīts: sākumā "+d[0]+" pustoņi un "+n[0]+" diatoniskās pakāpes, beigās "+d[1]+" pustoņi un "+n[1]+" pakāpes. "+(d.every(x=>x===12)&&n.every(x=>x===8)?"Abas ir tīras oktāvas.":"Abas nav tīras oktāvas.")+" Ja jautājums neprasa nosaukumu, to neizdomā; 17 pakāpes ar 28/27 pustoņiem ir attiecīgi liela/maza septdecīma.";
 }
 
+function explicitQaLatvian(question:string,uiLanguage:string){
+ const q=question.normalize("NFC").toLowerCase();
+ return uiLanguage==="lv"&&/rakstīt[as]\b/u.test(q)&&/kāda\s+koncertskaņa/u.test(q)&&!/atbildi\s+(angliski|krieviski|angļu valodā|krievu valodā)/u.test(q);
+}
+function explicitQaExactInterval(question:string){
+ const q=question.normalize("NFC").toLowerCase().trim();
+ if(!/^(?:no\s+)?(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b){0,2}[0-8]\s+(?:uz|līdz)\s+(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b){0,2}[0-8],?\s+kāds intervāls un cik pustoņu\??$/u.test(q))return "";
+ return explicitIntervalCheck(question)+" Lieto tikai pārbaudīto intervāla nosaukumu un pustoņu skaitu, nepievieno nepareizu pamatintervāla kvalitāti. Atbildi latviski.";
+}
+function explicitQaTupleFraction(question:string){
+ const q=question.normalize("NFC").toLowerCase().trim();
+ const m=q.match(/^ja\s+(divas|trīs|četras|piecas|sešas|septiņas|astoņas|deviņas)\s+(?:vienādas\s+)?(?:kvintoles|sekstoles|septoles|nonoles|trioles|duoles|kvartoles|oktoles)(?:\s+notis)?\s+aizņem\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ)noti,\s*cik\s+(pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ)notas\s+(?:daļu|vērtību)\s+aizņem\s+(divas|trīs|četras|piecas|sešas|septiņas|astoņas|deviņas|viena)\s+(?:kvintoles|sekstoles|septoles|nonoles|trioles|duoles|kvartoles|oktoles)\s+notis?\??$/u);
+ if(!m)return "";
+ const names=["viena","divas","trīs","četras","piecas","sešas","septiņas","astoņas","deviņas"],v:Record<string,number>={pus:16,ceturtdaļ:8,astotdaļ:4,sešpadsmitdaļ:2};
+ const numerator=(names.indexOf(m[4])+1)*v[m[2]], denominator=(names.indexOf(m[1])+1)*v[m[3]];
+ const gcd=(a:number,b:number):number=>b===0?a:gcd(b,a%b);
+ const g=gcd(numerator,denominator);
+ return "Pārbaudīts rezultāts: "+(numerator/g)+"/"+(denominator/g)+" prasītās nots vērtības. Aprēķins "+numerator+"/"+denominator+". Pirmajam teikumam un gala atbildei jāsakrīt; nejauc prasīto vērtību ar visu grupas ilgumu.";
+}
+
 function scopedTheoryFact(question: string) {
   const q = question.normalize("NFC").toLowerCase();
   if(/espressivo/u.test(q)&&/metronom/u.test(q))return 'Espressivo nozīmē izteiksmīgi; tas pats par sevi nenosaka skaitlisku tempu un neprasa rubato, tempa maiņu vai metronoma norādes neievērošanu. Skaidro latviski.';
   if(/angļu ragam/u.test(q)&&/koncertskaņ/u.test(q)){const fact=explicitSingleIntervalTarget('Nosauc skaņu tīras kvintas attālumā zem '+(q.match(/(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b)?[0-8]/u)?.[0]||'')+'.');if(fact)return 'Fa angļu rags skan tīru kvintu zem rakstītā. Atbildi latviešu valodā. '+fact;}
-  const newestFact=explicitQaDottedUnits(question)||explicitQaMixedFullMeasure(question)||explicitQaVerticalOctaves(question)||explicitQaSeventhVoicing(question)||explicitQaMinorDD(question)||explicitQaMixedRemainder(question)||explicitQaParallelCompound(question);
+  if(/ritmico/u.test(q)&&/nozīmē/u.test(q))return "Ritmico: ritmiski, ar skaidri izteiktu ritmu. Tas pats par sevi nenosaka skaitlisku tempu vai absolūtu rubato aizliegumu.";
+  if(/sempre\s+staccato/u.test(q)&&/nozīmē/u.test(q))return "Sempre staccato: turpināt atdalītu, īsinātu artikulāciju norādītajā posmā. Staccato nav obligāti ass, raustīts vai skaļš.";
+  if(/marcato/u.test(q)&&/legato/u.test(q))return "Marcato nozīmē uzsvērti vai izcelti, legato nozīmē saistīti. Tās ir dažādas izpildījuma īpašības un nav absolūti pretējas; izteiktu akcentu var apvienot ar saistītu izpildījumu.";
+  const newestFact=explicitQaTupleFraction(question)||explicitQaDottedUnits(question)||explicitQaMixedFullMeasure(question)||explicitQaVerticalOctaves(question)||explicitQaSeventhVoicing(question)||explicitQaMinorDD(question)||explicitQaMixedRemainder(question)||explicitQaParallelCompound(question);
   if(newestFact)return newestFact;
   const diatonicSeventh=explicitDiatonicSeventh(question), wholeNotes=explicitWholeNotesRemainder(question), clefLine=explicitClefLine(question), twoOctaves=explicitTwoOctavesMotion(question);
   if(diatonicSeventh||wholeNotes||clefLine||twoOctaves)return diatonicSeventh||wholeNotes||clefLine||twoOctaves;
@@ -642,7 +665,7 @@ async function handlePost(request: Request) {
       : profile?.language === "en" || profile?.language === "ru"
         ? profile.language
         : "lv";
-    const replyLang: SupportedLanguage = resolveReplyLanguage(lastMessage.content, uiLanguage);
+    const replyLang: SupportedLanguage = explicitQaLatvian(lastMessage.content, uiLanguage) ? "lv" : resolveReplyLanguage(lastMessage.content, uiLanguage);
     const language: TutorLanguage = replyLang;
     const responseLanguage = language === "lv" ? "Latvian" : language === "ru" ? "Russian" : "English";
     const subjectDefinition = MUSIC_SUBJECTS.find((item) => item.name === subject);
@@ -704,7 +727,7 @@ async function handlePost(request: Request) {
         }
         return { role: message.role, content: message.content };
       });
-      const computedFact = !lastMessage.image && language === "lv" ? [explicitSingleIntervalTarget(lastMessage.content), explicitSimpleMeasureRemainder(lastMessage.content), explicitDottedDurationCheck(lastMessage.content), scopedTheoryFact(lastMessage.content)].filter(Boolean).join(" ") : "";
+      const computedFact = !lastMessage.image && language === "lv" ? [explicitQaExactInterval(lastMessage.content), explicitSingleIntervalTarget(lastMessage.content), explicitSimpleMeasureRemainder(lastMessage.content), explicitDottedDurationCheck(lastMessage.content), scopedTheoryFact(lastMessage.content)].filter(Boolean).join(" ") : "";
       const verifiedSystem = computedFact ? "Tu esi precīzs latviešu mūzikas teorijas skolotājs. Dotais zemāk ir pārbaudīts mūzikas teorijas noteikums vai deterministisks aprēķins no lietotāja jautājuma, nevis minējums. Izmanto to kā autoritatīvu pamatu: vispirms īsi nosauc rezultātu, tad ne vairāk kā divos teikumos pamato to, nemainot skaitļus, notis vai mērvienības. Nosauc funkciju tikai tad, ja to ļauj dotais konteksts. Neizdomā papildu piemērus, alternatīvas vai pretrunīgus secinājumus. " + computedFact : system;
       const result = await generateText({
         model: getConfiguredModel(),
