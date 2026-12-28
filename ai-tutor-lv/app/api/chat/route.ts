@@ -459,8 +459,38 @@ function explicitQaDurationComparison(question: string) {
   const fit=q.includes("ietilpst")? total<=measure : total===measure;
   return (fit?"Jā":"Nē")+". Nošu kopējais ilgums ir "+total+" trīsdesmitdivdaļvērtības, takts tilpums "+measure+". Atbildi par ilgumu; grafiskais grupējums ir atsevišķs jautājums un nevar mainīt kopējo vērtību.";
 }
+function explicitQaMixedNoteValues(question: string) {
+  const q=question.normalize("NFC").toLowerCase().trim();
+  const m=q.match(/^cik (pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ)nošu vērtību kopā aizņem (.+)\??$/u);
+  if(!m)return "";
+  const units: Record<string,number>={vesela:32,pus:16,ceturtdaļ:8,astotdaļ:4,sešpadsmitdaļ:2,trīsdesmitdivdaļ:1};
+  const counts: Record<string,number>={viena:1,divas:2,trīs:3,četras:4,piecas:5};
+  const parts=m[2].replace(/\?$/u,"").split(/,\s*|\s+un\s+/u);
+  const values=[];
+  for(const p of parts){
+    const v=p.match(/^(?:(viena|divas|trīs|četras|piecas)\s+)?(vesela\s+|pus|ceturtdaļ|astotdaļ|sešpadsmitdaļ|trīsdesmitdivdaļ)(?:nots|notis)(?: ar (vienu punktu|diviem punktiem|trim punktiem))?$/u);
+    if(!v)return "";
+    const base=units[v[2].trim()],n=v[3]==="vienu punktu"?1:v[3]==="diviem punktiem"?2:v[3]==="trim punktiem"?3:0;
+    values.push((v[1]?counts[v[1]]:1)*base*(2-Math.pow(2,-n)));
+  }
+  const total=values.reduce((a,b)=>a+b,0),target=units[m[1]];
+  return "Trīsdesmitdivdaļvērtībās: "+values.join("+")+"="+total+"; viena prasītā nots ir "+target+"; rezultāts "+total/target+". Vesela nots ir 4 ceturtdaļnotis, pusnots ir 2 ceturtdaļnotis. Neizdomā citu pārrēķinu.";
+}
+function explicitQaMinorMajorSeventh(question: string) {
+  const q=question.normalize("NFC").toLowerCase();
+  const m=q.match(/(?:lielais minora septakords|minora trijskanis ar lielu septīmu)\s+uz\s+(do|re|mi|fa|sol|la|si)(𝄪|𝄫|♯♯|♭♭|##|bb|♯|♭|#|b)?(?![\p{L}\p{N}])/u);
+  if(!m || !/skaņ|uzraksti|notis/u.test(q))return "";
+  const names=["do","re","mi","fa","sol","la","si"],base=[0,2,4,5,7,9,11],root=names.indexOf(m[1]);
+  const a=m[2]||"",acc=a==="𝄪"?2:a==="𝄫"?-2:/[#♯]/u.test(a)?a.length:-a.length;
+  const pitches=[0,3,7,11],dist=[0,2,4,6],notes=[];
+  for(let i=0;i<4;i++){const pos=root+dist[i],step=pos%7,desired=base[root]+acc+pitches[i],natural=base[step]+12*Math.floor(pos/7),alter=desired-natural;if(Math.abs(alter)>3)return "";notes.push(names[step]+(alter>0?"♯".repeat(alter):"♭".repeat(-alter)));}
+  return "Pārbaudītās skaņas: "+notes.join("–")+". Minora trijskanis ar lielu septīmu, 0,3,7,11 pustoņu attālumā no pamatskaņas; tercu secība 3+4+4. Lieto latviešu nošu nosaukumus un nemaini alterācijas.";
+}
 function scopedTheoryFact(question: string) {
   const q = question.normalize("NFC").toLowerCase();
+  const mixedValues=explicitQaMixedNoteValues(question); if(mixedValues)return mixedValues;
+  const minorMajor=explicitQaMinorMajorSeventh(question); if(minorMajor)return minorMajor;
+  if(/senza\s+espressione/u.test(q)&&/nozīmē/u.test(q))return "Senza espressione nozīmē bez izteiksmes, atturīgi/neitrāli. Šī norāde pati par sevi neprasa noteiktu tempu, vibrato aizliegumu vai visas rakstītās dinamikas ignorēšanu; ievēro pārējās komponista norādes.";
   const durationComparison=explicitQaDurationComparison(question);
   if(durationComparison)return durationComparison;
   if(/6\s*:\s*5/u.test(q)&&/tīrajā\s+skaņojum/u.test(q)&&/intervāl/u.test(q)&&/frekven[cč]/u.test(q))return "Tīrajā skaņojumā 6:5 ir maza terca (aptuveni 316 centi). 6. un 5. harmonika ir 5. un 4. virstonis, nevis 6. un 5. virstonis. Pietiek ar intervāla nosaukumu.";
@@ -775,7 +805,7 @@ async function handlePost(request: Request) {
       "HARMONIJAS KONTROLPĀRBAUDE: pirms raksti papildu skaidrojumu, salīdzini nošu nosaukumus ar konkrētās tonalitātes gammu. Nosauc pakāpi attiecībā pret toniku, nevis pret akorda pamatskaņu. Piemēram, Do mažorā DD7 ir re–fa♯–la–do, fa♯ ir paaugstināta IV pakāpe un DD7 septīma do tipiski virzās uz si, ja seko V (Sol mažora akords). Sol mažora D7 ir re–fa♯–la–do un tā otrais apvērsums ir vienīgi D4/3 (V4/3), ar la basā; basa atrašanās uz II pakāpes nemaina akorda funkciju. Do mažorā D2 var atrisināties T6 ar mi basā; neapgalvo, ka cita skaņa šādā salikumā atrodas basā. Ja nosauc akorda notis, pārbaudi, ka neviena pievienotā skaidrojuma nots nav pretrunā nosauktajam akordam.",
       "KADENCES UN PRECIZITĀTE: ja dota tikai pēdējā melodijas skaņa, kadenci noteikt nevar; paskaidro, kāds akordu, basa un tonalitātes konteksts trūkst. Frīģiskais tetrahords ir četru skaņu secība, nevis sinonīms frīģiskai kadencei. Nošķir puskadenci no viduskadences; Latvijas skolās sastopama autentiskā puskadence uz D un plagālā puskadence uz S, bet OMT half cadence apzīmē frāzes beigas uz V. Neapgalvo, ka jebkura kadence uz T ir pilnā autentiskā kadence. Skaņdarbs bez tonikas centra ne vienmēr ir dodekafonisks. Piebilsti tikai pārbaudītus faktus, kas palīdz atbildēt uz jautājumu.",
       "MAESTRO QA: Atbildi sākumā vienu reizi, tikai pēc pārbaudes; neatstāj atbildē sev pretrunīgu sākotnējo minējumu. Divos soļos nosaki intervālu: skaiti burtu pakāpes ieskaitot abus galus, pēc tam absolūto nošu augstumu starpību. Ja augstumi doti zinātniskajā pierakstā, oktāva mainās pie do, ne pie sākuma nots; ja norāde tiešām divdomīga, piedāvā piemērus ar reāliem oktāvu numuriem vai precizē. Pustonis ir puse toņa; 3 pustoņi ir pusotrs tonis. Vienkāršas lielas sekstas apvērsums ir maza terca. Trijskaņa pamatstāvokli raksti 5/3, piemēram, pm53; neizdomā ciparojumu vai akorda funkciju bez tonalitātes. D7 ir mažora trijskanis ar mazu septīmu, nevis lielais mažora septakords. D2 (V4/2) ir D7 trešais apvērsums: IV pakāpe ir akorda septīma basā, bet pamatskaņa joprojām V; parasti bass soli lejup uz III, iegūst T6. Ievadskaņas atrisināšanu par pustoni nesauc par puskadenci. Ja soprāna noteikšanai trūkst nošu, nepiedēvē tam izdomātu skaņu un neizdari precīzāku secinājumu par kadences pilnīgumu, nekā ļauj dati. Ja par piedevu neesi drošs, izlaid to.",
-      "QA PRECIZITĀTE: Pusnots ir 8 sešpadsmitdaļnotis, ceturtdaļnots 4, astotdaļnots 2. Otrais punkts pievieno ceturtdaļu pamatnots ilguma. Takts kopējo nošu ilgumu nošķir no grupējuma: ja summa precīzi sakrīt ar takts tilpumu, atbilde uz aizpildīšanas jautājumu ir jā, pat ja grafiskais grupējums nav parastais. Skaņojuma frekvenču attiecībās n-tā harmonika atbilst (n-1). virstonim, ja n > 1. Centu aprēķinā nenosaki diatoniskā intervāla nosaukumu bez nošu rakstības; 13 pustoņi vieni paši nenosaka mazu nonu. Intervālam terca ir liela/maza, ne tīra; tercdecīma = oktāva + seksta, ne seksta oktāvas iekšienē. SPN skaitlis 5 atbilst latviešu otrajai oktāvai, 6 trešajai; raksti SPN, ja latviskais oktāvas apzīmējums nav prasīts. Septakorda apvērsumā pēc nošu uzskaitījuma skaiti katru blakus esošo attālumu no jauna; piemēram, mi–sol♯ ir liela terca. Neuzskaiti blakus intervālus, ja prasīts tikai apvērsuma nosaukums. Non legato nav portamento; punktus zem loka var saistīt ar portato, ne portamento.",
+      "QA PRECIZITĀTE: Pusnots ir 8 sešpadsmitdaļnotis, ceturtdaļnots 4, astotdaļnots 2. Otrais punkts pievieno ceturtdaļu pamatnots ilguma. Takts kopējo nošu ilgumu nošķir no grupējuma: ja summa precīzi sakrīt ar takts tilpumu, atbilde uz aizpildīšanas jautājumu ir jā, pat ja grafiskais grupējums nav parastais. Skaņojuma frekvenču attiecībās n-tā harmonika atbilst (n-1). virstonim, ja n > 1. Centu aprēķinā nenosaki diatoniskā intervāla nosaukumu bez nošu rakstības; 13 pustoņi vieni paši nenosaka mazu nonu. Intervālam terca ir liela/maza, ne tīra; tercdecīma = oktāva + seksta, ne seksta oktāvas iekšienē. SPN skaitļi 0=subkontraoktāva, 1=kontraoktāva, 2=lielā oktāva, 3=mazā oktāva, 4=pirmā, 5=otrā, 6=trešā, 7=ceturtā; visdrošāk raksti precīzu SPN numuru, nepārdēvē skaitli par latvisko oktāvas nosaukumu. Ja prasīti akorda skaņu nosaukumi, lieto latviešu do/re/mi ar alterācijām, nevis jauktu vācu rakstību, piemēram ei♯ nav pareizs nošu nosaukums E♯. Septakorda apvērsumā pēc nošu uzskaitījuma skaiti katru blakus esošo attālumu no jauna; piemēram, mi–sol♯ ir liela terca. Neuzskaiti blakus intervālus, ja prasīts tikai apvērsuma nosaukums. Non legato nav portamento; punktus zem loka var saistīt ar portato, ne portamento.",
       "Īsiem teorijas jautājumiem īsi nosauc rezultātu un ne vairāk kā divus pārbaudītus pamatojuma punktus, ja nav prasīts vairāk. Ja pārdomāji, izņem nepareizo atbildi, nevis rādot to līdzās pareizajai. Nelieto izdomātus nosaukumus: D4/3 ir terckvartakords, nav terckvintakords; liela/maza sekunda, ne tīra sekunda; miksolīdiskā ir mažora tipa skaņkārta ar pazeminātu VII, ne minors; minora trijskani ar lielu septīmu raksturo tieši tā, ne kā mazo mažora septakordu. Pirms skaidrojuma pārbaudi, vai uzskaitīji visas skaņas (Do mažora D7 = sol–si–re–fa), un izlaid akorda uzbūvi, ja tā nav vajadzīga. Latvijas mācību materiālos par periodu nošķir S–T plagālu kadenci no S–D–T pilnas noslēguma kadences un melodijas pabeigtību no harmoniskā veida. Ja uzdevumā jau dots konkrēts kadences kritērijs, neliec tam klāt nepateiktus obligātus kritērijus, piemēram, metru.",
       explicitIntervalCheck(lastMessage.content),
       explicitSingleIntervalTarget(lastMessage.content),
