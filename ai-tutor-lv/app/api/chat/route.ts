@@ -151,7 +151,7 @@ function explicitSingleIntervalTarget(question: string) {
   const targetPitch = sourcePitch + dir*semitones, acc = targetPitch - (targetOct*12 + naturals[targetStep]);
   if (Math.abs(acc) > 2) return "";
   const result = spellings[targetStep] + (acc > 0 ? "♯".repeat(acc) : "♭".repeat(-acc)) + targetOct;
-  return "Neatkarīgi pārbaudīts intervāla mērķis: " + note[0] + " " + (up ? "augšup" : "lejup") + " par " + count + " diatoniskām pakāpēm un " + semitones + " pustoņiem dod " + result + ". Attālums ir tieši " + semitones + " pustoņi, nevis sašaurinājuma lielums; lieluma un kvalitātes aprēķins sākas no attiecīgā tīrā vai lielā etalonintervāla. Izmanto šo precīzo diatonisko pierakstu, nevis enharmonisku aizstājēju. SPN C3–B3 ir mazā oktāva, C4–B4 pirmā oktāva; obligāti norādi prasīto mērķa oktāvu.";
+  return "Neatkarīgi pārbaudīts intervāla mērķis: " + note[0] + " " + (up ? "augšup" : "lejup") + " par " + count + " diatoniskām pakāpēm un " + semitones + " pustoņiem dod " + result + ". Attālums ir tieši " + semitones + " pustoņi, nevis sašaurinājuma lielums; lieluma un kvalitātes aprēķins sākas no attiecīgā tīrā vai lielā etalonintervāla. "+(count===10&&quality==="maz"?"Maza decīma = oktāva + maza terca (15 pustoņi); atšķirība pret lielo decīmu ir viens pustonis, nekad puskadence. ":"")+"Izmanto šo precīzo diatonisko pierakstu, nevis enharmonisku aizstājēju. SPN C3–B3 ir mazā oktāva, C4–B4 pirmā oktāva; obligāti norādi prasīto mērķa oktāvu.";
 }
 function explicitSimpleMeasureRemainder(question: string) {
   const q = question.normalize("NFC").toLowerCase().trim();
@@ -422,8 +422,28 @@ function explicitQaMelodicDegree(question:string) {
  return "Pārbaudītā "+m[3].toUpperCase()+". pakāpe ir "+note+". Klasiskajā melodiskajā minorā augšupejā VI un VII pakāpe ir par pustoni augstāka nekā dabiskajā minorā. Lieto šo nošu pierakstu, neizdomā burtu vai saīsinājumu.";
 }
 
+// Independent diatonic spelling for an explicitly requested ascending church mode.
+function explicitQaModeScale(question:string){
+ const q=question.normalize("NFC").toLowerCase().trim();
+ const m=q.match(/^uzraksti\s+(do|re|mi|fa|sol|la|si)(♯|♭|#|b|𝄪|𝄫|♯♯|♭♭)?\s+(jonisko|dorisko|frīģisko|līdisko|miksolīdisko|eolisko|lokrisko)\s+skaņkārtu\s+augšupejā(?:\s+ar\s+diatoniski\s+korektu\s+nošu\s+rakstību)?[.!?]?$/u);
+ if(!m)return "";
+ const names=["do","re","mi","fa","sol","la","si"], pitches=[0,2,4,5,7,9,11];
+ const modes:Record<string,number[]>={jonisko:[0,2,4,5,7,9,11,12],dorisko:[0,2,3,5,7,9,10,12],frīģisko:[0,1,3,5,7,8,10,12],līdisko:[0,2,4,6,7,9,11,12],miksolīdisko:[0,2,4,5,7,9,10,12],eolisko:[0,2,3,5,7,8,10,12],lokrisko:[0,1,3,5,6,8,10,12]};
+ const root=names.indexOf(m[1]),a=m[2]||"",acc=a==="𝄪"?2:a==="𝄫"?-2:/[♯#]/u.test(a)?a.length:/[♭b]/u.test(a)?-a.length:0;
+ const tonic=pitches[root]+acc;
+ const notes=modes[m[3]].map((offset,i)=>{const pos=root+i,step=pos%7,alteration=tonic+offset-pitches[step]-12*Math.floor(pos/7);return Math.abs(alteration)>2?"":names[step]+(alteration>0?"♯".repeat(alteration):"♭".repeat(-alteration));});
+ if(notes.some(n=>!n))return "";
+ return "Neatkarīgi aprēķinātā skaņkārta: "+notes.join("–")+". Saglabā katras pakāpes tieši šo diatonisko rakstību. "+(m[3]==="dorisko"?"Doriskajā skaņkārtā II pakāpe ir liela sekunda virs tonikas, VI ir liela seksta (par pustoni augstāka nekā dabiskajā minorā). ":"")+"Nepievieno nepārbaudītas alterācijas.";
+}
+
 function scopedTheoryFact(question: string) {
   const q = question.normalize("NFC").toLowerCase();
+  const modeScale=explicitQaModeScale(question);
+  if(modeScale)return modeScale;
+  if(/4\s*:\s*3/u.test(q)&&/tīrajā\s+skaņojum/u.test(q)&&/intervāl/u.test(q)&&/frekven[cč]/u.test(q))return "Tīrajā skaņojumā frekvenču attiecība 4:3 ir tīra kvarta (aptuveni 498 centi, 500 centi vienmērīgā temperācijā). Tā ir 4. un 3. harmonikas attiecība, nevis 4. un 3. virstoņa attiecība. Pietiek nosaukt intervālu.";
+  if(/5\s*:\s*4/u.test(q)&&/tīrajā\s+skaņojum/u.test(q)&&/intervāl/u.test(q)&&/frekven[cč]/u.test(q))return "Tīrajā skaņojumā frekvenču attiecība 5:4 ir lielā terca (aptuveni 386 centi). Tā ir 5. un 4. harmonikas attiecība (4. un 3. virstonis), nevis 5. un 4. virstoņa attiecība.";
+  if(/divas\s+punktētas\s+pusnotis/u.test(q)&&/3\s*\/\s*2/u.test(q)&&/ietilpst/u.test(q))return "Jā, pēc ilguma divas pusnotis ar punktu aizņem 3 pusnošu jeb 6 ceturtdaļnošu vērtības un precīzi ietilpst 3/2 taktī. Metriskais grupējums un nošu grafiskais pieraksts var atšķirties, bet nemaina kopējo ilgumu; neapgalvo, ka ritma ilgums neietilpst.";
+  if(/non\s+legato/u.test(q)&&/artikulācij/u.test(q))return "Non legato: skaņas nedaudz atdalīti, ne tik saistīti kā legato un ne obligāti tik īsi kā staccato. Punkti zem loka var apzīmēt portato; portamento ir slīdoša pāreja starp skaņas augstumiem, ne portato. Pietiek skaidrot izpildījumu bez liekiem pieraksta piemēriem.";
   if(/harmonik/u.test(q)&&/frekvenc/u.test(q))return "Pirmā harmonika ir pamatskaņa, otrā harmonika ir pirmais virstonis, trešā harmonika ir otrais virstonis. n-tās harmonikas frekvence ir n reiz pamatfrekvence. Neapvieno harmonikas un virstoņa numerāciju.";
   if(/pamazināt/u.test(q)&&/trijska[ņn]/u.test(q)&&/skaņ/u.test(q))return "Pamazināts trijskanis sastāv no divām mazām tercām. Ja jānosauc skaņas, lieto latviešu nošu nosaukumus ar alterācijām, saglabā diatonisko tercu rakstību, nepievieno alternatīvu vācu burtu pierakstu, ja tas nav prasīts.";
   if(/pilnīgi\s+pamazināt/u.test(q)&&/septakord/u.test(q))return "Pilnīgi pamazināts septakords bez tonalitātes ir trīs mazu tercu virkne (0,3,6,9 pustoņi). Nenorādi VII pakāpes funkciju bez konkrētas tonalitātes; pārbaudi katru nošu alterāciju.";
