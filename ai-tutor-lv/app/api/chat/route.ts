@@ -117,7 +117,9 @@ function explicitIntervalCheck(question: string) {
   const quality = diff === 0 ? (perfect ? "tīra" : "liela") :
     diff === -1 ? (perfect ? "pamazināta" : "maza") :
     diff === -2 && !perfect ? "pamazināta" :
-    diff === 1 ? "palielināta" : diff === 2 ? "divkārt palielināta" : "";
+    (diff === -2 && perfect || diff === -3 && !perfect) ? "divkārt pamazināta" :
+    (diff === -3 && perfect || diff === -4 && !perfect) ? "trīskārt pamazināta" :
+    diff === 1 ? "palielināta" : diff === 2 ? "divkārt palielināta" : diff === 3 ? "trīskārt palielināta" : "";
   if (!sizeNames[degrees-1] || !quality || (delta !== 0 && a.position !== b.position && Math.sign(b.position-a.position) !== Math.sign(delta))) return "";
   return `Pārbaudīti dati tikai par dotajām notīm (SPN oktāva mainās pie do; C4–B4 ir pirmā oktāva, C3–B3 mazā oktāva, C5–B5 otrā oktāva, C2–B2 lielā oktāva; SPN skaitli nejauc ar vietējo oktāvas numuru; aprēķinā saglabā abu nošu alterācijas; seksta, terca, sekunda un septīma un to saliktie paplašinājumi nav tīri intervāli; 9 pustoņi ir lielā seksta, 21 pustonis lielā tercdecīma, nekad nesauc tos par tīriem): ${matches[0][0]} → ${matches[1][0]} ir ${quality} ${sizeNames[degrees-1]}, ${degrees} diatoniskās pakāpes, ${semitones} pustoņi.${alterationExplanation} Ja lietotājs prasa pārveidoto intervālu, neuzdod šos sākotnējos datus par atbildi.`;
 }
@@ -149,7 +151,7 @@ function explicitSingleIntervalTarget(question: string) {
   const targetPitch = sourcePitch + dir*semitones, acc = targetPitch - (targetOct*12 + naturals[targetStep]);
   if (Math.abs(acc) > 2) return "";
   const result = spellings[targetStep] + (acc > 0 ? "♯".repeat(acc) : "♭".repeat(-acc)) + targetOct;
-  return "Neatkarīgi pārbaudīts intervāla mērķis: " + note[0] + " " + (up ? "augšup" : "lejup") + " par " + count + " diatoniskām pakāpēm un " + semitones + " pustoņiem dod " + result + ". Izmanto šo precīzo diatonisko pierakstu, nevis enharmonisku aizstājēju. SPN C3–B3 ir mazā oktāva, C4–B4 pirmā oktāva; obligāti norādi prasīto mērķa oktāvu.";
+  return "Neatkarīgi pārbaudīts intervāla mērķis: " + note[0] + " " + (up ? "augšup" : "lejup") + " par " + count + " diatoniskām pakāpēm un " + semitones + " pustoņiem dod " + result + ". Attālums ir tieši " + semitones + " pustoņi, nevis sašaurinājuma lielums; lieluma un kvalitātes aprēķins sākas no attiecīgā tīrā vai lielā etalonintervāla. Izmanto šo precīzo diatonisko pierakstu, nevis enharmonisku aizstājēju. SPN C3–B3 ir mazā oktāva, C4–B4 pirmā oktāva; obligāti norādi prasīto mērķa oktāvu.";
 }
 function explicitSimpleMeasureRemainder(question: string) {
   const q = question.normalize("NFC").toLowerCase().trim();
@@ -381,8 +383,12 @@ function explicitQaLatvian(question:string,uiLanguage:string){
 }
 function explicitQaExactInterval(question:string){
  const q=question.normalize("NFC").toLowerCase().trim();
- if(!/^(?:no\s+)?(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b|♮|𝄪|𝄫){0,2}[0-8]\s+(?:uz|līdz)\s+(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b|♮|𝄪|𝄫){0,2}[0-8],?\s+kāds intervāls un cik pustoņu\??$/u.test(q))return "";
- return explicitIntervalCheck(question)+" Lieto tikai pārbaudīto intervāla nosaukumu un pustoņu skaitu, nepievieno nepareizu pamatintervāla kvalitāti. Atbildi latviski.";
+ const note=String.raw`(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b|♮|𝄪|𝄫){0,2}[0-8]`;
+ const pair=String.raw`(?:no\s+)?`+note+String.raw`\s+(?:uz|līdz)\s+`+note+String.raw`(?:\s+(?:augšup|lejup))?`;
+ const patterns=[new RegExp("^"+pair+String.raw`,?\s+kāds intervāls un cik pustoņu\??$`,"u"),new RegExp(String.raw`^kāds intervāls ir\s+`+pair+String.raw`\s+un cik pustoņu\??$`,"u")];
+ if(!patterns.some(p=>p.test(q)))return "";
+ const fact=explicitIntervalCheck(question);
+ return fact ? fact+" Lieto tikai pārbaudīto intervāla nosaukumu un pustoņu skaitu, nepievieno nepareizu pamatintervāla kvalitāti. Atbildi latviski." : "";
 }
 function explicitQaTupleFraction(question:string){
  const q=question.normalize("NFC").toLowerCase().trim();
@@ -418,6 +424,13 @@ function explicitQaMelodicDegree(question:string) {
 
 function scopedTheoryFact(question: string) {
   const q = question.normalize("NFC").toLowerCase();
+  if(/harmonik/u.test(q)&&/frekvenc/u.test(q))return "Pirmā harmonika ir pamatskaņa, otrā harmonika ir pirmais virstonis, trešā harmonika ir otrais virstonis. n-tās harmonikas frekvence ir n reiz pamatfrekvence. Neapvieno harmonikas un virstoņa numerāciju.";
+  if(/pamazināt/u.test(q)&&/trijska[ņn]/u.test(q)&&/skaņ/u.test(q))return "Pamazināts trijskanis sastāv no divām mazām tercām. Ja jānosauc skaņas, lieto latviešu nošu nosaukumus ar alterācijām, saglabā diatonisko tercu rakstību, nepievieno alternatīvu vācu burtu pierakstu, ja tas nav prasīts.";
+  if(/pilnīgi\s+pamazināt/u.test(q)&&/septakord/u.test(q))return "Pilnīgi pamazināts septakords bez tonalitātes ir trīs mazu tercu virkne (0,3,6,9 pustoņi). Nenorādi VII pakāpes funkciju bez konkrētas tonalitātes; pārbaudi katru nošu alterāciju.";
+  if(/tīr[au]\s+kvartdecīm/u.test(q)&&/korekt/u.test(q))return "Kvartdecīma ir oktāva un septīma (14 pakāpes), tās kvalitāte var būt liela, maza, pamazināta vai palielināta, ne tīra. Lielā kvartdecīma 23 pustoņi, mazā 22. Nepievieno nevajadzīgu nošu piemēru bez pārbaudītiem SPN oktāvu numuriem.";
+  if(/tre\s+corde/u.test(q)&&/una\s+corda/u.test(q))return "Tre corde pēc una corda: atlaist kreiso klavieru pedāli un atgriezties pie parastā skanējuma. Flīģeļa vidus un augšējā reģistrā parasti ir trīs stīgas, zemajā reģistrā var būt viena vai divas; neapgalvo, ka katrai notij ir trīs.";
+  if(/perdendosi/u.test(q)&&/nozīmē/u.test(q))return "Perdendosi nozīmē pakāpeniski izdziestot, noplokot; parasti skaļums samazinās, tempa maiņa atkarīga no konteksta. Pianissimo ir ļoti klusi, nevis pilnīgs klusums; niente nozīmē līdz izdzišanai.";
+  if(/alta\s+saksofonam/u.test(q)&&/koncertskaņ/u.test(q)){const fact=explicitSingleIntervalTarget('Nosauc skaņu lielas sekstas attālumā zem '+(q.match(/(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b)?[0-8]/u)?.[0]||'')+'.');if(fact)return 'Mi bemola alta saksofons skan lielu sekstu (9 pustoņus) zem rakstītā, nevis mazu sekstu. '+fact;}
   if(/espressivo/u.test(q)&&/metronom/u.test(q))return 'Espressivo nozīmē izteiksmīgi; tas pats par sevi nenosaka skaitlisku tempu un neprasa rubato, tempa maiņu vai metronoma norādes neievērošanu. Skaidro latviski.';
   if(/angļu ragam/u.test(q)&&/koncertskaņ/u.test(q)){const fact=explicitSingleIntervalTarget('Nosauc skaņu tīras kvintas attālumā zem '+(q.match(/(?:do|re|mi|fa|sol|la|si)(?:♯|♭|#|b)?[0-8]/u)?.[0]||'')+'.');if(fact)return 'Fa angļu rags skan tīru kvintu zem rakstītā. Atbildi latviešu valodā. '+fact;}
   if(/ritmico/u.test(q)&&/nozīmē/u.test(q))return "Ritmico: ritmiski, ar skaidri izteiktu ritmu. Tas pats par sevi nenosaka skaitlisku tempu vai absolūtu rubato aizliegumu.";
