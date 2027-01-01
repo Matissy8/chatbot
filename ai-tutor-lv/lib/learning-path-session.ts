@@ -9,6 +9,53 @@ export type RemoteStart = { attemptId:string; round:number; questions:PublicQues
 export type RemoteResult = RemoteStart & {passed:boolean; firstScore:number; firstTotal:number; score:number; total:number; missed:Array<Omit<Question,"answer">>};
 export const asQuestion=(q:PublicQuestion & {feedback?:string}):Question=>({...q,answer:"",feedback:q.feedback??"",options:q.inputKind==="number"?[]:q.options});
 export const remotePost=<T,>(body:Record<string,unknown>)=>fetchJson<T>("/api/learning/path-v2",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+type ParsedRemoteStart={attemptId:string;round:number;questions:Question[]};
+type ParsedRemoteResult=ParsedRemoteStart & {passed:boolean;firstScore:number;firstTotal:number;score:number;total:number;missed:Question[]};
+const invalidRemote=()=>new Error("Servera pārbaudes dati neatbilst tēmas jautājumu bankai. Mēģini vēlreiz; ja kļūda atkārtojas, atgriezies teorijā.");
+function isRecord(value:unknown):value is Record<string,unknown>{return Boolean(value)&&typeof value==="object"&&!Array.isArray(value);}
+const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function comparable(value:unknown):string{
+  if(Array.isArray(value))return "["+value.map(comparable).join(",")+"]";
+  if(isRecord(value))return "{"+Object.keys(value).sort().map(key=>JSON.stringify(key)+":"+comparable(value[key])).join(",")+"}";
+  return JSON.stringify(value)??"undefined";
+}
+function validatedRemoteQuestions(value:unknown,bank:Question[],expectedIds:string[],missed=false):Question[]{
+  if(!Array.isArray(value)||value.length!==expectedIds.length||new Set(expectedIds).size!==expectedIds.length)throw invalidRemote();
+  const ids=new Set<string>();
+  const result:Question[]=[];
+  for(const entry of value){
+    if(!isRecord(entry)||typeof entry.id!=="string"||ids.has(entry.id)||!expectedIds.includes(entry.id)||Object.hasOwn(entry,"answer"))throw invalidRemote();
+    const canonical=bank.find(q=>q.id===entry.id);
+    if(!canonical||entry.skill!==canonical.skill||entry.prompt!==canonical.prompt||entry.inputKind!==canonical.inputKind)throw invalidRemote();
+    if(!Array.isArray(entry.options)||entry.options.some(o=>typeof o!=="string"))throw invalidRemote();
+    const expectedOptions=canonical.inputKind==="number"?[]:canonical.options;
+    if(comparable([...entry.options].sort())!==comparable([...expectedOptions].sort()))throw invalidRemote();
+    for(const field of ["audio","staffStep","rhythm","meter"] as const)if(comparable(entry[field])!==comparable(canonical[field]))throw invalidRemote();
+    if(missed?entry.feedback!==canonical.feedback:Object.hasOwn(entry,"feedback"))throw invalidRemote();
+    ids.add(entry.id);
+    result.push(asQuestion({...canonical,feedback:missed?canonical.feedback:""}));
+  }
+  return result;
+}
+export function validateRemoteStart(value:unknown,lesson:Lesson):ParsedRemoteStart{
+  if(!isRecord(value)||typeof value.attemptId!=="string"||!uuidPattern.test(value.attemptId)||value.round!==0)throw invalidRemote();
+  return {attemptId:value.attemptId,round:0,questions:validatedRemoteQuestions(value.questions,lesson.check,lesson.check.map(q=>q.id))};
+}
+export function validateRemoteResult(value:unknown,lesson:Lesson,current:Question[],attemptId:string,round:number,priorFirst:number|null):ParsedRemoteResult{
+  if(!isRecord(value)||value.attemptId!==attemptId||value.round!==round+1||typeof value.passed!=="boolean"||
+    typeof value.score!=="number"||!Number.isInteger(value.score)||value.score<0||value.score>current.length||
+    value.total!==current.length||value.passed!==(value.score===current.length)||value.firstTotal!==lesson.check.length||
+    typeof value.firstScore!=="number"||!Number.isInteger(value.firstScore)||value.firstScore<0||value.firstScore>lesson.check.length||
+    value.firstScore!==(round===0?value.score:priorFirst)||!Array.isArray(value.missed)||value.missed.length!==current.length-value.score)throw invalidRemote();
+  const missedIds=value.missed.map(m=>isRecord(m)&&typeof m.id==="string"&&current.some(q=>q.id===m.id)?m.id:"");
+  const missed=validatedRemoteQuestions(value.missed,[...lesson.check,...lesson.retry],missedIds,true);
+  const nextBank=round%2===0?lesson.retry:lesson.check;
+  const expectedNext=nextBank.filter(q=>missed.some(m=>m.skill===q.skill)).map(q=>q.id);
+  if(expectedNext.length!==missed.length)throw invalidRemote();
+  const questions=validatedRemoteQuestions(value.questions,nextBank,expectedNext);
+  return {attemptId,round:round+1,passed:value.passed,firstScore:value.firstScore,firstTotal:lesson.check.length,score:value.score,total:current.length,missed,questions};
+}
+
 export const gradeLabel = (grade: Module["grade"]) => grade === 0 ? "Sagatavošanas klase" : grade === "Ievads" ? "Ievads" : grade + ". klase" + (grade >= 9 && grade <= 12 ? " (" + ["I","II","III","IV"][grade-9] + " kurss)" : "");
 
 export type Phase = "theory"|"practice"|"check"|"summary"|"review"|"retry"|"done";

@@ -2,6 +2,7 @@ import { BookOpen, Lightbulb, CheckCircle2 } from "lucide-react";
 import { getReadingGuide, readingReferences, readingRhythms, readingTables } from "@/lib/learning-path-reading";
 import type { Lesson } from "@/lib/learning-path-lessons";
 import { RhythmNotation } from "./RhythmNotation";
+import { ReadingKeyboard, ReadingDurationLegend, readingKeyboards } from "./ReadingDiagrams";
 
 function StaffReadingExample(){
   const notes=["Mi","Fa","Sol","La","Si","Do","Re","Mi","Fa"];
@@ -23,22 +24,25 @@ export function TheoryReading({lessonKey,lesson,reference=false}:{lessonKey:stri
   const guide=getReadingGuide(lessonKey);
   const studyTable=readingTables[lessonKey];
   const rhythm=readingRhythms[lessonKey];
+  const keyboard=readingKeyboards[lessonKey];
   const references=readingReferences(lessonKey);
-  if(!guide)return <section className="space-y-4 rounded-xl border bg-card p-5"><h2 className="text-xl font-semibold">Teorija</h2>{lesson.theory.map((text,i)=><p key={i} className="leading-relaxed">{text}</p>)}</section>;
-  return <article aria-label="Tēmas teorijas materiāls" data-testid="learning-path-reading" data-lesson-key={lessonKey} className={"space-y-6 rounded-2xl border border-border bg-card p-4 sm:p-7 "+(reference?"mt-3":"")}>
+  if(!guide)return <section lang="lv" className="space-y-4 rounded-xl border bg-card p-5"><h2 className="text-xl font-semibold">Teorija</h2>{lesson.theory.map((text,i)=><p key={i} className="leading-relaxed">{text}</p>)}</section>;
+  return <article lang="lv" aria-label="Tēmas teorijas materiāls" data-testid="learning-path-reading" data-lesson-key={lessonKey} className={"space-y-6 rounded-2xl border border-border bg-card p-4 sm:p-7 "+(reference?"mt-3":"")}>
     <header className="space-y-2">
-      <p className="flex items-center gap-2 text-sm font-medium text-primary"><BookOpen aria-hidden="true" className="h-4 w-4"/> Mācību materiāls</p>
+      <p className="flex items-center gap-2 text-sm font-medium text-primary dark:text-violet-300"><BookOpen aria-hidden="true" className="h-4 w-4"/> Mācību materiāls</p>
       <h2 className="text-xl font-semibold sm:text-2xl">Teorija</h2>
       <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
-        <p className="text-sm font-semibold">Kad būsi izlasījis, tu pratīsi</p>
+        <p className="text-sm font-semibold">Mācību mērķis</p>
         <p data-testid="reading-goal" className="mt-1 text-base leading-relaxed">{guide.goal}</p>
       </div>
     </header>
     {guide.sections.map((section,i)=><section key={section.title} data-testid="reading-section" className="space-y-2">
-      <h3 className="text-lg font-semibold"><span className="mr-2 text-sm tabular-nums text-primary">{i+1}.</span>{section.title}</h3>
-      <p className="break-words text-base leading-7">{section.text}</p>
+      <h3 className="text-lg font-semibold"><span className="mr-2 text-sm tabular-nums text-primary dark:text-violet-300">{i+1}.</span>{section.title}</h3>
+      {section.text.split("\n\n").map((paragraph,j)=><p key={j} className="break-words text-base leading-7">{paragraph}</p>)}
     </section>)}
     {lessonKey==="theory:staff"&&<StaffReadingExample/>}
+    {keyboard&&<ReadingKeyboard spec={keyboard}/>}
+    {lessonKey==="theory:duration"&&<ReadingDurationLegend/>}
     {studyTable&&<figure data-testid="reading-table" className="overflow-hidden rounded-xl border border-border">
       <table className="w-full table-fixed text-left text-sm">
         <caption className="bg-muted/40 px-3 py-3 text-left font-semibold">{studyTable.caption}</caption>
@@ -47,7 +51,7 @@ export function TheoryReading({lessonKey,lesson,reference=false}:{lessonKey:stri
       </table>
     </figure>}
     <section data-testid="reading-example" className="space-y-3 rounded-xl border border-primary/20 bg-primary/5 p-4">
-      <h3 className="flex items-center gap-2 text-lg font-semibold"><Lightbulb className="h-5 w-5 shrink-0 text-primary" aria-hidden="true"/> Piemērs</h3>
+      <h3 className="flex items-center gap-2 text-lg font-semibold"><Lightbulb className="h-5 w-5 shrink-0 text-primary dark:text-violet-300" aria-hidden="true"/> Piemērs</h3>
       {rhythm&&<figure className="space-y-2"><RhythmNotation rhythm={rhythm.rhythm} meter={rhythm.meter}/><figcaption className="text-sm text-muted-foreground">{rhythm.caption}</figcaption></figure>}
       <p className="break-words leading-7">{guide.example}</p>
     </section>
@@ -56,11 +60,11 @@ export function TheoryReading({lessonKey,lesson,reference=false}:{lessonKey:stri
       <p className="mt-1 leading-relaxed">{guide.pitfall}</p>
     </aside>
     <section data-testid="reading-self-check" className="space-y-2 rounded-xl border bg-background p-4">
-      <h3 className="flex items-center gap-2 text-lg font-semibold"><CheckCircle2 className="h-5 w-5 shrink-0 text-primary" aria-hidden="true"/> Pārbaudi sevi</h3>
+      <h3 className="flex items-center gap-2 text-lg font-semibold"><CheckCircle2 className="h-5 w-5 shrink-0 text-primary dark:text-violet-300" aria-hidden="true"/> Pārbaudi sevi</h3>
       <p className="text-sm text-muted-foreground">Vispirms atbildi pats. Šis uzdevums neietekmē tavu vērtējumu.</p>
       <p className="font-medium leading-relaxed">{guide.selfCheck.question}</p>
-      <details className="rounded-lg border border-border px-3 [&_summary]:cursor-pointer">
-        <summary className="flex min-h-11 items-center gap-2 font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Parādīt atbildi <span aria-hidden="true">▾</span></summary>
+      <details className="group rounded-lg border border-border px-3 [&_summary]:cursor-pointer">
+        <summary className="flex min-h-11 items-center gap-2 font-medium text-primary dark:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><span className="group-open:hidden">Parādīt atbildi</span><span className="hidden group-open:inline">Paslēpt atbildi</span> <span aria-hidden="true" className="group-open:rotate-180">▾</span></summary>
         <p className="pb-3 leading-relaxed">{guide.selfCheck.answer}</p>
       </details>
     </section>
@@ -70,7 +74,7 @@ export function TheoryReading({lessonKey,lesson,reference=false}:{lessonKey:stri
     </details>
     <details className="rounded-xl border border-border px-4">
       <summary className="min-h-11 cursor-pointer py-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Papildu lasīšanai un avoti</summary>
-      <ul className="space-y-2 pb-4 text-sm">{references.map(ref=><li key={ref.href}><a className="inline-flex min-h-11 items-center break-words text-primary underline underline-offset-2" href={ref.href} target="_blank" rel="noopener noreferrer">{ref.label}</a></li>)}</ul>
+      <p className="pb-2 text-sm text-muted-foreground">Saites atveras jaunā cilnē.</p><ul className="space-y-2 pb-4 text-sm">{references.map(ref=><li key={ref.href}><a className="inline-flex min-h-11 items-center break-words text-primary dark:text-violet-300 underline underline-offset-2" href={ref.href} target="_blank" rel="noopener noreferrer">{ref.label}</a></li>)}</ul>
     </details>
   </article>;
 }
