@@ -1,0 +1,189 @@
+{
+  "elements": [
+    "Raksturo mūziku ar precīziem izteiksmes līdzekļu nosaukumiem.",
+    "Piecas pamatpazīmes",
+    "Temps ir mūzikas kustības ātrums; dinamika – skaļums un tā pārmaiņas; ritms – skaņu un klusuma ilgumu organizācija; melodija – muzikāla skaņu līnija. Tembrs ir skaņas krāsa, kas palīdz atšķirt instrumentus un balsis.",
+    "Klausīšanās soli pa solim",
+    "Izvēlies vienu pazīmi un klausies to: vai pulss ir ātrs, vai skaļums mainās, vai melodija kāpj, kur skan īsas vai garas skaņas? Tad ievēro, kas mūziku spēlē un kādi tembri skan. Vienā skaņdarbā var mainīties vairākas pazīmes reizē.",
+    "Divi vienāda augstuma toņi, viens flautā un otrs tubā, ir atšķirīgi pēc tembra. Ja abus spēlē skaļāk, mainās dinamika, nevis instrumenti.",
+    "Ātra mūzika nav obligāti skaļa; lēna nav obligāti klusa.",
+    "Kas mainās, ja melodiju sāk spēlēt aizvien ātrāk?",
+    "Temps."
+  ],
+  "instruments": [
+    "Atšķir galvenās instrumentu saimes un jauktā kora pamatbalsis.",
+    "Kā rodas skaņa",
+    "Stīgu lociņinstrumentiem (vijole, alts, čells, kontrabass) pamatpaņēmiens ir spēle ar lociņu. Stīgu strinkšķināminstrumentiem (ģitāra, kokle, arfa) stīgas ieskandina plūcot. Koka pūšamajiem skaņu rada gaisa plūsma pie atveres vai mēlīte; metāla pūšamajiem – lūpu vibrācija. Sitaminstrumentus ieskandina, piemēram, sitot vai kratot.",
+    "Orķestris un koris",
+    "Flauta, oboja, klarnete, fagots ir koka pūšamie, trompete, mežrags, trombons un tuba – metāla pūšamie; ksilofons un timpāni ir sitaminstrumenti. Jauktā korī no augšas uz leju ir soprāns, alts, tenors un bass. Alts ir gan balss grupas, gan stīgu lociņinstrumenta nosaukums.",
+    "Kontrabasu var spēlēt arī strinkšķinot (pizzicato), tomēr orķestra saimē tas paliek stīgu lociņinstruments. Metāla flauta ir koka pūšaminstruments.",
+    "Instrumentu ģimeni nenosaka tikai materiāls, no kura tas izgatavots.",
+    "Kāds instruments ir kokle?",
+    "Stīgu strinkšķināminstruments."
+  ],
+  "genres": [
+    "Atšķir skaņdarba žanru no formas un raksturo kontrastu.",
+    "Žanrs",
+    "Dziesmā svarīga dziedāta melodija un bieži teksts. Dejas mūzikai raksturīga ritmiska kustība; maršs var pavadīt soļošanu. Opera ir skatuves darbs ar dziedājumu, orķestri un darbību, baletā stāstu vai ideju izsaka galvenokārt deja un kustība.",
+    "Forma",
+    "Forma rāda, kā sakārtota muzikālā doma. A apzīmē pirmo daļu, B citādu materiālu, A′ pārveidotu atkārtojumu. Vienkāršā trijdaļu formā A–B–A sākuma materiāls atgriežas. Kontrastu var radīt temps, tonalitāte, ritms vai tembrs.",
+    "Ja skaņdarbam ir pazīstams sākums, izteikti atšķirīga vidusdaļa un sākuma daļas atgriešanās, var runāt par A–B–A uzbūvi. Tas pats princips iespējams dažādos žanros.",
+    "Žanrs nav tas pats, kas forma: dziesma var būt gan divdaļu, gan trijdaļu formā.",
+    "Kurā skatuves žanrā galvenā izteiksmes forma ir deja?",
+    "Baletā."
+  ],
+  "folk": [
+    "Iepazīsti latviešu tradicionālās mūzikas nozīmi, izpildījumu un mantojumu.",
+    "Tradīcija un situācija",
+    "Tautas mūzika bieži tiek nodota mutvārdos no paaudzes paaudzē. Dziesmas, rotaļas un dejas saistītas ar gadskārtu svētkiem, darbu, kāzām un citiem dzīves notikumiem. Vienas dziesmas melodijai vai tekstam var būt vairāki varianti; individuāls autors daudzām nav zināms.",
+    "Skanējums un tradīcijas turpinājums",
+    "Tautas dziedāšana var būt vienbalsīga vai daudzbalsīga, piemēram, ar noturētu pavadījuma skaņu. Kokle ir tradicionāls stīgu strinkšķināminstruments, lieto arī vijoli, dūdas un citus instrumentus. Dziesmu svētki apvieno tautas tradīciju un profesionālu kora mūziku; pirmie Vispārējie latviešu Dziesmu svētki Rīgā notika 1873. gadā.",
+    "Tautasdziesmai var pierakstīt vairākas atšķirīgas melodijas; profesionāls komponists var izveidot tās kora apdari, pievienojot savu harmoniju.",
+    "Tautasdziesmas apdares autors nav obligāti paša tautasdziesmas sākotnējais autors.",
+    "Kādēļ tautasdziesmai var būt dažādas versijas?",
+    "Tā ilgstoši nodota un pārveidota dažādās vietās un paaudzēs."
+  ],
+  "early": [
+    "Sakārto antīkās pasaules, viduslaiku un renesanses mūziku hronoloģiski un salīdzini faktūru.",
+    "Antīkā pasaule un viduslaiki",
+    "Antīkajā Grieķijā mūzika bija daļa no izglītības, teātra, rituāliem un filozofijas. Eiropas viduslaikos baznīcas vienbalsīgais latīņu dziedājums bija svarīga tradīcija; paralēli pastāvēja laicīgās dziesmas un dejas. Daudzbalsība attīstījās, piemēram, organumā, kur balsis skan vienlaikus.",
+    "Renesanse",
+    "Aptuveni 15.–16. gadsimtā Eiropas komponisti izkopa daudzbalsīgu vokālo mūziku, imitāciju, mesas un motetes, kā arī laicīgus madrigālus. Polifonija nozīmē vairāku muzikāli patstāvīgu balsu savijumu. Piemēri – Žoskēns de Prē un Džovanni Pjerluidži da Palestrīna. Laikmetu robežas ir aptuvenas.",
+    "Vienu melodiju dzied visi vienlaikus – vienbalsība. Ja līdzīga muzikāla doma pēc kārtas iesākas dažādās balsīs, iespējama imitācijas polifonija.",
+    "Viduslaikos nebija tikai baznīcas mūzika; pastāvēja arī laicīgā tradīcija.",
+    "Ko nozīmē imitācija polifonijā?",
+    "Muzikāla doma parādās dažādās balsīs secīgi."
+  ],
+  "baroque": [
+    "Iepazīsti baroka žanrus, faktūru un galvenos komponistus.",
+    "Baroka pazīmes",
+    "Aptuveni 1600–1750 Eiropā nozīmīgi kontrasti, basso continuo (basa līnija ar harmonisku pavadījumu), polifonija un jauni skatuves žanri. Klavesīns vai ērģeles kopā ar basa instrumentu varēja realizēt continuo. Instrumentālajā koncertā solista un ansambļa skanējums bieži kontrastē.",
+    "Trīs komponisti",
+    "Johans Sebastiāns Bahs izkopa kontrapunktu, kantāti, prelūdiju un fūgu; Labi temperētais klavieris ir divi prelūdiju un fūgu krājumi. Georgs Frīdrihs Hendelis radīja operas un oratorijas; Mesija ir oratorija. Antonio Vivaldi pazīstams ar solokoncertiem, arī četru vijoļkoncertu ciklu Gadalaiki.",
+    "Klausoties koncertu, meklē atgriežamu ansambļa materiālu un solo epizodes; fūgā pievērs uzmanību tēmai, kas parādās vairākās balsīs. Šīs pazīmes palīdz analizēt žanru.",
+    "Ne katrā baroka darbā vienlaikus sastopamas visas raksturīgās pazīmes.",
+    "Kas ir Hendeļa Mesija – opera vai oratorija?",
+    "Oratorija."
+  ],
+  "classical": [
+    "Raksturo klasicisma stilu un saisti Haidnu, Mocartu un Bēthovenu ar žanriem.",
+    "Klasicisma valoda",
+    "Aptuveni 18. gs. otrajā pusē un 19. gs. sākumā svarīga skaidra tēmu organizācija, frāžu līdzsvars un funkcionāla tonalitāte. Instrumentālo žanru nozīme pieauga: sonāte, simfonija, stīgu kvartets un koncerts. Sonātes formā tēmas vispirms izklāsta, tad attīsta un atgriež.",
+    "Trīs Vīnes klasiķi",
+    "Jozefs Haidns izkopa simfoniju un kvartetu; Volfgangs Amadejs Mocarts – operu, instrumentālo koncertu un kamermūziku; Ludvigs van Bēthovens – simfoniju un klaviersonāti, paplašinot klasicisma formas iespējas un tuvinot romantisma estētikai.",
+    "Haidna simfonija ir orķestra darbs, Mocarta Figaro kāzas – opera, Bēthovena klaviersonāte – instrumentāls ciklisks žanrs. Visos iespējamas atšķirīgas formas.",
+    "Sonātes forma nav automātiski katra sonātes daļa vai viss cikls.",
+    "Kādi ir sonātes formas trīs galvenie posmi?",
+    "Ekspozīcija, izstrādājums, reprīze."
+  ],
+  "romantic": [
+    "Atšķir romantisma galvenos žanrus, estētiku un komponistu darbības jomas.",
+    "19. gadsimta mūzika",
+    "Romantismā veidojās daudzveidīga individuāla izteiksme. Komponisti izmantoja plašu dinamiku, hromatiku, elastīgu frāzējumu, krāsainus tembrus un lielas vai ļoti īsas formas. Programmatiskā mūzikā iecere saistīta ar stāstu, tēlu vai ideju, bet absolūtā mūzika nav obligāti ar ārpusmuzikālu programmu.",
+    "Komponisti un žanri",
+    "Francis Šūberts nozīmīgs vācu mākslasdziesmā un dziesmu ciklos, Frideriks Šopēns – klavieru noktirnēs, etīdēs, mazurkās, polonēzēs; Ferencs Lists – klavieru virtuozitātē un simfoniskajā poēmā; Hektors Berliozs – programmatiskajā simfonijā.",
+    "Berlioza Fantastiskajai simfonijai ir ārpusmuzikāla programma; Šopēna etīde apvieno tehnisku un māksliniecisku uzdevumu. Abi pieder dažādām romantisma izpausmēm.",
+    "Romantismu nenosaka tikai lēns temps vai skumja noskaņa.",
+    "Kurš komponists īpaši izkopa klavieru mazurkas un noktirnes?",
+    "Frideriks Šopēns."
+  ],
+  "opera": [
+    "Atšķir operu, baletu un nacionālo stilu nozīmi 19. gadsimtā.",
+    "Skatuves žanri",
+    "Operā dziedātāju vokālās partijas savijas ar orķestri un skatuves darbību. Ārija var atklāt tēla izjūtas, rečitatīvs virzīt darbību; ansambļos vienlaikus dzied vairāki tēli. Baletā dramaturģiju galvenokārt izsaka dejotāju kustība un orķestra mūzika.",
+    "Dažādas tradīcijas",
+    "Itāļu Džuzepe Verdi operā izceļ dramatisku situāciju un tēlus; Rihards Vāgners attīstīja muzikālo drāmu un leitmotīvu lietojumu. Leitmotīvs saistās ar personu, priekšmetu vai ideju. Nacionālo skolu autori, piemēram, Bedržihs Smetana un Modests Musorgskis, lietoja kultūrvēsturiskas un tautas mūzikas ierosmes.",
+    "Verdi Aīda ir opera, Čaikovska Gulbju ezers ir balets. Atkārtots tēlam saistīts motīvs var palīdzēt sekot stāstam arī bez teksta.",
+    "Nacionālais stils nav obligāti burtiska tautas melodiju citēšana.",
+    "Kā sauc ar noteiktu tēlu vai ideju saistītu atkārtotu muzikālu elementu?",
+    "Leitmotīvs."
+  ],
+  "latvia": [
+    "Iepazīsti Latvijas profesionālās mūzikas veidošanos un galveno autoru žanrus.",
+    "Koru kultūra un izglītība",
+    "19. gs. latviešu koru kustība un Dziesmu svētki (1873) veicināja profesionālās mūzikas attīstību. Baumaņu Kārlis radīja Latvijas valsts himnu; Jurjānu Andrejs vāca tautas mūziku un komponēja; Jāzeps Vītols bija nozīmīgs komponists un pedagogs, saistīts ar Latvijas Konservatorijas izveidi.",
+    "Komponisti un darbi",
+    "Emīls Dārziņš rakstīja kora un solo dziesmas, arī Melanholisko valsi; Jāzepa Vītola repertuārā nozīmīgas kora dziesmas, piemēram, Gaismas pils. Alfrēda Kalniņa Baņuta ir pirmā latviešu nacionālā opera; Jānis Mediņš rakstīja operas un instrumentālmūziku. Vēlāk simfoniskā un kamermūzika attīstījās dažādos stilos.",
+    "Gaismas pils ir kora dziesma; Baņuta ir opera. Abi žanri parāda atšķirīgus profesionālās mūzikas attīstības ceļus.",
+    "Mācies komponistu vārdus kopā ar konkrētiem darbiem, lai tos nesajauktu.",
+    "Kurš komponēja operu Baņuta?",
+    "Alfrēds Kalniņš."
+  ],
+  "modern": [
+    "Atšķir vairākus 20. gadsimta stilus un to muzikālās pazīmes.",
+    "Jauni skanējumi",
+    "Impresionismā, īpaši Kloda Debisī un Morisa Ravela mūzikā, nozīmīgi tembri, harmoniju krāsa un faktūra. Ekspresionisms saistās ar asu emocionālo izteiksmi, disonansi un dažkārt atonalitāti; Vīnes otrā skola ir Arnolds Šēnbergs, Albans Bergs un Antons Vēberns.",
+    "Ritms, atkārtojums un tehnoloģijas",
+    "Igors Stravinskis dažādos periodos izmantoja ritma pārmaiņas un neoklasicisma paņēmienus. Minimālismā, piemēram, Stīva Reiha un Filipa Glāsa mūzikā, atkārtojumi un pakāpeniskas pārmaiņas var veidot formu. Elektroniskā mūzika izmanto elektroniski iegūtus vai apstrādātus skanējumus.",
+    "Ja skaņdarbā īsa ritma šūna daudzkārt atkārtojas un lēni mainās, tas var liecināt par minimālisma paņēmienu. Viens paņēmiens vēl nenosaka autora identitāti.",
+    "Stili nepastāv stingrā vienas līnijas secībā; vienā laikā pastāvēja vairākas tendences.",
+    "Ar kādu skolas nosaukumu saista Šēnbergu, Bergu un Vēbernu?",
+    "Vīnes otrā skola."
+  ],
+  "listening": [
+    "Veic argumentētu skaņdarba klausīšanās analīzi un salīdzini laikmetus.",
+    "Klausīšanās plāns",
+    "Pirmajā reizē ievēro sastāvu, tempu, raksturu un faktūru. Nākamajā reizē iezīmē atkārtojumu, kontrastu, kadences un formas posmus. Kori, solistu vai orķestri atšķir pēc skanējuma, tomēr nosaki tikai to, ko vari pamatot.",
+    "No pazīmes līdz kontekstam",
+    "Polifonijā vairākas patstāvīgas balsis veido kopumu; homofonā faktūrā galvenā melodija izcelta pret pavadījumu. Baroks, klasicisms, romantisms un vēlākie stili nav identificējami pēc viena tembra. Izmanto arī žanru, instrumentāciju, informāciju par darbu un laikmetu.",
+    "Ja vairākas balsis secīgi pārņem tēmu, apraksti imitāciju; tas var būt renesanses vai baroka paņēmiens, bet arī vēlāku laiku darbos. Pamato ar novērojumu, ne minējumu.",
+    "Neizdari secinājumu par komponistu tikai no dzirdēta instrumenta.",
+    "Kādas pazīmes vari pamatoti izmantot formas atpazīšanai?",
+    "Atkārtojumus, kontrastus, frāžu un kadences robežas, tematiskās daļas."
+  ],
+  "high-old": [
+    "Salīdzini Eiropas senās mūzikas izglītības, žanru un faktūras attīstību līdz barokam.",
+    "Vēsturiskās pārmaiņas",
+    "Antīkajā Grieķijā līdzās praktiskai mūzikai bija skaitlisko attiecību un ētiskās ietekmes teorijas. Viduslaiku baznīcas dziedājumā attīstījās nošu raksts un vēlāk daudzbalsība; laicīgajā tradīcijā dziesmas, piemēram, trubadūru repertuārs. Renesansē izkopa imitācijas polifoniju, moteti, mesu un madrigālu. Robežas starp periodiem ir aptuvenas.",
+    "Baroka pavērsiens",
+    "Ap 1600. gadu Itālijā attīstījās opera un monodija ar pavadījumu, blakus daudzbalsībai. Continuo veicināja harmoniski organizētu pavadījumu. Oratorija ir vokāli instrumentāls žanrs bez obligātas skatuves darbības; koncertā izceļas solists vai solistu grupa, fūgā – tēmas kontrapunktiska attīstība.",
+    "Hendeļa Mesija – oratorija, Vivaldi Gadalaiki – vijoļkoncertu cikls, Baha Labi temperētais klavieris – prelūdiju un fūgu krājumi. Salīdzini to izpildītāju sastāvu, faktūru un žanra mērķi.",
+    "Pāreja no polifonijas uz homofoniju nebija pilnīga atteikšanās no polifonijas.",
+    "Kas palīdz atšķirt operu no oratorijas?",
+    "Operā parasti ir skatuviska darbība; oratoriju parasti atskaņo koncertveidā."
+  ],
+  "high-classical": [
+    "Analizē Vīnes klasicisma žanrus, formu un komponistu atšķirības.",
+    "Formu valoda",
+    "Klasicisma periodiskumu raksturo tēmu, frāžu un kadences attiecības. Sonātes formas ekspozīcijā kontrastē tēmas un tonalitātes, izstrādājumā notiek attīstība un modulācijas, reprīzē atgriežas tematiskais materiāls. Regulāra uzbūve pastāv līdzās pārsteigumiem, dramatiskam spriegumam un variācijām.",
+    "Autori un žanri",
+    "Haidns – kvartets un simfonija; Mocarts – opera, klavierkoncerts, kamermūzika; Bēthovens – simfonija un sonāte. Mocarta Figaro kāzas ir opera buffa, Burvju flauta ir Singspiel ar runātiem dialogiem. Bēthovena 3. simfonija Heroiskā paplašina žanra mērogu, 6. Pastorālā saistās ar dabas iespaidiem, 9. finālā piedalās koris.",
+    "Klausoties sonātes formas daļu, meklē ne vien jaunu tēmu, bet arī tonalitāšu attiecības, tematisko transformāciju un reprīzes atgriešanos; tā pamatosi formas secinājumu.",
+    "Ne visām klasicisma simfoniju un sonāšu daļām ir viena un tā pati forma.",
+    "Kura Mocarta opera ir Singspiel ar runātiem dialogiem?",
+    "Burvju flauta."
+  ],
+  "high-romantic": [
+    "Saisti romantisma žanru daudzveidību ar estētiskām izvēlēm un komponistiem.",
+    "Programma un absolūtā mūzika",
+    "Romantisma laikā programmatiskā mūzika var atveidot stāstu vai tēlainu programmu (Berliozs, Lists), bet absolūtajā instrumentālmūzikā uzsvars uz muzikālo uzbūvi (piemēram, daudzi Brāmsa darbi). Šīs tendences līdzās pastāvēja, un robežas nav vienmēr asas. Klavieru miniatūrā vari attīstīt vienu raksturu, lielā simfonijā – daudzdaļīgu dramatisku attīstību.",
+    "Mākslasdziesma un skatuve",
+    "Šūberta dziesmu cikli, Šopēna klavieru miniatūras, Lista simfoniskās poēmas, Brāmsa četras simfonijas un Vācu rekviēms rāda dažādu žanru izaugsmi. Operā Verdi un Vāgners izmanto atšķirīgus dramaturģijas paņēmienus; Smetana, Dvoržāks, Musorgskis un Čaikovskis ir nacionālo un individuālo stilu piemēri.",
+    "Šūberta Ziemas ceļš ir mākslasdziesmu cikls, Lista Prelūdijas – simfoniska poēma, Brāmsa Vācu rekviēms – liela vokāli instrumentāla kompozīcija.",
+    "Programmatiskas mūzikas saturs nav automātiski viennozīmīgi sadzirdams bez programmas.",
+    "Kuru žanru īpaši attīstīja Lists?",
+    "Simfonisko poēmu, kā arī klavieru virtuozos žanrus."
+  ],
+  "high-modern": [
+    "Salīdzini vēlīnā romantisma un modernisma paņēmienus, neuzskatot tos par vienu stilu.",
+    "Tonalitātes un tembra pārmaiņas",
+    "Mālera lielās simfonijas un Riharda Štrausa simfoniskās poēmas un operas paplašināja romantisma iespējas. Debisī un Ravela skanējumā svarīgas krāsainas harmonijas, faktūras un tembri. Šēnberga, Berga un Vēberna daiļradē atonālas tehnikas un divpadsmit skaņu metode ir atšķirīgi attīstības posmi; ne katrs viņu darbs ir dodekafonisks.",
+    "Atšķirīgi modernismi",
+    "Stravinskis (Petruška un Svētpavasaris) izceļ ritmisko enerģiju, vēlāk pievērsās neoklasicismam; Bartoks savienoja tautas mūzikas pētniecību ar jaunu ritmiku un harmoniju, Mikrokosmoss ir klavieru cikls. Prokofjeva Romeo un Džuljeta ir balets, Šostakovičs ievērojams simfonijās un kvartetos.",
+    "Šēnberga divpadsmit skaņu tehnikā skaņkārtas vietā strukturē skaņu virkni; Bartoka asimetriskās grupas darbojas citā estētiskā kontekstā. Abi ir 20. gs. mūzikas piemēri, ne vienas tehnikas autori.",
+    "Impresionismu nevar identificēt tikai ar vienu akordu; tāpat intensīvs ritms ne vienmēr nozīmē Stravinski.",
+    "Kas ir Bartoka Mikrokosmoss?",
+    "Pakāpeniski sarežģītāku klavierdarbu cikls."
+  ],
+  "high-latvia": [
+    "Saisti Latvijas profesionālās mūzikas autorus, žanrus un vēsturisko kontekstu.",
+    "No koru kustības līdz profesionālajai izglītībai",
+    "Koru kultūra, Dziesmu svētku tradīcija, tautas mūzikas pētniecība un 1919. gadā dibinātā Latvijas Konservatorija palīdzēja izveidoties profesionālas kompozīcijas videi. Vītola, Dārziņa, Melngaiļa un Kalniņa kormūzika un skatuves darbi nav viens viendabīgs stils. Alfrēda Kalniņa Baņuta (1920) un Jāņa Mediņa operas rāda operas žanra attīstību.",
+    "20. un 21. gadsimts",
+    "Jānis Ivanovs savās simfonijās attīstīja dažādus izteiksmes paņēmienus; 4. simfonija Atlantīda radīta 1941. gadā. Pēteris Vasks (orķestra, kamermūzika un kormūzika), Arturs Maskats (skatuves un instrumentālie darbi) un Ēriks Ešenvalds (īpaši kormūzika) ir mūsdienu daudzveidības piemēri.",
+    "Salīdzini Vītola Gaismas pili, Ivanova Atlantīdu un Vaska orķestra mūziku pēc žanra, izpildītāju sastāva un laikmeta. Analīzei izmanto konkrētu darbu, ne pieņēmumu, ka tie visi balstīti vienā tautas stilā.",
+    "Nejauc darba tapšanas laiku ar pirmatskaņojuma datumu un neattiecini viena autora paņēmienu uz visiem.",
+    "Kurš komponists radīja 4. simfoniju Atlantīda?",
+    "Jānis Ivanovs."
+  ]
+}

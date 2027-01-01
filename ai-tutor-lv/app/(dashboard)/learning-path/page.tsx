@@ -13,6 +13,7 @@ import { isLearningPathAccountEnabled, isLearningPathPreviewEnabled } from "@/li
 import { bootLesson } from "@/lib/learning-path-lessons";
 import { readDraft, gradeLabel, readGuestCompleted, serializeGuestCompleted, lessonDraftVersion } from "@/lib/learning-path-session";
 import { LessonPlayer } from "@/components/learning/LearningPathLesson";
+import { TheoryReading } from "@/components/learning/TheoryReading";
 import LegacyLearningPathPage from "@/components/learning/LegacyLearningPath";
 
 type Stage = "all"|"beginner"|"middle"|"high";
@@ -32,6 +33,8 @@ export default function LearningPathPage() {
 function LearningPaths({storageKey,remote}: {storageKey:string;remote:boolean}) {
   const [subjectId,setSubjectId] = useState<string|null>(null);
   const [selected,setSelected] = useState<Module|null>(null);
+  const [readOnly,setReadOnly]=useState(false);
+  const [startInPractice,setStartInPractice]=useState(false);
   const [stage,setStage]=useState<Stage>("all");
   const [gradeFilter,setGradeFilter] = useState<Module['grade']|'all'>('all');
   const [done,setDone] = useState<string[]>([]);
@@ -52,10 +55,21 @@ function LearningPaths({storageKey,remote}: {storageKey:string;remote:boolean}) 
   if(remote&&(progressLoading||progressError))return <div className="mx-auto max-w-3xl space-y-3"><h1 className="text-2xl font-bold">Mācību ceļi</h1>{progressError?<><p role="alert" className="text-destructive">{progressError}</p><Button className="min-h-11" onClick={()=>{setProgressLoading(true);setReload(n=>n+1)}}>Mēģināt vēlreiz</Button></>:<p role="status">Ielādē pārbaudīto konta progresu…</p>}</div>;
   const subject = subjects.find(x=>x.id===subjectId);
   const lesson = subject && selected && bootLesson(subject.id,selected.id);
+  if (subject && selected && lesson && readOnly) {
+    const lessonKey=moduleKey(subject.id,selected.id);
+    const draftKey=storageKey+":draft:"+lessonKey+":"+String(remote)+":"+lessonDraftVersion(lessonKey);
+    const resumable=Boolean(readDraft(draftKey,lesson,remote));
+    return <div className="mx-auto max-w-3xl space-y-4 pb-8" data-testid="learning-path-reading-only">
+      <Button className="min-h-11" variant="ghost" onClick={()=>{setReadOnly(false);setSelected(null)}}><ArrowLeft className="mr-2 h-4 w-4"/> {subject.title}</Button>
+      <header><p className="text-sm text-muted-foreground">{gradeLabel(selected.grade)}</p><h1 className="text-2xl font-bold">{selected.title}</h1></header>
+      <TheoryReading lessonKey={lessonKey} lesson={lesson}/>
+      <div className="flex flex-wrap gap-2 rounded-xl border bg-card p-4"><Button className="min-h-11 h-auto whitespace-normal" onClick={()=>{setReadOnly(false);setStartInPractice(true)}}>{resumable?"Turpināt nepabeigto tēmu":"Sākt praktiskos uzdevumus"}<ArrowRight className="ml-2 h-4 w-4"/></Button><Button className="min-h-11" variant="outline" onClick={()=>{setReadOnly(false);setSelected(null)}}>Atpakaļ pie mācību ceļa</Button></div>
+    </div>;
+  }
   if (subject && selected && lesson) return (
     <div className="mx-auto max-w-3xl space-y-4 pb-8">
       <Button className="min-h-11" variant="ghost" onClick={()=>setSelected(null)}><ArrowLeft className="mr-2 h-4 w-4"/> {subject.title}</Button>
-      <LessonPlayer key={moduleKey(subject.id,selected.id)} module={selected} lesson={lesson} remote={remote} lessonKey={moduleKey(subject.id,selected.id)} draftKey={storageKey+":draft:"+moduleKey(subject.id,selected.id)+":"+String(remote)+":"+lessonDraftVersion(moduleKey(subject.id,selected.id))} onPassed={()=>save(moduleKey(subject.id,selected.id))} onExit={()=>setSelected(null)} />
+      <LessonPlayer key={moduleKey(subject.id,selected.id)} module={selected} lesson={lesson} remote={remote} lessonKey={moduleKey(subject.id,selected.id)} draftKey={storageKey+":draft:"+moduleKey(subject.id,selected.id)+":"+String(remote)+":"+lessonDraftVersion(moduleKey(subject.id,selected.id))} onPassed={()=>save(moduleKey(subject.id,selected.id))} onExit={()=>setSelected(null)} startInPractice={startInPractice} />
     </div>
   );
   if (subject) {
@@ -74,7 +88,7 @@ function LearningPaths({storageKey,remote}: {storageKey:string;remote:boolean}) 
         const available=bootLesson(subject.id,m.id);const enabled=Boolean(available);const completed=done.includes(moduleKey(subject.id,m.id));
         const draftKey=storageKey+":draft:"+moduleKey(subject.id,m.id)+":"+String(remote)+":"+lessonDraftVersion(moduleKey(subject.id,m.id));
         const resumable=available?Boolean(readDraft(draftKey,available,remote)):false;
-        return <Card key={m.id} data-testid={"learning-module-"+m.id} className={enabled?"border-primary/40":"opacity-75"}><CardContent className="flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-3 min-w-0"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted font-medium">{completed?<CheckCircle2 className="h-5 w-5 text-emerald-500"/>:index+1}</span><div><h3 className="font-semibold">{m.title}</h3><p className="text-xs text-muted-foreground">{completed?"Pārbaude nokārtota":enabled?(recommended?.id===m.id?"Ieteiktais nākamais solis · teorija, treniņš un pārbaude":"Teorija, treniņš un zināšanu pārbaude"):"Saturs izstrādē"}</p></div></div><Button className="min-h-11" disabled={!enabled} variant={completed?"outline":"default"} onClick={()=>setSelected(m)}>{resumable?"Turpināt":completed?"Atkārtot":enabled?"Sākt":"Drīzumā"}{enabled&&<ArrowRight className="ml-1 h-4 w-4"/>}</Button></CardContent></Card>
+        return <Card key={m.id} data-testid={"learning-module-"+m.id} className={enabled?"border-primary/40":"opacity-75"}><CardContent className="flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-3 min-w-0"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted font-medium">{completed?<CheckCircle2 className="h-5 w-5 text-emerald-500"/>:index+1}</span><div><h3 className="font-semibold">{m.title}</h3><p className="text-xs text-muted-foreground">{completed?"Pārbaude nokārtota":enabled?(recommended?.id===m.id?"Ieteiktais nākamais solis · teorija, treniņš un pārbaude":"Teorija, treniņš un zināšanu pārbaude"):"Saturs izstrādē"}</p></div></div><div className="flex flex-wrap gap-2 sm:justify-end">{enabled&&<Button className="min-h-11" variant="outline" onClick={()=>{setStartInPractice(false);setReadOnly(true);setSelected(m)}}><BookOpen className="mr-1 h-4 w-4"/> Lasīt teoriju</Button>}<Button className="min-h-11" disabled={!enabled} variant={completed?"outline":"default"} onClick={()=>{setReadOnly(false);setStartInPractice(false);setSelected(m)}}>{resumable?"Turpināt":completed?"Atkārtot":enabled?"Sākt":"Drīzumā"}{enabled&&<ArrowRight className="ml-1 h-4 w-4"/>}</Button></div></CardContent></Card>
       })}</section>)}
       {subject.id==="harmony"||subject.id==="solfedzo"?<aside className="rounded-xl border bg-muted/30 p-4 space-y-2"><h2 className="font-semibold">Papildu praktiskais treniņš</h2><p className="text-sm text-muted-foreground">Izmanto Maestro esošos uzdevumus patstāvīgai praksei. Šie uzdevumi automātiski nepabeidz mācību tēmu.</p><Link className="inline-flex min-h-11 items-center rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={subject.id==="harmony"?"/practice":"/audio-quiz"}>{subject.id==="harmony"?"Atvērt harmonizācijas uzdevumus":"Atvērt dzirdes treniņu"}</Link></aside>:null}<p className="text-sm text-muted-foreground">Šis ir Maestro ieteicamais mācību ceļš. Ne visas izpildījuma prasmes iespējams automātiski novērtēt.</p>
     </div>;

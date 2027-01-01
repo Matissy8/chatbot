@@ -12,11 +12,13 @@ import { readDraft, gradeLabel, asQuestion, remotePost, type Draft, type Phase, 
 import { tapPatternsForLesson } from "@/lib/learning-path-rhythm";
 import { LearningPathTapPractice } from "./LearningPathTapPractice";
 import { QuestionView } from "./LearningPathQuestion";
+import { TheoryReading } from "./TheoryReading";
 
-export function LessonPlayer({module,lesson,remote,lessonKey,draftKey,onPassed,onExit}:{module:Module;lesson:Lesson;remote:boolean;lessonKey:string;draftKey:string;onPassed:()=>void;onExit:()=>void}) {
+export function LessonPlayer({module,lesson,remote,lessonKey,draftKey,onPassed,onExit,startInPractice=false}:{module:Module;lesson:Lesson;remote:boolean;lessonKey:string;draftKey:string;onPassed:()=>void;onExit:()=>void;startInPractice?:boolean}) {
   const [draft]=useState(()=>readDraft(draftKey,lesson,remote));
-  const [phase,setPhase] = useState<Phase>(draft?.phase??"theory");
-  const [questions,setQuestions] = useState<Question[]>(draft?.questions??[]);
+  const [preparedPractice]=useState(()=>startInPractice&&!draft?shuffledQuestions(lesson.practice,Math.floor(Math.random()*4294967296)):null);
+  const [phase,setPhase] = useState<Phase>(draft?.phase??(preparedPractice?"practice":"theory"));
+  const [questions,setQuestions] = useState<Question[]>(draft?.questions??preparedPractice??[]);
   const [index,setIndex] = useState(draft?.index??0);
   const [answers,setAnswers] = useState<Record<string,string>>(draft?.answers??{});
   const [missed,setMissed] = useState<Question[]>(draft?.missed??[]);
@@ -28,7 +30,7 @@ export function LessonPlayer({module,lesson,remote,lessonKey,draftKey,onPassed,o
   const [busy,setBusy]=useState(false);
   const [requestError,setRequestError]=useState("");
   const [retryRound,setRetryRound]=useState(draft?.retryRound??0);
-  const [cycle,setCycle] = useState(draft?.cycle??0);
+  const [cycle,setCycle] = useState(draft?.cycle??(preparedPractice?1:0));
   const [choice,setChoice] = useState(draft?.choice??"");
   const [submitted,setSubmitted] = useState(draft?.submitted??false);
   useEffect(()=>{try{if(phase==="theory"||phase==="done"){sessionStorage.removeItem(draftKey);return;}const snapshot:Draft={phase,questions,index,answers,missed,first,firstTotal,attemptId,round,nextRemote,cycle,choice,submitted,retryRound};sessionStorage.setItem(draftKey,JSON.stringify(snapshot));}catch{/* Session progress is optional. */}},[draftKey,phase,questions,index,answers,missed,first,firstTotal,attemptId,round,nextRemote,cycle,choice,submitted,retryRound]);
@@ -66,8 +68,10 @@ export function LessonPlayer({module,lesson,remote,lessonKey,draftKey,onPassed,o
   return <div className="space-y-4" data-testid="learning-path-lesson" data-lesson-key={lessonKey} data-phase={phase}>
     <header className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div><p className="text-sm text-muted-foreground">{gradeLabel(module.grade)}</p><h1 className="text-2xl font-bold">{module.title}</h1></div>{phase!=="theory"&&phase!=="done"&&<Button className="min-h-11" variant="ghost" disabled={busy} onClick={restart}>Sākt vēlreiz</Button>}</header>
     <div className="flex flex-wrap gap-2 text-xs"><span className={"rounded-full px-3 py-1 "+(phase==="theory"?"bg-primary text-primary-foreground":"bg-muted")}>1. Teorija</span><span className={"rounded-full px-3 py-1 "+(isTraining?"bg-primary text-primary-foreground":"bg-muted")}>2. Treniņš</span><span className={"rounded-full px-3 py-1 "+(["check","retry","summary","done"].includes(phase)?"bg-primary text-primary-foreground":"bg-muted")}>3. Pārbaude</span></div>
-    {phase==="theory"&&<Card><CardHeader><CardTitle>Vispirms saproti</CardTitle></CardHeader><CardContent className="space-y-4">{lesson.theory.map((t,i)=><p key={i} className="leading-relaxed">{t}</p>)}<Button className="min-h-11" onClick={()=>start("practice",lesson.practice)}>Sākt praktiskos uzdevumus <ArrowRight className="ml-2 h-4 w-4"/></Button></CardContent></Card>}
+    {phase==="theory"&&<TheoryReading lessonKey={lessonKey} lesson={lesson}/>}
+    {(isTraining||phase==="summary"||phase==="done")&&<details className="rounded-xl border bg-card px-3 sm:px-4" data-testid="learning-path-theory-reference"><summary className="min-h-11 cursor-pointer py-3 font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Pārskatīt teoriju</summary><div className="pb-3"><TheoryReading lessonKey={lessonKey} lesson={lesson} reference/></div></details>}
     {phase==="theory"&&tapPatternsForLesson(lessonKey).length>0&&<LearningPathTapPractice patterns={tapPatternsForLesson(lessonKey)}/>}
+    {phase==="theory"&&<div className="rounded-xl border bg-card p-4"><p className="mb-3 text-sm text-muted-foreground">Kad esi gatavs, nostiprini zināšanas treniņā ar skaidrojumiem.</p><Button className="min-h-11 h-auto w-full whitespace-normal sm:w-auto" onClick={()=>start("practice",lesson.practice)}>Sākt praktiskos uzdevumus <ArrowRight className="ml-2 h-4 w-4 shrink-0"/></Button></div>}
     {question&&["practice","check","review","retry"].includes(phase)&&
       <Card><CardHeader><CardTitle>{isTraining?(phase==="review"?"Kļūdu atkārtošana":"Treniņš ar skaidrojumiem"):"Zināšanu pārbaude bez mājieniem"}</CardTitle><CardDescription>Uzdevums {index+1} no {questions.length}</CardDescription><Progress value={index/questions.length*100}/></CardHeader><CardContent className="space-y-4">
         <QuestionView key={cycle+":"+question.id} question={question} choice={choice} setChoice={setChoice} disabled={submitted} seed={String(cycle)} />

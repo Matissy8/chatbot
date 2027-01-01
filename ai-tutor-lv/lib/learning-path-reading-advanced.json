@@ -1,0 +1,189 @@
+{
+  "harmony:satb": [
+    "Pieraksti un pārbaudi klasiskās četrbalsīgās harmonijas pamatnoteikumus.",
+    "Balsis un salikums",
+    "SATB: soprāns, alts, tenors un bass. Tās ir četras patstāvīgas balsis, ne tikai četri akorda toņi. Starp soprānu un altu, kā arī altu un tenoru skolas četrbalsībā parasti nepārsniedz oktāvu; starp tenoru un basu var būt lielāks attālums. Akorda skaņas izvēlas balsu ērtiem reģistriem un parastam trijskaņa pamatveidam bieži divkāršo pamatskaņu.",
+    "Balssvedība",
+    "Katrai balsij pārbaudi kustības virzienu un attālumu. Pretkustībā balsis kustas pretējos virzienos, sānkustībā viena paliek, otra mainās, paralēlā kustībā saglabā intervālu. Paralēlas tīras kvintas un oktāvas starp tām pašām balsīm tradicionālā stilā nepieļauj. Pārbaudi arī balsu sakārtojumu un nenoturīgo pakāpju atrisinājumu.",
+    "Do mažora T53 no basa: Do3–Sol3–Mi4–Do5. Bass un soprāns divkāršo Do. Tenors līdz altam ir liela seksta, alts līdz soprānam maza seksta; abas nepārsniedz oktāvu.",
+    "Pareizs akorda sastāvs nenozīmē, ka tā salikums un savienojums ar nākamo akordu ir pareizs.",
+    "Kāpēc pārbaudē jāskatās balsu pāri, nevis tikai divu akordu nosaukumi?",
+    "Paralēles, kustība un atsevišķu balsu intervāli ir atkarīgi no konkrētā salikuma."
+  ],
+  "harmony:triad-connections": [
+    "Izvēlies harmonisko vai melodisko savienojumu un pamato augšējo balsu kustību.",
+    "Galvenās funkcijas un kopīgās skaņas",
+    "T, S un D veido uz I, IV un V pakāpes. T–S un T–D trijskaņiem ir viena kopīga skaņa; S–D pamatveidiem mažorā parasti kopīgas skaņas nav. Harmoniskā savienojumā kopīgo skaņu var noturēt tajā pašā balsī, pārējās virzīt plūstoši. Melodiskā savienojumā kopīgā skaņa var mainīt balsi un augšējās balsis virzās uz atbilstošām skaņām.",
+    "Pārbaudes algoritms",
+    "Vispirms nosaki basu un akorda funkciju, tad kopīgās skaņas un divkāršojumu. Iekārto soprānu, altu un tenoru atbilstoši dotajam uzdevumam; pēc tam pārbaudi katru pāri, vai neveidojas paralēlas tīras kvintas vai oktāvas, balsu krustošanās vai neatrisināta tieksmes skaņa.",
+    "Do mažorā T=Do–Mi–Sol, D=Sol–Si–Re; kopīgā skaņa ir Sol. T53 (bass→soprāns Do3–Do4–Mi4–Sol4) → D53 (Sol2–Si3–Re4–Sol4) saglabā Sol soprānā, pārējās augšējās balsis iet lejup pa soli.",
+    "Nefiksē vienīgo iespējamo salikumu bez dota soprāna, basa un konteksta.",
+    "Kāda ir S un D kopīgā skaņa Sol mažorā?",
+    "Nav: S=Do–Mi–Sol, D=Re–Fa♯–La."
+  ],
+  "harmony:cadence": [
+    "Atpazīsti kadences tipu un uzbūvē K64→D atrisinājumu.",
+    "Kadences funkcija",
+    "Kadence iezīmē frāzes vai formas posma pieturu. Autentiskā kadence D–T, plagālā S–T, puskadence noslēdzas uz D. Pilnīgai autentiskai kadencei klasiskajā modelī ir D un T pamatveids un tonikas pamatskaņa soprānā noslēgumā; nepilnīgai var atšķirties soprāna skaņa vai salikums.",
+    "K64 funkcija",
+    "K64 satur tonikas trijskaņa skaņas, taču kadencē basā ir V pakāpe. Virs tā seksta un kvarta parasti atrisinās lejup uz kvintu un tercu virs tā paša basa (6→5, 4→3). Sagatavo D un tā atrisinājumu; divkāršojumu parasti izvērtē, saglabājot V basu.",
+    "Mi♭ mažorā K64 virs Si♭ basa satur Mi♭ un Sol, kas virzās attiecīgi uz Re un Fa virs tā paša basa. D→T pēc tam ved Re uz Mi♭.",
+    "K64 kadences kontekstā nav vienkārša tonikas stabilitāte; tā gatavo dominanti.",
+    "Kā Sol mažorā K64 skaņa Sol virs Re basa atrisinās?",
+    "Uz Fa♯ (4→3 virs Re)."
+  ],
+  "harmony:sevenths": [
+    "Analizē D7 un II pakāpes septakorda apvērsumus funkcionālā harmonijā.",
+    "D7 apvērsumi",
+    "D7 uz V pakāpes ir V–VII–II–IV. D65, D43, D2 atšķiras ar basa skaņu. VII parasti virzās uz I, akorda septīma (IV) uz III. Teorijā D2 raksturīga virzība uz tonikas sekstakordu. Pārējās balsis izvēlies pēc harmonizācijas uzdevuma, ne automātiski.",
+    "SII7 un dominantes sagatavošana",
+    "II pakāpes septakords satur II–IV–VI–I, dabiskā mažorā minora trijskani ar mazu septīmu, minorā parasti pamazinātu trijskani ar mazu septīmu. Subdominantes funkcijas SII65 basā IV pakāpe; SII43 basā VI. Tie var sagatavot D vai K64 atbilstoši frāzei un balsu virzībai.",
+    "Sol mažorā SII7=La–Do–Mi–Sol, SII65=Do–Mi–Sol–La. D7=Re–Fa♯–La–Do; Do kā septīma virzās uz Si, Fa♯ uz Sol, D2 basā Do → Si.",
+    "Septakorda apvērsuma cipari nav pakāpju numuri; vispirms nosaki pamatskaņu.",
+    "Kura skaņa ir SII43 basā Do mažorā?",
+    "La (VI pakāpe, akorda kvinta)."
+  ],
+  "harmony:secondary-dominants": [
+    "Uzbūvē dubultdominanti un nošķir novirzi no modulācijas.",
+    "Sekundārā dominante",
+    "Sekundārā dominante ir dominantes tipa akords, kas īslaicīgi liek citai tonalitātes pakāpei izklausīties kā tonikai. Dubultdominante DD53 ir V/V; DD7 ir V7/V. Vispirms atrod pamattonalitātes dominanti un tad tās dominanti.",
+    "Hromatiskā skaņa un virzība",
+    "DD bieži satur paaugstinātu IV pakāpi pamattonalitātē, kas tiecas uz V. DD7 akorda septīmai parasti ir lejupejoša tieksme. Ja pēc izceltās dominantes atgriežas sākuma tonalitātē, runā par novirzi; ja jaunais centrs tiek funkcionāli nostiprināts (piemēram, ar kadenci), iespējama modulācija.",
+    "Fa mažorā V ir Do; Do dominante ir Sol–Si–Re. DD7 = Sol–Si–Re–Fa (V7/V); Si tiecas uz Do un Fa uz Mi. Secība DD7–D–T ved atpakaļ uz Fa.",
+    "DD53 (V/V) un DD7 (V7/V) nav viens un tas pats simbols.",
+    "Kura ir DD53 Re mažorā?",
+    "Mi–Sol♯–Si."
+  ],
+  "harmony:modulation": [
+    "Atšķir kopīgu akordu, jaunas tonalitātes dominanti un nostiprinājumu.",
+    "Tonālā pāreja",
+    "Modulācija ir tonālā centra maiņa, ne viena nejauša alterēta skaņa. Radniecīgās tonalitātēs var izmantot kopīgu diatonisku akordu, kam sākuma un mērķtonalitātē ir atšķirīgas funkcijas. Pēc kopīgā akorda jaunās tonalitātes dominante un kadence palīdz nostiprināt centru.",
+    "Analīzes secība",
+    "Vispirms nosaki sākuma tonalitāti. Uzraksti iespējamā kopīgā akorda skaņas un pārbaudi, vai tas ietilpst abās tonalitātēs, tad norādi funkcijas abos centros. Meklē jaunas tonalitātes vadošo skaņu, kadenci un turpmāko muzikālo kontekstu.",
+    "Do mažors → Sol mažors: La–Do–Mi ir VI Do mažorā un II Sol mažorā. Ja seko Re–Fa♯–La (D jaunajā tonalitātē) un Sol–Si–Re (T), ar tālāku nostiprinājumu var veidoties modulācija.",
+    "Atsevišķa DD–D secība var būt novirze, ne vēl modulācija.",
+    "Kuras atslēgas zīmes atšķiras starp Do mažoru un Sol mažoru?",
+    "Sol mažoram ir Fa♯, Do mažoram nav zīmju."
+  ],
+  "harmony:chromatic": [
+    "Nosaki neapoliešu sekstakordu, palielinātās sekstas paņēmienu un aizgūtus akordus.",
+    "Hromatiska harmonija",
+    "Hromatiskie akordi satur skaņu, kas neietilpst pamattonalitātes diatoniskajā gammā. Piemēram, viena nosaukuma minorā atrodami aizgūti akordi, ko izmanto mažorā. Neapoliešu sekstakords ir uz pazeminātas II pakāpes veidots mažora trijskanis ar tercu basā, parasti dominantes sagatavotājs.",
+    "Palielinātā seksta",
+    "Palielinātās sekstas akordos divas svarīgas skaņas ir pazemināta VI un paaugstināta IV pakāpe; tās parasti virzās pretējos virzienos pa pustonim uz dominantes skaņu. Dažādiem akorda tipiem atšķiras pārējās skaņas, tāpēc akordu analizē tonālajā kontekstā.",
+    "Do mažorā N6 = Fa–La♭–Re♭ (Re♭ mažora trijskanis pirmajā apvērsumā). Palielinātā seksta La♭–Fa♯ ved uz Sol abās balsīs. Aizgūta s = Fa–La♭–Do.",
+    "Nejauc neapoliešu sekstakordu (♭II63) ar jebkuru mažora sekstakordu vai enharmoniski līdzīgu akordu.",
+    "Kurš ir N6 bass Re minorā?",
+    "Sol (Mi♭–Sol–Si♭ ir akorda pamatveids)."
+  ],
+  "harmony:period-analysis": [
+    "Plāno perioda harmonizāciju, pārbaudi kadences un balssvedību sistemātiski.",
+    "Formas un harmonijas saikne",
+    "Parasti periods ietver divus teikumus; pirmais veido atvērtāku, otrais noslēdzošāku kadenci, bet modeļi nav obligāti 4+4. Harmoniskais ritms ir akordu maiņas biežums laikā, kas var atšķirties no melodijas ritma. Nosaki frāžu mērķus, pirms harmonizē katru taktsdaļu.",
+    "Darba secība",
+    "Vispirms nosaki tonalitāti, dotās balss skaņas un perioda kadences. Izvēlies funkcijas, tad konkrētos apvērsumus un balsis. Pārbaudi vertikāli akordu sastāvu, horizontāli katru balsi, nenoturīgo skaņu atrisinājumu, paralēles, balsu diapazonu un kadences. Izmanto Maestro harmonizācijas sadaļu pilnam praktiskam pierakstam.",
+    "Do mažora shēmas piemērs analīzei: T–S–K64–D | T–SII65–D7–T. Pirmais teikums noslēdzas uz D, otrais uz T. Tā ir funkciju skice; precīzs SATB salikums jāpārbauda atsevišķi.",
+    "Akordu funkciju virkne pati par sevi vēl nav četrbalsīgi pareizs periods.",
+    "Kas ir harmoniskais ritms?",
+    "Akordu maiņas biežums un izvietojums laikā."
+  ],
+  "form:period": [
+    "Atšķir motīvu, frāzi, teikumu un periodu, pamatojot mūzikas robežas.",
+    "Muzikālās vienības",
+    "Motīvs ir īsa raksturīga muzikāla doma ar atpazīstamu ritmu vai intervālu attiecībām. Frāze apvieno vai attīsta motīvus; teikums var būt plašāka muzikālās domas vienība ar kadenci. Periodu klasiskajā modelī mēdz veidot divi teikumi, kas kopā noslēdz domu.",
+    "Analīzes metode",
+    "Vispirms atzīmē atkārtojumu vai secīgu materiāla attīstību. Meklē harmoniskās pieturas, kadences, pauzes, tematiskās un faktūras pārmaiņas. Salīdzini divu teikumu sākumus: atkārtota sākuma periodā tie lieto līdzīgu materiālu, neatkārtota sākuma periodā atšķiras.",
+    "Pirmajā četru takšu teikumā tēma beidzas uz dominantes, otrajā līdzīgs sākums noslēdzas tonikā. Tas atbilst biežam atkārtota sākuma perioda modelim, ja kadences un tematiskā saikne tiešām ir dzirdamas.",
+    "Astoņas taktis vienas pašas nepierāda periodu.",
+    "Kāda var būt atšķirība starp pirmā un otrā teikuma kadencēm?",
+    "Pirmais var noslēgties atvērtāk, otrais pilnīgāk tonikā."
+  ],
+  "form:small": [
+    "Nosaki vienkāršas un saliktas formas pēc tematiskajām un hierarhiskajām attiecībām.",
+    "Divdaļu un trijdaļu formas",
+    "Vienkāršā divdaļu formā ir divi galvenie posmi (A–B vai radniecīgs materiāls). Reprīzes divdaļu formā otrajā daļā atgriežas sākuma materiāls; tas vēl nenozīmē pilnīgi patstāvīgu trešo daļu. Vienkāršā trijdaļu forma A–B–A vai A–B–A′ ietver atšķirīgu vidusdaļu un reprīzi.",
+    "Saliktā forma",
+    "Saliktā trijdaļu formā vismaz viena no lielajām daļām pati ir organizēta kā pabeigta vairākdaļu forma. Analīzē lieto lielos burtus lielajām daļām un mazos iekšējām, iezīmējot robežas un kadences. Nosaki ne vien burtus, bet arī posmu patstāvību.",
+    "Shēmā A(a–b–a) | B(c–d) | A(a–b–a) ir iekšēja hierarhija. Vienkāršā A–B–A shēmā katra lielā daļa nav obligāti patstāvīga vairākdaļu forma.",
+    "Neizšķir vienkāršo un salikto trijdaļu formu tikai pēc trim lielajiem burtiem.",
+    "Kāda pazīme atšķir A′ no A?",
+    "Atgriežas atpazīstams materiāls, bet ar pārmaiņām."
+  ],
+  "form:rondo-variations": [
+    "Atšķir rondo, variācijas un ostinato, analizējot materiāla atkārtojuma veidu.",
+    "Rondo",
+    "Rondo sakārto mūziku ap atkārtotu refrēnu, ko atdala atšķirīgas epizodes. Biežs modelis A–B–A–C–A; refrēns var tikt nedaudz pārveidots. Atgriešanās rada atpazīstamu formas atskaites punktu.",
+    "Variācijas un ostinato",
+    "Variāciju formā viena tēma vai harmoniskā/basa shēma atkārtojas pārveidotā veidā. Mainīties var ritms, melodiskie rotājumi, faktūra, tonalitāte, reģistrs un tembrs. Ostinato ir atkārtots modelis, piemēram, basa virkne, kas var saistīt variācijas vai pastāvēt citā formā.",
+    "A–B–A–C–A rāda rondo, A–A1–A2–A3 – variācijas, ja pārveidojumu pamatā ir tā pati tēma. Atkārtots bass zem atšķirīgām augšējām frāzēm var būt basso ostinato.",
+    "Ne katrs atkārtojums padara skaņdarbu par rondo vai variācijām; svarīga kopējā uzbūve.",
+    "Kurā formā galvenokārt pārveido vienu sākotnējo tēmu?",
+    "Variāciju formā."
+  ],
+  "form:sonata": [
+    "Nosaki sonātes formas posmus un nošķir formu no cikliska žanra.",
+    "Ekspozīcija un izstrādājums",
+    "Ekspozīcijā bieži ir galvenā partija tonikā, saistījuma partija, blakuspartija citā tonalitātē un noslēguma partija. Mažorā blakuspartija bieži ir dominantes tonalitātē, minorā paralēlajā mažorā vai citā saistītā tonalitātē. Izstrādājumā pārveido motīvus, modulē, sašķeļ vai savieno tematisko materiālu.",
+    "Reprīze, koda un cikls",
+    "Reprīzē galvenais materiāls atgriežas, blakuspartija klasiskajā modelī bieži tonikā. Ievads un koda ir izvēles posmi. Sonātes cikls ir vairāku daļu kopums (bieži 3–4), kurā var lietot arī dziesmas formu, rondo, variācijas un citas formas. Sonātes formu lieto arī simfonijās vai kvartetos.",
+    "Do mažora izdomāta ekspozīcijas shēma: galvenā tēma Do, blakuspartija Sol; izstrādājumā dažādi centri; reprīzē abas tēmas Do. Šādi atgriešanās risina ekspozīcijas tonālo kontrastu.",
+    "Nejauc sonātes formas posmus ar cikla atsevišķajām daļām.",
+    "Vai koda ir obligāta katrā sonātes formā?",
+    "Nē, tā ir iespējams noslēdzošs papildposms."
+  ],
+  "form:analysis-summary": [
+    "Veido formas analīzi no novērojumiem līdz pamatotai struktūras shēmai.",
+    "Vairāki analīzes līmeņi",
+    "Iezīmē motīvus, tematiskās grupas, frāzes, teikumus, kadences un lielos posmus. Nosaki tonālās attiecības un to, kur atkārtojas materiāls; ņem vērā faktūru, ritmu un raksturu. Fūgā nozīmīga tēmas parādīšanās dažādās balsīs un kontrapunktiska attīstība, ne obligāta klasicisma sonātes shēma.",
+    "Pamato secinājumu",
+    "Salīdzini iespējamās formas: vienkāršas formas nosaka daļu hierarhija, rondo – atgriežams refrēns, variācijas – pārveidots tematiskais pamats, sonātes forma – tematiskās un tonālās attiecības, cikls – vairāku daļu organizācija. Norādi vietas, kuras vēl vajadzētu pārbaudīt partitūrā vai dzirdē.",
+    "Ja dzirdamas trīs lielas daļas, bet pēdējā atgriež pirmo un tām ir savas kadences, A–B–A analīze ir iespējama. Lai izlemtu par saliktu formu, pārbaudi katras daļas iekšējo uzbūvi.",
+    "Vienkārša burtu shēma bez muzikāla pamatojuma nav pilna formas analīze.",
+    "Kādēļ fūgu nenosaka tikai atkārtojums?",
+    "Tās pamatā ir tēmas kontrapunktiska apstrāde un balsu savstarpējās attiecības."
+  ],
+  "instrumentation:families-score": [
+    "Atpazīsti instrumentu saimes, partitūras izvietojumu un skaņas rašanās principus.",
+    "Orķestra saimes",
+    "Koka pūšamajiem: virzot gaisu pāri flautas iemutņa atveres malai, ar vienu mēlīti klarnetē/saksofonā, ar dubultmēlīti obojā/fagotā. Metāla pūšamajos vibrē spēlētāja lūpas. Stīgu lociņinstrumenti ir vijole, alts, čells un kontrabass; stīgu strinkšķināminstrumenti – arfa, ģitāra, kokle. Sitaminstrumenti var būt ar noteiktu augstumu (ksilofons, timpāni) vai bez stingri noteikta augstuma (piem., mazā bunga).",
+    "Partitūras lasīšana",
+    "Simfoniskajā partitūrā bieži no augšas izvieto koka pūšamos, metāla pūšamos, sitaminstrumentus, pēc nepieciešamības citus instrumentus un apakšā stīgu lociņinstrumentus. Izvietojums var mainīties pēc sastāva. Izlasi instrumentu apzīmējumus, atslēgas, transpozīciju un noskaidro, kuri skan vienlaikus.",
+    "Klarnete ir koka pūšaminstruments, lai gan tajā ir arī metāla detaļas; trombons ir metāla pūšaminstruments, jo skaņu ierosina lūpu vibrācija.",
+    "Nejauc instrumentu saimi ar materiālu vai tā atrašanos noteiktā partitūras vietā.",
+    "Kurai saimei pieder alts (instruments)?",
+    "Stīgu lociņinstrumentiem."
+  ],
+  "instrumentation:transposition": [
+    "Pārrēķini rakstīto skaņu koncertskaņā un otrādi.",
+    "Kāpēc pieraksts atšķiras",
+    "Transponējošiem instrumentiem rakstītais Do skan citā augstumā: B♭ trompete un soprāna klarnete skan lielu sekundu zemāk; F mežrags un angļu rags tīru kvintu zemāk; E♭ alta saksofons lielu sekstu zemāk. A klarnete skan mazu tercu zemāk. Pikolo rakstītais skan oktāvu augstāk, kontrabass – oktāvu zemāk.",
+    "Pārrēķins abos virzienos",
+    "No rakstītā uz skanošo augstumu virzies instrumenta norādītajā virzienā. No vēlamās koncertskaņas uz rakstu – pretējā virzienā. Ieskaiti oktāvas un alterācijas (Do4: pirmās oktāvas do). Dažu instrumentu saimēs transpozīcijas atšķiras; pārbaudi konkrēto variantu un notācijas konvenciju.",
+    "B♭ trompetei rakstīts Re4 skan Do4. Lai F mežrags skanētu Fa3, jāraksta Do4. Alta saksofonā rakstīts Do5 skan Mi♭4.",
+    "Nejauc starptautisko B♭ apzīmējumu ar Latvijas burtu B un H sistēmu.",
+    "Ko B♭ trompetei raksta, lai tā skanētu Sol4?",
+    "La4."
+  ],
+  "instrumentation:technique": [
+    "Izvēlies instrumentam piemērotu reģistru, artikulāciju un spēles paņēmienu.",
+    "Diapazons un reģistrs",
+    "Diapazons norāda kopējo iespējamo skaņu augstumu robežas. Reģistrs ir diapazona daļa ar zināmām tembra un tehniskām īpašībām. Tas, kas vienam izpildītājam iespējams, citam var nebūt ērti; ļoti zemā vai augstā reģistrā var mainīties skanējuma spēks, intonācija un artikulācijas iespējas.",
+    "Spēles paņēmienu izvēle",
+    "Stīgu lociņinstrumentiem arco ir ar lociņu, pizzicato – plūcot stīgas. Pūtējiem jāplāno elpa un tempi; metāla pūšamajiem surdīne maina tembru. Sitaminstrumentiem izvēlas piemērotu vālīti un paņēmienu; dažiem ir noteikts augstums. Legato, staccato un akcentu praktiskais izpildījums dažādās instrumentu saimēs atšķiras.",
+    "Garu, ātru pūšaminstrumenta frāzi bez pauzēm pārbaudi pēc reģistra, tempa, elpas un izpildītāja līmeņa. To pašu frāzi stīgu lociņinstrumenti var sadalīt lociņa vilcienos.",
+    "Neuzskati instrumenta teorētisko galējo skaņu par ikdienā ērti lietojamu skaņu.",
+    "Kā sauc spēli, kad vijoles stīgas plūc?",
+    "Pizzicato."
+  ],
+  "instrumentation:arrangement": [
+    "Pārveido muzikālu materiālu konkrētam sastāvam, saglabājot skaidru lomu un koncertskaņu.",
+    "Lomas un tembri",
+    "Aranžējumā izšķir melodiju, pretmelodiju, harmonisko pavadījumu un basu. Melodija vada uzmanību; pretmelodija ir patstāvīga muzikāla līnija. Divkāršojums (unisonā vai oktāvā) var pastiprināt vienu līniju, bet tas nav tas pats, kas patstāvīga otrā balss.",
+    "Balansa pārbaude",
+    "Sāc ar vēlamajām koncertskaņām un funkcijām. Izvēlies instrumentus, ņemot vērā reģistru, tembru, izpildāmību un dinamiku; tad transponē partijas un nolasi visus rakstītos augstumus atpakaļ koncertskaņā. Pārbaudi, vai melodija sadzirdama, un neslēpj to pārāk blīvs pavadījums. Izmēģini ar izpildītājiem, ja iespējams.",
+    "Ja melodija skan flautā Do5 un vēlamies to dubultot unisonā ar B♭ trompeti, trompetei rakstām Re5. Abi koncertskaņā skan Do5; tomēr tembru un dinamikas balanss jāizvērtē.",
+    "Vienāds skaņu skaits vai vienādi dinamikas burti neapliecina vienādu skanējuma spēku.",
+    "Ko vispirms pārbaudi, ja divi transponējoši instrumenti, kuriem dota viena melodija, skan dažādos augstumos?",
+    "Vai to rakstītās partijas pareizi pārrēķinātas koncertskaņā."
+  ]
+}
