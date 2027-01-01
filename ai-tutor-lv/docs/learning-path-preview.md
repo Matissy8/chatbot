@@ -59,3 +59,31 @@ Lietotāja izvēlētais priekšmets pārdēvēts par “Mūzikas teorija”. 5.�
 Pārbaudītas 24 tēmu treniņa/pārbaudes/atkārtojuma atbilstības, katrai prasmei atsevišķa apzināti nepareiza atbilde, pārbaudes nepilnīgums, pareizā atbilde un mērķētais atkārtojums. `scripts/verify-learning-path-middle.ts` neatkarīgi pārrēķina 126 audio un 15 skaitliskās atbildes, salīdzina ritma sākumus, ilgumus, alternatīvas, akorda veidu un basa skaņu. Sākumposma 203 skaitlisko, nošu un skaņu pārbaužu regresijas, 21 ritma/tempa kombinācija, TypeScript un mērķētais ESLint izdevās. 25 vecās versijas bankas palika precīzi nemainītas. Tikai maestro-voice-test atsevišķajā datubāzē ievietotas 24 jaunas bankas ar `on conflict do nothing`; 49 tēmas, 254 pārbaudes, 254 atkārtojuma jautājumi. Konta pieteikšanās pārlūkā vēl jāpārbauda. Augstāko klašu satura izstrāde turpinās.
 
 Papildu avoti pārbaudīti: https://www.lnkc.gov.lv/lv/muzikas-macibu-prieksmetu-programmas-un-vadlinijas; https://metodiskiemateriali.lnkc.gov.lv/macibu-materiali/460-solfedzo-7-un-8-klasei/; https://www.dziesmusvetki.lv/lv/zinas/pirmajiem-dziesmu-svetkiem-veltita-izstade-rlb/; https://www.lmic.lv/uploads/kcfinder/files/Medins_MS_LMIC.pdf; https://www.schott-music.com/en/pater-noster-noc22296.html. Klašu sadalījums ir Maestro piedāvājums, skolas atšķiras.
+## 9.–12. klase (I–IV kurss) — 2027-01-01
+Mācību ceļi tagad aptver sagatavošanas klasi un 1.–12. klasi. Vidusskolas posms pievieno 34 tēmas un 516 atšķirīgus uzdevumu variantus, kopā 83 tēmas un 1278 varianti: solfedžo 26, mūzikas teorija 23, mūzikas literatūra 17, harmonija 8, mūzikas forma 5, instrumentācija 4. Atsevišķa posmu izvēle un klašu filtri; 9.–12. klases nosaukumiem pievienots I–IV kurss. Tēmu garums atšķiras, treniņa, pārbaudes un atkārtojuma jautājumi pārbauda vienu un to pašu prasmi dažādos piemēros. Harmonijā un solfedžo ir saite uz jau esošo patstāvīgās prakses rīku, kas automātiski neatzīmē tēmu kā pabeigtu. Kursu secība ir Maestro mācību piedāvājums, nevis oficiālā visu Latvijas mūzikas skolu programma.
+
+Vidusskolas mūzikas teorijas un solfedžo jaunie piemēri pārbauda intervālu dzirdi līdz decīmai, pakāpes, skaņkārtas, septakordu kvalitātes, tonālās funkcijas, secības un ritma izpratni. Harmonijā konkrētu balsu, akordu, kadences, modulācijas un perioda analīze. Mūzikas formā pārbauda formas atšķirības ar shēmām un analīzes situācijām. Instrumentācijā saimes, partitūra, transpozīcija, tehnika un aranžējuma izvērtēšana. Literatūrā hronoloģisks padziļinājums un stilu/žanru analīze. Praktiska pilna diktāta, dziedāšanas, divu roku ritma, brīvas partitūras un pilnas harmonizācijas vērtējums nav apsolīts kā šā mācību ceļa daļa. Repertuāra klausīšanās nav aizstāta ar aizsargātu skaņdarbu atskaņojumiem.
+
+### 20 kvalitātes pārbaudes dimensijas
+1. Visi 6 priekšmeti un katrs I–IV kurss ir sasaistīti ar izpildāmu saturu.
+2. Klašu un kursu apzīmējumi pārbaudīti automātiski.
+3. Priekšmeta nosaukums ir precīzi “Mūzikas teorija”.
+4. Neviena tēma nedublē identifikatoru.
+5. Katrai tēmai teorija ir pirms treniņa un pārbaudes.
+6. Vienādām prasmēm atšķirīgi treniņa, pārbaudes un atkārtojuma piemēri; automatizētais tests.
+7. Jautājumu izvēles bez identiskiem dublikātiem.
+8. Tieši viena norādītā pareizā atbilde katram izvēles uzdevumam.
+9. Skaņu attālumi, akordu struktūras un funkciju secības neatkarīgi pārrēķinātas.
+10. Skaitliskie ritma un intervālu ilgumi neatkarīgi pārrēķināti.
+11. Instrumentu transpozīcijas un konkrēti rakstītie augstumi pārbaudīti ar neatkarīgu MIDI konversiju.
+12. Vēsturiskie fakti un apgalvojumi pārskatīti; atsevišķi precizējumi pārbaudīti autoritatīvos avotos.
+13. Nepilna iesnieguma noraidīšana pārbaudīta.
+14. Pareiza, nepareiza un mērķēta atkārtojuma vērtēšana pārbaudīta katrai jaunai prasmei.
+15. Trīs atšķirīga tempa ritma modeļi, ieskaitot sešpadsmitdaļnotis, 33 kombinācijas; papildu kļūdu robežsituācijas pārbaudītas.
+16. Pirmā mēģinājuma rezultāts saglabājams neatkarīgi no atkārtojuma.
+17. Viesa progress lokāls, bez XP; konta progress paredzēts serverī, faktiskā testa konta pieteikšanās vēl jāpārbauda.
+18. 49 vecās SQL bankas precīzi nemainītas; 34 jaunās ievietotas tikai testa projektā. Pārbaudīts 83/426/426 bankas skaits.
+19. TypeScript, mērķētais ESLint, satura un ritma regresijas pārbaudes sekmīgas (jaunās UI pārbaudes pēc izvietošanas).
+20. Publiskā produkcija, tās datubāze un main nav mainīti. Atsevišķi nepieciešama plašāka satura pedagoģiskā pārbaude reālā mācību vidē un ierīces fiziskā ritma kalibrēšana.
+
+Jauno vidusskolas banku neatkarīgā pārbaude: 93 audio, 24 skaitliskie, 27 skaņkārtu/akordu struktūras un 18 rakstīto skaņu atbilžu aprēķini; arī visu jauno prasmju kļūdu scenāriji. Vidusskolas kontekstam izmantots LNKC resurss https://metodiskiemateriali.lnkc.gov.lv/macibu-materiali/?filter_nozare=M%C5%ABzika un https://www.lnkc.gov.lv/lv/media/30155/download?attachment= .

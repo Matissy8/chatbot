@@ -101,6 +101,41 @@ export const subjects: Subject[] = [
         "id": "final",
         "title": "Noslēguma prasmju pārbaude",
         "grade": 8
+      },
+      {
+        "id": "high-compound",
+        "title": "Salikto intervālu dzirde līdz decīmai",
+        "grade": 9
+      },
+      {
+        "id": "high-degrees",
+        "title": "Pakāpju dzirde mažorā un harmoniskajā minorā",
+        "grade": 9
+      },
+      {
+        "id": "high-sevenths",
+        "title": "Septakordu tipu dzirde",
+        "grade": 10
+      },
+      {
+        "id": "high-functions",
+        "title": "Tonālo funkciju secības",
+        "grade": 10
+      },
+      {
+        "id": "high-sequences",
+        "title": "Intervālu secības un muzikālā atmiņa",
+        "grade": 11
+      },
+      {
+        "id": "high-rhythm",
+        "title": "Sešpadsmitdaļnotis un ritma izpildījuma izmēģinājumi",
+        "grade": 11
+      },
+      {
+        "id": "high-summary",
+        "title": "Padziļināta jaukta dzirdes pārbaude",
+        "grade": 12
       }
     ]
   },
@@ -198,6 +233,31 @@ export const subjects: Subject[] = [
         "id": "final",
         "title": "Noslēguma teorijas pārbaude",
         "grade": 8
+      },
+      {
+        "id": "compound-intervals",
+        "title": "Saliktie intervāli un enharmoniskais pieraksts",
+        "grade": 9
+      },
+      {
+        "id": "modes",
+        "title": "Diatoniskās skaņkārtas",
+        "grade": 9
+      },
+      {
+        "id": "extended-harmony",
+        "title": "Septakordu tipi un nonakords",
+        "grade": 10
+      },
+      {
+        "id": "rhythm-complex",
+        "title": "Asimetriski taktsmēri, trioles un poliritms",
+        "grade": 11
+      },
+      {
+        "id": "advanced-summary",
+        "title": "Padziļinātā teorijas pārbaude",
+        "grade": 12
       }
     ]
   },
@@ -265,6 +325,31 @@ export const subjects: Subject[] = [
         "id": "listening",
         "title": "Stilu un klausīšanās analīzes sagatavošana",
         "grade": 8
+      },
+      {
+        "id": "high-old",
+        "title": "Antīkā pasaule, viduslaiki, renesanse un baroks: padziļinājums",
+        "grade": 9
+      },
+      {
+        "id": "high-classical",
+        "title": "Vīnes klasicisms un formu attīstība",
+        "grade": 9
+      },
+      {
+        "id": "high-romantic",
+        "title": "Romantisms, opera un nacionālie stili",
+        "grade": 10
+      },
+      {
+        "id": "high-modern",
+        "title": "Vēlīnais romantisms un 20. gadsimta stilu attīstība",
+        "grade": 11
+      },
+      {
+        "id": "high-latvia",
+        "title": "Latvijas profesionālā mūzika un mūsdienas",
+        "grade": 12
       }
     ]
   },
@@ -272,19 +357,107 @@ export const subjects: Subject[] = [
     "id": "harmony",
     "title": "Harmonija",
     "description": "Četrbalsība, akordu funkcijas, kadences un harmonizācija.",
-    "modules": []
+    "modules": [
+      {
+        "id": "satb",
+        "title": "Četrbalsība: SATB, salikums un balssvedība",
+        "grade": 9
+      },
+      {
+        "id": "triad-connections",
+        "title": "Galveno funkciju trijskaņu savienojumi",
+        "grade": 9
+      },
+      {
+        "id": "cadence",
+        "title": "Kadences un K64",
+        "grade": 9
+      },
+      {
+        "id": "sevenths",
+        "title": "D7, SII7 un akordu apvērsumi",
+        "grade": 10
+      },
+      {
+        "id": "secondary-dominants",
+        "title": "Dubultdominante un novirzes",
+        "grade": 10
+      },
+      {
+        "id": "modulation",
+        "title": "Modulācija un kopīgie akordi",
+        "grade": 11
+      },
+      {
+        "id": "chromatic",
+        "title": "Hromatiskie akordi un neapolitiešu sekstakords",
+        "grade": 11
+      },
+      {
+        "id": "period-analysis",
+        "title": "Perioda harmonizācijas analīze",
+        "grade": 12
+      }
+    ]
   },
   {
     "id": "form",
     "title": "Mūzikas forma",
     "description": "Motīvs, frāze, periods un lielās formas.",
-    "modules": []
+    "modules": [
+      {
+        "id": "period",
+        "title": "Motīvs, frāze, teikums un periods",
+        "grade": 9
+      },
+      {
+        "id": "small",
+        "title": "Vienkāršās un saliktās divdaļu/trijdaļu formas",
+        "grade": 10
+      },
+      {
+        "id": "rondo-variations",
+        "title": "Rondo, variācijas un ostinato",
+        "grade": 11
+      },
+      {
+        "id": "sonata",
+        "title": "Sonātes forma un cikli",
+        "grade": 11
+      },
+      {
+        "id": "analysis-summary",
+        "title": "Kompleksā formas analīze",
+        "grade": 12
+      }
+    ]
   },
   {
     "id": "instrumentation",
     "title": "Instrumentācija",
     "description": "Instrumenti, diapazoni, transpozīcija un partitūras.",
-    "modules": []
+    "modules": [
+      {
+        "id": "families-score",
+        "title": "Instrumentu saimes un partitūras uzbūve",
+        "grade": 9
+      },
+      {
+        "id": "transposition",
+        "title": "Transponējošie instrumenti un koncertskaņa",
+        "grade": 10
+      },
+      {
+        "id": "technique",
+        "title": "Reģistri, artikulācija un spēles paņēmieni",
+        "grade": 11
+      },
+      {
+        "id": "arrangement",
+        "title": "Aranžēšana, tembrs un balanss",
+        "grade": 12
+      }
+    ]
   }
 ];
 export const firstPhase = (m: Module) => m.grade === "Ievads" || m.grade <= 4;

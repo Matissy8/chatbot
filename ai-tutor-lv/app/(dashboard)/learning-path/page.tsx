@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, GraduationCap, Headphones, Music2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,6 +15,9 @@ import { readDraft, gradeLabel } from "@/lib/learning-path-session";
 import { LessonPlayer } from "@/components/learning/LearningPathLesson";
 import LegacyLearningPathPage from "@/components/learning/LegacyLearningPath";
 
+type Stage = "all"|"beginner"|"middle"|"high";
+const stageFor=(grade:Module["grade"]):Exclude<Stage,"all">=>grade==="Ievads"||grade<=4?"beginner":grade<=8?"middle":"high";
+const stages: {id:Stage;title:string}[]=[{id:"all",title:"Visi posmi"},{id:"beginner",title:"Sagatavošana–4. klase"},{id:"middle",title:"5.–8. klase"},{id:"high",title:"9.–12. klase (I–IV kurss)"}];
 const iconFor = (subject: Subject) => subject.id === "solfedzo" ? Headphones : subject.id === "history" ? BookOpen : subject.id === "theory" ? Music2 : GraduationCap;
 
 export default function LearningPathPage() {
@@ -28,6 +32,7 @@ export default function LearningPathPage() {
 function LearningPaths({storageKey,remote}: {storageKey:string;remote:boolean}) {
   const [subjectId,setSubjectId] = useState<string|null>(null);
   const [selected,setSelected] = useState<Module|null>(null);
+  const [stage,setStage]=useState<Stage>("all");
   const [gradeFilter,setGradeFilter] = useState<Module['grade']|'all'>('all');
   const [done,setDone] = useState<string[]>([]);
   const [progressError,setProgressError]=useState("");
@@ -54,30 +59,31 @@ function LearningPaths({storageKey,remote}: {storageKey:string;remote:boolean}) 
     </div>
   );
   if (subject) {
-    const active = subject.modules;
+    const availableStages=stages.filter(s=>s.id==="all"||subject.modules.some(m=>stageFor(m.grade)===s.id));
+    const active = subject.modules.filter(m=>stage==="all"||stageFor(m.grade)===stage);
     const ready = active.filter(m=>bootLesson(subject.id,m.id));
     const passed = ready.filter(m=>done.includes(moduleKey(subject.id,m.id))).length;
     const gradeGroups = [...new Set(active.map(m=>m.grade))];
     const recommended = ready.find(m=>(gradeFilter==="all"||gradeFilter===m.grade)&&!done.includes(moduleKey(subject.id,m.id)));
     return <div className="mx-auto max-w-3xl space-y-5 pb-8">
-      <Button className="min-h-11" variant="ghost" onClick={()=>{setSubjectId(null);setSelected(null);setGradeFilter("all")}}><ArrowLeft className="mr-2 h-4 w-4"/> Priekšmeti</Button>
+      <Button className="min-h-11" variant="ghost" onClick={()=>{setSubjectId(null);setSelected(null);setStage("all");setGradeFilter("all")}}><ArrowLeft className="mr-2 h-4 w-4"/> Priekšmeti</Button>
       <header><p className="text-sm text-muted-foreground">{remote?"Mācību ceļš":"Mācību ceļš · priekšskatījums"}</p><h1 className="mt-1 text-3xl font-bold">{subject.title}</h1><p className="mt-2 text-sm text-muted-foreground">{subject.description}</p></header>
       <Card><CardContent className="space-y-2 pt-5"><div className="flex items-center justify-between gap-2 text-sm"><span>Pārbaudītas pieejamās tēmas</span><strong>{passed} / {ready.length}</strong></div><Progress value={ready.length ? passed/ready.length*100 : 0}/><p className="text-xs text-muted-foreground">Šobrīd pieejams: {ready.length} no {active.length} plānotajām tēmām. Klašu sadalījums ir Maestro ieteicamais līmenis, nevis oficiālā skolas programma.</p></CardContent></Card>
-      <div className="flex flex-wrap gap-2" aria-label="Klases izvēle"><Button className="min-h-11" variant={gradeFilter==="all"?"default":"outline"} aria-pressed={gradeFilter==="all"} onClick={()=>setGradeFilter("all")}>Visas klases</Button>{gradeGroups.map(g=><Button className="min-h-11" key={g} variant={gradeFilter===g?"default":"outline"} aria-pressed={gradeFilter===g} onClick={()=>setGradeFilter(g)}>{gradeLabel(g)}</Button>)}</div>
+      <div className="space-y-2"><p className="text-sm font-semibold">Mācību posms</p><div className="flex flex-wrap gap-2" role="group" aria-label="Mācību posms">{availableStages.map(s=><Button className="min-h-11 whitespace-normal text-left" key={s.id} variant={stage===s.id?"default":"outline"} aria-pressed={stage===s.id} onClick={()=>{setStage(s.id);setGradeFilter("all")}}>{s.title}</Button>)}</div><p className="text-sm font-semibold">Klase / kurss</p><div className="flex flex-wrap gap-2" role="group" aria-label="Klases izvēle"><Button className="min-h-11" variant={gradeFilter==="all"?"default":"outline"} aria-pressed={gradeFilter==="all"} onClick={()=>setGradeFilter("all")}>Visas klases</Button>{gradeGroups.map(g=><Button className="min-h-11" key={g} variant={gradeFilter===g?"default":"outline"} aria-pressed={gradeFilter===g} onClick={()=>setGradeFilter(g)}>{gradeLabel(g)}</Button>)}</div></div>
       {gradeGroups.filter(grade=>gradeFilter==="all"||gradeFilter===grade).map(grade=><section key={grade} className="space-y-3"><div className="flex items-center justify-between gap-2"><h2 className="text-lg font-semibold">{gradeLabel(grade)}</h2><span className="text-sm text-muted-foreground tabular-nums">{ready.filter(m=>m.grade===grade&&done.includes(moduleKey(subject.id,m.id))).length} / {ready.filter(m=>m.grade===grade).length} pārbaudītas</span></div>{active.filter(m=>m.grade===grade).map((m,index)=>{
         const available=bootLesson(subject.id,m.id);const enabled=Boolean(available);const completed=done.includes(moduleKey(subject.id,m.id));
         const draftKey=storageKey+":draft:"+moduleKey(subject.id,m.id)+":"+String(remote)+":20270101b";
         const resumable=available?Boolean(readDraft(draftKey,available,remote)):false;
-        return <Card key={m.id} className={enabled?"border-primary/40":"opacity-75"}><CardContent className="flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-3 min-w-0"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted font-medium">{completed?<CheckCircle2 className="h-5 w-5 text-emerald-500"/>:index+1}</span><div><h3 className="font-semibold">{m.title}</h3><p className="text-xs text-muted-foreground">{completed?"Pārbaude nokārtota":enabled?(recommended?.id===m.id?"Ieteiktais nākamais solis · teorija, treniņš un pārbaude":"Teorija, treniņš un zināšanu pārbaude"):"Saturs izstrādē"}</p></div></div><Button className="min-h-11" disabled={!enabled} variant={completed?"outline":"default"} onClick={()=>setSelected(m)}>{resumable?"Turpināt":completed?"Atkārtot":enabled?"Sākt":"Drīzumā"}{enabled&&<ArrowRight className="ml-1 h-4 w-4"/>}</Button></CardContent></Card>
+        return <Card key={m.id} data-testid={"learning-module-"+m.id} className={enabled?"border-primary/40":"opacity-75"}><CardContent className="flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-3 min-w-0"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted font-medium">{completed?<CheckCircle2 className="h-5 w-5 text-emerald-500"/>:index+1}</span><div><h3 className="font-semibold">{m.title}</h3><p className="text-xs text-muted-foreground">{completed?"Pārbaude nokārtota":enabled?(recommended?.id===m.id?"Ieteiktais nākamais solis · teorija, treniņš un pārbaude":"Teorija, treniņš un zināšanu pārbaude"):"Saturs izstrādē"}</p></div></div><Button className="min-h-11" disabled={!enabled} variant={completed?"outline":"default"} onClick={()=>setSelected(m)}>{resumable?"Turpināt":completed?"Atkārtot":enabled?"Sākt":"Drīzumā"}{enabled&&<ArrowRight className="ml-1 h-4 w-4"/>}</Button></CardContent></Card>
       })}</section>)}
-      <p className="text-sm text-muted-foreground">Šis ir Maestro ieteicamais mācību ceļš. Ne visas izpildījuma prasmes iespējams automātiski novērtēt.</p>
+      {subject.id==="harmony"||subject.id==="solfedzo"?<aside className="rounded-xl border bg-muted/30 p-4 space-y-2"><h2 className="font-semibold">Papildu praktiskais treniņš</h2><p className="text-sm text-muted-foreground">Izmanto Maestro esošos uzdevumus patstāvīgai praksei. Šie uzdevumi automātiski nepabeidz mācību tēmu.</p><Link className="inline-flex min-h-11 items-center rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={subject.id==="harmony"?"/practice":"/audio-quiz"}>{subject.id==="harmony"?"Atvērt harmonizācijas uzdevumus":"Atvērt dzirdes treniņu"}</Link></aside>:null}<p className="text-sm text-muted-foreground">Šis ir Maestro ieteicamais mācību ceļš. Ne visas izpildījuma prasmes iespējams automātiski novērtēt.</p>
     </div>;
   }
   return <div className="mx-auto max-w-4xl space-y-6 pb-8">
-    <header><p className="text-sm font-semibold text-primary">{remote?"Maestro · mācības":"Maestro · testa versija"}</p><h1 className="mt-1 text-3xl font-bold">Mācību ceļi</h1><p className="mt-2 max-w-2xl text-sm text-muted-foreground">Izvēlies priekšmetu un mācies savā tempā. Izvēlies sagatavošanas klasi vai 1.–8. klasi; priekšmetus vari mainīt jebkurā brīdī.</p></header>
+    <header><p className="text-sm font-semibold text-primary">{remote?"Maestro · mācības":"Maestro · testa versija"}</p><h1 className="mt-1 text-3xl font-bold">Mācību ceļi</h1><p className="mt-2 max-w-2xl text-sm text-muted-foreground">Izvēlies priekšmetu un mācies savā tempā. No sagatavošanas klases līdz 12. klasei (IV kursam). Priekšmetus un mācību posmus vari mainīt jebkurā brīdī.</p></header>
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {subjects.map(s=>{const Icon=iconFor(s);const ready=s.modules.filter(m=>bootLesson(s.id,m.id));const count=ready.filter(m=>done.includes(moduleKey(s.id,m.id))).length;
-        return <Card key={s.id} className="flex h-full flex-col border-border"><CardHeader className="flex-1"><div className="mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-6 w-6"/></div><CardTitle>{s.title}</CardTitle><CardDescription>{s.description}</CardDescription></CardHeader><CardContent className="space-y-3">{ready.length>0&&<><p className="text-xs text-muted-foreground">{count} / {ready.length} pieejamās tēmas pārbaudītas</p><Progress value={count/ready.length*100}/></>}<Button className="w-full min-h-12" disabled={!ready.length} variant={ready.length?"default":"outline"} onClick={()=>{setSubjectId(s.id);setGradeFilter("all")}}>{ready.length?"Atvērt mācību ceļu":"Plānots vēlāk"}{ready.length>0&&<ArrowRight className="ml-2 h-4 w-4"/>}</Button></CardContent></Card>
+        return <Card key={s.id} data-testid={"learning-subject-"+s.id} className="flex h-full flex-col border-border"><CardHeader className="flex-1"><div className="mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-6 w-6"/></div><CardTitle>{s.title}</CardTitle><CardDescription>{s.description}</CardDescription></CardHeader><CardContent className="space-y-3">{ready.length>0&&<><p className="text-xs text-muted-foreground">{count} / {ready.length} pieejamās tēmas pārbaudītas</p><Progress value={count/ready.length*100}/></>}<Button className="w-full min-h-12" disabled={!ready.length} variant={ready.length?"default":"outline"} onClick={()=>{setSubjectId(s.id);setStage("all");setGradeFilter("all")}}>{ready.length?"Atvērt mācību ceļu":"Plānots vēlāk"}{ready.length>0&&<ArrowRight className="ml-2 h-4 w-4"/>}</Button></CardContent></Card>
       })}
     </div>
     <aside className="rounded-xl border border-border bg-muted/30 p-4 text-sm text-muted-foreground">{remote?"Pabeigtās pārbaudes saglabājas tavā kontā pēc vērtēšanas serverī.":"Šis ir latviešu valodas priekšskatījums. Pārbaudes rezultāti šajā pārlūka sesijā glabājas lokāli, XP un konta progress nemainās."} Gatavās tēmas ir atzīmētas atsevišķi; paredzētās tēmas nav vēl pabeigtas.</aside>

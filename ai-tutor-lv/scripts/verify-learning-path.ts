@@ -5,8 +5,8 @@ import { subjects, moduleKey } from "../lib/learning-path-curriculum";
 import { lessons, bootLesson } from "../lib/learning-path-lessons";
 import { assess, targetedQuestions, shuffledOptions, shuffledQuestions, validAnswer, correct } from "../lib/learning-path-engine";
 assert.equal(subjects.length,6);
-assert.equal(subjects.filter(s=>s.modules.some(m=>bootLesson(s.id,m.id))).length,3);
-assert.equal(Object.keys(lessons).length,49);
+assert.equal(subjects.filter(s=>s.modules.some(m=>bootLesson(s.id,m.id))).length,6);
+assert.equal(Object.keys(lessons).length,83);
 const keys=new Set<string>();
 let tasks=0;
 for(const s of subjects) for(const m of s.modules){
@@ -53,4 +53,4 @@ process.env.NEXT_PUBLIC_SUPABASE_URL="https://example-test.supabase.co";process.
 process.env.NEXT_PUBLIC_LEARNING_PATH_TEST_SUPABASE_URL="https://example-test.supabase.co";assert.equal(getSupabaseEnvironment()?.url,"https://example-test.supabase.co");process.env.NEXT_PUBLIC_SUPABASE_URL="https://other.example.test";assert.equal(getSupabaseEnvironment(),null);
 for(const [key,value] of previous){if(value===undefined)delete process.env[key];else process.env[key]=value;}
 for(const [key,value] of [["NEXT_PUBLIC_VERCEL_ENV",oldEnv],["NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF",oldRef],["NEXT_PUBLIC_LEARNING_PATH_V2_ACCOUNT_ENABLED",oldAccount]] as const){if(value===undefined)delete process.env[key];else process.env[key]=value;}
-console.log("Passed: 6 subjects, 49 playable lessons, "+tasks+" questions; incomplete submissions, wrong answers, targeted retries and deferred modules.");
+console.log("Passed: 6 subjects, 83 playable lessons, "+tasks+" questions; incomplete submissions, wrong answers, targeted retries and deferred modules.");

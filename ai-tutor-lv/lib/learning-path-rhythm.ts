@@ -2,9 +2,15 @@ export type RhythmPattern = { id:string; title:string; meter:string; figures:str
 const values:Record<string,{beats:number;sound:boolean}>={
   "ceturtdaļnote":{beats:1,sound:true},"astotdaļnote":{beats:.5,sound:true},
   "pusnote":{beats:2,sound:true},"punktēta ceturtdaļnote":{beats:1.5,sound:true},
-  "ceturtdaļpauze":{beats:1,sound:false},"astotdaļpauze":{beats:.5,sound:false}
+  "ceturtdaļpauze":{beats:1,sound:false},"astotdaļpauze":{beats:.5,sound:false},"sešpadsmitdaļnote":{beats:.25,sound:true},"sešpadsmitdaļpauze":{beats:.25,sound:false}
 };
 const patterns:Record<string,RhythmPattern[]> = {
+  "solfedzo:high-rhythm":[
+    {id:"sixteenth",title:"Sešpadsmitdaļnošu grupa",meter:"4/4",figures:["ceturtdaļnote","astotdaļnote","sešpadsmitdaļnote","sešpadsmitdaļnote","ceturtdaļnote","ceturtdaļnote"]},
+    {id:"dotted-sixteenth",title:"Punktējums un sešpadsmitdaļnotis",meter:"4/4",figures:["punktēta ceturtdaļnote","astotdaļnote","sešpadsmitdaļnote","sešpadsmitdaļnote","astotdaļnote","ceturtdaļnote"]},
+    {id:"sixteenth-rest",title:"Ritms ar īsu pauzi",meter:"4/4",figures:["ceturtdaļpauze","astotdaļnote","sešpadsmitdaļpauze","sešpadsmitdaļnote","ceturtdaļnote","ceturtdaļnote"]},
+    {id:"five-four",title:"Piecu sitienu takts",meter:"5/4",figures:["ceturtdaļnote","astotdaļnote","astotdaļnote","punktēta ceturtdaļnote","astotdaļnote","ceturtdaļnote"]}
+  ],
   "solfedzo:pulse":[{id:"straight",title:"Četri vienmērīgi pulsa sitieni",meter:"4/4",figures:["ceturtdaļnote","ceturtdaļnote","ceturtdaļnote","ceturtdaļnote"]}],
   "solfedzo:simple-meter":[
     {id:"two",title:"Divdaļu takts",meter:"2/4",figures:["ceturtdaļnote","ceturtdaļnote"]},
@@ -25,7 +31,8 @@ export function planRhythm(pattern:RhythmPattern,bpm:number){
   const [numerator,denominator]=pattern.meter.split("/").map(Number);
   if(denominator!==4||beat!==numerator)throw Error("Rhythm does not fill the bar");
   const beatMs=60000/bpm;
-  return {beatMs,expected:onsets.map(x=>x*beatMs),duration:beat*beatMs,tolerance:Math.min(150,Math.max(65,beatMs*.18))};
+  const minimumSpacing=onsets.slice(1).reduce((min,x,i)=>Math.min(min,x-onsets[i]),Infinity)*beatMs;
+  return {beatMs,expected:onsets.map(x=>x*beatMs),duration:beat*beatMs,tolerance:Math.min(150,Math.max(65,beatMs*.18),minimumSpacing*.45)};
 }
 type Match={expectedIndex:number;tapIndex:number;offset:number};
 type Candidate={matches:Match[];error:number};
