@@ -63,7 +63,7 @@ export function LessonPlayer({module,lesson,remote,lessonKey,draftKey,onPassed,o
     if (!choice || submitted || !question || !validAnswer(question,choice)) return;
     setAnswers(a=>({...a,[question.id]:question.inputKind==="number"?choice.trim():choice}));setSubmitted(true);
   }
-  return <div className="space-y-4">
+  return <div className="space-y-4" data-testid="learning-path-lesson" data-lesson-key={lessonKey} data-phase={phase}>
     <header className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div><p className="text-sm text-muted-foreground">{gradeLabel(module.grade)}</p><h1 className="text-2xl font-bold">{module.title}</h1></div>{phase!=="theory"&&phase!=="done"&&<Button className="min-h-11" variant="ghost" disabled={busy} onClick={restart}>Sākt vēlreiz</Button>}</header>
     <div className="flex flex-wrap gap-2 text-xs"><span className={"rounded-full px-3 py-1 "+(phase==="theory"?"bg-primary text-primary-foreground":"bg-muted")}>1. Teorija</span><span className={"rounded-full px-3 py-1 "+(isTraining?"bg-primary text-primary-foreground":"bg-muted")}>2. Treniņš</span><span className={"rounded-full px-3 py-1 "+(["check","retry","summary","done"].includes(phase)?"bg-primary text-primary-foreground":"bg-muted")}>3. Pārbaude</span></div>
     {phase==="theory"&&<Card><CardHeader><CardTitle>Vispirms saproti</CardTitle></CardHeader><CardContent className="space-y-4">{lesson.theory.map((t,i)=><p key={i} className="leading-relaxed">{t}</p>)}<Button className="min-h-11" onClick={()=>start("practice",lesson.practice)}>Sākt praktiskos uzdevumus <ArrowRight className="ml-2 h-4 w-4"/></Button></CardContent></Card>}

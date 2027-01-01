@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { getSupabaseEnvironment } from "../lib/supabase/config";
 import { isLearningPathAccountEnabled, isLearningPathPreviewDeployment } from "../lib/learning-path-feature";
 import { subjects, firstPhase, moduleKey } from "../lib/learning-path-curriculum";
 import { lessons, bootLesson } from "../lib/learning-path-lessons";
@@ -46,5 +47,10 @@ const oldEnv=process.env.NEXT_PUBLIC_VERCEL_ENV,oldRef=process.env.NEXT_PUBLIC_V
 process.env.NEXT_PUBLIC_VERCEL_ENV="production";process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF="dot/learning-path-v2";assert(!isLearningPathPreviewDeployment());
 process.env.NEXT_PUBLIC_VERCEL_ENV="preview";assert(isLearningPathPreviewDeployment());process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF="main";assert(!isLearningPathPreviewDeployment());
 delete process.env.NEXT_PUBLIC_LEARNING_PATH_V2_ACCOUNT_ENABLED;assert(!isLearningPathAccountEnabled());process.env.NEXT_PUBLIC_LEARNING_PATH_V2_ACCOUNT_ENABLED="true";assert(isLearningPathAccountEnabled());
+const urls=["NEXT_PUBLIC_SUPABASE_URL","NEXT_PUBLIC_SUPABASE_ANON_KEY","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY","NEXT_PUBLIC_LEARNING_PATH_TEST_SUPABASE_URL"] as const;const previous=urls.map(k=>[k,process.env[k]] as const);
+process.env.NEXT_PUBLIC_VERCEL_ENV="preview";process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF="dot/learning-path-v2";for(const k of urls)delete process.env[k];assert.equal(getSupabaseEnvironment(),null);
+process.env.NEXT_PUBLIC_SUPABASE_URL="https://example-test.supabase.co";process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY="test-only-placeholder";assert.equal(getSupabaseEnvironment(),null);
+process.env.NEXT_PUBLIC_LEARNING_PATH_TEST_SUPABASE_URL="https://example-test.supabase.co";assert.equal(getSupabaseEnvironment()?.url,"https://example-test.supabase.co");process.env.NEXT_PUBLIC_SUPABASE_URL="https://other.example.test";assert.equal(getSupabaseEnvironment(),null);
+for(const [key,value] of previous){if(value===undefined)delete process.env[key];else process.env[key]=value;}
 for(const [key,value] of [["NEXT_PUBLIC_VERCEL_ENV",oldEnv],["NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF",oldRef],["NEXT_PUBLIC_LEARNING_PATH_V2_ACCOUNT_ENABLED",oldAccount]] as const){if(value===undefined)delete process.env[key];else process.env[key]=value;}
 console.log("Passed: 6 subjects, 25 playable lessons, "+tasks+" questions; incomplete submissions, wrong answers, targeted retries and deferred modules.");
