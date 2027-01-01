@@ -8,3 +8,6 @@ export function isLearningPathPreviewEnabled(){
 export function isLearningPathAccountEnabled(){
   return process.env.NEXT_PUBLIC_LEARNING_PATH_V2_ACCOUNT_ENABLED==="true";
 }
+
+// Version changed question banks without affecting other saved attempts.
+export const learningPathBankVersion=(key:string)=>key==="instrumentation:families-score"||key==="history:instruments"?2:1;

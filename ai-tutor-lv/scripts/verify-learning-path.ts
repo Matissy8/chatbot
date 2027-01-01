@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { getSupabaseEnvironment } from "../lib/supabase/config";
-import { isLearningPathAccountEnabled, isLearningPathPreviewDeployment } from "../lib/learning-path-feature";
+import { isLearningPathAccountEnabled, isLearningPathPreviewDeployment, learningPathBankVersion } from "../lib/learning-path-feature";
 import { subjects, moduleKey } from "../lib/learning-path-curriculum";
 import { lessons, bootLesson } from "../lib/learning-path-lessons";
 import { assess, targetedQuestions, shuffledOptions, shuffledQuestions, validAnswer, correct } from "../lib/learning-path-engine";
@@ -53,4 +53,14 @@ process.env.NEXT_PUBLIC_SUPABASE_URL="https://example-test.supabase.co";process.
 process.env.NEXT_PUBLIC_LEARNING_PATH_TEST_SUPABASE_URL="https://example-test.supabase.co";assert.equal(getSupabaseEnvironment()?.url,"https://example-test.supabase.co");process.env.NEXT_PUBLIC_SUPABASE_URL="https://other.example.test";assert.equal(getSupabaseEnvironment(),null);
 for(const [key,value] of previous){if(value===undefined)delete process.env[key];else process.env[key]=value;}
 for(const [key,value] of [["NEXT_PUBLIC_VERCEL_ENV",oldEnv],["NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF",oldRef],["NEXT_PUBLIC_LEARNING_PATH_V2_ACCOUNT_ENABLED",oldAccount]] as const){if(value===undefined)delete process.env[key];else process.env[key]=value;}
+for(const key of ["history:instruments","instrumentation:families-score"]){
+  assert.equal(learningPathBankVersion(key),2);
+  for(const phase of ["practice","check","retry"] as const){
+    const bowed=lessons[key][phase].find(q=>q.skill==="strings")!;
+    assert.equal(bowed.answer,"Stīgu lociņinstruments");
+    assert(bowed.options.includes("Stīgu strinkšķināminstruments"));
+  }
+}
+for(const phase of ["practice","check","retry"] as const)assert.equal(lessons["instrumentation:families-score"][phase].find(q=>q.skill==="plucked")?.answer,"Stīgu strinkšķināminstruments");
+assert.equal(learningPathBankVersion("theory:notes"),1);
 console.log("Passed: 6 subjects, 83 playable lessons, "+tasks+" questions; incomplete submissions, wrong answers, targeted retries and deferred modules.");
