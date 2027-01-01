@@ -41,6 +41,7 @@ function LearningPaths({storageKey,remote}: {storageKey:string;remote:boolean}) 
   const [progressError,setProgressError]=useState("");
   const [progressLoading,setProgressLoading]=useState(remote);
   const [reload,setReload]=useState(0);
+  useEffect(()=>{if(selected)document.querySelector("main")?.scrollTo({top:0,behavior:"auto"});},[selected,readOnly]);
   useEffect(() => {
     if(remote){let active=true;void fetchJson<{completed:string[]}>("/api/learning/path-v2").then(result=>{if(active){setDone(result.completed);setProgressError("");}}).catch(cause=>{if(active)setProgressError(cause instanceof Error?cause.message:"Neizdevās ielādēt progresu.")}).finally(()=>{if(active)setProgressLoading(false)});return()=>{active=false};}
     let active=true;

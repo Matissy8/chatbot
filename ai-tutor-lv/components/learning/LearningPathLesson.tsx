@@ -33,6 +33,7 @@ export function LessonPlayer({module,lesson,remote,lessonKey,draftKey,onPassed,o
   const [cycle,setCycle] = useState(draft?.cycle??(preparedPractice?1:0));
   const [choice,setChoice] = useState(draft?.choice??"");
   const [submitted,setSubmitted] = useState(draft?.submitted??false);
+  useEffect(()=>{document.querySelector("main")?.scrollTo({top:0,behavior:"auto"});},[phase]);
   useEffect(()=>{try{if(phase==="theory"||phase==="done"){sessionStorage.removeItem(draftKey);return;}const snapshot:Draft={phase,questions,index,answers,missed,first,firstTotal,attemptId,round,nextRemote,cycle,choice,submitted,retryRound};sessionStorage.setItem(draftKey,JSON.stringify(snapshot));}catch{/* Session progress is optional. */}},[draftKey,phase,questions,index,answers,missed,first,firstTotal,attemptId,round,nextRemote,cycle,choice,submitted,retryRound]);
   function restart(){setPhase("theory");setQuestions([]);setIndex(0);setAnswers({});setMissed([]);setFirst(null);setFirstTotal(lesson.check.length);setAttemptId("");setRound(0);setNextRemote([]);setChoice("");setSubmitted(false);setRetryRound(0);setRequestError("");}
   const isTraining = phase === "practice" || phase === "review";
