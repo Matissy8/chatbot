@@ -1,0 +1,51 @@
+# Maestro mācību ceļi — 2027-01-01
+
+## Darbības joma
+Privāts izstrādes priekšskatījums. Šodienas darbības joma: sagatavošanas klase un sākumskolas mācību posms (Maestro sākuma piedāvājumā 0.–4. klase). Pilnā iecere: seši patstāvīgi priekšmeti līdz mūzikas vidusskolai; vispirms sagatavošanas līdz 8. klasei. Saturs pa klasēm ir Maestro piedāvājums, nevis Latvijas skolu oficiāls klases–tēmas sadalījums. Mūzikas literatūra ir elastīga ievada izvēle, nevis apgalvojums, ka to māca sagatavošanas klasē.
+
+Avoti prasību robežām:
+- Jūrmalas Mūzikas vidusskolas sagatavošanas klase: https://muzikasskola.jurmala.lv/sagatavosanas-klase/
+- Jūrmalas Mūzikas vidusskolas mācību stundu plāns: https://muzikasskola.jurmala.lv/wp-content/uploads/2021/03/Macibu-stundu-plans-univ.-1.pdf
+- LNKC Solfedžo noslēguma vadlīnijas: https://www.lnkc.gov.lv/lv/media/129/download?attachment=
+- LNKC Mūzikas literatūra noslēguma vadlīnijas: https://www.lnkc.gov.lv/lv/media/130/download?attachment=
+
+## Pirmais posms
+Sešu priekšmetu izvēlne; trīs sākuma priekšmeti ar 25 reāli izpildāmām tēmām: 11 solfedžo, 10 elementārā teorija un 4 mūzikas literatūra. Harmonija, mūzikas forma un instrumentācija ir paredzētas vēlāk; pārējās klases un tēmas nav atzīmētas kā gatavas. Skolēns brīvi izvēlas gatavās tēmas un klases filtru; nākamā tēma ir ieteikums, nevis bloķēšana. 390 jautājumu varianti (treniņš, pārbaudes un atkārtojums). Pārbaudes laikā atbildes neparāda, pēc pārbaudes kļūdainās prasmes trenē un pārbauda vēlreiz. Rezultāts atsevišķi rāda pirmo mēģinājumu. Jautājumu un atbilžu secība mainās. Notu ilgumu pārbaudēs skolēns skaitli ieraksta pats, nevis uzmin no variantiem; pieņem komatu un punktu decimāldaļām. Nepabeigtu tēmu var turpināt tajā pašā pārlūka sesijā pēc atgriešanās vai lapas pārlādes. Skaņu un pulsa uzdevumi izmanto oriģinālus izolētus sinusa/triangulārus toņus; dziedāšanas izpildījums netiek mērīts; trīs solfedžo tēmās ir brīvprātīga vienas rokas ritma sitienu izmēģinājuma sadaļa. Nošu lasīšanas uzdevumiem ir SVG līnijkopa ar vizuālu noti un pieejamu novietojuma aprakstu.
+
+## Kvalitātes vārti (atkārtojami katram jaunam posmam)
+| Kritērijs | Stāvoklis |
+|---|---|
+| Konkrēts apguves mērķis, nevis tēmas lasīšana | Katram gatavajam tematam teorija, prasmes un pārbaude. |
+| Vecumam atbilstoša secība | Sagatavošanā vispirms skaņu augstums, pulss, atpazīšana; burtu pieraksts pārcelts uz 1. klasi. |
+| Priekšmeti neatkarīgi | Trīs gatavie ceļi, seši kopējā izvēlnē. |
+| Klases un priekšmeta brīva izvēle | Filtrs un nākamā temata ieteikums, bez piespiešanas. |
+| Jēdzienu precizitāte | Pārskatīti formulējumi, tostarp dinamika, intervālu virziens, H/B. |
+| Neatkarīga atbilžu pārbaude | Automātiski pārrēķinātas 203 skaņu, nošu un skaitliskās atbildes; pārējās teksta atbildes pārskatītas. |
+| Vairāki dažādi uzdevumu veidi | Dzirdes, skaņu sākumu/ilgumu, notācijas un teorijas jautājumi. |
+| Kļūdainas atbildes un izvēles ticamība | Viena pareizā atbilde, bez dublikātiem; ritma alternatīvām vienāds ilgums. |
+| Vērtēšanas pilnīgums | Nepilnīgu atbilžu iesniegums netiek ieskaitīts. |
+| Pārbaude bez mājieniem | Pareizās atbildes netiek parādītas līdz pārbaudes beigām. |
+| Kļūdu analīze | Pirmā mēģinājuma rezultāts saglabāts, nepareizās prasmes identificētas. |
+| Pārbaudes varianti | Kļūdu atkārtošanai citi piemēri; jautājumu un atbilžu secība mainās. |
+| Gan pareizi, gan nepareizi scenāriji | Pirmajā pārlūka scenārijā 4/5, viena atkārtošana, tad nokārtots. |
+| Saprotams progresa skaitītājs | Rāda gatavo tēmu skaitu, neapgalvo visu kursu apguvi. |
+| Dzirdes uzdevumi | Skaņu vadība pārbaudīta. Ritma sitieniem izmēģinājumā pārbauda nots sākumu, izlaistus un liekus sitienus; nav vērtējuma par nots turēšanas ilgumu, nav pilnvērtīgas divu roku/mikrofona pārbaudes. Instrumentu reāla tembra atpazīšana un dziedāšana vēl jāizstrādā. |
+| Mobilās vadīklas | 390 un 320 px sākotnēji bez horizontāla pārplūduma; pēc atrastām 32 px pogām palielināti vadības mērķi; 390 un 320 px atkārtotajā nošu uzdevuma testā galvenās pogas ≥44 px. |
+| Pieejamība | Tastatūras fokuss, marķētas izvēles, tekstu skaidrojumi, nots novietojuma apraksts; skaņas uzdevumiem vajadzīga dzirde. Vairākvalodu un mazu bērnu ierunātas instrukcijas vēl jāizstrādā. |
+| Datu minimizācija | Viesu testa sesija, bez reāliem audzēkņu datiem un XP. |
+| Servera vērtēšana un saglabāšana | Priekšskatījumā sessionStorage; atsevišķa v2 servera shēma un API sagatavota un pārbaudīta izolētā PostgreSQL, arī divu lietotāju nodalīšana, versiju nošķiršana, nepilni/atkārtoti iesniegumi un decimālciparu vērtēšana. Reāla Supabase testa konta integrācija vēl jātestē. |
+| Laidiena gatavība | Izolēts atzars, TypeScript, datu un izolēti DB testi sekmīgi. V2 ieslēgšana atdalīta no vecā ceļa; optimizētā produkcijas režīma būve ar izslēgtu v2 lokāli parādīja veco četru līmeņu ceļu. Nekas nav publicēts ražošanas vidē. |
+
+Automātiskās pārbaudes: `node node_modules/tsx/dist/cli.mjs scripts/verify-learning-path.ts`, `node node_modules/tsx/dist/cli.mjs scripts/verify-learning-path-content.ts`, `next typegen`, `tsc --noEmit --incremental false`.
+
+Ierobežojumi: latviešu valodas priekšskatījums, rezultāti tikai konkrētās pārlūka sesijas sessionStorage, nav XP, ieslēgtas konta sinhronizācijas vai attālinātas datubāzes migrācijas, padziļinātas izpildījuma mērīšanas vai skolotāja vērtējuma. Servera vērtēšana un droša jaunās versijas rezultātu glabāšana būs nepieciešama pirms produkcijas. Vecā API un dati netiek mainīti; vecā manuālā pabeigšana nedrīkst tikt izmantota jaunajos pārbaudītajos rezultātos.
+
+## Konta integrācijas un publicēšanas kontrolsaraksts
+- Sagataves `supabase/schema_learning_path_v2.sql` un `supabase/schema_learning_path_v2_seed.sql` satur jaunas, izolētas tabulas/RPC; vecās v1 tabulas netiek pārveidotas un vecie pašatzīmētie rezultāti netiek ieskaitīti jaunās pārbaudēs.
+- Lokālā izstrāde automātiski rāda priekšskatījumu. Tikai atzarā dot/learning-path-v2 ar Vercel preview vidi priekšskatījums un viesu pieteikšanās ieslēdzas automātiski, izmantojot Vercel publicētos sistēmas mainīgos. Citos Vercel priekšskatījumos var ieslēgt `NEXT_PUBLIC_LEARNING_PATH_V2_PREVIEW=true` tikai attiecīgajā testēšanas vidē. Bez šī iestatījuma vai konta funkcijas ieslēgšanas produkcijas būvē atgriežas iepriekšējais ceļš. Vercel mainīgo dokumentācija: https://vercel.com/docs/environment-variables/framework-environment-variables.
+- Pēc lietotāja apstiprinājuma piemērot abas SQL shēmas atsevišķā testa Supabase projektā (vispirms schema, tad seed), ieslēgt `NEXT_PUBLIC_LEARNING_PATH_V2_ACCOUNT_ENABLED=true` tikai testēšanas vidē, veikt ienākšanas, pirmreizējā nepareizā rezultāta, labojuma, konta pārlādes un divu testa kontu izolācijas pārbaudi. Ražošanā vēl neko neieslēgt.
+- Lokāli pārbaudīt datubāzi: `npm install --prefix .next/lp-db-test --no-audit --no-fund @electric-sql/pglite`, tad `node node_modules/tsx/dist/cli.mjs scripts/seed-learning-path-v2.ts` un `node scripts/verify-learning-path-db.mjs`. PGlite ir tikai lokāls testa rīks, netiek pievienots produkcijas atkarībām. Pārlūka priekšskatījuma zemā riska jautājumu banka ir publiski pieejams mācību materiāls, nevis slepens eksāmens; serveris neatkarīgi pārbauda iesniegtās atbildes, neuzticas klienta punktiem. Izbeigušos mēģinājumus izdzēš attiecīgā lietotāja jaunā mēģinājuma sākumā; pirms plašas lietošanas izvērtēt arī periodisku servera tīrīšanu.
+
+Viena roka ritma izmēģinājumā: pilns ritms redzams pirms ieskaites, pēc tam nav kustīgu norāžu. Izmanto Space vai vienu skārienu uz nots sākumu, ne uz pauzi; 7 dažādi 2/4, 3/4 un 4/4 ritmi, 60/75/90 BPM, 21 kombinācijas un kļūdu robežgadījumi pārbaudīti `scripts/verify-learning-path-rhythm.ts`. Viena piesitiena atbilstība tikai vienam nots sākumam. Laika novirze ir orientējoša un nav daļa no tēmas vērtējuma: ierīces audio un ievades aizture vēl jākalibrē, divu roku un mikrofona režīmi nav ieslēgti.
+
+Pārlūka papildpārbaude: nepabeigtā tēma atgriezās tajā pašā 2. uzdevumā pēc iziešanas un lapas pārlādes. Ritma pieraksta pusnote sākotnēji bija pārāk liela un aizkrāsota; renderētāju izlabojām un atkārtoti vizuāli pārbaudījām. Rakstāmā ritma ilguma pārbaude: apzināti nepareizs skaitlis → 4/5 → viens mērķēts treniņš un cits rakstāms piemērs → nokārtots. Optimizētā Vercel Preview imitācijas būve: jaunais ceļš pieejams viesim tieši paredzētajā atzarā. Ritma izmēģinājuma pārlūka tests: bez sitieniem 0 precīzi/4 izlaisti; viens pārlūka tastatūras ievades testa sitiens 1 precīzs/3 izlaisti/0 lieki (orientējoša 56 ms novirze); pointerdown pogas pārbaude 390 px, viens reģistrēts sitiens, 96 px augstums, bez horizontāla pārplūduma. Fizisks skārienekrāns un audio aiztures kalibrēšana nav atsevišķi pārbaudīta.

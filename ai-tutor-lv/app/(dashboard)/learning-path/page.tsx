@@ -1,133 +1,85 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Check, CheckCircle2, Circle, Lock, Music2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, GraduationCap, Headphones, Music2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useAppSession } from "@/components/providers/app-provider";
 import { fetchJson } from "@/lib/fetch-json";
-import { learningPathLessons } from "@/lib/music-learning-data";
-import { translate } from "@/lib/i18n";
+import { subjects, firstPhase, moduleKey, type Module, type Subject } from "@/lib/learning-path-curriculum";
+import { isLearningPathAccountEnabled, isLearningPathPreviewEnabled } from "@/lib/learning-path-feature";
+import { bootLesson } from "@/lib/learning-path-lessons";
+import { readDraft, gradeLabel } from "@/lib/learning-path-session";
+import { LessonPlayer } from "@/components/learning/LearningPathLesson";
+import LegacyLearningPathPage from "@/components/learning/LegacyLearningPath";
 
-type ProgressResult = { completed: string[] };
-type LessonStatus = "completed" | "active" | "locked";
+const iconFor = (subject: Subject) => subject.id === "solfedzo" ? Headphones : subject.id === "history" ? BookOpen : subject.id === "theory" ? Music2 : GraduationCap;
 
 export default function LearningPathPage() {
-  const { refreshSession, session, language } = useAppSession();
-  const tr = (text: string) => translate(language, text);
-  const [completed, setCompleted] = useState<string[]>([]);
-  const [loading, setLoading] = useState(() => !session?.isGuest);
-  const [saving, setSaving] = useState("");
-  const [error, setError] = useState("");
-
+  const { session } = useAppSession();
+  const storageKey = "maestro-learning-path-preview-v2:" + (session?.id ?? "guest");
+  const accountEnabled=isLearningPathAccountEnabled();
+  const previewEnabled=isLearningPathPreviewEnabled();
+  if(!accountEnabled&&!previewEnabled)return <LegacyLearningPathPage/>;
+  const remote=Boolean(session && !session.isGuest && accountEnabled);
+  return <LearningPaths key={storageKey+":"+String(remote)} storageKey={storageKey} remote={remote} />;
+}
+function LearningPaths({storageKey,remote}: {storageKey:string;remote:boolean}) {
+  const [subjectId,setSubjectId] = useState<string|null>(null);
+  const [selected,setSelected] = useState<Module|null>(null);
+  const [gradeFilter,setGradeFilter] = useState<Module['grade']|'all'>('all');
+  const [done,setDone] = useState<string[]>([]);
+  const [progressError,setProgressError]=useState("");
+  const [progressLoading,setProgressLoading]=useState(remote);
+  const [reload,setReload]=useState(0);
   useEffect(() => {
-    if (session?.isGuest) return;
-    let active = true;
-    void fetchJson<ProgressResult>("/api/learning/path").then((result) => {
-      if (active) setCompleted(result.completed);
-    }).catch((cause: unknown) => {
-      if (active) setError(translate(language, cause instanceof Error ? cause.message : "Neizdevās ielādēt mācību ceļa progresu."));
-    }).finally(() => {
-      if (active) setLoading(false);
-    });
-    return () => { active = false; };
-  }, [session?.isGuest, language]);
-
-  const isCompleted = (id: string) => id === "notes" || completed.includes(id);
-  const completedCount = learningPathLessons.filter((lesson) => isCompleted(lesson.id)).length;
-
-  function statusFor(index: number): LessonStatus {
-    const lesson = learningPathLessons[index];
-    if (isCompleted(lesson.id)) return "completed";
-    const prerequisite = lesson.prerequisite;
-    return prerequisite && isCompleted(prerequisite) ? "active" : "locked";
+    if(remote){let active=true;void fetchJson<{completed:string[]}>("/api/learning/path-v2").then(result=>{if(active){setDone(result.completed);setProgressError("");}}).catch(cause=>{if(active)setProgressError(cause instanceof Error?cause.message:"Neizdevās ielādēt progresu.")}).finally(()=>{if(active)setProgressLoading(false)});return()=>{active=false};}
+    let active=true;
+    void Promise.resolve().then(()=>{try{const value:unknown=JSON.parse(sessionStorage.getItem(storageKey)??"[]");if(active&&Array.isArray(value))setDone(value.filter((v): v is string=>typeof v==="string"&&subjects.some(s=>s.modules.some(m=>moduleKey(s.id,m.id)===v&&bootLesson(s.id,m.id)))));}catch{/* preview works without storage */}});
+    return()=>{active=false};
+  }, [storageKey,remote,reload]);
+  function save(key:string) {
+    const next=[...new Set([...done,key])];
+    setDone(next);
+    if(!remote){try{sessionStorage.setItem(storageKey,JSON.stringify(next));}catch{/* optional */}}
   }
-
-  async function completeLesson(id: string) {
-    if (saving) return;
-    setSaving(id);
-    setError("");
-    try {
-      if (session?.isGuest) {
-        setCompleted((current) => current.includes(id) ? current : [...current, id]);
-      } else {
-        await fetchJson("/api/learning/path", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ lessonId: id }),
-        });
-        setCompleted((current) => current.includes(id) ? current : [...current, id]);
-        void refreshSession().catch((cause: unknown) => console.error("Unable to refresh learning path activity:", cause));
-      }
-    } catch (cause) {
-      setError(tr(cause instanceof Error ? cause.message : "Neizdevās saglabāt mācību ceļa progresu."));
-    } finally {
-      setSaving("");
-    }
-  }
-
-  return (
-    <div className="mx-auto w-full max-w-3xl space-y-6">
-      <header>
-        <p className="text-sm font-medium text-muted-foreground">{tr("Soli pa solim")}</p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight">{tr("Mācību ceļvedis")}</h1>
-        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          {tr("Apgūsti mūzikas teoriju secīgi. Nākamais līmenis atbloķējas pēc iepriekšējā pabeigšanas.")}
-        </p>
-      </header>
-
-      {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
-      {loading && <p className="text-sm text-muted-foreground" role="status">{tr("Ielādē progresu…")}</p>}
-
-      <Card className="border-border bg-card shadow-sm">
-        <CardContent className="space-y-2">
-          <div className="flex items-center justify-between text-sm">
-            <span className="font-medium text-foreground">{tr("Pabeigtās tēmas")}</span>
-            <span className="tabular-nums text-muted-foreground">{completedCount} / {learningPathLessons.length}</span>
-          </div>
-          <Progress value={(completedCount / learningPathLessons.length) * 100} indicatorClassName="bg-emerald-500" />
-        </CardContent>
-      </Card>
-
-      <div className="space-y-4">
-        {learningPathLessons.map((lesson, index) => {
-          const status = statusFor(index);
-          const id = lesson.progressId;
-          return (
-            <Card key={lesson.id} className={status === "active" ? "border-primary/50 shadow-sm" : "border-border"}>
-              <CardHeader className="grid grid-cols-[auto_1fr_auto] items-center gap-4">
-                <div className={`flex h-11 w-11 items-center justify-center rounded-full ${status === "completed" ? "bg-emerald-600 text-white" : status === "active" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
-                  {status === "completed" ? <Check className="h-5 w-5" /> : status === "locked" ? <Lock className="h-5 w-5" /> : <Music2 className="h-5 w-5" />}
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("Līmenis")} {index + 1} · {tr(status === "completed" ? "Pabeigts" : status === "active" ? "Aktīvs" : "Bloķēts")}</p>
-                  <CardTitle className="mt-1">{tr(lesson.title)}</CardTitle>
-                  <CardDescription className="mt-1">{tr(lesson.description)}</CardDescription>
-                </div>
-                {status === "completed" ? <CheckCircle2 className="h-5 w-5 text-emerald-600" /> : status === "locked" ? <Lock className="h-4 w-4 text-muted-foreground" /> : <Circle className="h-4 w-4 text-primary" />}
-              </CardHeader>
-              {status !== "locked" && (
-                <CardContent className="flex flex-wrap gap-2">
-                  <Link
-                    href={{ pathname: "/chat", query: { prompt: tr(lesson.prompt) } }}
-                    className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {tr("Sākt treniņu")} <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  {status === "active" && id && (
-                    <Button variant="outline" onClick={() => void completeLesson(id)} disabled={saving !== ""} className="gap-2">
-                      {tr(saving === id ? "Saglabā…" : "Atzīmēt kā pabeigtu")}
-                    </Button>
-                  )}
-                </CardContent>
-              )}
-            </Card>
-          );
-        })}
-      </div>
-      {session?.isGuest && <p className="text-center text-xs text-muted-foreground">{tr("Viesu priekšskatījuma progress netiek saglabāts pēc sesijas beigām.")}</p>}
+  if(remote&&(progressLoading||progressError))return <div className="mx-auto max-w-3xl space-y-3"><h1 className="text-2xl font-bold">Mācību ceļi</h1>{progressError?<><p role="alert" className="text-destructive">{progressError}</p><Button className="min-h-11" onClick={()=>{setProgressLoading(true);setReload(n=>n+1)}}>Mēģināt vēlreiz</Button></>:<p role="status">Ielādē pārbaudīto konta progresu…</p>}</div>;
+  const subject = subjects.find(x=>x.id===subjectId);
+  const lesson = subject && selected && bootLesson(subject.id,selected.id);
+  if (subject && selected && lesson) return (
+    <div className="mx-auto max-w-3xl space-y-4 pb-8">
+      <Button className="min-h-11" variant="ghost" onClick={()=>setSelected(null)}><ArrowLeft className="mr-2 h-4 w-4"/> {subject.title}</Button>
+      <LessonPlayer key={moduleKey(subject.id,selected.id)} module={selected} lesson={lesson} remote={remote} lessonKey={moduleKey(subject.id,selected.id)} draftKey={storageKey+":draft:"+moduleKey(subject.id,selected.id)+":"+String(remote)+":20270101b"} onPassed={()=>save(moduleKey(subject.id,selected.id))} onExit={()=>setSelected(null)} />
     </div>
   );
+  if (subject) {
+    const active = subject.modules.filter(firstPhase);
+    const ready = active.filter(m=>bootLesson(subject.id,m.id));
+    const passed = ready.filter(m=>done.includes(moduleKey(subject.id,m.id))).length;
+    const gradeGroups = [...new Set(active.map(m=>m.grade))];
+    const recommended = ready.find(m=>(gradeFilter==="all"||gradeFilter===m.grade)&&!done.includes(moduleKey(subject.id,m.id)));
+    return <div className="mx-auto max-w-3xl space-y-5 pb-8">
+      <Button className="min-h-11" variant="ghost" onClick={()=>{setSubjectId(null);setSelected(null);setGradeFilter("all")}}><ArrowLeft className="mr-2 h-4 w-4"/> Priekšmeti</Button>
+      <header><p className="text-sm text-muted-foreground">{remote?"Mācību ceļš":"Mācību ceļš · priekšskatījums"}</p><h1 className="mt-1 text-3xl font-bold">{subject.title}</h1><p className="mt-2 text-sm text-muted-foreground">{subject.description}</p></header>
+      <Card><CardContent className="space-y-2 pt-5"><div className="flex items-center justify-between gap-2 text-sm"><span>Pārbaudītas pieejamās tēmas</span><strong>{passed} / {ready.length}</strong></div><Progress value={ready.length ? passed/ready.length*100 : 0}/><p className="text-xs text-muted-foreground">Šobrīd pieejams: {ready.length} no {active.length} plānotajām sākuma tēmām. Klašu sadalījums ir Maestro ieteicamais līmenis, nevis oficiālā skolas programma.</p></CardContent></Card>
+      <div className="flex flex-wrap gap-2" aria-label="Klases izvēle"><Button className="min-h-11" variant={gradeFilter==="all"?"default":"outline"} aria-pressed={gradeFilter==="all"} onClick={()=>setGradeFilter("all")}>Visas klases</Button>{gradeGroups.map(g=><Button className="min-h-11" key={g} variant={gradeFilter===g?"default":"outline"} aria-pressed={gradeFilter===g} onClick={()=>setGradeFilter(g)}>{gradeLabel(g)}</Button>)}</div>
+      {gradeGroups.filter(grade=>gradeFilter==="all"||gradeFilter===grade).map(grade=><section key={grade} className="space-y-3"><div className="flex items-center justify-between gap-2"><h2 className="text-lg font-semibold">{gradeLabel(grade)}</h2><span className="text-sm text-muted-foreground tabular-nums">{ready.filter(m=>m.grade===grade&&done.includes(moduleKey(subject.id,m.id))).length} / {ready.filter(m=>m.grade===grade).length} pārbaudītas</span></div>{active.filter(m=>m.grade===grade).map((m,index)=>{
+        const available=bootLesson(subject.id,m.id);const enabled=Boolean(available);const completed=done.includes(moduleKey(subject.id,m.id));
+        const draftKey=storageKey+":draft:"+moduleKey(subject.id,m.id)+":"+String(remote)+":20270101b";
+        const resumable=available?Boolean(readDraft(draftKey,available,remote)):false;
+        return <Card key={m.id} className={enabled?"border-primary/40":"opacity-75"}><CardContent className="flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-3 min-w-0"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted font-medium">{completed?<CheckCircle2 className="h-5 w-5 text-emerald-500"/>:index+1}</span><div><h3 className="font-semibold">{m.title}</h3><p className="text-xs text-muted-foreground">{completed?"Pārbaude nokārtota":enabled?(recommended?.id===m.id?"Ieteiktais nākamais solis · teorija, treniņš un pārbaude":"Teorija, treniņš un zināšanu pārbaude"):"Saturs izstrādē"}</p></div></div><Button className="min-h-11" disabled={!enabled} variant={completed?"outline":"default"} onClick={()=>setSelected(m)}>{resumable?"Turpināt":completed?"Atkārtot":enabled?"Sākt":"Drīzumā"}{enabled&&<ArrowRight className="ml-1 h-4 w-4"/>}</Button></CardContent></Card>
+      })}</section>)}
+      <p className="text-sm text-muted-foreground">5.–8. klases un mūzikas vidusskolas posmi tiks papildināti vēlāk.</p>
+    </div>;
+  }
+  return <div className="mx-auto max-w-4xl space-y-6 pb-8">
+    <header><p className="text-sm font-semibold text-primary">{remote?"Maestro · mācības":"Maestro · testa versija"}</p><h1 className="mt-1 text-3xl font-bold">Mācību ceļi</h1><p className="mt-2 max-w-2xl text-sm text-muted-foreground">Izvēlies priekšmetu un mācies savā tempā. Sākam ar sagatavošanas un sākumskolas līmeni; priekšmetus vari mainīt jebkurā brīdī.</p></header>
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {subjects.map(s=>{const Icon=iconFor(s);const ready=s.modules.filter(m=>bootLesson(s.id,m.id));const count=ready.filter(m=>done.includes(moduleKey(s.id,m.id))).length;
+        return <Card key={s.id} className="flex h-full flex-col border-border"><CardHeader className="flex-1"><div className="mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-6 w-6"/></div><CardTitle>{s.title}</CardTitle><CardDescription>{s.description}</CardDescription></CardHeader><CardContent className="space-y-3">{ready.length>0&&<><p className="text-xs text-muted-foreground">{count} / {ready.length} pieejamās tēmas pārbaudītas</p><Progress value={count/ready.length*100}/></>}<Button className="w-full min-h-12" disabled={!ready.length} variant={ready.length?"default":"outline"} onClick={()=>{setSubjectId(s.id);setGradeFilter("all")}}>{ready.length?"Atvērt mācību ceļu":"Plānots vēlāk"}{ready.length>0&&<ArrowRight className="ml-2 h-4 w-4"/>}</Button></CardContent></Card>
+      })}
+    </div>
+    <aside className="rounded-xl border border-border bg-muted/30 p-4 text-sm text-muted-foreground">{remote?"Pabeigtās pārbaudes saglabājas tavā kontā pēc vērtēšanas serverī.":"Šis ir latviešu valodas priekšskatījums. Pārbaudes rezultāti šajā pārlūka sesijā glabājas lokāli, XP un konta progress nemainās."} Gatavās tēmas ir atzīmētas atsevišķi; paredzētās tēmas nav vēl pabeigtas.</aside>
+  </div>;
 }
