@@ -94,7 +94,7 @@ export const subjects: Subject[] = [
       },
       {
         "id": "dictation",
-        "title": "Ritma un melodijas diktāts",
+        "title": "Ritma un melodijas diktāta sagatavošana",
         "grade": 8
       },
       {
@@ -106,7 +106,7 @@ export const subjects: Subject[] = [
   },
   {
     "id": "theory",
-    "title": "Mūzikas elementārā teorija",
+    "title": "Mūzikas teorija",
     "description": "No pamata nošu raksta līdz tonalitātēm, intervāliem, akordiem un atrisinājumiem.",
     "modules": [
       {
@@ -263,7 +263,7 @@ export const subjects: Subject[] = [
       },
       {
         "id": "listening",
-        "title": "Noslēguma klausīšanās un stilu salīdzināšana",
+        "title": "Stilu un klausīšanās analīzes sagatavošana",
         "grade": 8
       }
     ]

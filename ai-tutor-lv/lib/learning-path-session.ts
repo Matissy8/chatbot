@@ -8,7 +8,7 @@ export type RemoteStart = { attemptId:string; round:number; questions:PublicQues
 export type RemoteResult = RemoteStart & {passed:boolean; firstScore:number; firstTotal:number; score:number; total:number; missed:Array<Omit<Question,"answer">>};
 export const asQuestion=(q:PublicQuestion & {feedback?:string}):Question=>({...q,answer:"",feedback:q.feedback??""});
 export const remotePost=<T,>(body:Record<string,unknown>)=>fetchJson<T>("/api/learning/path-v2",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-export const gradeLabel = (grade: Module["grade"]) => grade === 0 ? "Sagatavošanas klase" : grade === "Ievads" ? "Ievads" : grade + ". klase";
+export const gradeLabel = (grade: Module["grade"]) => grade === 0 ? "Sagatavošanas klase" : grade === "Ievads" ? "Ievads" : grade + ". klase" + (grade >= 9 && grade <= 12 ? " (" + ["I","II","III","IV"][grade-9] + " kurss)" : "");
 
 export type Phase = "theory"|"practice"|"check"|"summary"|"review"|"retry"|"done";
 export type Draft = {phase:Exclude<Phase,"theory"|"done">;questions:Question[];index:number;answers:Record<string,string>;missed:Question[];first:number|null;firstTotal:number;attemptId:string;round:number;nextRemote:Question[];cycle:number;choice:string;submitted:boolean;retryRound:number};

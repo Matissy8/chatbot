@@ -1,7 +1,9 @@
-import { subjects, moduleKey, firstPhase } from "./learning-path-curriculum";
+import { subjects, moduleKey } from "./learning-path-curriculum";
 import { theoryExtra } from "./learning-path-theory-extra";
 import { solfegeExtra } from "./learning-path-solfege-extra";
 import { historyExtra } from "./learning-path-history-extra";
+import { middleTheory, middleSolfege } from "./learning-path-middle";
+import { middleHistory } from "./learning-path-middle-history";
 
 export type Tone = { midi: number; at: number; duration: number; wave?: 'sine'|'triangle'|'square'; gain?: number };
 export type Question = { id: string; skill: string; prompt: string; options: string[]; answer: string; feedback: string; audio?: Tone[]; staffStep?: number; rhythm?: string[]; meter?: string; inputKind?: 'number' };
@@ -49,7 +51,7 @@ function staff(id: string, skill: string, prompt: string, answer: string, wrong:
 }
 function variants(theory:string[], practice: Question[], check: Question[], retry: Question[]):Lesson { return { theory, practice, check, retry }; }
 export const lessons: Record<string, Lesson> = {
-  ...theoryExtra, ...solfegeExtra, ...historyExtra,
+  ...theoryExtra, ...solfegeExtra, ...historyExtra, ...middleTheory, ...middleSolfege, ...middleHistory,
   "solfedzo:pitch": variants(
     ["Skaņas var būt augstas vai zemas. Klausies divas skaņas pēc kārtas un pamanīsi, vai otrā ir augstāka, zemāka vai tieši tāda pati.", "Vispirms trenējies ar atšķirīgiem attālumiem starp skaņām. Beigās būs jauni piemēri bez pareizās atbildes priekšā."],
     [pitch("p1","up-wide",60,72),pitch("p2","down-wide",72,60),pitch("p3","same",64,64),pitch("p4","up-close",65,67),pitch("p5","down-close",67,65)],
@@ -111,5 +113,5 @@ lessons["history:elements"].retry.push(...expressionQuestions("r",2));
 export const bootLesson = (subjectId:string, moduleId:string) => {
   const subject = subjects.find(s => s.id === subjectId);
   const targetModule = subject?.modules.find(m => m.id === moduleId);
-  return targetModule && firstPhase(targetModule) ? lessons[moduleKey(subjectId,moduleId)] : undefined;
+  return targetModule ? lessons[moduleKey(subjectId,moduleId)] : undefined;
 };
