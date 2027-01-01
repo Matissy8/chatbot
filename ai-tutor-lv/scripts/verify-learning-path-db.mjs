@@ -29,9 +29,12 @@ try {
   await user(A);
   await assert.rejects(db.query("select * from public.learning_path_v2_lessons"),/permission denied/i);
   await assert.rejects(db.query("select * from public.learning_path_v2_attempts"),/permission denied/i);
+  await assert.rejects(db.query("select public.learning_path_v2_public_questions(\'[]\'::jsonb)"),/permission denied/i);
   await assert.rejects(db.query("insert into public.learning_path_v2_progress(user_id,lesson_id,bank_version,first_score,first_total) values ($1,$2,1,5,5)",[A,key]),/permission denied/i);
   assert.deepEqual((await progress()).completed,[]);
   await assert.rejects(value("select public.learning_path_v2_start('unknown') as value"),/unknown lesson/);
+  // Raw server choices must not place each correct answer first; network retries remain idempotent.
+  const varied=new Set();for(let i=0;i<20;i++){const sample=await start();assertPublic(sample.questions);for(const q of sample.questions){const expected=bank.check.find(x=>x.id===q.id);assert.deepEqual([...q.options].sort(),[...expected.options].sort());if(q.options[0]!==expected.answer)varied.add(q.id);}}assert.equal(varied.size,bank.check.length);
   const a=await start(); assertPublic(a.questions);assert.equal(a.round,0);
   const answers=correctAnswers(a.questions,bank.check);
   await user(B);
@@ -77,11 +80,11 @@ try {
   const one=numberAttempt.questions[0].id;
   await assert.rejects(submit(numberAttempt.attemptId,0,{...numberAnswers,[one]:"abc"}),/invalid numeric answer/);
   const nr=await submit(numberAttempt.attemptId,0,{...numberAnswers,[one]:"123"});
-  assert(!nr.passed);assert.equal(nr.missed.length,1);
+  assert(!nr.passed);assert.equal(nr.missed.length,1);assert.deepEqual(nr.missed[0].options,[]);
   await db.exec("reset role");
   const retryBank=await value("select retry_questions as value from public.learning_path_v2_lessons where lesson_id='theory:duration'");
   await user(A);
-  const goodNumberAnswers=Object.fromEntries(nr.questions.map(q=>{const ans=retryBank.find(x=>x.id===q.id).answer;return [q.id,ans.includes(",")?ans.replace(",","."):ans+".0"]}));
+  const goodNumberAnswers=Object.fromEntries(nr.questions.map(q=>{const ans=retryBank.find(x=>x.id===q.id).answer;return [q.id,"\t\u00A0"+(ans.includes(",")?ans.replace(",","."):ans+".0")+"\u2003\n"]}));
   assert((await submit(numberAttempt.attemptId,1,goodNumberAnswers)).passed);
   console.log("Isolated PostgreSQL checks passed: permissions, two-user isolation, no answer leakage, incomplete/invalid rejection, wrong→retry→wrong→different retry→pass, idempotency, progress versioning, expiry.");
 }finally{await db.close();}

@@ -38,7 +38,7 @@ for(const [key,l] of Object.entries(parts)) {
  else assert.fail("Unverified audio "+key+" "+q.prompt);
  }
  if(q.inputKind==="number"){numeric++;const p=q.prompt;assert(Number.isFinite(Number(q.answer)));if(p.includes("diēzu")||p.includes("bemolu")){const map:Record<string,number>={"Do":0,"Sol":1,"Re":2,"La":3,"Mi":4,"Si":5,"Fa♯":6,"Do♯":7,"Fa":1,"Si♭":2,"Mi♭":3,"La♭":4,"Re♭":5,"Sol♭":6,"Do♭":7};const name=p.match(/ ir (.+) mažora/);assert(name);by(q,String(map[name[1]]));}
- else if(p.includes("sešpadsmitdaļnotis")){const n=p.match(/ietilpst (\d+)/);assert(n);by(q,String(Number(n[1])*4));}
+ else if(p.includes("sešpadsmitdaļnotis")){const n=p.match(/ietilpst (\d+|vienā)/);assert(n);by(q,String((n[1]==="vienā"?1:Number(n[1]))*4));}
  else if(p.includes("aptver intervāls")){const name=p.match(/intervāls: (.+)\?/);assert(name);by(q,Object.entries(names).find(([,v])=>v===name[1])![0]);}
  else assert.fail("Unknown numeric prompt "+p);}
  }

@@ -39,8 +39,9 @@ revoke all on public.learning_path_v2_lessons, public.learning_path_v2_attempts,
 
 -- Do not expose answer keys or feedback for a not-yet-submitted question.
 create or replace function public.learning_path_v2_public_questions(p_questions jsonb)
-returns jsonb language sql immutable set search_path = '' as $$
-  select coalesce(jsonb_agg(case when q->>'inputKind'='number' then (q - 'answer' - 'feedback' - 'options') || '{"options":[]}'::jsonb else q - 'answer' - 'feedback' end order by ord),'[]'::jsonb)
+returns jsonb language sql volatile set search_path = '' as $$
+  select coalesce(jsonb_agg(case when q->>'inputKind'='number' then (q - 'answer' - 'feedback' - 'options') || '{"options":[]}'::jsonb
+    else (q - 'answer' - 'feedback' - 'options') || jsonb_build_object('options',(select coalesce(jsonb_agg(o order by random()),'[]'::jsonb) from jsonb_array_elements(q->'options') as opts(o))) end order by ord),'[]'::jsonb)
   from jsonb_array_elements(p_questions) with ordinality as x(q,ord)
 $$;
 revoke all on function public.learning_path_v2_public_questions(jsonb) from public, anon, authenticated;
@@ -109,8 +110,10 @@ begin
     then raise exception 'invalid answer selection'; end if;
     selected:=p_answers->>(q->>'id');
     if q->>'inputKind'='number' then
-      if char_length(selected)>14 or btrim(selected) !~ '^-?[0-9]{1,6}([.,][0-9]{1,6})?$' then raise exception 'invalid numeric answer'; end if;
-      is_correct:=replace(btrim(selected),',','.')::numeric=replace(q->>'answer',',','.')::numeric;
+      if char_length(selected)>500 then raise exception 'invalid numeric answer'; end if;
+      selected:=btrim(selected, chr(9) || chr(10) || chr(11) || chr(12) || chr(13) || chr(32) || chr(160) || chr(5760) || chr(8192) || chr(8193) || chr(8194) || chr(8195) || chr(8196) || chr(8197) || chr(8198) || chr(8199) || chr(8200) || chr(8201) || chr(8202) || chr(8232) || chr(8233) || chr(8239) || chr(8287) || chr(12288) || chr(65279));
+      if char_length(selected)>14 or selected !~ '^-?[0-9]{1,6}([.,][0-9]{1,6})?$' then raise exception 'invalid numeric answer'; end if;
+      is_correct:=replace(selected,',','.')::numeric=replace(q->>'answer',',','.')::numeric;
     else
       if not ((q->'options') ? selected) then raise exception 'invalid answer selection'; end if;
       is_correct:=selected=q->>'answer';
@@ -118,7 +121,7 @@ begin
     if is_correct then score:=score+1;
     else
       skills:=array_append(skills,q->>'skill');
-      misses:=misses || jsonb_build_array(q-'answer');
+      misses:=misses || jsonb_build_array(case when q->>'inputKind'='number' then (q-'answer'-'options')||'{"options":[]}'::jsonb else q-'answer' end);
     end if;
   end loop;
   if attempt.round=0 then attempt.first_score:=score; end if;

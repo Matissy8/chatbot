@@ -21,14 +21,14 @@ export function LearningPathTapPractice({patterns}:{patterns:RhythmPattern[]}){
   const selected=patterns.find(p=>p.id===patternId)??patterns[0];
   const clear=useCallback(()=>{running.current=false;for(const timer of timers.current)clearTimeout(timer);timers.current=[];const ctx=context.current;context.current=null;if(ctx)void ctx.close().catch(()=>{});},[]);
   useEffect(()=>{alive.current=true;return()=>{alive.current=false;clear();};},[clear]);
-  const record=useCallback((timestamp?:number)=>{if(!running.current)return;const current=performance.now();const now=typeof timestamp==='number'&&Number.isFinite(timestamp)&&Math.abs(timestamp-current)<60000?timestamp:current;const t=now-startPerf.current;if(t< -tol.current||now>endPerf.current+tol.current)return;captured.current.push(t);setTapCount(captured.current.length);},[]);
+  const record=useCallback((timestamp?:number)=>{if(!running.current||!Number.isFinite(startPerf.current)||!Number.isFinite(endPerf.current))return;const current=performance.now();const now=typeof timestamp==='number'&&Number.isFinite(timestamp)&&Math.abs(timestamp-current)<60000?timestamp:current;const t=now-startPerf.current;if(t< -tol.current||now>endPerf.current+tol.current)return;captured.current.push(t);setTapCount(captured.current.length);},[]);
   useEffect(()=>{
     const key=(e:KeyboardEvent)=>{if(running.current&&e.code==="Space"){e.preventDefault();if(!e.repeat)record(e.timeStamp);}};
     window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);
   },[record]);
   async function begin(){
     if(running.current||!selected)return;
-    clear();running.current=true;setState("counting");setResult(null);setTapCount(0);setError("");captured.current=[];
+    clear();running.current=true;setState("counting");setResult(null);setTapCount(0);setError("");captured.current=[];startPerf.current=Number.NaN;endPerf.current=Number.NaN;tol.current=0;
     try{
       const ctx=new AudioContext();context.current=ctx;await ctx.resume();if(!alive.current||!running.current||context.current!==ctx)return;
       const plan=planRhythm(selected,bpm);tol.current=plan.tolerance;
@@ -44,7 +44,7 @@ export function LearningPathTapPractice({patterns}:{patterns:RhythmPattern[]}){
         gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(.12,at+.008);gain.gain.exponentialRampToValueAtTime(.001,at+.08);osc.start(at);osc.stop(at+.09);
       }
       timers.current.push(setTimeout(()=>{if(alive.current&&running.current){setState("perform");}},Math.max(0,startPerf.current-performance.now())));
-      timers.current.push(setTimeout(()=>{if(!alive.current||!running.current)return;const scored=scoreRhythm(plan.expected,captured.current,plan.tolerance);clear();setResult(scored);setState("done");},Math.max(0,endPerf.current+plan.tolerance-performance.now())));
+      timers.current.push(setTimeout(()=>{if(!alive.current||!running.current)return;try{const scored=scoreRhythm(plan.expected,[...captured.current].sort((a,b)=>a-b),plan.tolerance);clear();setResult(scored);setState("done");}catch{clear();setError("Neizdevās novērtēt ritma sitienus. Mēģini vēlreiz.");setState("idle");}},Math.max(0,endPerf.current+plan.tolerance-performance.now())));
     }catch{clear();setError("Neizdevās atskaņot ieskaiti. Mēģini vēlreiz.");setState("idle");}
   }
   if(!selected)return null;
@@ -55,7 +55,7 @@ export function LearningPathTapPractice({patterns}:{patterns:RhythmPattern[]}){
     <label className="flex items-center gap-2 text-sm">Temps (ceturtdaļnots minūtē)<select className="min-h-11 rounded-lg border bg-background p-2" value={bpm} disabled={inProgress} onChange={e=>{setBpm(Number(e.target.value));setState("idle");setResult(null)}}>{[60,75,90].map(t=><option key={t} value={t}>{t}</option>)}</select></label>
     <p className="text-sm">Iegaumē un izlasi ritmu. Noklausies ieskaiti, tad izpildi visu takti. Uz katru nots sākumu nospied atstarpes taustiņu vai ritma pogu; pauzē nesit. Skaņas turēšanas ilgumu šis izmēģinājums nevērtē.</p>
     {!inProgress?<Button className="min-h-11" onClick={()=>void begin()}>Sākt ar ieskaiti</Button>:<Button className="min-h-11" variant="outline" onClick={()=>{clear();setState("idle");setTapCount(0);}}>Apstāties</Button>}
-    {inProgress&&<><p role="status" className="font-semibold">{state==="counting"?"Klausies ieskaiti…":"Izpildi ritmu pats"}</p><button type="button" className="min-h-24 w-full touch-manipulation rounded-2xl border-2 border-primary bg-primary/10 text-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onPointerDown={e=>{if(e.isPrimary){e.preventDefault();record(e.timeStamp);}}}>Sit ritmu · Space</button><p className="text-sm text-muted-foreground">Reģistrēti sitieni: {tapCount}</p></>}
+    {inProgress&&<><p role="status" className="font-semibold">{state==="counting"?"Klausies ieskaiti…":"Izpildi ritmu pats"}</p><button type="button" className="min-h-24 w-full touch-manipulation rounded-2xl border-2 border-primary bg-primary/10 text-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onPointerDown={e=>{if(e.isPrimary&&e.button===0){e.preventDefault();record(e.timeStamp);}}}>Sit ritmu · Space</button><p className="text-sm text-muted-foreground">Reģistrēti sitieni: {tapCount}</p></>}
     {error&&<p role="alert" className="text-sm text-destructive">{error}</p>}
     {state==="done"&&result&&<div className="space-y-2 rounded-xl border p-3" role="status"><p className="font-semibold">Izmēģinājuma rezultāts</p><p>Precīzi sākumi: {result.matched}; izlaisti: {result.missed}; lieki: {result.extra}.</p>{result.meanError!==null&&<p className="text-sm text-muted-foreground">Vidējā absolūtā laika novirze: {result.meanError} ms.</p>}<p className="text-xs text-muted-foreground">Tikai aptuvens ritma sākumu treniņa vērtējums; ierīces audio un ievades aizture var ietekmēt rezultātu. Šis izmēģinājums neietekmē XP, tēmas pabeigšanu vai skolas vērtējumu.</p></div>}
   </CardContent></Card>;

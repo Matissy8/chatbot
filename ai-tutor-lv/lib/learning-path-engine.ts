@@ -12,20 +12,22 @@ export function targetedQuestions(lesson: Lesson, missed: Question[], mode: "pra
   const skills = new Set(missed.map(q => q.skill));
   return lesson[mode].filter(q => skills.has(q.skill));
 }
+// Seeded Fisher–Yates with mixed 32-bit outputs; canonical options remain stable after reload.
+function mix<T>(xs:readonly T[],seed:number):T[]{
+  const result=[...xs];let state=seed>>>0;
+  for(let i=result.length-1;i>0;i--){
+    state=(state+0x6d2b79f5)>>>0;let t=state;
+    t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);
+    const j=Math.floor(((t^(t>>>14))>>>0)/4294967296*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
 export function shuffledOptions(question: Question, seed: string) {
   let n = 2166136261;
   for (const c of seed + question.id + question.prompt) n = Math.imul(n ^ c.charCodeAt(0), 16777619) >>> 0;
-  const options = [...question.options];
-  for (let i=options.length-1;i>0;i--) {
-    n = (Math.imul(n,1664525)+1013904223)>>>0;
-    const j = n%(i+1);
-    [options[i],options[j]] = [options[j],options[i]];
-  }
-  return options;
+  return mix([...question.options].sort(),n);
 }
-
 export function shuffledQuestions(questions: Question[], seed:number) {
-  const result=[...questions]; let n=seed>>>0;
-  for(let i=result.length-1;i>0;i--){n=(Math.imul(n,1664525)+1013904223)>>>0; const j=n%(i+1);[result[i],result[j]]=[result[j],result[i]];}
-  return result;
+  return mix(questions,seed);
 }

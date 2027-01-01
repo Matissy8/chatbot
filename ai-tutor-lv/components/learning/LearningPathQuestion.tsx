@@ -21,15 +21,17 @@ export function QuestionView({question,choice,setChoice,disabled,seed}:{question
     try {
       const context=ctx.current??new AudioContext();ctx.current=context;await context.resume();if(!active.current)return;
       const start=context.currentTime+.09;
-      let end=0;
+      let end=0;let lastOsc:OscillatorNode|null=null;
       for(const t of question.audio){
         const o=context.createOscillator(),gain=context.createGain();
         o.type=t.wave??"sine";o.frequency.value=440*2**((t.midi-69)/12);o.connect(gain);gain.connect(context.destination);
         const a=start+t.at,b=a+t.duration;
         gain.gain.setValueAtTime(0,a);const level=Math.min(.18,Math.max(.02,t.gain??.13));gain.gain.linearRampToValueAtTime(level,a+.015);gain.gain.setValueAtTime(level,b-.02);gain.gain.linearRampToValueAtTime(0,b);
-        o.start(a);o.stop(b+.01);end=Math.max(end,t.at+t.duration);
+        o.start(a);o.stop(b+.01);if(t.at+t.duration>=end){end=t.at+t.duration;lastOsc=o;}
       }
-      timer.current=setTimeout(()=>{playLock.current=false;if(active.current){setPlaying(false);setListened(true);}},(end+.15)*1000);
+      if(!lastOsc)throw new Error("Audio has no tones");
+      lastOsc.onended=()=>{if(!active.current||ctx.current!==context)return;if(timer.current)clearTimeout(timer.current);const outputWait=Math.max(50,((context.baseLatency??0)+(context.outputLatency??0))*1000);timer.current=setTimeout(()=>{playLock.current=false;if(active.current){setPlaying(false);setListened(true);}},outputWait);};
+      timer.current=setTimeout(()=>{if(ctx.current!==context)return;ctx.current=null;void context.close().catch(()=>{});playLock.current=false;if(active.current){setPlaying(false);setAudioError(true);setListened(false);}},(end+10)*1000);
     } catch{playLock.current=false;if(active.current){setAudioError(true);setPlaying(false);}}
   }
   const options=shuffledOptions(question,seed);

@@ -263,9 +263,9 @@ const fixture:[string,string,string[]][]=[
     "solfedzo:rhythm-advanced",
     "triplet",
     [
-      "⅓ + ⅓ + ⅓ + 1",
-      "1 + ⅓ + ⅓ + ⅓",
-      "½ + ½ + 1"
+      "⅓ + ⅓ + ⅓ + 1 + ½ + ½",
+      "½ + ½ + ⅓ + ⅓ + ⅓ + 1",
+      "1 + ½ + ½ + ⅓ + ⅓ + ⅓"
     ]
   ],
   [
@@ -425,9 +425,9 @@ const fixture:[string,string,string[]][]=[
     "theory:advanced-summary",
     "dominant",
     [
-      "D7 uz dominanti (V/V)",
-      "D7 uz dominanti (V/V)",
-      "D7 uz dominanti (V/V)"
+      "DD7 (V7/V)",
+      "DD7 (V7/V)",
+      "DD7 (V7/V)"
     ]
   ],
   [
