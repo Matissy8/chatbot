@@ -5,7 +5,7 @@ const pitches = ["Mi","Fa","Sol","La","Si","Do","Re","Mi","Fa"];
 const scale=[0,2,4,5,7,9,11];
 const noteNames=["Do","Re","Mi","Fa","Sol","La","Si"];
 const intervalNames:Record<number,string>={0:"Tīrā prīma",2:"Lielā sekunda",3:"Mazā terca",4:"Lielā terca",5:"Tīrā kvarta",7:"Tīrā kvinta",12:"Tīrā oktāva"};
-const quarterValues:Record<string,number>={"vesela note":4,"pusnote":2,"ceturtdaļnote":1,"astotdaļnote":0.5,"punktēta pusnote":3,"punktēta ceturtdaļnote":1.5,"pusnotiska pauze":2,"ceturtdaļpauze":1,"astotdaļpauze":.5};
+const quarterValues:Record<string,number>={"vesela nots":4,"pusnots":2,"ceturtdaļnots":1,"astotdaļnots":0.5,"punktēta pusnots":3,"punktēta ceturtdaļnots":1.5,"puspauze":2,"ceturtdaļpauze":1,"astotdaļpauze":.5};
 const approx=(a:number,b:number)=>Math.abs(a-b)<.00001;
 const fmt=(n:number)=>String(n).replace(".",",");
 function sameArr<T>(a:T[],b:T[]){return a.length===b.length&&a.every((x,i)=>x===b[i]);}
@@ -29,7 +29,7 @@ for (const [key,lesson] of Object.entries(lessons)) {
    if(key==="solfedzo:simple-meter"&&a){const accents=a.map((t,i)=>t.midi===Math.max(...a.map(t=>t.midi))?i:-1).filter(i=>i>=0);assert(accents.length>=2);check(q,String(accents[1]-accents[0]),key);continue;}
    if(key==="solfedzo:step-leap"&&a){const d=a[1].midi-a[0].midi;const direction=d>0?" uz augšu":" uz leju";check(q,d===0?"Tā pati skaņa":(Math.abs(d)<=2?"Solis":"Lēciens")+direction,key);continue;}
    if(key==="solfedzo:scale"&&a){assert.equal(a.length,9);check(q,String(scale.indexOf(a[8].midi-a[0].midi)+1),key);continue;}
-   if(key==="solfedzo:rhythm-notes"&&a){const expected=q.answer.split(" + ").map(word=>word.includes("punktēta")?1.5:word.includes("astotdaļnote")?.5:word.includes("pusnote")?2:1);assert.equal(expected.length,a.length);const actual=a.map(t=>Math.round(t.duration/(.54*.86)*2)/2);assert.deepEqual(actual,expected,key+" "+q.id);for(let i=1;i<a.length;i++)assert(approx(a[i].at-a[i-1].at,expected[i-1]*.54));for(const opt of q.options){const val=opt.split(" + ").reduce((sum,w)=>sum+(w.includes("punktēta")?1.5:w.includes("astotdaļnote")?.5:w.includes("pusnote")?2:1),0);assert.equal(val,expected.reduce((x,y)=>x+y,0),"Distractors must have same total duration");}verified++;continue;}
+   if(key==="solfedzo:rhythm-notes"&&a){const expected=q.answer.split(" + ").map(word=>word.includes("punktēta")?1.5:word.includes("astotdaļnots")?.5:word.includes("pusnots")?2:1);assert.equal(expected.length,a.length);const actual=a.map(t=>Math.round(t.duration/(.54*.86)*2)/2);assert.deepEqual(actual,expected,key+" "+q.id);for(let i=1;i<a.length;i++)assert(approx(a[i].at-a[i-1].at,expected[i-1]*.54));for(const opt of q.options){const val=opt.split(" + ").reduce((sum,w)=>sum+(w.includes("punktēta")?1.5:w.includes("astotdaļnots")?.5:w.includes("pusnots")?2:1),0);assert.equal(val,expected.reduce((x,y)=>x+y,0),"Distractors must have same total duration");}verified++;continue;}
    if(key==="solfedzo:interval-begin"&&a){check(q,intervalNames[Math.abs(a[1].midi-a[0].midi)],key);continue;}
    if(key==="solfedzo:keys-degrees"&&a){const root=a[0].midi;const delta=(a[a.length-1].midi-root+120)%12;check(q,[0,4,7].includes(delta)?"Noturīga":"Nenoturīga",key);continue;}
    if(key==="solfedzo:triad"&&a){const pcs=[...new Set(a.map(t=>t.midi%12))];const is=(third:number)=>pcs.some(root=>pcs.includes((root+third)%12)&&pcs.includes((root+7)%12));assert.notEqual(is(3),is(4));check(q,is(3)?"Minora":"Mažora",key);continue;}

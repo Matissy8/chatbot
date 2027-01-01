@@ -69,7 +69,7 @@ export const subjects: Subject[] = [
       },
       {
         "id": "triads-inversions",
-        "title": "T, S, D un trijskaņu apvērsumi",
+        "title": "Trijskaņu veidi un apvērsumi pēc dzirdes",
         "grade": 5
       },
       {
@@ -79,17 +79,17 @@ export const subjects: Subject[] = [
       },
       {
         "id": "interval-resolutions",
-        "title": "Tritoni un raksturīgie intervāli ar atrisinājumiem",
+        "title": "Tritons un intervālu paplašināšanās vai sašaurināšanās",
         "grade": 6
       },
       {
         "id": "seventh",
-        "title": "D7, ievadakordi un atrisinājumi",
+        "title": "D7 veids un apvērsumi; pamazinātā septakorda dzirde",
         "grade": 7
       },
       {
         "id": "sequences",
-        "title": "Intervālu un akordu secības",
+        "title": "Divu intervālu secības",
         "grade": 7
       },
       {
@@ -273,7 +273,7 @@ export const subjects: Subject[] = [
       },
       {
         "id": "instruments",
-        "title": "Instrumentu saimes un balss tipi",
+        "title": "Instrumentu saimes un kora balsu grupas",
         "grade": "Ievads"
       },
       {
@@ -390,7 +390,7 @@ export const subjects: Subject[] = [
       },
       {
         "id": "chromatic",
-        "title": "Hromatiskie akordi un neapolitiešu sekstakords",
+        "title": "Hromatiskie akordi un neapoliešu sekstakords",
         "grade": 11
       },
       {
@@ -412,7 +412,7 @@ export const subjects: Subject[] = [
       },
       {
         "id": "small",
-        "title": "Vienkāršās un saliktās divdaļu/trijdaļu formas",
+        "title": "Vienkārša divdaļu un trijdaļu forma; saliktā trijdaļu forma",
         "grade": 10
       },
       {

@@ -31,9 +31,9 @@ for(const [key,l] of Object.entries(parts)) {
  else if(q.prompt.includes("paplašinās vai sašaurinās")){assert.equal(ns.length,4);by(q,ns[3]-ns[2]>ns[1]-ns[0]?"Paplašinās":"Sašaurinās");}
  else if(q.prompt.includes("Cik pustoņu dzirdi")){by(q,String(Math.abs(ns[1]-ns[0])));}
  else if(q.prompt.includes("atskaņoto intervālu")){by(q,interval(ns));}
- else if(q.prompt.includes("trijskaņa veidu")){const shapes:[string,number[]][]=[["Mažora",[0,4,7]],["Minora",[0,3,7]],["Pamazināts",[0,3,6]],["Palielināts",[0,4,8]]];const found=shapes.filter(([,s])=>rootFor(ns,s)!==undefined);assert.equal(found.length,1);by(q,found[0][0]);}
- else if(q.prompt.includes("trijskaņa apvērsumu")){const root=rootFor(ns,[0,4,7]);assert(root!==undefined);const rel=mod(Math.min(...ns)-root);by(q,({0:"53",4:"63",7:"64"}as Record<number,string>)[rel]);}
- else if(q.prompt.includes("D7 akorda apvērsumu")){const root=rootFor(ns,[0,4,7,10]);assert(root!==undefined);by(q,({0:"D7",4:"D65",7:"D43",10:"D2"}as Record<number,string>)[mod(Math.min(...ns)-root)]);}
+ else if(q.prompt.includes("trijskaņa veidu")){const shapes:[string,number[]][]=[["Mažora trijskanis",[0,4,7]],["Minora trijskanis",[0,3,7]],["Pamazināts trijskanis",[0,3,6]],["Palielināts trijskanis",[0,4,8]]];const found=shapes.filter(([,s])=>rootFor(ns,s)!==undefined);assert.equal(found.length,1);by(q,found[0][0]);}
+ else if(q.prompt.includes("trijskaņa pamatveidu vai apvērsumu")){const root=rootFor(ns,[0,4,7]);assert(root!==undefined);const rel=mod(Math.min(...ns)-root);by(q,({0:"53",4:"63",7:"64"}as Record<number,string>)[rel]);}
+ else if(q.prompt.includes("dominantes tipa septakorda pamatveidu vai apvērsumu")){const root=rootFor(ns,[0,4,7,10]);assert(root!==undefined);by(q,({0:"D7",4:"D65",7:"D43",10:"D2"}as Record<number,string>)[mod(Math.min(...ns)-root)]);}
  else if(q.prompt.includes("septakorda tips")){by(q,rootFor(ns,[0,4,7,10])!==undefined?"Dominantes tipa":"Pilnīgi pamazināts");}
  else assert.fail("Unverified audio "+key+" "+q.prompt);
  }

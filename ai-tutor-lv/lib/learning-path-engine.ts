@@ -4,7 +4,7 @@ export const validAnswer=(question:Question,answer:string|undefined):boolean=>ty
 export const correct = (question: Question, answer: string | undefined) => validAnswer(question,answer) && (question.inputKind==="number" ? Number(answer!.trim().replace(",","."))===Number(question.answer.replace(",",".")) : question.answer === answer);
 export function assess(questions: Question[], answers: Record<string,string>) {
   const missing = questions.filter(q => !Object.prototype.hasOwnProperty.call(answers,q.id) || !validAnswer(q,answers[q.id]));
-  if (missing.length) return { complete: false, score: 0, missed: [], total: questions.length };
+  if (missing.length || Object.keys(answers).length !== questions.length) return { complete: false, score: 0, missed: [], total: questions.length };
   const missed = questions.filter(q => !correct(q, answers[q.id]));
   return { complete: true, score: questions.length - missed.length, missed, total: questions.length };
 }

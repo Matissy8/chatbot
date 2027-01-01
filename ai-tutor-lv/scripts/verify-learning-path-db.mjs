@@ -62,7 +62,7 @@ try {
   await db.exec("reset role");
   assert.equal(await value("select count(*)::integer as value from public.learning_path_v2_progress where lesson_id=$1",[key]),2);
   // A published assessment version change cannot treat a v1 mastery as v2 mastery.
-  await db.query("update public.learning_path_v2_lessons set bank_version=2 where lesson_id=$1",[key]);
+  await db.query("update public.learning_path_v2_lessons set bank_version=bank_version+1 where lesson_id=$1",[key]);
   await user(A);assert.deepEqual((await progress()).completed,[]);
   const c=await start(); await db.exec("reset role");
   await db.query("update public.learning_path_v2_attempts set expires_at=now()-interval '1 second' where id=$1",[c.attemptId]);

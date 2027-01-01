@@ -2,6 +2,7 @@ import { fetchJson } from "@/lib/fetch-json";
 import type { Module } from "@/lib/learning-path-curriculum";
 import type { Lesson, Question } from "@/lib/learning-path-lessons";
 import { validAnswer } from "@/lib/learning-path-engine";
+import { learningPathBankVersion } from "@/lib/learning-path-feature";
 
 export type PublicQuestion = Omit<Question,"answer"|"feedback">;
 export type RemoteStart = { attemptId:string; round:number; questions:PublicQuestion[] };
@@ -30,3 +31,15 @@ export function readDraft(key:string,lesson:Lesson,remote:boolean):Draft|null{
     return value;
   }catch{return null;}
 }
+
+// Old guest storage had no bank versions; retain only unchanged v1 completions.
+export function readGuestCompleted(value:unknown, isKnown:(key:string)=>boolean):string[]{
+  if(!Array.isArray(value))return [];
+  return [...new Set(value.flatMap(item=>{
+    if(typeof item==="string")return isKnown(item)&&learningPathBankVersion(item)===1?[item]:[];
+    if(!item||typeof item!=="object"||typeof item.key!=="string"||!isKnown(item.key)||item.version!==learningPathBankVersion(item.key))return [];
+    return [item.key as string];
+  }))];
+}
+export function serializeGuestCompleted(keys:string[]){return [...new Set(keys)].map(key=>({key,version:learningPathBankVersion(key)}));}
+export function lessonDraftVersion(key:string){const version=learningPathBankVersion(key);return version===1?"20270101b":version===2?"20270101c":"bank-"+version;}

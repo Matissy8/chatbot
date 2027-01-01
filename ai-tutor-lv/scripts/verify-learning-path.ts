@@ -54,7 +54,7 @@ process.env.NEXT_PUBLIC_LEARNING_PATH_TEST_SUPABASE_URL="https://example-test.su
 for(const [key,value] of previous){if(value===undefined)delete process.env[key];else process.env[key]=value;}
 for(const [key,value] of [["NEXT_PUBLIC_VERCEL_ENV",oldEnv],["NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF",oldRef],["NEXT_PUBLIC_LEARNING_PATH_V2_ACCOUNT_ENABLED",oldAccount]] as const){if(value===undefined)delete process.env[key];else process.env[key]=value;}
 for(const key of ["history:instruments","instrumentation:families-score"]){
-  assert.equal(learningPathBankVersion(key),2);
+  assert.equal(learningPathBankVersion(key),3);
   for(const phase of ["practice","check","retry"] as const){
     const bowed=lessons[key][phase].find(q=>q.skill==="strings")!;
     assert.equal(bowed.answer,"Stīgu lociņinstruments");
@@ -62,5 +62,5 @@ for(const key of ["history:instruments","instrumentation:families-score"]){
   }
 }
 for(const phase of ["practice","check","retry"] as const)assert.equal(lessons["instrumentation:families-score"][phase].find(q=>q.skill==="plucked")?.answer,"Stīgu strinkšķināminstruments");
-assert.equal(learningPathBankVersion("theory:notes"),1);
+assert.equal(learningPathBankVersion("theory:notes"),2);
 console.log("Passed: 6 subjects, 83 playable lessons, "+tasks+" questions; incomplete submissions, wrong answers, targeted retries and deferred modules.");

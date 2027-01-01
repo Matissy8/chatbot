@@ -1,26 +1,26 @@
 export type RhythmPattern = { id:string; title:string; meter:string; figures:string[] };
 const values:Record<string,{beats:number;sound:boolean}>={
-  "ceturtdaļnote":{beats:1,sound:true},"astotdaļnote":{beats:.5,sound:true},
-  "pusnote":{beats:2,sound:true},"punktēta ceturtdaļnote":{beats:1.5,sound:true},
-  "ceturtdaļpauze":{beats:1,sound:false},"astotdaļpauze":{beats:.5,sound:false},"sešpadsmitdaļnote":{beats:.25,sound:true},"sešpadsmitdaļpauze":{beats:.25,sound:false}
+  "ceturtdaļnots":{beats:1,sound:true},"astotdaļnots":{beats:.5,sound:true},
+  "pusnots":{beats:2,sound:true},"punktēta ceturtdaļnots":{beats:1.5,sound:true},
+  "ceturtdaļpauze":{beats:1,sound:false},"astotdaļpauze":{beats:.5,sound:false},"sešpadsmitdaļnots":{beats:.25,sound:true},"sešpadsmitdaļpauze":{beats:.25,sound:false}
 };
 const patterns:Record<string,RhythmPattern[]> = {
   "solfedzo:high-rhythm":[
-    {id:"sixteenth",title:"Sešpadsmitdaļnošu grupa",meter:"4/4",figures:["ceturtdaļnote","astotdaļnote","sešpadsmitdaļnote","sešpadsmitdaļnote","ceturtdaļnote","ceturtdaļnote"]},
-    {id:"dotted-sixteenth",title:"Punktējums un sešpadsmitdaļnotis",meter:"4/4",figures:["punktēta ceturtdaļnote","astotdaļnote","sešpadsmitdaļnote","sešpadsmitdaļnote","astotdaļnote","ceturtdaļnote"]},
-    {id:"sixteenth-rest",title:"Ritms ar īsu pauzi",meter:"4/4",figures:["ceturtdaļpauze","astotdaļnote","sešpadsmitdaļpauze","sešpadsmitdaļnote","ceturtdaļnote","ceturtdaļnote"]},
-    {id:"five-four",title:"Piecu sitienu takts",meter:"5/4",figures:["ceturtdaļnote","astotdaļnote","astotdaļnote","punktēta ceturtdaļnote","astotdaļnote","ceturtdaļnote"]}
+    {id:"sixteenth",title:"Sešpadsmitdaļnošu grupa",meter:"4/4",figures:["ceturtdaļnots","astotdaļnots","sešpadsmitdaļnots","sešpadsmitdaļnots","ceturtdaļnots","ceturtdaļnots"]},
+    {id:"dotted-sixteenth",title:"Punktējums un sešpadsmitdaļnotis",meter:"4/4",figures:["punktēta ceturtdaļnots","astotdaļnots","sešpadsmitdaļnots","sešpadsmitdaļnots","astotdaļnots","ceturtdaļnots"]},
+    {id:"sixteenth-rest",title:"Ritms ar īsu pauzi",meter:"4/4",figures:["ceturtdaļpauze","astotdaļnots","sešpadsmitdaļpauze","sešpadsmitdaļnots","ceturtdaļnots","ceturtdaļnots"]},
+    {id:"five-four",title:"Piecu sitienu takts",meter:"5/4",figures:["ceturtdaļnots","astotdaļnots","astotdaļnots","punktēta ceturtdaļnots","astotdaļnots","ceturtdaļnots"]}
   ],
-  "solfedzo:pulse":[{id:"straight",title:"Četri vienmērīgi pulsa sitieni",meter:"4/4",figures:["ceturtdaļnote","ceturtdaļnote","ceturtdaļnote","ceturtdaļnote"]}],
+  "solfedzo:pulse":[{id:"straight",title:"Četri vienmērīgi pulsa sitieni",meter:"4/4",figures:["ceturtdaļnots","ceturtdaļnots","ceturtdaļnots","ceturtdaļnots"]}],
   "solfedzo:simple-meter":[
-    {id:"two",title:"Divdaļu takts",meter:"2/4",figures:["ceturtdaļnote","ceturtdaļnote"]},
-    {id:"three",title:"Trīsdaļu takts",meter:"3/4",figures:["ceturtdaļnote","ceturtdaļnote","ceturtdaļnote"]},
-    {id:"four",title:"Četrdaļu takts",meter:"4/4",figures:["ceturtdaļnote","astotdaļnote","astotdaļnote","ceturtdaļnote","ceturtdaļnote"]}
+    {id:"two",title:"Divdaļu takts",meter:"2/4",figures:["ceturtdaļnots","ceturtdaļnots"]},
+    {id:"three",title:"Trīsdaļu takts",meter:"3/4",figures:["ceturtdaļnots","ceturtdaļnots","ceturtdaļnots"]},
+    {id:"four",title:"Četrdaļu takts",meter:"4/4",figures:["ceturtdaļnots","astotdaļnots","astotdaļnots","ceturtdaļnots","ceturtdaļnots"]}
   ],
   "solfedzo:rhythm-notes":[
-    {id:"rest",title:"Astotdaļnotis un pauze",meter:"4/4",figures:["ceturtdaļnote","astotdaļnote","astotdaļnote","ceturtdaļpauze","ceturtdaļnote"]},
-    {id:"dot",title:"Punktēts ritms",meter:"4/4",figures:["punktēta ceturtdaļnote","astotdaļnote","pusnote"]},
-    {id:"opening-rest",title:"Sākums pēc pauzes",meter:"4/4",figures:["ceturtdaļpauze","ceturtdaļnote","astotdaļnote","astotdaļnote","ceturtdaļnote"]}
+    {id:"rest",title:"Astotdaļnotis un pauze",meter:"4/4",figures:["ceturtdaļnots","astotdaļnots","astotdaļnots","ceturtdaļpauze","ceturtdaļnots"]},
+    {id:"dot",title:"Punktēts ritms",meter:"4/4",figures:["punktēta ceturtdaļnots","astotdaļnots","pusnots"]},
+    {id:"opening-rest",title:"Sākums pēc pauzes",meter:"4/4",figures:["ceturtdaļpauze","ceturtdaļnots","astotdaļnots","astotdaļnots","ceturtdaļnots"]}
   ],
 };
 export const tapPatternsForLesson=(lessonId:string)=>patterns[lessonId]??[];

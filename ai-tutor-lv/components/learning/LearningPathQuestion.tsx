@@ -35,7 +35,7 @@ export function QuestionView({question,choice,setChoice,disabled,seed}:{question
   const options=shuffledOptions(question,seed);
   return <div className="space-y-3" data-testid="learning-path-question" data-question-id={question.id}>
     <p className="text-lg font-semibold">{question.prompt}</p>
-    {question.staffStep!==undefined&&<div className="rounded-xl border bg-card p-3"><svg viewBox="0 0 220 104" className="mx-auto w-full max-w-[280px] text-foreground" role="img" aria-label={"Vijoles atslēgas līnijkopa; note "+(question.staffStep%2===0 ? "uz "+(question.staffStep/2+1)+". līnijas no apakšas" : (Math.floor(question.staffStep/2)+1)+". atstarpē no apakšas")}>
+    {question.staffStep!==undefined&&<div className="rounded-xl border bg-card p-3"><svg viewBox="0 0 220 104" className="mx-auto w-full max-w-[280px] text-foreground" role="img" aria-label={"Vijoles atslēgas līnijkopa; nots "+(question.staffStep%2===0 ? "uz "+(question.staffStep/2+1)+". līnijas no apakšas" : (Math.floor(question.staffStep/2)+1)+". atstarpē no apakšas")}>
       {[0,1,2,3,4].map(i=><line key={i} x1={14} x2={206} y1={79-i*14} y2={79-i*14} stroke="currentColor" strokeWidth="1.5"/>)}
       <text x="21" y="77" fontSize="66" fill="currentColor" fontFamily="Segoe UI Symbol, Noto Music, serif">𝄞</text>
       <ellipse cx="145" cy={79-question.staffStep*7} rx="9" ry="6" transform={"rotate(-14 145 "+(79-question.staffStep*7)+")"} fill="currentColor"/>
