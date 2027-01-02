@@ -4,6 +4,41 @@ import history from "./learning-path-reading-history.json";
 import advanced from "./learning-path-reading-advanced.json";
 import supplemental from "./learning-path-reading-extra.json";
 
+import labels from "./learning-path-reading-labels.json";
+import localizedBase from "./learning-path-reading-localized.json";
+import localizedAdvanced from "./learning-path-reading-localized-advanced.json";
+import localizedHistory from "./learning-path-reading-localized-history.json";
+import localizedRecapData from "./learning-path-recap-localized.json";
+import localizedRecapAdvanced from "./learning-path-recap-localized-advanced.json";
+import localizedRecapHistory from "./learning-path-recap-localized-history.json";
+import type { Language } from "./i18n";
+
+const localized: Record<string, Partial<Record<Exclude<Language,"lv">,string[]>>> = {
+  ...localizedBase, ...localizedAdvanced, ...localizedHistory,
+};
+const readingLabels: Record<string, {en:string;ru:string}> = labels;
+const noteLetters: Record<string, string> = {do:"C",re:"D",mi:"E",fa:"F",sol:"G",la:"A",si:"B"};
+const noteRussian: Record<string, string> = {do:"до",re:"ре",mi:"ми",fa:"фа",sol:"соль",la:"ля",si:"си"};
+
+/** All translated textual labels are authored in the static map; only pitch and number notation is transformed. */
+export function readingText(text:string,language:Language="lv"):string {
+  if(language==="lv")return text;
+  if(readingLabels[text])return readingLabels[text][language];
+  const noteMap=language==="en"?noteLetters:noteRussian;
+  const noteText=text.replace(/(?<!\p{L})(do|re|mi|fa|sol|la|si)(?!\p{L})/giu,(match:string)=>{
+    const value=noteMap[match.toLowerCase()] ?? match;
+    return match===match.toLowerCase()?value.toLowerCase():value[0].toUpperCase()+value.slice(1);
+  });
+  return language==="en" ? noteText.replace(/(?<=\d),(?=\d)/g,".") : noteText;
+}
+export function readingGuideLanguage(key:string,language:Language="lv"):Language {
+  if(language==="lv")return "lv";
+  const values=localized[key]?.[language];
+  const extra=(supplemental as Record<string,string[]>)[key]??[];
+  return values?.length===9+extra.length && values.every(value=>typeof value==="string"&&value.trim().length>0)?language:"lv";
+}
+
+
 export const readingGuides: Record<string, string[]> = {
   ...Object.fromEntries(Object.entries(solfege).map(([id, value]) => ["solfedzo:" + id, value])),
   ...Object.fromEntries(Object.entries(theory).map(([id, value]) => ["theory:" + id, value])),
@@ -19,11 +54,13 @@ export type ReadingGuide = {
   selfCheck: { question: string; answer: string };
 };
 
-export function getReadingGuide(key: string): ReadingGuide | null {
-  const values = readingGuides[key];
+export function getReadingGuide(key: string,language: Language = "lv"): ReadingGuide | null {
+  const actualLanguage=readingGuideLanguage(key,language);
+  const translations=actualLanguage==="lv"?undefined:localized[key]?.[actualLanguage];
+  const values = translations?.slice(0,9) ?? readingGuides[key];
   if (!values || values.length !== 9) return null;
   const [goal, title1, text1, title2, text2, example, pitfall, question, answer] = values;
-  const extra = (supplemental as Record<string,string[]>)[key];
+  const extra = translations?.slice(9) ?? (supplemental as Record<string,string[]>)[key];
   const sections=[{title:title1,text:text1},{title:title2,text:text2}];
   if(extra)for(let i=0;i+1<extra.length;i+=2)sections.push({title:extra[i],text:extra[i+1]});
   return { goal, sections, example, pitfall, selfCheck: { question, answer } };
@@ -73,7 +110,7 @@ const meterRef={label:"University of Puget Sound – taktsmērs (angļu valodā)
 const harmonyRef={label:"Nacionālā enciklopēdija – akords",href:"https://enciklopedija.lv/skirklis/126898-akords"};
 const historyRef={label:"Nacionālā enciklopēdija – instrumentālā mūzika",href:"https://enciklopedija.lv/skirklis/5819-instrument%C4%81l%C4%81-m%C5%ABzika"};
 const musicRef={label:"Nacionālā enciklopēdija – mūzika",href:"https://enciklopedija.lv/skirklis/2827"};
-export function readingReferences(key:string):ReadingReference[] {
+function baseReadingReferences(key:string):ReadingReference[] {
   if(key==="history:folk"||key==="history:latvia"||key==="history:high-latvia")return [lnkc,{label:"LNKC – Dziesmu un deju svētku tradīcija",href:"https://www.lnkc.gov.lv/lv/jaunums/latvijas-skolas-soma-kulturas-norisu-izlase-dziesmu-un-deju-svetki"},...(key==="history:latvia"?[{label:"Nacionālā enciklopēdija – Saule, Pērkons, Daugava",href:"https://enciklopedija.lv/skirklis/257998"}]:key==="history:high-latvia"?[{label:"Nacionālā enciklopēdija – Emilis Melngailis",href:"https://enciklopedija.lv/skirklis/32584"}]:[])];
   if(key==="history:romantic"||key==="history:high-romantic")return [historyRef,{label:"Nacionālā enciklopēdija – Francis Šūberts",href:"https://enciklopedija.lv/skirklis/156859"}];
   if(key==="history:baroque"||key==="history:high-old")return [historyRef,{label:"Nacionālā enciklopēdija – Johans Sebastiāns Bahs",href:"https://enciklopedija.lv/skirklis/55126-Johans-Sebasti%C4%81ns-Bahs"}];
@@ -94,3 +131,33 @@ export const readingRhythms:Record<string,{ rhythm:string[]; meter:string; capti
   "solfedzo:rhythm-advanced":{meter:"2/4",rhythm:["astotdaļnots","ceturtdaļnots","astotdaļnots"],caption:"Vidējā skaņa sākas starp sitieniem un pārskan otrajam sitienam."},
   "solfedzo:high-rhythm":{meter:"2/4",rhythm:["sešpadsmitdaļnots","sešpadsmitdaļnots","sešpadsmitdaļnots","sešpadsmitdaļnots","punktēta astotdaļnots","sešpadsmitdaļnots"],caption:"8 sešpadsmitdaļnošu vienības = 2 ceturtdaļnotis."},
 };
+
+export function getReadingTable(key:string,language:Language="lv"):ReadingTable|undefined {
+  const source=readingTables[key];
+  if(!source || language==="lv")return source;
+  const tr=(text:string)=>readingText(text,language);
+  return {
+    caption:tr(source.caption),headers:[tr(source.headers[0]),tr(source.headers[1])],
+    rows:source.rows.map(([left,right])=>[
+      key==="theory:letter-names" && language==="en" && left!=="Si bemols"?left:tr(left),
+      key==="theory:letter-names"?right:tr(right),
+    ]),
+  };
+}
+export function getReadingRhythm(key:string,language:Language="lv") {
+  const source=readingRhythms[key];
+  return source?{...source,caption:readingText(source.caption,language)}:undefined;
+}
+export function readingReferences(key:string,language:Language="lv"):ReadingReference[] {
+  return baseReadingReferences(key).map(ref=>({...ref,label:readingText(ref.label,language)}));
+}
+
+export function localizedRecap(key:string,original:string[],language:Language="lv"):string[] {
+  if(language==="lv")return original;
+  const data={...localizedRecapData,...localizedRecapAdvanced,...localizedRecapHistory} as Record<string,Partial<Record<Exclude<Language,"lv">,string[]>>>;
+  const values=data[key]?.[language];
+  if(values?.length===original.length && values.every(value=>typeof value==="string"&&value.trim().length>0))return values;
+  if(readingGuideLanguage(key,language)!==language)return original;
+  const guide=getReadingGuide(key,language);
+  return guide?[guide.goal,guide.example,guide.pitfall]:[];
+}

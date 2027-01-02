@@ -4,8 +4,9 @@ import { useMemo, useRef, useState } from "react";
 import { ArrowRight, BookOpen, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { flashcardChapters, chapterForCategory, type FlashcardChapterId } from "@/lib/flashcard-chapters";
-import { glossaryEntries, normalizeMusicSearch, searchMusicCards, type GlossaryEntry, type SearchResult } from "@/lib/flashcard-glossary";
+import { glossaryEntries, localizedGlossary, normalizeMusicSearch, searchMusicCards, type GlossaryEntry, type SearchResult } from "@/lib/flashcard-glossary";
 import type { Flashcard } from "@/lib/flashcards-catalog";
+import { localizedFlashcard } from "@/lib/flashcard-localization";
 import type { Language } from "@/lib/i18n";
 
 const copy = {
@@ -20,29 +21,29 @@ const copy = {
     wordsCount: (n: number) => `Termini: ${n}`, cardsCount: (n: number) => `Kartītes: ${n}`,
   },
   en: {
-    search: "Find a term or card", placeholder: "For example, pm4, sinkope or allegro…",
+    search: "Find a term or card", placeholder: "For example, pm4, syncopation or allegro…",
     clear: "Clear search", dictionary: "Definitions", cards: "Related cards",
     example: "Example", practice: "Practise with cards", open: "Open card",
     browse: "All chapters", inChapter: "Chapter", more: "Show more",
     noMatch: "No matches. Try a shorter word or an abbreviation.",
     noDefinition: "There is no standalone definition. See matching exercises below.",
-    correction: "The Latvian abbreviation is pm4.", language: "Definitions and search content are in Latvian.",
+    correction: "The Latvian abbreviation is pm4.", language: "Examples use Latvian school notation: H = B natural, B = B-flat.",
     wordsCount: (n: number) => `Terms: ${n}`, cardsCount: (n: number) => `Cards: ${n}`,
   },
   ru: {
-    search: "Найти термин или карточку", placeholder: "Например, pm4, sinkope или allegro…",
+    search: "Найти термин или карточку", placeholder: "Например, pm4, синкопа или allegro…",
     clear: "Очистить поиск", dictionary: "Определения", cards: "Связанные карточки",
     example: "Пример", practice: "Тренироваться с карточками", open: "Открыть карточку",
     browse: "Все разделы", inChapter: "Раздел", more: "Показать ещё",
     noMatch: "Ничего не найдено. Попробуй более короткое слово или сокращение.",
     noDefinition: "Отдельного определения нет. Подходящие упражнения показаны ниже.",
-    correction: "Правильное латышское сокращение: pm4.", language: "Определения и поиск доступны на латышском языке.",
+    correction: "Правильное латышское сокращение: pm4.", language: "В примерах используется латвийская буквенная нотация: H — си, B — си-бемоль.",
     wordsCount: (n: number) => `Термины: ${n}`, cardsCount: (n: number) => `Карточки: ${n}`,
   },
 } satisfies Record<Language, unknown>;
 
 const LIMIT = 8;
-const popular = ["pm4", "Sinkope", "Allegro", "Kadence"] as const;
+const popular = {lv:["pm4","Sinkope","Allegro","Kadence"],en:["pm4","Syncopation","Allegro","Cadence"],ru:["pm4","Синкопа","Allegro","Каденция"]} as const;
 const topicLabel = (chapter: FlashcardChapterId | undefined, lang: Language) =>
   flashcardChapters.find(({ id }) => id === chapter)?.label[lang] ?? "";
 
@@ -72,7 +73,7 @@ export function FlashcardSearchBox({ query, onChange, language, showSuggestions 
       </div>
       {showSuggestions && !query && (
         <div className="flex flex-wrap gap-2">
-          {popular.map((term) => (
+          {popular[language].map((term) => (
             <button type="button" key={term} onClick={() => { onChange(term); input.current?.focus(); }}
               className="inline-flex min-h-11 items-center rounded-full border border-border bg-muted/50 px-3 text-xs font-medium hover:border-primary focus-visible:outline-2 focus-visible:outline-ring">
               {term}
@@ -85,17 +86,17 @@ export function FlashcardSearchBox({ query, onChange, language, showSuggestions 
   );
 }
 
-type Practice = (title: string, cards: Flashcard[]) => void;
+type Practice = (title: string, cards: Flashcard[], glossaryId?:string) => void;
 
 // Cache small sets of precomputed term matches; only shown definitions need their practice link.
 const practiceCache = new Map<string, Flashcard[]>();
-function practiceFor(entry: GlossaryEntry) {
-  const cached = practiceCache.get(entry.id);
+function practiceFor(entry: GlossaryEntry,language:Language) {
+  const cached = practiceCache.get(entry.id+":"+language);
   if (cached) return cached;
-  const cards = searchMusicCards(entry.abbreviation ?? entry.term).cards
+  const cards = searchMusicCards(entry.abbreviation ?? localizedGlossary(entry,language).term,language).cards
     .filter((card) => chapterForCategory(card.category) === entry.chapter || card.id === entry.cardId)
     .slice(0, 20);
-  practiceCache.set(entry.id, cards);
+  practiceCache.set(entry.id+":"+language, cards);
   return cards;
 }
 
@@ -107,7 +108,7 @@ export function FlashcardLookup({ language, query, result, dictionary, onPractic
   const [cardLimit, setCardLimit] = useState(LIMIT);
   const searched = Boolean(normalizeMusicSearch(query));
   const terms = useMemo(() => searched ? result.terms.map(({ entry }) => entry)
-    : glossaryEntries.filter((entry) => chapter === "all" || entry.chapter === chapter), [searched, result.terms, chapter]);
+    : glossaryEntries.filter((entry) => chapter === "all" || entry.chapter === chapter).sort((a,b)=>localizedGlossary(a,language).term.localeCompare(localizedGlossary(b,language).term,language)), [searched, result.terms, chapter,language]);
   const cards = searched ? result.cards : [];
   const legacyPm4 = normalizeMusicSearch(query).replaceAll(" ", "") === "sm4";
 
@@ -137,19 +138,20 @@ export function FlashcardLookup({ language, query, result, dictionary, onPractic
           {legacyPm4 && <p className="text-sm font-medium text-primary">{labels.correction}</p>}
           <ul className="space-y-2.5">
             {terms.slice(0, termLimit).map((entry) => {
-              const practiceCards = practiceFor(entry);
+              const loc=localizedGlossary(entry,language);
+              const practiceCards = practiceFor(entry,language);
               return (
                 <li key={entry.id} className="rounded-2xl border border-border bg-card p-3.5 shadow-sm sm:p-4">
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                     {entry.abbreviation && <span className="rounded-md bg-primary/10 px-2 py-0.5 text-sm font-semibold text-primary">{entry.abbreviation}</span>}
-                    <h3 lang="lv" className="text-base font-semibold [overflow-wrap:anywhere]">{entry.term}</h3>
+                    <h3 lang={loc.language} className="text-base font-semibold [overflow-wrap:anywhere]">{loc.term}</h3>
                   </div>
-                  <p lang="lv" className="mt-1 text-sm leading-relaxed [overflow-wrap:anywhere]">{entry.definition}</p>
-                  {entry.example && <p className="mt-1 text-sm leading-relaxed text-muted-foreground"><span className="font-medium">{labels.example}: </span><span lang="lv">{entry.example}</span></p>}
+                  <p lang={loc.language} className="mt-1 text-sm leading-relaxed [overflow-wrap:anywhere]">{loc.definition}</p>
+                  {loc.example && <p className="mt-1 text-sm leading-relaxed text-muted-foreground"><span className="font-medium">{labels.example}: </span><span lang={loc.language}>{loc.example}</span></p>}
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs text-muted-foreground">{topicLabel(entry.chapter, language)}</p>
                     {practiceCards.length > 0 &&
-                      <Button type="button" variant="outline" className="min-h-11 gap-2" onClick={() => onPractice(entry.term, practiceCards)}>
+                      <Button type="button" variant="outline" className="min-h-11 gap-2" onClick={() => onPractice(loc.term, practiceCards,entry.id)}>
                         <BookOpen className="size-4" aria-hidden="true" />{labels.practice}
                       </Button>}
                   </div>
@@ -172,7 +174,7 @@ export function FlashcardLookup({ language, query, result, dictionary, onPractic
                 <button type="button" onClick={() => onPractice(labels.cards, [card])}
                   className="group flex size-full min-h-16 min-w-0 items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 text-left hover:border-primary focus-visible:outline-2 focus-visible:outline-ring">
                   <span className="min-w-0">
-                    <span lang="lv" className="block text-sm font-medium [overflow-wrap:anywhere]">{card.term}</span>
+                    <span lang={localizedFlashcard(card,language).language} className="block text-sm font-medium [overflow-wrap:anywhere]">{localizedFlashcard(card,language).term}</span>
                     <span className="block text-xs text-muted-foreground">{topicLabel(chapterForCategory(card.category), language)} <span className="sr-only">· {labels.open}</span></span>
                   </span>
                   <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />

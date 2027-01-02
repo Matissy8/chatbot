@@ -1,4 +1,8 @@
 import { flashcards, type Flashcard } from "./flashcards-catalog";
+import { localizedFlashcard,russianPlural } from "./flashcard-localization";
+import type { Language } from "./i18n";
+import type { CardCopy } from "./flashcard-localization-generated";
+import { glossaryRows } from "./flashcard-glossary-localization";
 import { chapterForCategory, flashcardChapters, type FlashcardChapterId } from "./flashcard-chapters";
 
 export type GlossaryEntry = {
@@ -127,23 +131,61 @@ for (const item of [...intervals, ...curated, ...sourceTerms]) {
 }
 export const glossaryEntries = [...byTerm.values()].sort((a, b) => a.term.localeCompare(b.term, "lv"));
 
+export type LocalizedGlossary = GlossaryEntry & { language: Language; complete: boolean };
+const glossaryTranslations = new Map<string,{en: CardCopy;ru: CardCopy}>();
+for (const row of glossaryRows.trim().split(/\r?\n/)){
+  const fields=row.split("|");
+  if(fields.length!==7)throw new Error("Malformed glossary translation "+fields[0]);
+  const [id,et,ed,ee,rt,rd,re]=fields;
+  if(glossaryTranslations.has(id))throw new Error("Duplicate glossary translation "+id);
+  glossaryTranslations.set(id,{en:{term:et,definition:ed,example:ee},ru:{term:rt,definition:rd,example:re}});
+}
+const intervalNames:Record<string,[string,string]> = {
+ t1:["Perfect unison","Чистая прима"],m2:["Minor second","Малая секунда"],l2:["Major second","Большая секунда"],pl2:["Augmented second","Увеличенная секунда"],
+ m3:["Minor third","Малая терция"],l3:["Major third","Большая терция"],pm4:["Diminished fourth","Уменьшённая кварта"],t4:["Perfect fourth","Чистая кварта"],pl4:["Augmented fourth","Увеличенная кварта"],pm5:["Diminished fifth","Уменьшённая квинта"],
+ t5:["Perfect fifth","Чистая квинта"],pl5:["Augmented fifth","Увеличенная квинта"],m6:["Minor sixth","Малая секста"],l6:["Major sixth","Большая секста"],pm7:["Diminished seventh","Уменьшённая септима"],m7:["Minor seventh","Малая септима"],l7:["Major seventh","Большая септима"],t8:["Perfect octave","Чистая октава"]
+};
+const pitchRu:Record<string,string>={do:"до",re:"ре",mi:"ми",fa:"фа",sol:"соль",la:"ля",si:"си"};
+const intervalRowById=new Map<string,(typeof intervalRows)[number]>(intervalRows.map(row=>[row[0],row]));
+export function localizedGlossary(entry:GlossaryEntry,language:Language):LocalizedGlossary {
+ if(language==="lv")return {...entry,language,complete:true};
+ let copy=glossaryTranslations.get(entry.id)?.[language];
+ const row=intervalRowById.get(entry.id);
+ if(row){
+  const count=row[2],example=row[3],term=intervalNames[entry.id][language==="en"?0:1];
+  copy={term,definition:entry.id==="pm4"?(language==="en"?"A fourth one semitone narrower than a perfect fourth, spanning four semitones in equal temperament.":"Кварта на полутон уже чистой кварты; в равномерной темперации содержит четыре полутона."):language==="en"?"In equal temperament it spans "+count+" semitone"+(count===1?"":"s")+".":"В равномерной темперации содержит "+count+" "+russianPlural(count,["полутон","полутона","полутонов"])+".",example:entry.id==="t8"?(language==="en"?"Do–Do in the next octave":"до–до в следующей октаве"):language==="ru"?example.replace(/do|re|mi|fa|sol|la|si/g,v=>pitchRu[v]):example};
+ }else if(!copy&&entry.id.startsWith("card-")){
+  const card=flashcards.find(item=>item.id===entry.cardId);
+  if(card){
+   const localized=localizedFlashcard(card,language);
+   if(localized.complete)copy={...localized,term:entry.term!==card.term?localized.term.replace(/\s*\([^()]*\)$/u,""):localized.term};
+  }
+ }
+ if(!copy||!copy.definition.trim()||!copy.term.trim()||(entry.example?.trim()&&!copy.example.trim()))return {...entry,language:"lv",complete:false};
+ return {...entry,...copy,language,complete:true};
+}
+
 function key(value: string) {
   const normalized = normalizeMusicSearch(value);
   // m. 3 / pm 4 / D 6/5 are common forms of their compact interval/figure notation.
   return /^(?:pm|pl|sm|[tsdmlk]|vi{1,2})\s+\d[\d/]*$/u.test(normalized) ? normalized.replace(/\s+/g, "") : normalized;
 }
 
+const locales: Language[] = ["lv","en","ru"];
 const termsIndex = glossaryEntries.map((entry) => ({
   entry,
-  headword: key(entry.term),
+  headwords: Object.fromEntries(locales.map(language=>[language,key(localizedGlossary(entry,language).term)])) as Record<Language,string>,
   aliases: [entry.abbreviation, ...(entry.aliases ?? [])].filter((v): v is string => Boolean(v)).map(key).filter(Boolean),
 }));
-const cardsIndex = flashcards.map((entry) => {
-  const title = key(entry.term);
-  const answer = key(`${entry.definition} ${entry.example}`);
-  const context = key(`${entry.category} ${flashcardChapters.find((chapter) => chapter.id === chapterForCategory(entry.category))?.label.lv ?? ""}`);
-  return { entry, title, answer, context, words: new Set(`${title} ${answer}`.split(" ")) };
-});
+const cardsIndex = flashcards.map((entry) => ({
+  entry,
+  fields:Object.fromEntries(locales.map(language=>{
+    const loc=localizedFlashcard(entry,language);
+    const title=key(loc.term),answer=key(loc.definition+" "+loc.example);
+    const context=key(flashcardChapters.find(chapter=>chapter.id===chapterForCategory(entry.category))?.label[language]??"");
+    return [language,{title,answer,context,words:new Set((title+" "+answer).split(" "))}];
+  })) as Record<Language,{title:string;answer:string;context:string;words:Set<string>}>
+}));
 
 function phraseScore(value: string, query: string) {
   if (value === query) return 100;
@@ -158,31 +200,31 @@ function phraseScore(value: string, query: string) {
 type TermMatch = { entry: GlossaryEntry; exact: boolean };
 export type SearchResult = { terms: TermMatch[]; cards: Flashcard[] };
 
-export function searchMusicCards(query: string): SearchResult {
+export function searchMusicCards(query: string, language:Language="lv"): SearchResult {
   const lookup = key(query);
   if (!lookup) return { terms: [], cards: [] };
   const words = lookup.split(" ");
-  const termMatches = termsIndex.flatMap(({ entry, headword, aliases }) => {
-    const score = Math.max(phraseScore(headword, lookup) * 2, ...aliases.map((value) => phraseScore(value, lookup) * 2 - 1));
-    return score > 0 ? [{ entry, score, exact: score >= 199 }] : [];
-  }).sort((a, b) => b.score - a.score || a.entry.term.localeCompare(b.entry.term, "lv"));
-  const exact = termMatches.filter((match) => match.exact).map((match) => match.entry);
-  const canonical = [...new Set([lookup, ...exact.flatMap((entry) => [key(entry.term), key(entry.abbreviation ?? "")])])].filter(Boolean);
+  const termMatches = termsIndex.flatMap(({ entry, headwords, aliases }) => {
+    const score = Math.max(phraseScore(headwords[language],lookup)*2+Number(headwords[language]===lookup),
+      ...locales.map(lang=>phraseScore(headwords[lang],lookup)*2),
+      ...aliases.map(value=>phraseScore(value,lookup)*2-1));
+    return score>0?[{entry,score,exact:score>=199}]:[];
+  }).sort((a,b)=>b.score-a.score||localizedGlossary(a.entry,language).term.localeCompare(localizedGlossary(b.entry,language).term,language));
+  const exact=termMatches.filter(match=>match.exact).map(match=>match.entry);
+  const canonical=[...new Set([lookup,...exact.flatMap(entry=>[...locales.map(lang=>key(localizedGlossary(entry,lang).term)),key(entry.abbreviation??"")])])].filter(Boolean);
   return {
-    terms: termMatches.map(({ entry, exact }) => ({ entry, exact })),
-    cards: cardsIndex.flatMap(({ entry, title, answer, context, words: cardWords }) => {
-      const explicit = exact.some((match) => match.cardId === entry.id);
-      if (!explicit && lookup.length === 1) return [];
-      const match = Math.max(...canonical.map((variant) => {
-        const term = phraseScore(title, variant);
-        const description = phraseScore(answer, variant);
-        const topic = phraseScore(context, variant);
-        // Keep a complete match in a question/answer above a loose match in a chapter.
-        return Math.max(term * 2, description, topic >= 55 && variant.length >= 4 ? 12 : 0);
-      }));
-      const keywords = words.length > 1 && words.every((word) => cardWords.has(word));
-      const score = (explicit ? 350 : 0) + match + (keywords ? 14 : 0);
-      return score > 0 ? [{ entry, score }] : [];
-    }).sort((a, b) => b.score - a.score).map(({ entry }) => entry),
+    terms:termMatches.map(({entry,exact})=>({entry,exact})),
+    cards:cardsIndex.flatMap(({entry,fields})=>{
+      const explicit=exact.some(match=>match.cardId===entry.id);
+      if(!explicit&&lookup.length===1)return [];
+      const match=Math.max(...canonical.flatMap(variant=>locales.map(lang=>{
+        const {title,answer,context}=fields[lang];
+        const term=phraseScore(title,variant),description=phraseScore(answer,variant),topic=phraseScore(context,variant);
+        return Math.max(term*2,description,topic>=55&&variant.length>=4?12:0);
+      })));
+      const keywords=words.length>1&&locales.some(lang=>words.every(word=>fields[lang].words.has(word)));
+      const score=(explicit?350:0)+match+(keywords?14:0);
+      return score>0?[{entry,score}]:[];
+    }).sort((a,b)=>b.score-a.score).map(({entry})=>entry),
   };
 }

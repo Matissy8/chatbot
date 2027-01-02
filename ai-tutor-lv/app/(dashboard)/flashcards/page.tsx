@@ -6,11 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAppSession } from "@/components/providers/app-provider";
 import { fetchJson } from "@/lib/fetch-json";
-import { flashcards, isLatvianOnlyFlashcard, type Flashcard } from "@/lib/flashcards-catalog";
+import { flashcards, type Flashcard } from "@/lib/flashcards-catalog";
+import { localizedFlashcard, flashcardCountLabel } from "@/lib/flashcard-localization";
 import { cardsInChapter, flashcardChapters, flashcardTopicLabel, type FlashcardSelection } from "@/lib/flashcard-chapters";
 import TermDuel from "@/components/learning/TermDuel";
 import { FlashcardLookup, FlashcardSearchBox } from "@/components/learning/FlashcardLookup";
-import { normalizeMusicSearch, searchMusicCards } from "@/lib/flashcard-glossary";
+import { glossaryEntries, localizedGlossary, normalizeMusicSearch, searchMusicCards } from "@/lib/flashcard-glossary";
 import { translate, type Language } from "@/lib/i18n";
 
 
@@ -73,7 +74,7 @@ const BATCH_SIZE = 20;
 type Progress = Partial<Record<string, CardProgress>>;
 type DeckSelection = {
   chapter: FlashcardSelection; category: string; batch: number; shuffled: Flashcard[] | null;
-  results?: { title: string; cards: Flashcard[]; returnTo: DeckTab };
+  results?: { title: string; cards: Flashcard[]; returnTo: DeckTab; glossaryId?: string };
 };
 
 const copy = {
@@ -83,7 +84,7 @@ const copy = {
     topic: "Tēma", allTopics: "Visas tēmas", batch: "Komplekts", shuffle: "Sajaukt kartītes",
     prompt: "Jautājums", finished: "Komplekts pabeigts", nextBatch: "Nākamais komplekts",
     restart: "Atkārtot šo komplektu", saveFailed: "Vērtējums nav saglabāts profilā. Vari mēģināt vēlreiz vai turpināt bez saglabāšanas.",
-    skipSave: "Turpināt bez saglabāšanas", contentLanguage: "", guest: "Viesa režīmā kartīšu rezultāti profilā netiek saglabāti.",
+    skipSave: "Turpināt bez saglabāšanas", contentLanguage: "", notation: "", related: "Saistītās kartītes", guest: "Viesa režīmā kartīšu rezultāti profilā netiek saglabāti.",
     position: "Kartīte", searchBack: "Atpakaļ pie meklējuma", glossaryIntro: "Atrodi nozīmi, piemēru un kartītes, ar kurām trenēties.",
   },
   en: {
@@ -92,7 +93,7 @@ const copy = {
     topic: "Topic", allTopics: "All topics", batch: "Set", shuffle: "Shuffle",
     prompt: "Question", finished: "Set complete", nextBatch: "Next set",
     restart: "Repeat this set", saveFailed: "This review was not saved to your profile. You can try again or continue without saving.",
-    skipSave: "Continue without saving", contentLanguage: "This card is in Latvian.", guest: "Guest results are not saved to a profile.",
+    skipSave: "Continue without saving", contentLanguage: "Translation unavailable for this card.", notation: "Examples retain Latvian school letter notation: H = B natural, B = B-flat; Cis = C-sharp, Es = E-flat.", related: "Related cards", guest: "Guest results are not saved to a profile.",
     position: "Card", searchBack: "Back to search", glossaryIntro: "Look up a definition, see an example and find relevant practice cards.",
   },
   ru: {
@@ -101,7 +102,7 @@ const copy = {
     topic: "Тема", allTopics: "Все темы", batch: "Набор", shuffle: "Перемешать",
     prompt: "Вопрос", finished: "Набор завершён", nextBatch: "Следующий набор",
     restart: "Повторить набор", saveFailed: "Оценка не сохранена. Можно повторить попытку или продолжить без сохранения.",
-    skipSave: "Продолжить без сохранения", contentLanguage: "Эта карточка на латышском языке.", guest: "В гостевом режиме результаты не сохраняются в профиле.",
+    skipSave: "Продолжить без сохранения", contentLanguage: "Перевод этой карточки пока недоступен.", notation: "В примерах сохранена латвийская буквенная нотация: H — си, B — си-бемоль; Cis — до-диез, Es — ми-бемоль.", related: "Связанные карточки", guest: "В гостевом режиме результаты не сохраняются в профиле.",
     position: "Карточка", searchBack: "Назад к поиску", glossaryIntro: "Найди определение, пример и карточки для тренировки.",
   },
 } satisfies Record<Language, Record<string, string>>;
@@ -122,7 +123,7 @@ function FlashcardsDeck({ mode, onView }: { mode: DeckTab; onView: (view: DeckTa
   const [selection, setSelection] = useState<DeckSelection | null>(null);
   const [query, setQuery] = useState("");
   const searching = Boolean(normalizeMusicSearch(query));
-  const results = useMemo(() => searchMusicCards(query), [query]);
+  const results = useMemo(() => searchMusicCards(query,language), [query,language]);
   const dictionary = mode === "glossary";
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -150,6 +151,7 @@ function FlashcardsDeck({ mode, onView }: { mode: DeckTab; onView: (view: DeckTa
   const numBatches = Math.ceil(order.length / BATCH_SIZE);
   const deck = order.slice(batch * BATCH_SIZE, (batch + 1) * BATCH_SIZE);
   const card = deck[index];
+  const localized = card ? localizedFlashcard(card,language) : null;
   const complete = Boolean(selection && !card);
   const summary = Object.values(progress).reduce((total, item) => {
     if (item) { total.known += item.known_count; total.review += item.review_count; }
@@ -195,9 +197,9 @@ function FlashcardsDeck({ mode, onView }: { mode: DeckTab; onView: (view: DeckTa
     changeDeck({ chapter: next, category: "", batch: 0, shuffled: next === "all" ? shuffledDeck(flashcards) : null }, true);
   }
 
-  function practiceResults(title: string, cards: Flashcard[]) {
+  function practiceResults(title: string, cards: Flashcard[], glossaryId?: string) {
     if (pending.current || !cards.length) return;
-    changeDeck({ chapter: "all", category: "", batch: 0, shuffled: null, results: { title, cards, returnTo: mode } }, true);
+    changeDeck({ chapter: "all", category: "", batch: 0, shuffled: null, results: { title, cards, returnTo: mode, glossaryId } }, true);
     onView("cards");
   }
 
@@ -281,7 +283,7 @@ function FlashcardsDeck({ mode, onView }: { mode: DeckTab; onView: (view: DeckTa
     return (
       <div className="mx-auto w-full max-w-5xl space-y-5">
         <header className="space-y-2">
-          {!dictionary && <p className="text-sm font-medium text-muted-foreground">{flashcards.length.toLocaleString(language === "lv" ? "lv-LV" : language)} {labels.cards} · {flashcardChapters.length} {labels.chapters.toLocaleLowerCase(language)}</p>}
+          {!dictionary && <p className="text-sm font-medium text-muted-foreground">{flashcards.length.toLocaleString(language === "lv" ? "lv-LV" : language)} {flashcardCountLabel(flashcards.length,language,"cards")} · {flashcardChapters.length} {flashcardCountLabel(flashcardChapters.length,language,"chapters")}</p>}
           <h1 ref={heading} tabIndex={-1} className="text-3xl font-bold tracking-tight">{dictionary ? TAB_LABELS.glossary[language] : tr("Mūzikas kartītes")}</h1>
           <p className="max-w-2xl text-sm text-muted-foreground">{dictionary ? labels.glossaryIntro : labels.choose}</p>
         </header>
@@ -304,7 +306,7 @@ function FlashcardsDeck({ mode, onView }: { mode: DeckTab; onView: (view: DeckTa
                 <span className="min-w-0 flex-1 space-y-1">
                   <span className="block font-semibold leading-snug">{item.label[language]}</span>
                   <span className="block text-xs leading-relaxed text-muted-foreground">{item.detail[language]}</span>
-                  <span className="block text-xs text-muted-foreground">{cards.length} {labels.cards}{!loading && !loadError && triedCount(cards) > 0 && ` · ${triedCount(cards)}/${cards.length} ${labels.explored}`}</span>
+                  <span className="block text-xs text-muted-foreground">{cards.length} {flashcardCountLabel(cards.length,language,"cards")}{!loading && !loadError && triedCount(cards) > 0 && ` · ${triedCount(cards)}/${cards.length} ${labels.explored}`}</span>
                 </span>
                 <ArrowRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted-foreground group-hover:text-primary" />
               </button>
@@ -319,7 +321,8 @@ function FlashcardsDeck({ mode, onView }: { mode: DeckTab; onView: (view: DeckTa
     );
   }
 
-  const chapterTitle = targeted?.title ?? chapter?.label[language] ?? labels.mixed;
+  const targetEntry = targeted?.glossaryId ? glossaryEntries.find(e=>e.id===targeted.glossaryId) : undefined;
+  const chapterTitle = targeted ? (targetEntry ? localizedGlossary(targetEntry,language).term : labels.related) : chapter?.label[language] ?? labels.mixed;
   const controls = !targeted || filtered.length > 1 ? (
     <div className="flex flex-wrap items-end gap-3">
       {!targeted && categories.length > 1 && (
@@ -370,8 +373,9 @@ function FlashcardsDeck({ mode, onView }: { mode: DeckTab; onView: (view: DeckTa
         {complete && <p className="text-sm text-muted-foreground">{chapterTitle}</p>}
       </header>
       {progressState}
+      {labels.notation && <p className="text-xs text-muted-foreground">{labels.notation}</p>}
       {controls}
-      {!card ? (
+      {!card || !localized ? (
         <section className="space-y-4 rounded-2xl border border-border bg-card p-5 shadow-sm" aria-label={labels.finished}>
           <div className="flex flex-wrap gap-2">
             {batch + 1 < numBatches && (
@@ -392,22 +396,22 @@ function FlashcardsDeck({ mode, onView }: { mode: DeckTab; onView: (view: DeckTa
               aria-pressed={flipped} aria-label={tr(flipped ? "Rādīt jautājumu" : "Apgriezt kartīti un rādīt atbildi")}
               aria-describedby={flipped ? "flashcard-answer" : "flashcard-question"}
               className="group w-full rounded-2xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-              <div className="[perspective:1000px]" lang={isLatvianOnlyFlashcard(card.id) ? "lv" : undefined}>
+              <div className="[perspective:1000px]" lang={localized.language}>
                 <div key={card.id} className={`grid min-h-56 transition-transform duration-300 motion-reduce:transition-none [transform-style:preserve-3d] ${flipped ? "[transform:rotateY(180deg)]" : ""}`}>
                   <div aria-hidden={flipped} className="col-start-1 row-start-1 flex min-w-0 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 p-5 text-center text-white [backface-visibility:hidden] sm:p-6">
                     <span className="text-xs font-semibold uppercase tracking-wide text-indigo-100" lang={language}>{labels.prompt}</span>
-                    <h2 id="flashcard-question" className="mt-3 text-xl font-bold leading-tight [overflow-wrap:anywhere] sm:text-3xl">{tr(card.term)}</h2>
+                    <h2 id="flashcard-question" className="mt-3 text-xl font-bold leading-tight [overflow-wrap:anywhere] sm:text-3xl">{localized.term}</h2>
                     <p className="mt-3 text-sm text-indigo-100" lang={language}>{tr("Noklikšķini, lai apgrieztu kartīti.")}</p>
                   </div>
                   <div aria-hidden={!flipped} className="col-start-1 row-start-1 flex min-w-0 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-950 p-5 text-center text-white [transform:rotateY(180deg)] [backface-visibility:hidden] sm:p-6">
                     <span className="text-xs font-semibold uppercase tracking-wide text-indigo-200" lang={language}>{tr("Atbilde")}</span>
-                    <h3 id="flashcard-answer" className="mt-3 text-lg leading-snug font-bold [overflow-wrap:anywhere] sm:text-2xl">{tr(card.definition)}</h3>
-                    {card.example && <p className="mt-3 max-w-lg text-sm text-indigo-100">{tr(card.example)}</p>}
+                    <h3 id="flashcard-answer" className="mt-3 text-lg leading-snug font-bold [overflow-wrap:anywhere] sm:text-2xl">{localized.definition}</h3>
+                    {card.example && <p className="mt-3 max-w-lg text-sm text-indigo-100">{localized.example}</p>}
                   </div>
                 </div>
               </div>
             </button>
-            {language !== "lv" && isLatvianOnlyFlashcard(card.id) && <p className="text-xs text-muted-foreground">{labels.contentLanguage}</p>}
+            {!localized.complete && <p className="text-xs text-muted-foreground">{labels.contentLanguage}</p>}
             {flipped && (
               <div className="grid grid-cols-2 gap-2">
                 <Button variant="outline" onClick={() => void rateCard(false)} disabled={saving || loading} className="min-h-11 gap-2">

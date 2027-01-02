@@ -85,6 +85,7 @@ export default function AssistantScreenPage() {
     try {
       const data = new FormData();
       data.set("file", file);
+      data.set("language", language);
       data.set("subject", subject);
       data.set("prompt", prompt);
       const result = await fetchJson<{ analysis?: string }>("/api/assistant-screen", { method: "POST", body: data, timeoutMs: 65_000 });

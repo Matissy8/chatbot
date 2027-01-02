@@ -1,6 +1,7 @@
 import { additionalFlashcards } from "./flashcard-expansion";
 import { curriculumFlashcards } from "./flashcard-curriculum";
 import { originalFlashcards } from "./music-learning-data";
+import { hasLocalizedFlashcard } from "./flashcard-localization";
 
 export type Flashcard = {
   id: string;
@@ -43,7 +44,7 @@ export const flashcards: readonly Flashcard[] = [
 ];
 
 const knownIds = new Set(flashcards.map((card) => card.id));
-const latvianOnlyIds = new Set<string>([...additionalFlashcards, ...curriculumFlashcards].map((card) => card.id));
+const latvianOnlyIds = new Set<string>(flashcards.filter(card=>!hasLocalizedFlashcard(card)).map(card=>card.id));
 export const hasFlashcard = (id: string) => knownIds.has(id);
 export const isLatvianOnlyFlashcard = (id: string) => latvianOnlyIds.has(id);
 

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useAppSession } from "@/components/providers/app-provider";
+import { translate } from "@/lib/i18n";
 import { Download, LoaderCircle, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -9,6 +11,10 @@ import { Input } from "@/components/ui/input";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export function PrivacyDataControls() {
+  const { language } = useAppSession();
+  const tr = (text: string) => translate(language,text);
+  const deleteToken = ({ lv: "DZĒST", en: "DELETE", ru: "УДАЛИТЬ" } as const)[language];
+
   const router = useRouter();
   const [exporting, setExporting] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -46,8 +52,8 @@ export function PrivacyDataControls() {
   }
 
   async function deleteAccount() {
-    if (confirmation !== "DZĒST") {
-      setError("Apstiprinājumam ieraksti precīzu vārdu DZĒST.");
+    if (confirmation !== deleteToken) {
+      setError("Apstiprinājumam ieraksti precīzu vārdu {token}.");
       return;
     }
 
@@ -74,38 +80,31 @@ export function PrivacyDataControls() {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Datu un privātuma kontrole</CardTitle>
+          <CardTitle>{tr("Datu un privātuma kontrole")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="space-y-2">
-            <p className="text-sm leading-6 text-muted-foreground">
-              Lejupielādē Maestro saglabātos personas datus JSON failā.
-            </p>
+            <p className="text-sm leading-6 text-muted-foreground">{tr("Lejupielādē Maestro saglabātos personas datus JSON failā.")}</p>
             <Button type="button" onClick={() => void exportData()} disabled={exporting} className="min-h-[44px]">
               {exporting ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-              {exporting ? "Saglabā datus…" : "Lejupielādēt manus datus (JSON)"}
+              {tr(exporting ? "Saglabā datus…" : "Lejupielādēt manus datus (JSON)")}
             </Button>
           </div>
 
           <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-4">
-            <h3 className="font-semibold text-destructive">Dzēšanas brīdinājums</h3>
-            <p className="mt-1 mb-3 text-sm leading-6 text-muted-foreground">
-              Konta dzēšana ir neatgriezeniska. Tiks dzēsts konts, profils, piekrišanas ieraksti,
-              mācību progress, XP, sarunas un citas saistītās personas datu atzīmes.
-            </p>
+            <h3 className="font-semibold text-destructive">{tr("Dzēšanas brīdinājums")}</h3>
+            <p className="mt-1 mb-3 text-sm leading-6 text-muted-foreground">{tr("Konta dzēšana ir neatgriezeniska. Tiks dzēsts konts, profils, piekrišanas ieraksti, mācību progress, XP, sarunas un citas saistītās personas datu atzīmes.")}</p>
             <Button
               type="button"
               variant="destructive"
               onClick={() => { setConfirmation(""); setError(""); setModalOpen(true); }}
               className="min-h-[44px]"
             >
-              <Trash2 className="h-4 w-4" />
-              Dzēst manu kontu un visus datus
-            </Button>
+              <Trash2 className="h-4 w-4" />{tr("Dzēst manu kontu un visus datus")}</Button>
           </div>
 
-          {success && <p className="text-sm text-emerald-600 dark:text-emerald-400" role="status">{success}</p>}
-          {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
+          {success && <p className="text-sm text-emerald-600 dark:text-emerald-400" role="status">{tr(success)}</p>}
+          {error && <p className="text-sm text-destructive" role="alert">{tr(error).replace("{token}",deleteToken)}</p>}
         </CardContent>
       </Card>
 
@@ -117,38 +116,28 @@ export function PrivacyDataControls() {
           aria-labelledby="delete-account-title"
         >
           <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-xl">
-            <h2 id="delete-account-title" className="text-xl font-semibold text-foreground">
-              Neatgriezeniski dzēst kontu?
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Ieraksti <strong>DZĒST</strong>, lai apstiprinātu visu Maestro konta datu dzēšanu.
-            </p>
-            <label htmlFor="delete-confirmation" className="mt-4 block text-sm font-medium text-foreground">
-              Apstiprinājums
-            </label>
+            <h2 id="delete-account-title" className="text-xl font-semibold text-foreground">{tr("Neatgriezeniski dzēst kontu?")}</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{tr("Ieraksti {token}, lai apstiprinātu visu Maestro konta datu dzēšanu.").replace("{token}",deleteToken)}</p>
+            <label htmlFor="delete-confirmation" className="mt-4 block text-sm font-medium text-foreground">{tr("Apstiprinājums")}</label>
             <Input
               id="delete-confirmation"
               value={confirmation}
               onChange={(event) => setConfirmation(event.target.value)}
               autoComplete="off"
               className="mt-2 min-h-[44px] text-base"
-              placeholder="DZĒST"
+              placeholder={deleteToken}
             />
-            {error && <p className="mt-3 text-sm text-destructive" role="alert">{error}</p>}
+            {error && <p className="mt-3 text-sm text-destructive" role="alert">{tr(error).replace("{token}",deleteToken)}</p>}
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <Button type="button" variant="outline" onClick={() => setModalOpen(false)} disabled={deleting} className="min-h-[44px]">
-                Atcelt
-              </Button>
+              <Button type="button" variant="outline" onClick={() => setModalOpen(false)} disabled={deleting} className="min-h-[44px]">{tr("Atcelt")}</Button>
               <Button
                 type="button"
                 variant="destructive"
                 onClick={() => void deleteAccount()}
-                disabled={deleting || confirmation !== "DZĒST"}
+                disabled={deleting || confirmation !== deleteToken}
                 className="min-h-[44px]"
               >
-                {deleting && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                Dzēst neatgriezeniski
-              </Button>
+                {deleting && <LoaderCircle className="h-4 w-4 animate-spin" />}{tr("Dzēst neatgriezeniski")}</Button>
             </div>
           </div>
         </div>

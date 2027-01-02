@@ -7,7 +7,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GUEST_COOKIE_NAME, isGuestModeEnabled } from "@/lib/guest-mode";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { INTERFACE_LANGUAGE_COOKIE, interfaceMetadata, readInterfaceLanguage } from "@/lib/interface-language";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,13 +20,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = interfaceMetadata[readInterfaceLanguage((await cookies()).get(INTERFACE_LANGUAGE_COOKIE)?.value)];
+  return {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_TITLE,
+    default: copy.title,
     template: `%s | ${SITE_NAME}`,
   },
-  description: SITE_DESCRIPTION,
+  description: copy.description,
   keywords: [
     "solfedžo",
     "mūzikas teorija",
@@ -41,16 +44,16 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME }],
   openGraph: {
     type: "website",
-    locale: "lv_LV",
+    locale: copy.locale,
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    title: copy.title,
+    description: copy.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    title: copy.title,
+    description: copy.description,
   },
   robots: {
     index: true,
@@ -62,7 +65,8 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-};
+  };
+}
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -86,11 +90,12 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const cookieStore = await cookies();
+  const initialLanguage = readInterfaceLanguage(cookieStore.get(INTERFACE_LANGUAGE_COOKIE)?.value);
   const initialGuestMode = isGuestModeEnabled() && cookieStore.get(GUEST_COOKIE_NAME)?.value === "1";
 
   return (
     <html
-      lang="lv"
+      lang={initialLanguage}
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
@@ -99,7 +104,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body className="min-h-full bg-background text-foreground">
-        <AppProvider key={initialGuestMode ? "guest" : "authenticated"} initialGuestMode={initialGuestMode}>{children}</AppProvider>
+        <AppProvider key={initialGuestMode ? "guest" : "authenticated"} initialGuestMode={initialGuestMode} initialLanguage={initialLanguage}>{children}</AppProvider>
         <Analytics />
         <SpeedInsights />
       </body>

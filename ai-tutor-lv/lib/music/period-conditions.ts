@@ -4,6 +4,33 @@ export type PhraseEnding = "half" | "authentic" | "plagal" | "deceptive";
 
 const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 
+// Recognize the same supported constraints from LV, EN and RU. Convert only known
+// language phrases to the existing parser vocabulary; leave all unknown text intact
+// so the deterministic validator never claims it has proved unsupported instructions.
+const localizedConditionPhrases: Array<[RegExp, string]> = [
+  [/(?<!\p{L})(?:half[- ]cadence|полукаденц\p{L}*|половинн\p{L}+\s+каденц\p{L}*|половинн\p{L}+\s+каданс\p{L}*)(?!\p{L})/giu, "puskadence"],
+  [/(?<!\p{L})(?:(?:perfect\s+)?authentic\s+cadence|автентическ\p{L}+\s+каденц\p{L}*|автентическ\p{L}+\s+каданс\p{L}*)(?!\p{L})/giu, "autentiska kadence"],
+  [/(?<!\p{L})(?:plagal\s+cadence|плагальн\p{L}+\s+каденц\p{L}*|плагальн\p{L}+\s+каданс\p{L}*)(?!\p{L})/giu, "plagala kadence"],
+  [/(?<!\p{L})(?:(?:deceptive|interrupted)\s+cadence|прерванн\p{L}+\s+каденц\p{L}*|прерванн\p{L}+\s+каданс\p{L}*)(?!\p{L})/giu, "partraukta kadence"],
+  [/(?<!\p{L})(?:at\s+the\s+end\s+of\s+the\s+first\s+phrase|в\s+конце\s+первого\s+предложения)(?!\p{L})/giu, "pirma teikuma beigas"],
+  [/(?<!\p{L})(?:in\s+the\s+middle(?:\s+of\s+the\s+period)?|at\s+the\s+midpoint|в\s+середине(?:\s+периода)?|середина\s+периода)(?!\p{L})/giu, "perioda vidu"],
+  [/(?<!\p{L})(?:at\s+the\s+end(?:\s+of\s+the\s+period)?|final\s+cadence|в\s+конце(?:\s+периода)?|в\s+заключении|заключительн\p{L}+\s+каденц\p{L}*)(?!\p{L})/giu, "perioda beigas"],
+  [/(?<!\p{L})(?:phrygian\s+tetrachord|фригийск\p{L}+\s+тетрахорд\p{L}*)(?!\p{L})/giu, "frigisks tetrahords"],
+  [/(?<!\p{L})(?:in\s+the\s+bass|в\s+басу|в\s+басов\p{L}+\s+голосе|бас)(?!\p{L})/giu, "basa"],
+  [/(?<!\p{L})(?:in\s+the\s+soprano|soprano|в\s+сопрано|сопрано)(?!\p{L})/giu, "soprana"],
+  [/(?<!\p{L})(?:in\s+the\s+alto|alto|в\s+альте|альт)(?!\p{L})/giu, "alta"],
+  [/(?<!\p{L})(?:in\s+the\s+tenor|tenor|в\s+теноре|тенор)(?!\p{L})/giu, "tenora"],
+  [/(?<!\p{L})(?:do\s+not|don[’\x27]t|without|exclude|not|no|не\s+включай|не\s+добавляй|не|без)(?!\p{L})/giu, "bez"],
+  [/(?<!\p{L})(?:(?:include|add)(?:\s+(?:a|the))?|включи|добавь)(?!\p{L})/giu, "ieklauj"],
+  [/(?<!\p{L})(?:and|и)(?!\p{L})/giu, "un"],
+  [/(?<!\p{L})(?:please|пожалуйста)(?!\p{L})/giu, "ludzu"],
+];
+
+function normalizeConditionLanguage(value: string) {
+  let result = value.normalize("NFC");
+  for (const [pattern, replacement] of localizedConditionPhrases) result = result.replace(pattern, replacement);
+  return plain(result);
+}
 const endingWords = "puskadenc\\w*|pusbeigu\\s+kadenc\\w*|(?:piln\\w+\\s+)?autentisk\\w+\\s+kadenc\\w*|plagal\\w+\\s+kadenc\\w*|partraukt\\w+\\s+kadenc\\w*";
 
 function endingKind(words: string): PhraseEnding {
@@ -14,7 +41,7 @@ function endingKind(words: string): PhraseEnding {
 }
 
 export function readPeriodConditions(req: PeriodRequirements) {
-  const prompt = plain(req.customPrompt ?? "");
+  const prompt = normalizeConditionLanguage(req.customPrompt ?? "");
   const middleExpression = new RegExp(
     `(?:perioda\\s+vidu|vidu|vidus\\s+kadenc\\w*|pirma\\s+teikuma\\s+beigas)\\s*[:–—-]?\\s*(${endingWords})|(${endingWords})\\s+(?:perioda\\s+vidu|vidu|ka\\s+vidus\\s+kadenc\\w*|pirma\\s+teikuma\\s+beigas)`,
     "i"

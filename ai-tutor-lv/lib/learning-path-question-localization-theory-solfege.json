@@ -1,0 +1,714 @@
+{
+  "Skaitītājs nosaka rakstīto laika vienību skaitu taktī.": [
+    "The numerator indicates the number of written time units in a bar.",
+    "Верхнее число размера указывает количество записанных единиц длительности в такте."
+  ],
+  "Asimetriskā takts bieži sastāv no 2 un 3 vienību grupām.": [
+    "An asymmetric metre often consists of groups of 2 and 3 time units.",
+    "Асимметричный размер часто состоит из групп по 2 и 3 единицы длительности."
+  ],
+  "Katra ceturtdaļnots atbilst četrām sešpadsmitdaļnotīm.": [
+    "Each quarter note is equivalent to four sixteenth notes.",
+    "Одна четвертная нота равна четырём шестнадцатым нотам."
+  ],
+  "Triole: trīs vienādi ilgumi divu parasto ilgumu laikā.": [
+    "A triplet fits three equal note values into the time normally occupied by two.",
+    "Триоль: три равные длительности занимают время двух обычных длительностей."
+  ],
+  "Vienu ceturtdaļnoti": [
+    "One quarter note",
+    "Одну четвертную ноту"
+  ],
+  "Trīs ceturtdaļnotis": [
+    "Three quarter notes",
+    "Три четвертные ноты"
+  ],
+  "Vienu pusnoti": [
+    "One half note",
+    "Одну половинную ноту"
+  ],
+  "3:2 poliritmā viena balss to pašu laika posmu dala trijās, otra divās vienādās daļās.": [
+    "In a 3:2 polyrhythm, one voice divides the same span of time into three equal parts and the other into two.",
+    "В полиритмии 3:2 один голос делит общий отрезок времени на три равные части, а другой — на две."
+  ],
+  "Cik ceturtdaļnošu ilguma ir pilnā 5/4 taktī?": [
+    "How many quarter-note values are in a full 5/4 bar?",
+    "Сколько четвертных длительностей в полном такте 5/4?"
+  ],
+  "Kurš grupējums atbilst 7/8?": [
+    "Which grouping corresponds to 7/8 metre?",
+    "Какая группировка соответствует размеру 7/8?"
+  ],
+  "Cik sešpadsmitdaļnotīs ir ritma ilgums (½ + ¼ + ¼ + 1.5 ceturtdaļnotis)?": [
+    "What is the duration of the rhythm in sixteenth-note values (½ + ¼ + ¼ + 1.5 quarter notes)?",
+    "Какова длительность ритма в шестнадцатых нотах (½ + ¼ + ¼ + 1,5 четвертной ноты)?"
+  ],
+  "Trīs ceturtdaļnošu triole aizņem...": [
+    "A quarter-note triplet (three notes) occupies the time of…",
+    "Триоль из трёх четвертных нот занимает время…"
+  ],
+  "Trīs pusnotis": [
+    "Three half notes",
+    "Три половинные ноты"
+  ],
+  "Kopīgā ciklā 4 un 3 sitieni: attiecība?": [
+    "What is the ratio of 4 and 3 beats in a shared cycle?",
+    "Каково соотношение, если в общем цикле одна партия исполняет 4 удара, а другая — 3?"
+  ],
+  "Cik astotdaļnošu ilguma ir pilnā 7/8 taktī?": [
+    "How many eighth-note values are in a full 7/8 bar?",
+    "Сколько восьмых длительностей в полном такте 7/8?"
+  ],
+  "Kurš grupējums atbilst 8/8?": [
+    "Which grouping corresponds to 8/8 metre?",
+    "Какая группировка соответствует размеру 8/8?"
+  ],
+  "Cik sešpadsmitdaļnotīs ir ritma ilgums (1 + ¼ + ¼ + ½ + ½ ceturtdaļnotis)?": [
+    "What is the duration of the rhythm in sixteenth-note values (1 + ¼ + ¼ + ½ + ½ quarter notes)?",
+    "Какова длительность ритма в шестнадцатых нотах (1 + ¼ + ¼ + ½ + ½ четвертной ноты)?"
+  ],
+  "Cik vienādu trioļu astotdaļnošu ir vienā ceturtdaļnotī?": [
+    "How many equal triplet eighth notes fit into one quarter note?",
+    "Сколько равных триольных восьмых нот помещается в одну четверть?"
+  ],
+  "3:2 ciklā abām balsīm sakrīt sākums un cikla beigas. Vai obligāti sakrīt visi iekšējie sitieni?": [
+    "In a 3:2 cycle, both voices share the beginning and the end. Must all the beats within the cycle coincide?",
+    "В цикле 3:2 начало и конец цикла у обоих голосов совпадают. Обязательно ли совпадают все удары внутри цикла?"
+  ],
+  "Cik sešpadsmitdaļnotīs ir ritma ilgums (1 + ½ + ½ ceturtdaļnotis)?": [
+    "What is the duration of the rhythm in sixteenth-note values (1 + ½ + ½ quarter notes)?",
+    "Какова длительность ритма в шестнадцатых нотах (1 + ½ + ½ четвертной ноты)?"
+  ],
+  "Do♯ un Re♭: attiecība vienmērīgi temperētā sistēmā?": [
+    "What is the relationship between Do♯ and Re♭ in an equal-tempered system?",
+    "Как соотносятся до♯ и ре♭ в равномерно темперированном строе?"
+  ],
+  "Enharmoniskums: vienādi augstumi vienmērīgi temperētā sistēmā, atšķirīgs pieraksts.": [
+    "Enharmonic equivalence: the same pitch in an equal-tempered system, but different notation.",
+    "Энгармонизм: одинаковая высота в равномерно темперированном строе при различной записи."
+  ],
+  "Enharmoniskas skaņas": [
+    "Enharmonically equivalent notes",
+    "Энгармонически равные звуки"
+  ],
+  "Do mažorā Re–Fa♯–La–Do → Sol ir...": [
+    "In C major, Re–Fa♯–La–Do resolving to Sol is…",
+    "В до мажоре ре–фа♯–ля–до с разрешением в соль — это…"
+  ],
+  "Sekundārā dominante ir konkrēta cita akorda dominante, kas īslaicīgi to izceļ.": [
+    "A secondary dominant is the dominant of a particular chord other than the tonic; it temporarily emphasises that chord.",
+    "Побочная доминанта — доминанта определённого аккорда, отличного от тоники; она временно подчёркивает этот аккорд."
+  ],
+  "DD7 (V7/V)": [
+    "DD7 (V7/V)",
+    "DD7 (V7/V)"
+  ],
+  "Cik sešpadsmitdaļnotīs ir ritma ilgums (1.5 + ¼ + ¼ ceturtdaļnotis)?": [
+    "What is the duration of the rhythm in sixteenth-note values (1.5 + ¼ + ¼ quarter notes)?",
+    "Какова длительность ритма в шестнадцатых нотах (1,5 + ¼ + ¼ четвертной ноты)?"
+  ],
+  "Fa♯ un Sol♭: attiecība?": [
+    "What is the relationship between Fa♯ and Sol♭?",
+    "Как соотносятся фа♯ и соль♭?"
+  ],
+  "Fa mažorā Sol–Si–Re–Fa → Do ir...": [
+    "In F major, Sol–Si–Re–Fa resolving to Do is…",
+    "В фа мажоре соль–си–ре–фа с разрешением в до — это…"
+  ],
+  "Cik sešpadsmitdaļnotīs ir ritma ilgums (½ + ½ + ½ + ½ ceturtdaļnotis)?": [
+    "What is the duration of the rhythm in sixteenth-note values (½ + ½ + ½ + ½ quarter notes)?",
+    "Какова длительность ритма в шестнадцатых нотах (½ + ½ + ½ + ½ четвертной ноты)?"
+  ],
+  "Si♯ un Do: attiecība vienā augstumā?": [
+    "What is the relationship between Si♯ and Do at the same pitch?",
+    "Как соотносятся си♯ и до, если они звучат на одной высоте?"
+  ],
+  "Sol mažorā La–Do♯–Mi–Sol → Re ir...": [
+    "In G major, La–Do♯–Mi–Sol resolving to Re is…",
+    "В соль мажоре ля–до♯–ми–соль с разрешением в ре — это…"
+  ],
+  "Secība augšup: Do, Re, Mi, Fa, Sol, La, Si, Do. Lejup tā ir pretēja.": [
+    "Ascending order: Do, Re, Mi, Fa, Sol, La, Si, Do. The descending order is the reverse.",
+    "Восходящая последовательность: до, ре, ми, фа, соль, ля, си, до. Нисходящая последовательность — в обратном порядке."
+  ],
+  "Kura trīs skaņu secība iet augšup pa blakus pakāpēm?": [
+    "Which sequence of three notes ascends by step?",
+    "Какая последовательность из трёх звуков движется поступенно вверх?"
+  ],
+  "Augšup: Do, Re, Mi, Fa, Sol, La, Si.": [
+    "Ascending: Do, Re, Mi, Fa, Sol, La, Si.",
+    "Вверх: до, ре, ми, фа, соль, ля, си."
+  ],
+  "Kura trīs skaņu secība iet lejup pa blakus pakāpēm?": [
+    "Which sequence of three notes descends by step?",
+    "Какая последовательность из трёх звуков движется поступенно вниз?"
+  ],
+  "Lejup skaņu nosaukumu secība ir pretēja.": [
+    "Note names follow the reverse order when descending.",
+    "При движении вниз названия звуков идут в обратном порядке."
+  ],
+  "Kura secība iet augšup pa blakus pakāpēm?": [
+    "Which sequence ascends by step?",
+    "Какая последовательность движется поступенно вверх?"
+  ],
+  "Pēc Fa augšup seko Sol, tad La.": [
+    "Ascending from Fa, the next notes are Sol and then La.",
+    "При движении вверх за фа следует соль, затем ля."
+  ],
+  "Kura secība iet lejup pa blakus pakāpēm?": [
+    "Which sequence descends by step?",
+    "Какая последовательность движется поступенно вниз?"
+  ],
+  "No La lejup seko Sol, tad Fa.": [
+    "Descending from La, the next notes are Sol and then Fa.",
+    "При движении вниз за ля следует соль, затем фа."
+  ],
+  "Pēc Si nākamajā oktāvā ir...": [
+    "After Si, the next note in the following octave is…",
+    "После си в следующей октаве следует…"
+  ],
+  "Skaņu secība cikliski atkārtojas: Si–Do.": [
+    "The order of notes repeats cyclically: Si–Do.",
+    "Последовательность звуков циклически повторяется: си–до."
+  ],
+  "Pabeidz secību: Re–Mi–___": [
+    "Complete the sequence: Re–Mi–___",
+    "Продолжи последовательность: ре–ми–___"
+  ],
+  "No Re augšup ir Mi, tad Fa.": [
+    "Ascending from Re comes Mi, then Fa.",
+    "Вверх от ре следует ми, затем фа."
+  ],
+  "Pabeidz secību: Mi–Re–___": [
+    "Complete the sequence: Mi–Re–___",
+    "Продолжи последовательность: ми–ре–___"
+  ],
+  "No Mi lejup ir Re, tad Do.": [
+    "Descending from Mi comes Re, then Do.",
+    "Вниз от ми следует ре, затем до."
+  ],
+  "Latvijas mūzikas skolu apzīmējumi: C–Do, D–Re, E–Mi, F–Fa, G–Sol, A–La, H–Si.": [
+    "Letter names used in Latvian music schools: C–Do, D–Re, E–Mi, F–Fa, G–Sol, A–La, H–Si.",
+    "Буквенные обозначения в музыкальных школах Латвии: C–до, D–ре, E–ми, F–фа, G–соль, A–ля, H–си."
+  ],
+  "Kura skaņa atbilst burtam G?": [
+    "Which note does the letter G represent?",
+    "Какой звук обозначается буквой G?"
+  ],
+  "G ir Sol.": [
+    "G is Sol.",
+    "G — это соль."
+  ],
+  "Kura skaņa atbilst burtam D?": [
+    "Which note does the letter D represent?",
+    "Какой звук обозначается буквой D?"
+  ],
+  "D ir Re.": [
+    "D is Re.",
+    "D — это ре."
+  ],
+  "Ko Latvijas skolu pierakstā apzīmē burts H?": [
+    "What does the letter H represent in the notation used in Latvian music schools?",
+    "Что обозначает буква H в нотной системе музыкальных школ Латвии?"
+  ],
+  "H apzīmē pamatskaņu Si, B – Si bemolu.": [
+    "H denotes Si natural; B denotes Si flat.",
+    "H обозначает си, а B — си-бемоль."
+  ],
+  "Kura skaņa atbilst burtam E?": [
+    "Which note does the letter E represent?",
+    "Какой звук обозначается буквой E?"
+  ],
+  "E ir Mi.": [
+    "E is Mi.",
+    "E — это ми."
+  ],
+  "Kura skaņa atbilst burtam A?": [
+    "Which note does the letter A represent?",
+    "Какой звук обозначается буквой A?"
+  ],
+  "A ir La.": [
+    "A is La.",
+    "A — это ля."
+  ],
+  "Ko Latvijas mūzikas skolu pierakstā apzīmē B?": [
+    "What does B represent in the notation used in Latvian music schools?",
+    "Что обозначает B в нотной системе музыкальных школ Латвии?"
+  ],
+  "B ir Si bemols; H ir Si.": [
+    "B is Si flat; H is Si natural.",
+    "B — си-бемоль, H — си."
+  ],
+  "Kura skaņa atbilst burtam C?": [
+    "Which note does the letter C represent?",
+    "Какой звук обозначается буквой C?"
+  ],
+  "C ir Do.": [
+    "C is Do.",
+    "C — это до."
+  ],
+  "Cik līniju ir līnijkopā?": [
+    "How many lines are there on a staff?",
+    "Сколько линеек в нотном стане?"
+  ],
+  "Vijoles atslēgā piecas līnijas no apakšas: Mi, Sol, Si, Re, Fa. Starp līnijām: Fa, La, Do, Mi.": [
+    "In treble clef, the five lines from the bottom are Mi, Sol, Si, Re, Fa. The spaces are Fa, La, Do, Mi.",
+    "В скрипичном ключе пять линеек снизу вверх: ми, соль, си, ре, фа. В промежутках: фа, ля, до, ми."
+  ],
+  "Kuru līniju apzīmē vijoles atslēgas Sol?": [
+    "Which staff line is marked as Sol by the treble clef?",
+    "На какой линейке скрипичный ключ обозначает ноту соль?"
+  ],
+  "Otro": [
+    "Second",
+    "Вторую"
+  ],
+  "Pirmo": [
+    "First",
+    "Первую"
+  ],
+  "Trešo": [
+    "Third",
+    "Третью"
+  ],
+  "Piekto": [
+    "Fifth",
+    "Пятую"
+  ],
+  "Kura skaņa attēlota uz līnijkopas vijoles atslēgā?": [
+    "Which note is shown on the staff in treble clef?",
+    "Какая нота показана на нотном стане со скрипичным ключом?"
+  ],
+  "Uz kuras līnijas atrodas Si?": [
+    "On which line is Si located?",
+    "На какой линейке находится си?"
+  ],
+  "Trešās": [
+    "Third",
+    "На третьей"
+  ],
+  "Otrās": [
+    "Second",
+    "На второй"
+  ],
+  "Ceturtās": [
+    "Fourth",
+    "На четвёртой"
+  ],
+  "Piektās": [
+    "Fifth",
+    "На пятой"
+  ],
+  "Cik atstarpju ir starp piecām līnijām?": [
+    "How many spaces are there between the five lines?",
+    "Сколько промежутков между пятью линейками?"
+  ],
+  "Kuru skaņu norāda vijoles atslēga otrajā līnijā?": [
+    "Which note does the treble clef indicate on the second line?",
+    "Какую ноту скрипичный ключ обозначает на второй линейке?"
+  ],
+  "Uz kuras no piecām līnijām atrodas Fa vijoles atslēgā?": [
+    "On which of the five lines is Fa in treble clef?",
+    "На какой из пяти линеек находится фа в скрипичном ключе?"
+  ],
+  "Kā skaita līnijkopas līnijas?": [
+    "In which direction do we count staff lines?",
+    "В каком направлении считают линейки нотного стана?"
+  ],
+  "No apakšas uz augšu": [
+    "From bottom to top",
+    "Снизу вверх"
+  ],
+  "No augšas uz leju": [
+    "From top to bottom",
+    "Сверху вниз"
+  ],
+  "No kreisās uz labo": [
+    "From left to right",
+    "Слева направо"
+  ],
+  "Kā citādi sauc vijoles atslēgu?": [
+    "What is another name for the treble clef?",
+    "Как ещё называют скрипичный ключ?"
+  ],
+  "Sol atslēga": [
+    "G clef",
+    "Ключ соль"
+  ],
+  "Fa atslēga": [
+    "F clef",
+    "Ключ фа"
+  ],
+  "Do atslēga": [
+    "C clef",
+    "Ключ до"
+  ],
+  "Uz kuras no piecām līnijām atrodas Mi vijoles atslēgā?": [
+    "On which of the five lines is Mi in treble clef?",
+    "На какой из пяти линеек находится ми в скрипичном ключе?"
+  ],
+  "Pirmās": [
+    "First",
+    "На первой"
+  ],
+  "Mazā nona aptver 13 pustoņus.": [
+    "A minor ninth spans 13 semitones.",
+    "Малая нона охватывает 13 полутонов."
+  ],
+  "Mazā decīma aptver 15 pustoņus.": [
+    "A minor tenth spans 15 semitones.",
+    "Малая децима охватывает 15 полутонов."
+  ],
+  "Lielā nona aptver 14 pustoņus.": [
+    "A major ninth spans 14 semitones.",
+    "Большая нона охватывает 14 полутонов."
+  ],
+  "Lielā decīma aptver 16 pustoņus.": [
+    "A major tenth spans 16 semitones.",
+    "Большая децима охватывает 16 полутонов."
+  ],
+  "Noklausies mažora gammu un pēdējo atsevišķo skaņu. Kura ir pēdējās skaņas pakāpe?": [
+    "Listen to the major scale and the final note played separately. Which scale degree is the final note?",
+    "Прослушай мажорную гамму и последний отдельно сыгранный звук. Какая ступень соответствует последнему звуку?"
+  ],
+  "Noklausies harmoniskā minora gammu un pēdējo atsevišķo skaņu. Kura ir pēdējās skaņas pakāpe?": [
+    "Listen to the harmonic minor scale and the final note played separately. Which scale degree is the final note?",
+    "Прослушай гармоническую минорную гамму и последний отдельно сыгранный звук. Какая ступень соответствует последнему звуку?"
+  ],
+  "Nosaki septakorda veidu pamatveidā pēc dzirdes.": [
+    "Identify the type of seventh chord in root position by ear.",
+    "Определи на слух вид септаккорда в основном виде."
+  ],
+  "Pirmais akords ir mažora tonika; pēc pauzes skan trīs akordi. Nosaki šo triju akordu funkciju secību.": [
+    "The first chord is the major tonic; after a pause, three chords follow. Identify the sequence of functions of those three chords.",
+    "Первый аккорд — мажорная тоника; после паузы звучат три аккорда. Определи последовательность функций этих трёх аккордов."
+  ],
+  "Nosaki trīs intervālu secību, katrs atdalīts ar pauzi.": [
+    "Identify the sequence of three intervals, each separated by a pause.",
+    "Определи последовательность трёх интервалов, разделённых паузами."
+  ],
+  "Cik sešpadsmitdaļnotīs ir attēlotā fragmenta kopējais ilgums?": [
+    "What is the total duration of the illustrated passage in sixteenth-note values?",
+    "Какова общая длительность изображённого фрагмента в шестнадцатых нотах?"
+  ],
+  "Saskaiti arī pauzes; ceturtdaļnots = 4 sešpadsmitdaļnotis.": [
+    "Include the rests; a quarter note equals 4 sixteenth notes.",
+    "Учитывай и паузы; четвертная нота равна 4 шестнадцатым."
+  ],
+  "Cik sešpadsmitdaļnotis ietilpst šajā attēlotajā ritmā?": [
+    "How many sixteenth-note values fit into the rhythm shown?",
+    "Сколько шестнадцатых длительностей содержится в показанном ритме?"
+  ],
+  "Ieskaiti skaņas un pauzes; viena astotdaļnots = divas sešpadsmitdaļnotis.": [
+    "Include the notes and rests; one eighth note equals two sixteenth notes.",
+    "Учитывай ноты и паузы; одна восьмая нота равна двум шестнадцатым."
+  ],
+  "Cik sešpadsmitdaļnošu ilguma vēl trūkst līdz pilnai 4/4 taktij?": [
+    "How many sixteenth-note values are still needed to complete the 4/4 bar?",
+    "Сколько шестнадцатых длительностей не хватает до полного такта 4/4?"
+  ],
+  "4/4 taktī ir 16 sešpadsmitdaļnošu ilguma; atņem attēloto notu un paužu ilgumus.": [
+    "A 4/4 bar contains 16 sixteenth-note values; subtract the duration of the notes and rests shown.",
+    "В такте 4/4 содержится 16 шестнадцатых длительностей; вычти длительности показанных нот и пауз."
+  ],
+  "Ritms sākas astotdaļā, tad nots uz vājās puses turpinās pāri nākamajam sitienam. Kāds paņēmiens?": [
+    "The rhythm begins with an eighth note, then a note on the weak subdivision continues across the next beat. Which technique is this?",
+    "Ритм начинается с восьмой ноты, затем нота на слабой половине доли тянется через начало следующей доли. Как называется этот приём?"
+  ],
+  "Sinkope rodas, kad uzsvars vai skaņas ilgums pārceļas no vājas taktsdaļas pāri stiprākai.": [
+    "Syncopation occurs when an accent is placed on a weak part of the metre or a sustained note continues from a weak part across a stronger one.",
+    "Синкопа возникает, когда акцент приходится на слабую часть такта или звук, начавшийся на слабой части, продолжается через более сильную."
+  ],
+  "Sinkope": [
+    "Syncopation",
+    "Синкопа"
+  ],
+  "Burtisks vienmērīgs pulss": [
+    "Strictly regular pulse",
+    "Строго равномерный пульс"
+  ],
+  "Kāds grupējums iespējams 5/4?": [
+    "Which grouping is possible in 5/4 metre?",
+    "Какая группировка возможна в размере 5/4?"
+  ],
+  "5/4 taktī ir piecas ceturtdaļnotis; tās var grupēt 2+3 vai 3+2.": [
+    "A 5/4 bar contains five quarter-note values; they can be grouped as 2+3 or 3+2.",
+    "В такте 5/4 пять четвертных длительностей; их можно группировать как 2+3 или 3+2."
+  ],
+  "Kura shēma sākot no stiprā pulsa sitiena var radīt sinkopi, ja skaņas skan norādītajos ilgumos?": [
+    "Which pattern can produce syncopation when starting on a strong beat, if the notes sound for the indicated durations?",
+    "Какая схема может создать синкопу при начале на сильной доле, если звуки выдерживаются указанные длительности?"
+  ],
+  "Cik sešpadsmitdaļnošu ilguma ir 5/4 taktī?": [
+    "How many sixteenth-note values are in a 5/4 bar?",
+    "Сколько шестнадцатых длительностей в такте 5/4?"
+  ],
+  "Vai sinkope nozīmē, ka jāmaina visa skaņdarba temps?": [
+    "Does syncopation mean that the tempo of the entire piece must change?",
+    "Означает ли синкопа, что нужно изменить темп всего произведения?"
+  ],
+  "Vai 5/4 grupējums var būt 3+2?": [
+    "Can 5/4 be grouped as 3+2?",
+    "Можно ли сгруппировать размер 5/4 как 3+2?"
+  ],
+  "Kāda ir otrā skaņa, salīdzinot ar pirmo?": [
+    "How does the pitch of the second note compare with the first?",
+    "Какова высота второго звука по сравнению с первым?"
+  ],
+  "Otrā skaņa ir augstāka par pirmo.": [
+    "The second note is higher than the first.",
+    "Второй звук выше первого."
+  ],
+  "Augstāka": [
+    "Higher",
+    "Выше"
+  ],
+  "Zemāka": [
+    "Lower",
+    "Ниже"
+  ],
+  "Tāda pati": [
+    "Same pitch",
+    "Той же высоты"
+  ],
+  "Otrā skaņa ir zemāka par pirmo.": [
+    "The second note is lower than the first.",
+    "Второй звук ниже первого."
+  ],
+  "Abām skaņām ir vienāds augstums.": [
+    "Both notes have the same pitch.",
+    "Оба звука имеют одинаковую высоту."
+  ],
+  "Cik vienmērīgus sitienus dzirdi?": [
+    "How many regular beats do you hear?",
+    "Сколько равномерных ударов ты слышишь?"
+  ],
+  "Vai skaņas atkārtojas vienmērīgā pulsā?": [
+    "Do the sounds repeat with a steady pulse?",
+    "Повторяются ли звуки с равномерным пульсом?"
+  ],
+  "Starp sitieniem ir vienādi laika intervāli.": [
+    "The intervals of time between beats are equal.",
+    "Промежутки времени между ударами одинаковы."
+  ],
+  "Starp dažiem sitieniem ir atšķirīgs laika intervāls.": [
+    "Some of the intervals of time between beats differ.",
+    "Некоторые промежутки времени между ударами различаются."
+  ],
+  "Noklausies divas sitienu grupas. Kura ir ātrāka?": [
+    "Listen to two groups of beats. Which one is faster?",
+    "Прослушай две группы ударов. Какая звучит быстрее?"
+  ],
+  "Ātrākā tempā starp vienmērīgiem sitieniem ir īsāks laiks.": [
+    "At a faster tempo, the time between regular beats is shorter.",
+    "При более быстром темпе промежутки между равномерными ударами короче."
+  ],
+  "Otrais": [
+    "Second",
+    "Второй"
+  ],
+  "Pirmais": [
+    "First",
+    "Первый"
+  ],
+  "No tonikas skaitām 1. pakāpi; attālums 0 pustoņi.": [
+    "Count to scale degree 1 from the tonic; the distance is 0 semitones.",
+    "Считаем от тоники до 1-й ступени; расстояние — 0 полутонов."
+  ],
+  "No tonikas skaitām 2. pakāpi; attālums 2 pustoņi.": [
+    "Count to scale degree 2 from the tonic; the distance is 2 semitones.",
+    "Считаем от тоники до 2-й ступени; расстояние — 2 полутона."
+  ],
+  "No tonikas skaitām 7. pakāpi; attālums 11 pustoņi.": [
+    "Count to scale degree 7 from the tonic; the distance is 11 semitones.",
+    "Считаем от тоники до 7-й ступени; расстояние — 11 полутонов."
+  ],
+  "No tonikas skaitām 3. pakāpi; attālums 3 pustoņi.": [
+    "Count to scale degree 3 from the tonic; the distance is 3 semitones.",
+    "Считаем от тоники до 3-й ступени; расстояние — 3 полутона."
+  ],
+  "No tonikas skaitām 6. pakāpi; attālums 8 pustoņi.": [
+    "Count to scale degree 6 from the tonic; the distance is 8 semitones.",
+    "Считаем от тоники до 6-й ступени; расстояние — 8 полутонов."
+  ],
+  "No tonikas skaitām 3. pakāpi; attālums 4 pustoņi.": [
+    "Count to scale degree 3 from the tonic; the distance is 4 semitones.",
+    "Считаем от тоники до 3-й ступени; расстояние — 4 полутона."
+  ],
+  "No tonikas skaitām 4. pakāpi; attālums 5 pustoņi.": [
+    "Count to scale degree 4 from the tonic; the distance is 5 semitones.",
+    "Считаем от тоники до 4-й ступени; расстояние — 5 полутонов."
+  ],
+  "No tonikas skaitām 5. pakāpi; attālums 7 pustoņi.": [
+    "Count to scale degree 5 from the tonic; the distance is 7 semitones.",
+    "Считаем от тоники до 5-й ступени; расстояние — 7 полутонов."
+  ],
+  "No tonikas skaitām 6. pakāpi; attālums 9 pustoņi.": [
+    "Count to scale degree 6 from the tonic; the distance is 9 semitones.",
+    "Считаем от тоники до 6-й ступени; расстояние — 9 полутонов."
+  ],
+  "Pustoņi no pamatskaņas: 0, 4, 7, 11.": [
+    "Semitones above the root: 0, 4, 7, 11.",
+    "Полутоны от основного тона: 0, 4, 7, 11."
+  ],
+  "Pustoņi no pamatskaņas: 0, 3, 7, 10.": [
+    "Semitones above the root: 0, 3, 7, 10.",
+    "Полутоны от основного тона: 0, 3, 7, 10."
+  ],
+  "Pustoņi no pamatskaņas: 0, 3, 6, 10.": [
+    "Semitones above the root: 0, 3, 6, 10.",
+    "Полутоны от основного тона: 0, 3, 6, 10."
+  ],
+  "Pustoņi no pamatskaņas: 0, 4, 8, 10.": [
+    "Semitones above the root: 0, 4, 8, 10.",
+    "Полутоны от основного тона: 0, 4, 8, 10."
+  ],
+  "Pustoņi no pamatskaņas: 0, 3, 6, 9.": [
+    "Semitones above the root: 0, 3, 6, 9.",
+    "Полутоны от основного тона: 0, 3, 6, 9."
+  ],
+  "Pustoņi no pamatskaņas: 0, 4, 8, 11.": [
+    "Semitones above the root: 0, 4, 8, 11.",
+    "Полутоны от основного тона: 0, 4, 8, 11."
+  ],
+  "Pustoņi no pamatskaņas: 0, 4, 7, 10.": [
+    "Semitones above the root: 0, 4, 7, 10.",
+    "Полутоны от основного тона: 0, 4, 7, 10."
+  ],
+  "Pustoņi no pamatskaņas: 0, 3, 7, 11.": [
+    "Semitones above the root: 0, 3, 7, 11.",
+    "Полутоны от основного тона: 0, 3, 7, 11."
+  ],
+  "Funkcijas: T–D–T.": [
+    "Functions: T–D–T.",
+    "Функции: T–D–T."
+  ],
+  "Funkcijas: S–T–D.": [
+    "Functions: S–T–D.",
+    "Функции: S–T–D."
+  ],
+  "Funkcijas: T–T–D.": [
+    "Functions: T–T–D.",
+    "Функции: T–T–D."
+  ],
+  "Funkcijas: S–S–T.": [
+    "Functions: S–S–T.",
+    "Функции: S–S–T."
+  ],
+  "Funkcijas: D–D–T.": [
+    "Functions: D–D–T.",
+    "Функции: D–D–T."
+  ],
+  "Funkcijas: S–D–T.": [
+    "Functions: S–D–T.",
+    "Функции: S–D–T."
+  ],
+  "Funkcijas: D–T–S.": [
+    "Functions: D–T–S.",
+    "Функции: D–T–S."
+  ],
+  "Funkcijas: D–T–T.": [
+    "Functions: D–T–T.",
+    "Функции: D–T–T."
+  ],
+  "Funkcijas: S–D–S.": [
+    "Functions: S–D–S.",
+    "Функции: S–D–S."
+  ],
+  "Funkcijas: T–S–S.": [
+    "Functions: T–S–S.",
+    "Функции: T–S–S."
+  ],
+  "Funkcijas: T–S–D.": [
+    "Functions: T–S–D.",
+    "Функции: T–S–D."
+  ],
+  "Funkcijas: T–D–S.": [
+    "Functions: T–D–S.",
+    "Функции: T–D–S."
+  ],
+  "Funkcijas: T–S–T.": [
+    "Functions: T–S–T.",
+    "Функции: T–S–T."
+  ],
+  "Funkcijas: D–S–T.": [
+    "Functions: D–S–T.",
+    "Функции: D–S–T."
+  ],
+  "Funkcijas: S–T–S.": [
+    "Functions: S–T–S.",
+    "Функции: S–T–S."
+  ],
+  "Secība: Mazā sekunda → Lielā terca → Tīrā kvinta.": [
+    "Sequence: minor second → major third → perfect fifth.",
+    "Последовательность: малая секунда → большая терция → чистая квинта."
+  ],
+  "Secība: Mazā seksta → Tīrā kvarta → Mazā septīma.": [
+    "Sequence: minor sixth → perfect fourth → minor seventh.",
+    "Последовательность: малая секста → чистая кварта → малая септима."
+  ],
+  "Secība: Mazā nona → Tīrā kvarta → Mazā decīma.": [
+    "Sequence: minor ninth → perfect fourth → minor tenth.",
+    "Последовательность: малая нона → чистая кварта → малая децима."
+  ],
+  "Secība: Tīrā prīma → Lielā sekunda → Tīrā oktāva.": [
+    "Sequence: perfect unison → major second → perfect octave.",
+    "Последовательность: чистая прима → большая секунда → чистая октава."
+  ],
+  "Secība: Lielā septīma → Tīrā kvarta → Mazā terca.": [
+    "Sequence: major seventh → perfect fourth → minor third.",
+    "Последовательность: большая септима → чистая кварта → малая терция."
+  ],
+  "Secība: Lielā sekunda → Mazā terca → Tīrā kvarta.": [
+    "Sequence: major second → minor third → perfect fourth.",
+    "Последовательность: большая секунда → малая терция → чистая кварта."
+  ],
+  "Secība: Lielā seksta → Tīrā kvinta → Lielā septīma.": [
+    "Sequence: major sixth → perfect fifth → major seventh.",
+    "Последовательность: большая секста → чистая квинта → большая септима."
+  ],
+  "Secība: Lielā nona → Tīrā kvinta → Lielā decīma.": [
+    "Sequence: major ninth → perfect fifth → major tenth.",
+    "Последовательность: большая нона → чистая квинта → большая децима."
+  ],
+  "Secība: Tīrā oktāva → Mazā terca → Mazā sekunda.": [
+    "Sequence: perfect octave → minor third → minor second.",
+    "Последовательность: чистая октава → малая терция → малая секунда."
+  ],
+  "Secība: Mazā seksta → Lielā terca → Mazā septīma.": [
+    "Sequence: minor sixth → major third → minor seventh.",
+    "Последовательность: малая секста → большая терция → малая септима."
+  ],
+  "Secība: Mazā terca → Tīrā kvinta → Tīrā oktāva.": [
+    "Sequence: minor third → perfect fifth → perfect octave.",
+    "Последовательность: малая терция → чистая квинта → чистая октава."
+  ],
+  "Secība: Mazā septīma → Lielā terca → Mazā seksta.": [
+    "Sequence: minor seventh → major third → minor sixth.",
+    "Последовательность: малая септима → большая терция → малая секста."
+  ],
+  "Secība: Mazā decīma → Mazā seksta → Mazā nona.": [
+    "Sequence: minor tenth → minor sixth → minor ninth.",
+    "Последовательность: малая децима → малая секста → малая нона."
+  ],
+  "Secība: Lielā terca → Lielā seksta → Tīrā prīma.": [
+    "Sequence: major third → major sixth → perfect unison.",
+    "Последовательность: большая терция → большая секста → чистая прима."
+  ],
+  "Secība: Tīrā kvinta → Lielā nona → Lielā sekunda.": [
+    "Sequence: perfect fifth → major ninth → major second.",
+    "Последовательность: чистая квинта → большая нона → большая секунда."
+  ],
+  "Secība: Mazā terca → Tīrā kvarta → Mazā seksta.": [
+    "Sequence: minor third → perfect fourth → minor sixth.",
+    "Последовательность: малая терция → чистая кварта → малая секста."
+  ],
+  "Secība: Lielā terca → Tīrā kvinta → Lielā seksta.": [
+    "Sequence: major third → perfect fifth → major sixth.",
+    "Последовательность: большая терция → чистая квинта → большая секста."
+  ],
+  "Secība: Tīrā kvinta → Lielā septīma → Lielā sekunda.": [
+    "Sequence: perfect fifth → major seventh → major second.",
+    "Последовательность: чистая квинта → большая септима → большая секунда."
+  ]
+}

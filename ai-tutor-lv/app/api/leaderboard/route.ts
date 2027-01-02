@@ -32,7 +32,7 @@ export async function GET(request: Request) {
       console.error("Failed to load leaderboard:", error);
       if (error.code === "PGRST202") {
         return Response.json(
-          { error: "Līderu saraksta datubāzes funkcija nav instalēta. Pieteic Augšup līmeņa shēmas migrāciju." },
+          { error: "Līderu saraksta datubāzes funkcija nav instalēta. Jāizpilda nepieciešamā datubāzes shēmas migrācija." },
           { status: 503, headers: { "Cache-Control": "no-store" } }
         );
       }

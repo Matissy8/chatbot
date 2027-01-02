@@ -5,6 +5,8 @@ import { apiErrorResponse } from "@/lib/api-error";
 import { GUEST_COOKIE_NAME, isGuestModeEnabled } from "@/lib/guest-mode";
 import { createClient } from "@/lib/supabase/server";
 import { cancelReservation, confirmReservation, reserveDailyUsage } from "@/lib/usage-reservation";
+import { resolveSelectedLanguage } from "@/lib/music/detect-language";
+import { buildOutputLanguageInstruction } from "@/lib/music/tutor-modes";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -41,7 +43,7 @@ function parseTurns(value: unknown): ChatTurn[] | null {
 }
 
 async function handlePost(request: Request) {
-  let body: { messages?: unknown; image?: unknown };
+  let body: { messages?: unknown; image?: unknown; language?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -75,6 +77,9 @@ async function handlePost(request: Request) {
     return Response.json({ error: "AI viktorīnai nepieciešama konfigurēta AI atslēga." }, { status: 503 });
   }
 
+  const profile = body.language !== "lv" && body.language !== "en" && body.language !== "ru"
+    ? (await supabase.from("profiles").select("language").eq("id", user.id).maybeSingle()).data : null;
+  const language = resolveSelectedLanguage(body.language, profile?.language);
   const reservation = await reserveDailyUsage(user.id);
   if (reservation instanceof Response) return reservation;
   let reservationSettled = reservation.reservationId === null;
@@ -89,7 +94,7 @@ async function handlePost(request: Request) {
     const { text } = await generateText({
       model: getConfiguredModel(),
       ...aiRequestOptions(50_000, 1200, request.signal),
-      system: withLatvianStyle(SYSTEM_PROMPT),
+      system: `${language === "lv" ? withLatvianStyle(SYSTEM_PROMPT) : SYSTEM_PROMPT} ${buildOutputLanguageInstruction(language)}`,
       messages,
     });
     if (!text.trim()) throw new Error("Empty AI response");

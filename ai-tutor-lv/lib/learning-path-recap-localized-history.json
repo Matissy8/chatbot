@@ -1,0 +1,172 @@
+{
+  "history:genres": {
+    "en": [
+      "A genre describes the type of composition and often its purpose. A song is associated with singing, a dance with rhythmic movement, and a march with marching. Opera combines singing and stage action; dance is essential in ballet.",
+      "Musical form describes the structure of a composition. Repetition helps us recognise familiar material; contrast introduces new material. In simple ternary form, the opening section returns after a contrasting middle section (ABA)."
+    ],
+    "ru": [
+      "Жанр характеризует вид музыкального произведения, а часто и его назначение. Песня связана с пением, танец — с ритмическим движением, марш — с шагом. Опера объединяет пение и сценическое действие; в балете важен танец.",
+      "Музыкальная форма характеризует строение произведения. Повторение помогает узнавать знакомый материал, контраст вводит новый. В простой трёхчастной форме начальная часть возвращается после контрастной средней части (ABA)."
+    ]
+  },
+  "history:folk": {
+    "en": [
+      "Latvian traditional music is associated with seasonal festivals, work, family celebrations and other community traditions. Folk songs, singing games, dances and instrumental music often have no known individual author.",
+      "The kokle is a traditional plucked string instrument. Folk songs can be sung in unison or in several parts. The Song and Dance Festival tradition includes both folk heritage and works by professional composers."
+    ],
+    "ru": [
+      "Латышская традиционная музыка связана с календарными праздниками, трудом, семейными торжествами и другими общинными традициями. У народных песен, игр с пением, танцев и инструментальной музыки часто нет известного индивидуального автора.",
+      "Кокле — традиционный струнный щипковый инструмент. Народные песни можно петь в один голос или многоголосно. Традиция Праздника песни и танца включает как народное наследие, так и произведения профессиональных композиторов."
+    ]
+  },
+  "history:early": {
+    "en": [
+      "In the ancient world, music was associated with religion, theatre, education and ceremonies. In medieval Europe, polyphony gradually developed alongside monophonic church singing. Songs and dances were important in secular music.",
+      "The Renaissance cultivated vocal polyphony, imitation (a theme appears successively in different voices), polyphonic masses, motets and secular madrigals. These periods overlap depending on place and genre."
+    ],
+    "ru": [
+      "В античном мире музыка была связана с религией, театром, образованием и церемониями. В европейском Средневековье наряду с одноголосным церковным пением постепенно развивалось многоголосие. В светской музыке важное место занимали песни и танцы.",
+      "В эпоху Возрождения развивались вокальная полифония, имитация (тема последовательно появляется в разных голосах), многоголосные мессы, мотеты и светские мадригалы. Границы этих периодов перекрываются в зависимости от региона и жанра."
+    ]
+  },
+  "history:baroque": {
+    "en": [
+      "The Baroque in European music lasted approximately from 1600 to 1750. Characteristic features include basso continuo, contrast, polyphonic textures and new theatrical and instrumental genres. Basso continuo is a bass line with a harmonic realisation.",
+      "J. S. Bach (1685–1750) cultivated the fugue, cantata and instrumental genres; G. F. Handel (1685–1759) is known for operas and oratorios; A. Vivaldi (1678–1741) is known for concertos."
+    ],
+    "ru": [
+      "Барокко в европейской музыке охватывает приблизительно 1600–1750 годы. Характерны бассо континуо, контрасты, полифоническая фактура и новые сценические и инструментальные жанры. Бассо континуо — басовая линия, по которой реализуется гармоническое сопровождение.",
+      "И. С. Бах (1685–1750) развивал фугу, кантату и инструментальные жанры; Г. Ф. Гендель (1685–1759) известен операми и ораториями; А. Вивальди (1678–1741) — концертами."
+    ]
+  },
+  "history:classical": {
+    "en": [
+      "The Classical period dates roughly from the second half of the 18th century to the early 19th century: clear themes, regular phrases and balanced forms. The symphony, string quartet and sonata became important instrumental genres. In sonata form, the exposition presents the themes, the development works out that thematic material, and the recapitulation brings back thematic material.",
+      "Haydn (1732–1809), Mozart (1756–1791) and Beethoven (1770–1827) are associated with Viennese Classicism. Beethoven's work also marks the transition to Romanticism."
+    ],
+    "ru": [
+      "Классицизм — приблизительно вторая половина XVIII и начало XIX века: ясные темы, регулярные фразы и уравновешенные формы. Симфония, струнный квартет и соната стали важными инструментальными жанрами. В сонатной форме экспозиция излагает темы, разработка развивает их, а реприза возвращает тематический материал.",
+      "Гайдн (1732–1809), Моцарт (1756–1791) и Бетховен (1770–1827) связаны с венской классической школой. Творчество Бетховена также отмечает переход к романтизму."
+    ]
+  },
+  "history:romantic": {
+    "en": [
+      "Nineteenth-century Romantic music emphasises individuality, a variety of emotions, programmatic elements and virtuosity. Chromaticism, colourful harmony and orchestration are used increasingly widely.",
+      "Schubert (1797–1828) cultivated the art song; Chopin (1810–1849) especially piano music; Liszt (1811–1886) piano virtuosity and the symphonic poem. Schumann, Mendelssohn Bartholdy and Brahms are other important composers of the period. Hector Berlioz's Symphonie fantastique is programmatic symphonic music."
+    ],
+    "ru": [
+      "Музыка романтизма XIX века подчёркивает индивидуальность, разнообразие эмоций, программность и виртуозность. Всё шире используются хроматика, красочная гармония и оркестровка.",
+      "Шуберт (1797–1828) развивал жанр художественной песни; Шопен (1810–1849) — прежде всего фортепианную музыку; Лист (1811–1886) — фортепианную виртуозность и симфоническую поэму. Шуман, Мендельсон-Бартольди и Брамс — другие важные композиторы эпохи. «Фантастическая симфония» Гектора Берлиоза относится к программной симфонической музыке."
+    ]
+  },
+  "history:opera": {
+    "en": [
+      "Opera combines singing, orchestra, stage action and drama; dance and movement are central to ballet. Nineteenth-century opera traditions varied: Italian bel canto and Verdi's dramaturgy (La traviata, Aida, Rigoletto), Wagner's music drama, and the Russian national school.",
+      "A leitmotif is a recurring musical element associated with a person, idea or situation. In national styles, composers drew on a variety of cultural and folk-music sources of inspiration."
+    ],
+    "ru": [
+      "Опера объединяет пение, оркестр, сценическое действие и драматургию; в центре балета — танец и движение. Оперные традиции XIX века были разнообразны: итальянское бельканто и драматургия Верди («Травиата», «Аида», «Риголетто»), музыкальная драма Вагнера, русская национальная школа.",
+      "Лейтмотив — повторяющийся музыкальный элемент, связанный с персонажем, идеей или ситуацией. В национальных стилях композиторы черпали вдохновение в разных источниках культуры и народной музыки."
+    ]
+  },
+  "history:latvia": {
+    "en": [
+      "Latvian professional music developed in close connection with choral culture, the Song Festival and the establishment of professional education. Baumaņu Kārlis is the author of the Latvian national anthem; Jāzeps Vītols is important in choral music and education.",
+      "Emīls Dārziņš is associated with choral and solo songs, for example the choral ballad Lauztās priedes (Broken Pines); Alfrēds Kalniņš with opera and song; and Jānis Mediņš with opera and instrumental music. In the second half of the 20th century and in contemporary Latvian music, a variety of styles developed."
+    ],
+    "ru": [
+      "Латвийская профессиональная музыка развивалась в тесной связи с хоровой культурой, Праздником песни и становлением профессионального образования. Бауманю Карлис — автор государственного гимна Латвии; Язеп Витолс внёс важный вклад в хоровую музыку и образование.",
+      "Эмилс Дарзиньш связан с хоровой и сольной песней, например с хоровой балладой «Сломанные сосны» (Lauztās priedes); Алфредс Калниньш — с оперой и песней; Янис Мединьш — с оперой и инструментальной музыкой. Во второй половине XX века и в современной латышской музыке развивались разнообразные стили."
+    ]
+  },
+  "history:modern": {
+    "en": [
+      "In late 19th- and 20th-century music, Impressionism, Expressionism, Neoclassicism, and various tendencies in Modernism, the avant-garde, Minimalism and electronic music existed side by side. These styles do not form one strict sequence.",
+      "Debussy and Ravel are associated with refinement of musical colour and sonority; Schoenberg, Berg and Webern with the Second Viennese School; Stravinsky with various styles, including rhythmic innovation and Neoclassicism. American Minimalism is also represented by Steve Reich and Philip Glass."
+    ],
+    "ru": [
+      "В музыке конца XIX и XX века одновременно существовали импрессионизм, экспрессионизм, неоклассицизм, различные течения модернизма, авангарда, минимализма и электронной музыки. Эти стили не образуют одной строгой последовательности.",
+      "Дебюсси и Равель связаны с изысканностью музыкальной краски и звучания; Шёнберг, Берг и Веберн — с Новой венской школой; Стравинский — с разными стилями, в том числе с новаторской ритмикой и неоклассицизмом. Американский минимализм представляют также Стив Райх и Филип Гласс."
+    ]
+  },
+  "history:listening": {
+    "en": [
+      "At the end of the music literature course, compare genre, instrumentation, form and period style. It is not always possible to identify a period from one timbre or one feature alone.",
+      "This assessment uses descriptions of musical observations rather than recordings of protected compositions. Listening to actual repertoire with your teacher complements the analysis."
+    ],
+    "ru": [
+      "В конце курса музыкальной литературы сравни жанр, инструментовку, форму и стилистические особенности эпохи. По одному тембру или одному признаку не всегда можно определить эпоху.",
+      "В этой проверке используются словесные описания музыкальных наблюдений, а не записи произведений, охраняемых авторским правом. Прослушивание реального репертуара с преподавателем дополняет анализ."
+    ]
+  },
+  "history:high-old": {
+    "en": [
+      "In the early stages of Western European music history, the roles of notation, genres and institutions changed. Ancient Greek music theory later influenced European tradition. Medieval church chant and early polyphony developed techniques of multipart music-making. The Renaissance cultivated imitative polyphony and vocal culture.",
+      "In the early Baroque, opera and accompanied monody developed in Italy; counterpoint also continued, and later the concerto, suite, sonata and oratorio were cultivated. Handel's Messiah is an oratorio, Vivaldi's The Four Seasons a cycle of violin concertos, and Bach's The Well-Tempered Clavier a cycle of preludes and fugues. Analyse the genre and historical context rather than relying on one supposed stylistic feature."
+    ],
+    "ru": [
+      "На ранних этапах истории западноевропейской музыки менялась роль нотной записи, жанров и музыкальных учреждений. Идеи древнегреческой музыкальной теории позднее оказали влияние на европейскую традицию. Средневековое церковное пение и ранняя полифония способствовали развитию техники многоголосия. В эпоху Возрождения развивались имитационная полифония и вокальная культура.",
+      "В начале барокко в Италии развивались опера и монодия с сопровождением; наряду с ними сохранялся контрапункт, а позднее развились концерт, сюита, соната и оратория. «Мессия» Генделя — оратория, «Времена года» Вивальди — цикл скрипичных концертов, «Хорошо темперированный клавир» Баха — цикл прелюдий и фуг. Анализируй жанр и исторический контекст, а не опирайся на один предполагаемый стилевой признак."
+    ]
+  },
+  "history:high-classical": {
+    "en": [
+      "The varied genres of the Classical period are based on periodic phrasing, thematic contrast, tonal-harmonic relationships and the development of cyclic forms. Haydn's quartets and symphonies, Mozart's operas and concertos, and Beethoven's symphonies and sonatas demonstrate different solutions within one historical context. Mozart's The Magic Flute is a Singspiel with spoken dialogue, and The Marriage of Figaro is an opera buffa. Beethoven's Symphony No. 3 is the Eroica, No. 6 is the Pastoral, and the finale of Symphony No. 9 features a choir.",
+      "It is not enough merely to name the composer in an analysis: substantiate the periodic phrasing, texture, thematic development and function of the genre."
+    ],
+    "ru": [
+      "В основе разнообразных жанров классицизма лежат периодичность, тематический контраст, гармонико-тональные отношения и развитие циклических форм. Квартеты и симфонии Гайдна, оперы и концерты Моцарта, симфонии и сонаты Бетховена показывают разные решения в одном историческом контексте. «Волшебная флейта» Моцарта — зингшпиль с разговорными диалогами, «Свадьба Фигаро» — опера-буффа. Третья симфония Бетховена — «Героическая», шестая — «Пасторальная», в финале девятой звучит хор.",
+      "В анализе недостаточно назвать композитора: обоснуй периодичность, фактуру, тематическое развитие и функцию жанра."
+    ]
+  },
+  "history:high-romantic": {
+    "en": [
+      "Major tendencies in Romantic music include the art song, programme symphonic music, piano miniature and virtuoso concerto; the tradition of absolute music developed alongside them. Schubert's song cycles, Chopin's piano genres, Liszt's and Berlioz's programme music, Brahms's four symphonies, chamber music and A German Requiem demonstrate different possibilities within these genres.",
+      "National schools and opera: Verdi, Wagner, Mussorgsky, Tchaikovsky, Smetana and Dvořák. Not all composers within one style use identical techniques."
+    ],
+    "ru": [
+      "Основные тенденции романтической музыки: художественная песня, программная симфоническая музыка, фортепианная миниатюра и виртуозный концерт; наряду с ними развивалась традиция абсолютной музыки. Вокальные циклы Шуберта, фортепианные жанры Шопена, программная музыка Листа и Берлиоза, четыре симфонии Брамса, его камерная музыка и «Немецкий реквием» показывают разные возможности жанров.",
+      "Национальные школы и опера: Верди, Вагнер, Мусоргский, Чайковский, Сметана и Дворжак. Не все композиторы одного стиля используют одинаковые приёмы."
+    ]
+  },
+  "history:high-modern": {
+    "en": [
+      "From late Romanticism and Impressionism to 20th-century Modernism, composers transformed tonality, rhythm, timbres and forms in different ways. Debussy, Ravel, Mahler and Richard Strauss represent different aesthetics. Free atonality and twelve-tone technique are important in the work of Schoenberg, Berg and Webern. Stravinsky (the ballet Petrushka), Bartók (the piano cycle Mikrokosmos), Prokofiev (the ballet Romeo and Juliet) and Shostakovich created different styles of the 20th century.",
+      "Stylistic characteristics cannot unambiguously identify a composer without repertoire context."
+    ],
+    "ru": [
+      "От позднего романтизма и импрессионизма до модернизма XX века композиторы по-разному преобразовывали тональность, ритм, тембры и формы. Дебюсси, Равель, Малер и Рихард Штраус представляют разные эстетические направления. В творчестве Шёнберга, Берга и Веберна важны свободная атональность и двенадцатитоновая техника. Стравинский (балет «Петрушка»), Барток (фортепианный цикл «Микрокосмос»), Прокофьев (балет «Ромео и Джульетта») и Шостакович создавали различные стили XX века.",
+      "По стилистическим признакам нельзя однозначно определить автора без знания репертуарного контекста."
+    ]
+  },
+  "history:high-latvia": {
+    "en": [
+      "Latvian professional music ranges from the choral movement and Song Festival of the 19th century to the highly diverse output of the 20th and 21st centuries. Works by Vītols, Dārziņš, Melngailis, Kalniņš, Mediņš and other authors are associated with Latvian professional composition and the growth of its genres. Jānis Ivanovs is important in symphonic music; his Fourth Symphony is Atlantis (1941). Pēteris Vasks, Arturs Maskats, Ēriks Ešenvalds and others represent contemporary diversity.",
+      "Compare a specific piece, genre, period and stylistic features. It is not accurate to characterise all Latvian music as a single style."
+    ],
+    "ru": [
+      "Латвийская профессиональная музыка прошла путь от хорового движения и Праздника песни XIX века к очень разнообразному творчеству XX и XXI веков. Произведения Витолса, Дарзиньша, Мелнгайлиса, Калниньша, Мединьша и других авторов связаны с развитием латышской профессиональной композиции и её жанров. Янис Ивановс сыграл важную роль в симфонической музыке; его Четвёртая симфония — «Атлантида» (1941). Петерис Васкс, Артурс Маскатс, Эрикс Эшенвалдс и другие представляют современное стилевое разнообразие.",
+      "Сравни конкретное произведение, жанр, эпоху и стилистические признаки. Некорректно характеризовать всю латышскую музыку как один стиль."
+    ]
+  },
+  "history:elements": {
+    "en": [
+      "In music, tempo is the speed of movement, dynamics refers to loudness, melody is a musically organised sequence of sounds where pitch and rhythm matter, rhythm organises sound durations, and timbre is the colour of the sound.",
+      "While listening, try to describe whether the sound is soft or loud, fast or slow, and which sounds differ. In this introduction we assess understanding of the concepts."
+    ],
+    "ru": [
+      "В музыке темп — скорость движения, динамика связана с громкостью, мелодия — музыкально организованная последовательность звуков, в которой важны высота и ритм; ритм организует длительности звуков, а тембр — окраска звука.",
+      "Во время прослушивания попробуй описать, тихо или громко, быстро или медленно звучит музыка и какие звуки отличаются друг от друга. В этом введении проверяется понимание понятий."
+    ]
+  },
+  "history:instruments": {
+    "en": [
+      "In an orchestra, instruments are grouped according to how sound is produced and the way they are played. Bowed string instruments: violin, viola, cello, double bass. Plucked string instruments: guitar, kokle, harp. Woodwind: flute, oboe, clarinet, bassoon. Brass: trumpet, horn, trombone, tuba. Percussion: drums, timpani, xylophone.",
+      "The main vocal groups in a choir are soprano, alto, tenor and bass. Soprano is the highest voice group and bass the lowest."
+    ],
+    "ru": [
+      "В оркестре инструменты группируют по способу звукоизвлечения и игры. Струнные смычковые инструменты: скрипка, альт, виолончель, контрабас. Струнные щипковые: гитара, кокле, арфа. Деревянные духовые: флейта, гобой, кларнет, фагот. Медные духовые: труба, валторна, тромбон, туба. Ударные инструменты: барабаны, литавры, ксилофон.",
+      "Основные группы голосов в хоре: сопрано, альт, тенор и бас. Сопрано — самая высокая, бас — самая низкая группа голосов."
+    ]
+  }
+}

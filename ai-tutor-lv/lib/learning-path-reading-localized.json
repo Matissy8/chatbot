@@ -1,0 +1,1450 @@
+{
+  "solfedzo:pitch": {
+    "en": [
+      "Distinguish pitch from loudness and identify the direction between two notes.",
+      "Pitch",
+      "A sound may be high like a whistle or low like the deep tone of a tuba. Pitch is not loudness: a low sound can also be played quietly. The same note may be loud or soft without changing pitch.",
+      "Listening",
+      "Listen to the first sound, remember it and compare it with the second. Point your hand up if the second is higher, down if it is lower, or keep it still if the pitches match.",
+      "A low C followed by a higher C moves upwards. If both notes have the same pitch, there is no pitch movement.",
+      "Do not confuse louder with higher.",
+      "If the first note is high and the second low, which way do they move?",
+      "Downwards."
+    ],
+    "ru": [
+      "Отличай высоту звука от громкости и определяй направление движения двух звуков.",
+      "Высота звука",
+      "Звук может быть высоким, как свист, или низким, как глубокий звук тубы. Высота — не то же самое, что громкость: низкий звук также можно сыграть тихо. Одна и та же нота может звучать громко или тихо, не меняя высоты.",
+      "Слушание",
+      "Послушай первый звук, запомни его и сравни со вторым. Если второй выше, покажи рукой вверх, если ниже — вниз; если высота одинакова, не двигай рукой.",
+      "Низкое до, за которым следует более высокое до, образует восходящее движение. При одинаковой высоте движения нет.",
+      "Не путай более громкий звук с более высоким.",
+      "Если первый звук высокий, а второй низкий, каково направление движения?",
+      "Вниз."
+    ]
+  },
+  "solfedzo:pulse": {
+    "en": [
+      "Find a steady beat and distinguish it from rhythm.",
+      "Pulse and rhythm",
+      "A pulse is like the ticking of a clock or steady footsteps. Rhythm is the pattern of long and short sounds or silences over that pulse. Music can change while its pulse remains steady.",
+      "Tempo",
+      "Clap once on each beat. At a slow tempo there is more time between claps; at a quick tempo there is less. Try walking steadily while saying words in a different rhythm.",
+      "Count one, two, three, four. Take a step on each number. On beat two you can clap two short sounds without changing your steps.",
+      "A more complex rhythm does not necessarily mean a faster tempo.",
+      "Can four equally spaced beats be played both slowly and quickly?",
+      "Yes. The tempo changes, not the number of beats."
+    ],
+    "ru": [
+      "Найди равномерную пульсацию и отличай её от ритма.",
+      "Пульс и ритм",
+      "Пульс похож на тиканье часов или равномерные шаги. Ритм — это чередование длинных и коротких звуков или пауз на фоне пульса. Музыка может меняться, сохраняя равномерный пульс.",
+      "Темп",
+      "Хлопай один раз на каждую долю. В медленном темпе промежутки между хлопками больше, в быстром — меньше. Попробуй шагать равномерно, произнося слова в другом ритме.",
+      "Считай: один, два, три, четыре. На каждое число делай шаг. На второй доле можно выполнить два коротких хлопка, не меняя шагов.",
+      "Усложнение ритма не обязательно означает ускорение темпа.",
+      "Могут ли четыре равномерные доли звучать и медленно, и быстро?",
+      "Да. Меняется темп, а не количество долей."
+    ]
+  },
+  "solfedzo:note-repeat": {
+    "en": [
+      "Remember a short group of notes or a rhythmic pattern and recognise any changes.",
+      "Musical memory",
+      "Listen to the first group from beginning to end. Remember whether the notes rise, fall or repeat and which sounds are long or short. Listen for the same features in the same order in the second group. For rhythms, compare the time between onsets: the same number of beats can form different rhythms. Compare only the requested feature: pitch and order, or duration and onset spacing.",
+      "Repetition",
+      "Use your hand to trace pitch movement or clap the rhythm after listening. If even one feature being compared changes, such as a note's pitch or duration, the groups are not identical in that respect.",
+      "C–E–D and C–E–D match. C–E–D and C–D–E do not, although they contain the same notes. Clap short–short–long, then short–long–short: three sounds in both, but different rhythms.",
+      "Matching first notes do not prove that the entire sequence matches.",
+      "The first two notes match but the last one differs. Are the groups identical?",
+      "No; remember the whole group."
+    ],
+    "ru": [
+      "Запоминай короткую группу звуков или ритмический рисунок и распознавай изменения.",
+      "Музыкальная память",
+      "Прослушай первую группу от начала до конца. Запомни, движутся ли звуки вверх, вниз или повторяются, где длинные и короткие звуки. Во второй группе сравни те же признаки в том же порядке. В ритмических группах учитывай расстояния между началами звуков: одинаковое число ударов может образовать разные ритмы. Сравнивай именно тот признак, который указан в задании: высоту и порядок звуков либо длительности и расстояния между их началами.",
+      "Повторение",
+      "Показывай направление звуков рукой или прохлопывай ритм после прослушивания. Если меняется хотя бы один сравниваемый признак, например высота или длительность звука, группы по этому признаку различаются.",
+      "До–ми–ре и до–ми–ре совпадают. До–ми–ре и до–ре–ми различаются, хотя состоят из тех же звуков. Прохлопай короткий–короткий–длинный, затем короткий–длинный–короткий: в обеих группах три звука, но разные ритмы.",
+      "Совпадение первых звуков не означает, что вся последовательность одинакова.",
+      "Первые два звука в группах совпадают, а последний различается. Одинаковы ли группы?",
+      "Нет, нужно запоминать всю группу."
+    ]
+  },
+  "solfedzo:simple-meter": {
+    "en": [
+      "Hear regular groups of two, three and four beats.",
+      "Bars and accents",
+      "A bar groups beats into a repeating pattern. Its first beat is normally strong; in 4/4 the third beat may also be relatively strong. The quarter note is the written unit in these meters. In these exercises the first beat is marked by a higher sound. In other music accents may be created by dynamics, articulation or phrasing rather than pitch.",
+      "Count every beat",
+      "Count 1–2 in 2/4, 1–2–3 in 3/4 and 1–2–3–4 in 4/4. Accentuate the first beat without speeding up the others. When listening to the example, begin counting from the higher accented sound.",
+      "Accents on the first, fourth and seventh steady beats give groups of three: 3/4.",
+      "Count the beginning of each group as well as the weak beats between accents.",
+      "An accent occurs every two beats. Which of the three meters fits?",
+      "2/4."
+    ],
+    "ru": [
+      "На слух распознавай равномерные группы из двух, трёх и четырёх долей.",
+      "Такт и акценты",
+      "Такт объединяет доли в повторяющиеся группы. Первая доля обычно сильная, в размере 4/4 третья доля также может быть относительно сильной. В этих размерах единица записи — четвертная нота. В заданиях первую долю обозначает более высокий звук. В обычной музыке акценты могут создаваться громкостью, артикуляцией или фразировкой, а не высотой.",
+      "Считай все доли",
+      "В размере 2/4 считай 1–2, в 3/4 — 1–2–3, в 4/4 — 1–2–3–4. Выделяй первую долю, не ускоряя остальные. В примере начинай отсчёт с высокого акцентированного звука.",
+      "Если акценты слышны на первой, четвёртой и седьмой равномерных долях, группа состоит из трёх долей: 3/4.",
+      "Учитывай начало группы, а не только слабые доли между акцентами.",
+      "Акцент звучит через каждые две доли. Какой из трёх размеров подходит?",
+      "2/4."
+    ]
+  },
+  "solfedzo:step-leap": {
+    "en": [
+      "Identify melodic direction and distinguish steps from leaps.",
+      "Step or leap",
+      "A melody can rise, fall or repeat a note. A step moves to an adjacent scale note. A leap skips at least one scale note. C–D is a step; C–E is a leap.",
+      "How to listen",
+      "Sing or imagine an intervening scale degree. If another scale note fits between the pitches, the movement may be a leap. The first examples use only C, D, E, F, G, A and B to make the distinction easier.",
+      "F–E is a descending step (semitone). D–F is an ascending leap (third). G–G in one octave is a repeated note.",
+      "A step need not be two semitones; it may be one.",
+      "What is the direction and movement in E–G?",
+      "An ascending leap, because it skips F."
+    ],
+    "ru": [
+      "Определяй направление мелодии и отличай поступенное движение от скачка.",
+      "Шаг или скачок",
+      "Мелодия может двигаться вверх, вниз или повторять звук. Шаг — движение на соседнюю ступень гаммы. Скачок пропускает хотя бы одну ступень. До–ре — шаг, до–ми — скачок.",
+      "Как слушать",
+      "Спой или представь промежуточную ступень. Если между звуками есть ещё одна ступень гаммы, движение может быть скачком. В начальных примерах используются только основные звуки до, ре, ми, фа, соль, ля, си, чтобы легче услышать различие.",
+      "Фа–ми — нисходящий шаг (полутон). Ре–фа — восходящий скачок (терция). Соль–соль в одной октаве — повторение.",
+      "Шаг бывает не только в два полутона, но и в один.",
+      "Каково направление и вид движения ми–соль?",
+      "Скачок вверх, потому что пропущен звук фа."
+    ]
+  },
+  "solfedzo:scale": {
+    "en": [
+      "Hear the first five scale degrees in relation to the tonic.",
+      "Scale and scale degree",
+      "The tonic is degree I and the reference point. Roman numerals identify scale degrees. Their names stay the same in every key although the actual pitches differ. A scale arranges notes of a mode from its tonic to the next note of the same name. The first five degrees of C major are C (1/I), D (2/II), E (3/III), F (4/IV), G (5/V).",
+      "Reference pitch",
+      "Sing or listen to the scale from I to V and back. When you hear one note, relate it to the tonic in your memory. For example, I–II–III helps you remember III rather than relying on its letter name. The exercise plays the entire major scale to the upper tonic first; after a pause it plays the tested note. Count from the starting tonic.",
+      "In F major, I–V are F–G–A–B♭–C. F is I, A is III and C is V.",
+      "Degree III is not always E; it depends on the tonic.",
+      "Which degree is B in G major?",
+      "III."
+    ],
+    "ru": [
+      "Распознавай на слух первые пять ступеней гаммы относительно тоники.",
+      "Гамма и ступень",
+      "Тоника — I ступень лада и точка отсчёта. Ступени обозначают римскими цифрами. Их названия одинаковы во всех тональностях, но звуковой состав различается. Гамма — ряд звуков лада по порядку от тоники до следующего одноимённого звука. Первые пять ступеней до мажора: до (1/I), ре (2/II), ми (3/III), фа (4/IV), соль (5/V).",
+      "Опорный звук",
+      "Послушай или спой гамму от I до V и обратно. Услышав один звук, мысленно соотнеси его с тоникой. Например, I–II–III помогает запомнить III ступень, а не ориентироваться только на название звука. В задании сначала звучит полная мажорная гамма до верхней тоники, после паузы — проверяемый звук. Считай от начальной тоники.",
+      "В фа мажоре I–V — фа–соль–ля–си♭–до. Фа — I, ля — III, до — V.",
+      "III ступень не всегда ми: это зависит от тоники.",
+      "Какой ступенью в соль мажоре является си?",
+      "III."
+    ]
+  },
+  "solfedzo:rhythm-notes": {
+    "en": [
+      "Recognise note values and dotted rhythms by ear; recognise rests in notation and performance.",
+      "Duration ratios",
+      "If a quarter note is one beat, an eighth note is half a beat, a half note two beats and a whole note four. Rests have the same durations but are silent. A dot adds half the original value.",
+      "Counting",
+      "Practise counting 1-and-2-and. A quarter note can occupy “1-and”; two eighth notes divide that time into two sounds. Notice when a sound starts, how long it lasts and when silence occurs. In the listening examples notes are slightly separated; brief articulation gaps are not necessarily notated rests. Determine duration using the pulse and spacing of note onsets; use the pulse and sounding time for the final note.",
+      "Dotted quarter + eighth = 1.5 + 0.5 = two quarter-note beats. Clap on 1 and on the second half of beat 2.",
+      "A dot does not add one full beat to every note; it adds half its original length.",
+      "How long is a dotted half note if a quarter note is one unit?",
+      "Three quarter-note beats."
+    ],
+    "ru": [
+      "Распознавай на слух длительности нот и ритм с точкой; паузы распознавай в записи и исполнении.",
+      "Соотношения длительностей",
+      "Если четверть — одна доля, восьмая — половина доли, половинная — две доли, целая — четыре. Паузы имеют те же длительности, но в это время звук отсутствует. Точка прибавляет половину исходной длительности.",
+      "Счёт",
+      "Упражняйся считать «раз-и-два-и». Четверть может занимать время «раз-и», две восьмые делят его на два звука. Отмечай начало звука, его длительность и моменты тишины. В примерах звуки слегка разделены; короткая артикуляционная тишина не означает отдельной записанной паузы. Определяй длительности по пульсу и расстояниям между началами звуков, а последнюю ноту — по пульсу и времени звучания.",
+      "Четверть с точкой + восьмая = 1,5 + 0,5 = две четвертные доли. Хлопни на раз и на вторую половину второй доли.",
+      "Точка не прибавляет каждой ноте целую долю; она добавляет половину её длительности.",
+      "Сколько длится половинная с точкой, если четверть — одна единица?",
+      "Три четвертные доли."
+    ]
+  },
+  "solfedzo:interval-begin": {
+    "en": [
+      "Hear basic intervals and distinguish melodic from harmonic presentation.",
+      "Interval structure",
+      "An interval contains two notes. In a melodic interval they sound successively; in a harmonic interval they sound together. Pitch distance can be measured in semitones, but the written interval name also depends on the number of letter names.",
+      "Reference intervals",
+      "Compare adjacent notes, thirds, fourths, fifths and octaves. A major second is 2 semitones, a minor third 3, a major third 4, a perfect fourth 5, a perfect fifth 7 and an octave 12. Try singing both notes before comparing the distance.",
+      "C–E is a major third of four semitones; C–E♭ is a minor third of three semitones. They sound different whether played successively or together.",
+      "The same sounding distance can sometimes be spelled with different note names. Recognise the sound first, but consult the notation for an exact written name.",
+      "Which is wider: a perfect fourth or a perfect fifth?",
+      "The perfect fifth: 7 semitones, compared with 5 in a fourth."
+    ],
+    "ru": [
+      "Распознавай на слух основные интервалы и отличай мелодическое изложение от гармонического.",
+      "Строение интервала",
+      "Интервал состоит из двух звуков. В мелодическом интервале они звучат последовательно, в гармоническом — одновременно. Расстояние измеряют в полутонах, но название записанного интервала зависит также от числа ступеней.",
+      "Опорные интервалы",
+      "Сравни соседние звуки, терции, кварты, квинты и октавы. Большая секунда — 2 полутона, малая терция — 3, большая терция — 4, чистая кварта — 5, чистая квинта — 7, октава — 12. Попробуй спеть оба звука, затем сравни расстояние.",
+      "До–ми — большая терция, четыре полутона; до–ми♭ — малая терция, три полутона. Они различаются на слух как при последовательном, так и при одновременном звучании.",
+      "Одинаковое звучащее расстояние иногда можно записать разными названиями нот. Сначала определи интервал на слух, а для точного названия обратись к записи.",
+      "Что шире: чистая кварта или чистая квинта?",
+      "Чистая квинта — 7 полутонов, в кварте 5."
+    ]
+  },
+  "solfedzo:keys-degrees": {
+    "en": [
+      "Distinguish tonic-triad degrees from other degrees in major keys.",
+      "Stability",
+      "Degrees I, III and V form the major tonic triad and are stable. II, IV, VI and VII are unstable and may tend toward stable notes in a tonal melody; VII often tends to I. The tonic triad consists of the first, third and fifth notes of the scale, e.g. C–E–G.",
+      "Listening with a reference centre",
+      "Listen to the chords establishing the key. Remember the tonic and imagine its triad. Compare the given pitch with these triad notes. If it is one of them, it is stable.",
+      "In G major, G, B and D are stable. F♯ is VII and tends to G. A is II and may move toward G.",
+      "A note with the same letter name may have a different degree in a different key.",
+      "Is F stable in C major?",
+      "No; it is degree IV."
+    ],
+    "ru": [
+      "Отличай ступени тонического трезвучия от остальных ступеней в мажоре.",
+      "Устойчивость",
+      "I, III и V ступени мажора образуют тоническое трезвучие и являются устойчивыми. II, IV, VI и VII — неустойчивые ступени; в тональной мелодии они могут тяготеть к устойчивым. VII часто стремится к I. Тоническое трезвучие состоит из первой, третьей и пятой ступеней гаммы, например до–ми–соль.",
+      "Слушание с опорой на тональный центр",
+      "Послушай аккорды, устанавливающие тональность. Запомни тонику и представь её трезвучие. Затем сравни данный звук со звуками трезвучия. Если он входит в трезвучие, это устойчивая ступень.",
+      "В соль мажоре устойчивы соль, си, ре. Фа♯ — VII ступень, тяготеющая к соль. Ля — II, она может разрешаться в соль.",
+      "Одинаковое название звука в другой тональности может обозначать иную ступень.",
+      "Является ли фа устойчивой ступенью в до мажоре?",
+      "Нет, это IV ступень."
+    ]
+  },
+  "solfedzo:compound-meter": {
+    "en": [
+      "Distinguish 3/8 and 6/8 and feel their grouping.",
+      "Written eighth-note units",
+      "A full bar of 3/8 contains three eighth-note values; 6/8 contains six, often grouped as 3+3 to make two larger beats. Fast 3/8 may be felt as one large beat.",
+      "Grouping",
+      "Count 6/8 as ONE-and-a TWO-and-a. Each group lasts three eighth notes, or one dotted quarter. In contrast, 3/4 normally has three beats, each subdivided into two.",
+      "A full 6/8 bar can contain a dotted quarter + quarter + eighth (3+2+1 eighth-note units).",
+      "The same total duration in 3/4 and 6/8 does not imply the same grouping of beats.",
+      "How many eighth notes fit in two dotted quarter notes?",
+      "Six."
+    ],
+    "ru": [
+      "Отличай размеры 3/8 и 6/8 и ощущай группировку долей.",
+      "Восьмые как единицы записи",
+      "В полном такте 3/8 — три восьмые длительности, в 6/8 — шесть; их часто объединяют в группы 3+3, образуя две крупные доли. Быстрый такт 3/8 можно ощущать как одну крупную долю.",
+      "Группировка",
+      "Считай в 6/8 «РАЗ-и-а ДВА-и-а». Каждая группа занимает три восьмые, то есть четверть с точкой. В размере 3/4 обычно три доли, делящиеся на две части.",
+      "Полный такт 6/8 заполняют четверть с точкой + четверть + восьмая (3+2+1 восьмых).",
+      "Одинаковая общая длительность 3/4 и 6/8 не означает одинаковой группировки долей.",
+      "Сколько восьмых помещается в двух четвертях с точкой?",
+      "Шесть."
+    ]
+  },
+  "solfedzo:triad": {
+    "en": [
+      "Recognise major and minor triads by ear, including inversions.",
+      "Two thirds",
+      "A major triad has adjacent thirds of four and three semitones; a minor triad has three and four. Both have seven semitones from root to fifth. The root is the basis of the chord, not necessarily its lowest note. A triad contains three different notes arranged in two thirds in root position.",
+      "Listen for chord tones",
+      "Hear the overall sound and then try separating its notes. An arpeggio plays them successively. Inversion changes the bass and intervals above it, not the triad's quality.",
+      "C–E–G is major. E–G–C is still a C major triad. C–E♭–G is minor.",
+      "Major does not always sound happy, nor minor sad. The size of the third is a more reliable guide.",
+      "Is E♭–G–C a C major or C minor triad?",
+      "Minor, because C–E♭ is a minor third."
+    ],
+    "ru": [
+      "Различай на слух мажорное и минорное трезвучия, в том числе в обращениях.",
+      "Две терции",
+      "В мажорном трезвучии соседние терции составляют четыре и три полутона, в минорном — три и четыре. От основного тона до квинты семь полутонов в обоих случаях. Основной тон лежит в основе аккорда, но не обязательно является нижним звуком. Трезвучие — аккорд из трёх различных звуков, в основном виде расположенных по терциям.",
+      "Слушай состав аккорда",
+      "При одновременном звучании вслушайся в общее созвучие, затем попробуй услышать отдельные звуки. В арпеджио они звучат последовательно. Обращение меняет бас и интервалы над ним, но не вид трезвучия.",
+      "До–ми–соль — мажор. Ми–соль–до — тоже до-мажорное трезвучие. До–ми♭–соль — минор.",
+      "Мажор не всегда звучит радостно, минор — грустно. Надёжнее определить величину терции.",
+      "Ми♭–соль–до — до-мажорное или до-минорное трезвучие?",
+      "Минорное: до–ми♭ — малая терция."
+    ]
+  },
+  "solfedzo:interval-all": {
+    "en": [
+      "Recognise intervals within an octave by ear.",
+      "Distance map",
+      "Unison = 0, minor/major second = 1/2, minor/major third = 3/4, perfect fourth = 5, tritone = 6, perfect fifth = 7, minor/major sixth = 8/9, minor/major seventh = 10/11 and perfect octave = 12 semitones.",
+      "Compare with an octave",
+      "Sixths and sevenths are wide; sevenths are close to an octave. Imagine moving the upper note down an octave and find the complementary interval. A sixth inverts to a third, a seventh to a second.",
+      "A major sixth (9) plus a minor third (3) spans 12 semitones. A major seventh (11) is one semitone short of an octave.",
+      "Do not judge by absolute pitch: a fifth remains a fifth in a low register.",
+      "Which is nearer an octave: minor sixth or major seventh?",
+      "Major seventh."
+    ],
+    "ru": [
+      "Распознавай на слух интервалы в пределах октавы.",
+      "Таблица расстояний",
+      "Чистая прима — 0, малая/большая секунда — 1/2, малая/большая терция — 3/4, чистая кварта — 5, тритон — 6, чистая квинта — 7, малая/большая секста — 8/9, малая/большая септима — 10/11, чистая октава — 12 полутонов.",
+      "Сравни с октавой",
+      "Сексты и септимы широкие, септимы близки к октаве. Мысленно перенеси верхний звук на октаву вниз и определи дополнительный интервал. Секста обращается в терцию, септима — в секунду.",
+      "Большая секста (9) и малая терция (3) вместе составляют 12 полутонов. Большая септима (11) на полутон уже октавы.",
+      "Не суди по абсолютной высоте: квинта остаётся квинтой и в низком регистре.",
+      "Что ближе к октаве: малая секста или большая септима?",
+      "Большая септима."
+    ]
+  },
+  "solfedzo:triads-inversions": {
+    "en": [
+      "Distinguish triad quality and inversion using bass and close position.",
+      "Inversions",
+      "In major and minor triads, the chord tone in the bass determines inversion: root in 5/3, third in 6/3 (first inversion), fifth in 6/4 (second inversion). The figures indicate characteristic intervals above the bass in close position.",
+      "Listening method",
+      "Find the lowest note. Listen for a third and fifth, third and sixth, or fourth and sixth above it. Arrange the tones in thirds to identify major or minor quality. In close position the adjacent intervals are 4+3, 3+5, 5+4 semitones for major, and 3+4, 4+5, 5+3 for minor (5/3, 6/3, 6/4 respectively).",
+      "G–C–E is C major 6/4: G in the bass is the fifth, with a perfect fourth to C and major sixth to E.",
+      "The lowest note is not always the chord root.",
+      "Which inversion is A–C–F if F is the root?",
+      "F major 6/3, because A is the third."
+    ],
+    "ru": [
+      "Различай вид и обращение трезвучия по басу и тесному расположению.",
+      "Признаки обращений",
+      "В мажорном и минорном трезвучии обращение определяется звуком в басу: в основном виде 53 — основной тон, в секстаккорде 63 — терция, в квартсекстаккорде 64 — квинта. Цифры указывают характерные интервалы над басом в тесном расположении.",
+      "Метод слушания",
+      "Начни с нижнего звука. Услышь над ним терцию и квинту, терцию и сексту или кварту и сексту. Затем расположи звуки по терциям и определи мажор или минор. В тесном расположении расстояния между соседними звуками для мажора 4+3, 3+5, 5+4 полутона, для минора 3+4, 4+5, 5+3 (соответственно 53, 63, 64).",
+      "Соль–до–ми — до-мажорный квартсекстаккорд: соль в басу — квинта, над ней до образует чистую кварту, ми — большую сексту.",
+      "Нижний звук не всегда является основным тоном аккорда.",
+      "Какое обращение ля–до–фа, если основной тон фа?",
+      "Фа-мажорный секстаккорд 63: ля — терция."
+    ]
+  },
+  "solfedzo:rhythm-advanced": {
+    "en": [
+      "Subdivide the beat precisely and recognise dotted rhythms, triplets and syncopation.",
+      "Subdivisions",
+      "Four sixteenths or two eighths last as long as a quarter note. A dotted eighth lasts three sixteenths. Three triplet eighths fit into one quarter-note beat. With a quarter as one unit, an eighth is ½, a sixteenth ¼, one triplet eighth ⅓, dotted quarter 1½ and dotted eighth ¾.",
+      "Syncopation and pulse",
+      "Syncopation shifts emphasis to a weaker part of the beat: e.g. a note starts between beats and continues across the next beat. Keep steady pulse with one hand and clap the written rhythm with the other; do not wait for a screen cue. Brief articulation gaps in the audio are not necessarily notated rests; determine durations relative to the steady pulse.",
+      "Eighth + quarter + eighth takes two beats. Starting on beat one, the middle note starts offbeat and continues across beat two.",
+      "Triplets are not three ordinary eighths: their combined duration is different.",
+      "How many sixteenth notes equal one dotted eighth?",
+      "Three."
+    ],
+    "ru": [
+      "Точно дели доли и распознавай ритм с точкой, триоли и синкопы.",
+      "Деления",
+      "Четыре шестнадцатые или две восьмые занимают время четверти. Восьмая с точкой длится три шестнадцатые. Три восьмые триоли занимают одну четвертную долю. Если четверть — одна единица, восьмая — ½, шестнадцатая — ¼, одна восьмая триоли — ⅓, четверть с точкой — 1½, восьмая с точкой — ¾.",
+      "Синкопа и пульс",
+      "Синкопа переносит акцент на более слабую часть доли: например, нота начинается между долями и продолжается через следующую долю. Одной рукой поддерживай ровный пульс, другой прохлопывай записанный ритм, не ожидая подсказки на экране. Короткая артикуляционная тишина в аудио не обязательно является записанной паузой; длительности определяй по равномерному пульсу.",
+      "Восьмая + четверть + восьмая занимают две доли. Если начать на первой доле, средняя нота начнётся между долями и продолжится через вторую.",
+      "Триоль — не три обычные восьмые подряд: их суммарная длительность различается.",
+      "Скольким шестнадцатым равна восьмая с точкой?",
+      "Трём."
+    ]
+  },
+  "solfedzo:interval-resolutions": {
+    "en": [
+      "Hear the tritone and recognise whether an interval widens or narrows in resolution.",
+      "Tension and resolution",
+      "A tritone spans six semitones. Its written name may be augmented fourth or diminished fifth. In tonal music unstable degrees often move to stable ones, creating a wider or narrower interval.",
+      "Compare directions",
+      "Listen to both voices separately. Lower voice down and upper voice up widens the interval; lower voice up and upper down narrows it. In C major F and B are IV and VII. Both voices may also move in the same direction while changing their distance. Compare actual semitone distances of the two intervals, not only voice directions.",
+      "F–B (augmented fourth, pl4) → E–C (minor sixth, m6): outward. B–F (diminished fifth, pm5) → C–E (major third, l3): inward.",
+      "Six semitones by ear alone do not establish augmented fourth or diminished fifth spelling.",
+      "Does a tritone resolving from 6 to 4 semitones widen?",
+      "No; it narrows."
+    ],
+    "ru": [
+      "Распознавай на слух тритон и определяй изменение интервала при разрешении.",
+      "Напряжение и разрешение",
+      "Тритон охватывает шесть полутонов. По записи это может быть увеличенная кварта или уменьшённая квинта. В тональной музыке неустойчивые ступени часто разрешаются в устойчивые, расширяя или сужая интервал.",
+      "Сравнение направлений",
+      "Прослушай голоса отдельно. Нижний вниз и верхний вверх — расширение, нижний вверх и верхний вниз — сужение. В до мажоре фа и си — IV и VII ступени. Оба голоса могут двигаться в одном направлении и при этом менять расстояние. Сравни число полутонов в первом и втором интервалах, а не только направления голосов.",
+      "Фа–си (ув.4) → ми–до (м.6): движение наружу. Си–фа (ум.5) → до–ми (б.3): движение внутрь.",
+      "По звучанию шести полутонов нельзя однозначно определить запись ув.4 или ум.5.",
+      "Тритон разрешается из 6 в 4 полутона. Расширяется ли он?",
+      "Нет, сужается."
+    ]
+  },
+  "solfedzo:seventh": {
+    "en": [
+      "Recognise dominant-type seventh chords, their inversions and fully diminished seventh chords by ear.",
+      "Seventh-chord structure",
+      "The dominant-type seventh chord has adjacent thirds of 4+3+3 semitones and a 10-semitone seventh. In a key D7 is on V. The fully diminished seventh chord has 3+3+3, nine semitones in total.",
+      "Listen to the bass",
+      "D7 has root in bass, D65 third, D43 fifth, D2 seventh. In close position compare the intervals above the bass and the characteristic tension; inversion does not change quality. Adjacent distances: D7 4+3+3, D65 3+3+2, D43 3+2+4, D2 2+4+3. Distances from bass: D7 0–4–7–10, D65 0–3–6–8, D43 0–3–5–9, D2 0–2–6–9.",
+      "In C major G–B–D–F is D7, B–D–F–G is D65, D–F–G–B is D43, F–G–B–D is D2.",
+      "A dominant-type chord outside a tonal context cannot establish D7 of a particular key.",
+      "Which inversion of D7 has the chord seventh in the bass?",
+      "D2 (third inversion)."
+    ],
+    "ru": [
+      "На слух отличай септаккорд доминантового типа, его обращения и уменьшённый септаккорд.",
+      "Состав септаккорда",
+      "Септаккорд доминантового типа состоит из терций 4+3+3 полутона и малой септимы в 10 полутонов. В тональности D7 строится на V ступени. Уменьшённый септаккорд состоит из 3+3+3, всего девять полутонов.",
+      "Слушай бас",
+      "В D7 в басу основной тон, в D65 — терция, в D43 — квинта, в D2 — септима. В тесном расположении сравнивай интервалы над басом и характерное напряжение; обращение не меняет вид аккорда. Соседние интервалы: D7 4+3+3, D65 3+3+2, D43 3+2+4, D2 2+4+3. От баса: D7 0–4–7–10, D65 0–3–6–8, D43 0–3–5–9, D2 0–2–6–9.",
+      "В до мажоре соль–си–ре–фа — D7, си–ре–фа–соль — D65, ре–фа–соль–си — D43, фа–соль–си–ре — D2.",
+      "Созвучие доминантового типа без тонального контекста не позволяет определить D7 конкретной тональности.",
+      "В каком обращении D7 септима аккорда находится в басу?",
+      "D2."
+    ]
+  },
+  "solfedzo:sequences": {
+    "en": [
+      "Remember two intervals in order rather than as an unordered set.",
+      "Sequence",
+      "A pause marks the boundary between the items. Identify the first interval's distance and remember its name. After the pause identify the second separately. A→B is not B→A.",
+      "Memory strategies",
+      "Recognise the characteristic distance of each interval. If needed, put two marks on paper and fill them after listening. Check the second element even if the first seems obvious.",
+      "If you hear 5 semitones followed by 3, write perfect fourth → minor third, not the reverse.",
+      "Do not identify only the first interval and guess the second from the answer order.",
+      "First 7, then after a pause 2 semitones. What is the sequence?",
+      "Perfect fifth → major second."
+    ],
+    "ru": [
+      "Запоминай два интервала по порядку, а не только их названия.",
+      "Последовательность",
+      "Пауза отделяет элементы. Определи расстояние первого интервала и запомни название, после паузы отдельно определи и запиши второй. A→B — не то же, что B→A.",
+      "Приёмы запоминания",
+      "Различай характерное расстояние каждого интервала. При необходимости поставь на бумаге две отметки и после прослушивания заполни их. Проверь второй элемент, даже если первый кажется очевидным.",
+      "Если звучат 5 полутонов, затем 3, запись: чистая кварта → малая терция, а не наоборот.",
+      "Не ограничивайся первым интервалом и не угадывай второй по порядку вариантов.",
+      "Сначала 7, затем после паузы 2 полутона. Какова последовательность?",
+      "Чистая квинта → большая секунда."
+    ]
+  },
+  "solfedzo:dictation": {
+    "en": [
+      "Learn a listening and notation routine before a complete dictation.",
+      "First listening",
+      "Find a steady pulse, likely meter, phrases and melodic direction. In rhythm dictation divide time into bars; in melodic dictation establish a reference pitch or key.",
+      "Second listening",
+      "Write durations, then refine pitches and accidentals. Check the duration total of each full bar and sing your notation to yourself. Multiple-choice tasks here complement rather than replace free dictation.",
+      "In 4/4 two quarters, two eighths and one quarter give 1+1+0.5+0.5+1 = four beats.",
+      "Do not attempt to record everything accurately in one listening; divide the work by feature.",
+      "Why establish the pulse first?",
+      "It helps identify durations and bar boundaries.",
+      "Melodic degrees",
+      "In these melodic multiple-choice tasks the first note is the major tonic (I). Compare all subsequent notes with it. Degrees in every key are not always C–D–E. In C major C=I, D=II, E=III, F=IV, G=V. C–F–D–E gives I–IV–II–III. Hear direction first, then assemble and verify the whole sequence."
+    ],
+    "ru": [
+      "Освой порядок слушания и записи перед полным диктантом.",
+      "Первое прослушивание",
+      "Сначала найди равномерный пульс, предполагаемый размер, фразы и направление движения звуков. В ритмическом диктанте раздели время на такты, в мелодическом определи опорный звук или тональность.",
+      "Второе прослушивание",
+      "Запиши длительности, затем уточни высоты и знаки альтерации. Проверь сумму длительностей полного такта и пропой запись про себя. Задания с выбором ответа дополняют, но не заменяют свободную запись диктанта.",
+      "В размере 4/4 две четверти, две восьмые и одна четверть дают 1+1+0,5+0,5+1 = четыре доли.",
+      "Не пытайся записать всё точно за одно прослушивание; разделяй работу по признакам.",
+      "Почему сначала определяют пульс?",
+      "Он помогает различать длительности и границы тактов.",
+      "Последовательность ступеней мелодии",
+      "В этих мелодических заданиях с выбором ответа первый звук — тоника мажора (I). Сравни с ней все следующие звуки. Ступени в разных тональностях не обязательно до–ре–ми. В до мажоре до=I, ре=II, ми=III, фа=IV, соль=V. До–фа–ре–ми даёт I–IV–II–III. Сначала услышь направление, затем определи ступени и проверь всю последовательность."
+    ]
+  },
+  "solfedzo:final": {
+    "en": [
+      "Review the main ear-training skills and explain your answers.",
+      "What to check",
+      "Identify intervals by semitone distance, the third in triads and the bass in inversions. Recognise the four-tone structure of seventh chords. Determine rhythms relative to a steady pulse.",
+      "Mixed practice",
+      "Read the question before listening. For chord inversion, do not check only major/minor quality. For rhythms, ignore pitch. Make sure your answer matches the actual question.",
+      "C–E♭–G: minor triad. E♭–G–C: first inversion 6/3. Rhythm: 0.5+0.5+1 = two quarter-note values.",
+      "This check does not assess complete singing or written dictation; practise them separately.",
+      "Which note determines triad inversion?",
+      "The bass note in relation to the root."
+    ],
+    "ru": [
+      "Повтори главные слуховые навыки и обоснуй ответы.",
+      "Что проверять",
+      "Различай интервалы по числу полутонов, в трезвучии слушай терцию, в обращениях — бас. В септаккорде распознавай структуру из четырёх звуков. Определяй ритм относительно равномерного пульса.",
+      "Метод смешанной тренировки",
+      "Перед слушанием прочитай вопрос. Если нужно определить обращение аккорда, не ограничивайся мажором или минором. Если нужно определить ритм, не суди по высоте. Проверь соответствие ответа условию задачи.",
+      "До–ми♭–соль — минорное трезвучие, ми♭–соль–до — его секстаккорд 63. Ритм: 0,5+0,5+1 = две четверти.",
+      "Проверка не оценивает полноценное пение или письменный диктант: их тренируй отдельно.",
+      "Какой звук определяет обращение трезвучия?",
+      "Бас по отношению к основному тону аккорда."
+    ]
+  },
+  "solfedzo:high-compound": {
+    "en": [
+      "Recognise ascending, descending and harmonic ninths and tenths.",
+      "Compound intervals",
+      "Above the octave, add 12 semitones to the corresponding simple interval. A ninth is a second plus octave, a tenth is a third plus octave. Minor ninth=13, major ninth=14, minor tenth=15, major tenth=16.",
+      "Hear the addition of an octave",
+      "Imagine the upper note an octave lower to hear the remaining second or third. Use the same absolute distance for a descending interval. Separate voices in a harmonic interval. In scientific pitch notation C4 is middle C, C5 the next C up.",
+      "C4–D♭5 is a minor ninth (12+1), C4–E5 a major tenth (12+4).",
+      "Without notation or tonal context, hearing alone does not establish enharmonic spelling.",
+      "The interval spans 15 semitones. Which conventional compound interval is it?",
+      "Minor tenth."
+    ],
+    "ru": [
+      "Распознавай ноны и децимы в восходящем, нисходящем и гармоническом звучании.",
+      "Составные интервалы",
+      "За пределами октавы к величине соответствующего простого интервала прибавляют 12 полутонов. Нона — секунда плюс октава, децима — терция плюс октава. м.9=13, б.9=14, м.10=15, б.10=16.",
+      "Услышь дополнение октавой",
+      "Мысленно опусти верхний звук на октаву и услышь оставшуюся секунду или терцию. В нисходящем интервале учитывай то же абсолютное расстояние. В гармоническом интервале раздели голоса. В международной нумерации C4 — до первой октавы, C5 — до второй.",
+      "До4–ре♭5 — малая нона (12+1), до4–ми5 — большая децима (12+4).",
+      "Без записи или тональности слух не определяет энгармоническую запись.",
+      "Расстояние интервала — 15 полутонов. Какой это обычный составной интервал?",
+      "Малая децима."
+    ]
+  },
+  "solfedzo:high-degrees": {
+    "en": [
+      "Recognise scale degrees in major and harmonic minor.",
+      "Tonal centre",
+      "Listen to the opening establishing the tonic and its triad. Degree III is a major third above the tonic in major, minor third in minor. Raised VII in harmonic minor forms a semitone to the tonic.",
+      "Compare degrees",
+      "Relate each note to the tonic. I, III and V are stable; II, IV, VI and VII unstable. In minor, III and VI differ from major. Sing the pitch and imagine motion toward I or another stable degree. Semitone distances from the tonic I–VII: major 0, 2, 4, 5, 7, 9, 11; harmonic minor 0, 2, 3, 5, 7, 8, 11.",
+      "D harmonic minor: D–E–F–G–A–B♭–C♯–D. C♯ is VII, F III, A V.",
+      "A note does not always have the same degree.",
+      "Which note is VII in A harmonic minor?",
+      "G♯."
+    ],
+    "ru": [
+      "Распознавай ступени в мажоре и гармоническом миноре.",
+      "Тональный центр",
+      "Вступление устанавливает тонику и её трезвучие. В мажоре III образует над тоникой большую терцию, в миноре — малую. В гармоническом миноре повышенная VII на полутон ниже тоники.",
+      "Сравнение ступеней",
+      "Слушай звук относительно тоники: I, III, V устойчивы, II, IV, VI, VII неустойчивы. III и VI в миноре отличаются от мажора. Спой звук и представь его тяготение к I или другой устойчивой ступени. Расстояния I–VII от тоники: мажор 0, 2, 4, 5, 7, 9, 11; гармонический минор 0, 2, 3, 5, 7, 8, 11.",
+      "Ре гармонический минор: ре–ми–фа–соль–ля–си♭–до♯–ре. До♯ — VII, фа — III, ля — V.",
+      "Одна и та же нота не всегда находится на одной ступени.",
+      "Какой звук является VII ступенью в ля гармоническом миноре?",
+      "Соль♯."
+    ]
+  },
+  "solfedzo:high-sevenths": {
+    "en": [
+      "Compare seventh-chord qualities by hearing the triad and seventh combination.",
+      "Quality",
+      "In root position compare root-to-third, fifth and seventh. Major triad 4,7; minor 3,7; diminished 3,6; augmented 4,8 semitones. The seventh may be major (11), minor (10) or diminished (9). Major and minor triads and augmented triads may combine with major or minor sevenths. A diminished triad with minor seventh is half-diminished; fully diminished uses a diminished seventh.",
+      "Listening comparison",
+      "Listen to the lower three notes and then the highest one. A major triad with major or minor seventh differs by one semitone in its top note. A diminished triad with a minor seventh is not fully diminished.",
+      "C–E–G–B: major triad with major seventh; C–E–G–B♭: dominant-type seventh; C–E♭–G♭–B♭: half-diminished.",
+      "Chord quality alone does not establish tonal function.",
+      "How many semitones span the seventh of a fully diminished seventh chord?",
+      "Nine."
+    ],
+    "ru": [
+      "Сравнивай виды септаккордов, слыша сочетание трезвучия и септимы.",
+      "Вид аккорда",
+      "В основном виде сравни расстояния от основного тона до терции, квинты и септимы. Мажорное трезвучие 4,7; минорное 3,7; уменьшённое 3,6; увеличенное 4,8 полутонов. Септима бывает большой (11), малой (10) или уменьшённой (9). Мажорное, минорное и увеличенное трезвучия могут сочетаться с большой или малой септимой. Уменьшённое трезвучие с малой септимой образует малый уменьшённый (полууменьшённый) септаккорд; у уменьшённого септаккорда септима уменьшённая.",
+      "Сравнение на слух",
+      "Слушай три нижних звука, затем верхний. Мажорное трезвучие с большой и малой септимой различается на полутон в верхнем звуке. Уменьшённое трезвучие с малой септимой не образует полностью уменьшённого септаккорда.",
+      "До–ми–соль–си — мажорное трезвучие с большой септимой; до–ми–соль–си♭ — доминантовый тип; до–ми♭–соль♭–си♭ — малый уменьшённый.",
+      "Вид аккорда ещё не доказывает его тональную функцию.",
+      "Сколько полутонов до септимы в уменьшённом септаккорде?",
+      "Девять."
+    ]
+  },
+  "solfedzo:high-functions": {
+    "en": [
+      "Identify a sequence of three chord functions using the reference tonic.",
+      "Functional ear training",
+      "T means tonic, S subdominant and D dominant. The tonic establishes the centre, subdominant often leads away and dominant tends back. The chord tones matter more than subjective impressions. In these exercises T, S, D are the I, IV and V triads; compare bass with tonic.",
+      "Write the sequence",
+      "After the reference tonic, listen only to the next three chords. Compare each with the tonic and remember its place. If you feel closure, check which chords caused it instead of assuming D–T. These examples use root position: I=T, IV=S (5 semitones above tonic), V=D (7). In other positions bass may not be root.",
+      "In F major T=F–A–C, S=B♭–D–F, D=C–E–G. T–S–D finishes on the dominant.",
+      "The same triad may have different functions in different keys.",
+      "What function is D–F♯–A in G major?",
+      "D (dominant)."
+    ],
+    "ru": [
+      "Определяй последовательность трёх функций аккордов по опорной тонике.",
+      "Функциональный слух",
+      "T — тоника, S — субдоминанта, D — доминанта. Тонический аккорд закрепляет центр, субдоминанта часто уводит от тоники, доминанта стремится вернуться. Состав звуков важнее субъективного впечатления. Здесь T, S, D — трезвучия I, IV, V ступеней; сравнивай бас с тоникой.",
+      "Запись последовательности",
+      "После опорной тоники слушай только три следующих аккорда. Сравни каждый с тоникой и запомни его место. Если слышишь завершение, выясни, какие аккорды его создали, а не принимай автоматически D–T. Здесь аккорды в основном виде: I=T, IV=S (5 полутонов от тоники), V=D (7). В другом расположении бас может не совпадать с основным тоном.",
+      "В фа мажоре T=фа–ля–до, S=си♭–ре–фа, D=до–ми–соль. Последовательность T–S–D завершается на доминанте.",
+      "Одно трезвучие может выполнять различные функции в разных тональностях.",
+      "Какова функция ре–фа♯–ля в соль мажоре?",
+      "D (доминанта)."
+    ]
+  },
+  "solfedzo:high-sequences": {
+    "en": [
+      "Remember three interval names in the correct order.",
+      "Three steps",
+      "During listening, divide the passage into three items. Determine direction and distance for each and remember the name after the pause. For compounds subtract an octave mentally, but report the actual interval.",
+      "Memory check",
+      "After the sequence check which item was first, second and third. You can write semitone distances and convert them to names. Compare answers only after hearing all three.",
+      "4 → 7 → 13 semitones means major third → perfect fifth → minor ninth. Ending with 14 makes it a different sequence.",
+      "Hearing only one item is insufficient; alternative answers may differ at just one position.",
+      "What is the sequence 0 → 5 → 16 semitones?",
+      "Perfect unison → perfect fourth → major tenth."
+    ],
+    "ru": [
+      "Запоминай три названия интервалов в правильном порядке.",
+      "Три действия",
+      "Раздели фрагмент на три элемента. Для каждого определи направление и расстояние, после паузы удерживай в памяти название. Для составного интервала мысленно вычти октаву, но назови настоящий интервал.",
+      "Контроль памяти",
+      "После всей последовательности проверь, какой элемент был первым, вторым и третьим. Можешь записать полутоны, затем преобразовать их в названия. Сравнивай варианты только после всех трёх звуковых элементов.",
+      "4 → 7 → 13 полутонов — большая терция → чистая квинта → малая нона. Если в конце 14, это другая последовательность.",
+      "Одного услышанного элемента недостаточно: варианты могут различаться лишь одной позицией.",
+      "Какова последовательность 0 → 5 → 16 полутонов?",
+      "Чистая прима → чистая кварта → большая децима."
+    ]
+  },
+  "solfedzo:high-rhythm": {
+    "en": [
+      "Read and count sixteenth-note and syncopated rhythms independently.",
+      "Durations",
+      "A quarter note divides into four sixteenths. Eighth=2 units, dotted eighth=3, quarter=4. Rests retain their durations; a tie adds durations of notes of the same pitch. A full 5/4 bar has five quarters or 20 sixteenths. Groupings include 2+3 and 3+2.",
+      "Performance",
+      "Begin a steady pulse and divide it into four equal parts. Mark each onset on paper and perform without visual reaction cues. Lower tempo if needed; when one hand is steady, use the other for pulse. 4/4 contains 16 sixteenths. Subtract the shown durations from 16 to find the remainder; e.g. 11 units leaves 5. Syncopation may start on a weaker part of a beat and continue over a stronger beat; this by itself does not change tempo.",
+      "Four sixteenths, dotted eighth and sixteenth = 4+3+1 sixteenth units, or two quarter notes.",
+      "Calculating duration correctly does not prove accurate rhythmic performance.",
+      "How many sixteenth-note values are in a half note?",
+      "Eight."
+    ],
+    "ru": [
+      "Самостоятельно читай и считай ритмы с шестнадцатыми и синкопами.",
+      "Длительности",
+      "Четверть делится на четыре шестнадцатые. Восьмая — 2 единицы, восьмая с точкой — 3, четверть — 4. Паузы сохраняют длительность; лига складывает длительности нот одной высоты. Полный такт 5/4 содержит пять четвертей, или 20 шестнадцатых. Возможны группы 2+3 и 3+2.",
+      "Исполнение",
+      "Начни равномерный пульс, раздели его на четыре равные части. Отметь на бумаге начала нот и исполняй без зрительных сигналов для реакции. Если темп велик, замедли. Когда одна рука стабильна, используй другую для пульса. В 4/4 — 16 шестнадцатых. Вычитай сумму показанных длительностей из 16: например, если есть 11 единиц, недостаёт 5. Синкопа может начинаться на слабой части доли и продолжаться через сильную; темп сам по себе не меняется.",
+      "Четыре шестнадцатые, восьмая с точкой и шестнадцатая = 4+3+1 шестнадцатых, или две четверти.",
+      "Правильное вычисление длительности ещё не доказывает точное исполнение ритма.",
+      "Сколько шестнадцатых длительностей содержится в половинной ноте?",
+      "Восемь."
+    ]
+  },
+  "solfedzo:high-summary": {
+    "en": [
+      "Combine compound intervals, degrees, seventh-chord quality and harmonic sequences.",
+      "Before listening",
+      "Read the task: intervals require distance, degrees a tonal centre, seventh chords chord quality, and functional sequences chord relationships to the tonic. Choose the appropriate strategy.",
+      "After listening",
+      "Separate what you heard from what you guessed. If you make a mistake during repetition, practise that element, e.g. ninths and tenths or fifths in seventh chords. Reinforce it in another register and key.",
+      "C4–E5: major tenth. In C major B is VII. G–B–D–F is D7 when the key is established and the chord is on V.",
+      "A mixed result assesses these particular tasks, not the entire solfège examination.",
+      "Why does recognition of a tonal degree require a reference centre?",
+      "The function and degree depend on the key.",
+      "Quick reference",
+      "Ninths: 13 or 14 semitones; tenths: 15 or 16. In harmonic minor VII lies a semitone below tonic. Minor, major and diminished sevenths are respectively 10, 11 and 9 semitones from the chord root. T–S–D are based on I–IV–V triads."
+    ],
+    "ru": [
+      "Соединяй слуховые навыки распознавания составных интервалов, ступеней, септаккордов и гармонических последовательностей.",
+      "Перед слушанием",
+      "Прочитай вид задания: интервалу требуется расстояние, ступени — тональный центр, септаккорду — вид аккорда, последовательности функций — отношения аккордов к тонике. Выбирай соответствующий приём.",
+      "После слушания",
+      "Отличай услышанное от угаданного. Если ошибаешься при повторении, тренируй именно этот элемент, например ноны и децимы или квинты в септаккордах. Закрепи его в другом регистре и тональности.",
+      "До4–ми5 — большая децима. В до мажоре си — VII. Соль–си–ре–фа — D7, если тональность установлена и аккорд построен на V.",
+      "Смешанный результат оценивает конкретные задания, а не полный экзамен по сольфеджио.",
+      "Почему для определения тональной ступени требуется опорный центр?",
+      "Функция и ступень звука зависят от тональности.",
+      "Краткая памятка",
+      "Ноны: 13 или 14 полутонов, децимы: 15 или 16. В гармоническом миноре VII ступень на полутон ниже тоники. Малая, большая и уменьшённая септимы от основного тона аккорда составляют соответственно 10, 11 и 9 полутонов. T–S–D основаны на трезвучиях I–IV–V."
+    ]
+  },
+  "theory:notes": {
+    "en": [
+      "Learn the seven basic note names and move through them in both directions.",
+      "Note sequence",
+      "Notes with the same set of names can sound at different pitches. Do, Re, Mi, Fa, Sol, La and Si are the seven fixed-do syllables, or C, D, E, F, G, A and B in English notation. After Si (B) the names repeat at a higher Do (C).",
+      "Read step by step",
+      "Say the names ascending and then descending: Do–Si–La–Sol–Fa–Mi–Re–Do. Imagine stairs with a note on each step. Go slowly at first and stop on different notes.",
+      "Two steps up from Re (D) reaches Fa (F); two down from Sol (G) reaches Mi (E).",
+      "The note following higher Si is Do, not another Si.",
+      "Which two notes follow La going upwards?",
+      "Si, Do (B, C)."
+    ],
+    "ru": [
+      "Выучи семь основных названий нот и двигайся по ним в обоих направлениях.",
+      "Звукоряд",
+      "Звуки с одними и теми же названиями могут иметь разную высоту. До, ре, ми, фа, соль, ля, си образуют последовательность семи основных звуков. После си наступает следующее до, и названия повторяются выше.",
+      "Чтение по ступеням",
+      "Произнеси названия вверх, затем вниз: до–си–ля–соль–фа–ми–ре–до. Представь лестницу, на каждой ступеньке которой есть свой звук. Сначала не спеши и останавливайся на разных звуках.",
+      "От ре на два шага вверх — фа (ре→ми→фа), от соль на два вниз — ми (соль→фа→ми).",
+      "После верхнего си следует до, а не ещё одно си.",
+      "Какие два звука следуют за ля при движении вверх?",
+      "Си, до."
+    ]
+  },
+  "theory:letter-names": {
+    "en": [
+      "Connect Latvian fixed-do note names with letter names in both directions.",
+      "Letter system",
+      "Do=C, Re=D, Mi=E, Fa=F, Sol=G, La=A, Si=H in Latvian schools, which traditionally follow German notation: H is B natural and B is B-flat. English notation uses B for Si and B♭ for Si-flat.",
+      "Uses",
+      "Letters identify keys, chords and instrument transpositions. Check which letter system is in use before reading. For instance, German C dur means C major and a moll means A minor.",
+      "C–E–G is Do–Mi–Sol. In Latvian school notation H–D–F means Si–Re–Fa (English B–D–F).",
+      "Do not confuse Latvian B with English B.",
+      "Which letters represent Fa–La–Do?",
+      "F–A–C."
+    ],
+    "ru": [
+      "Соотноси латышские названия нот с буквенными обозначениями в обоих направлениях.",
+      "Буквенная система",
+      "До = C, ре = D, ми = E, фа = F, соль = G, ля = A, си = H. В Латвии традиционно применяется немецкая система: H — си, B — си-бемоль. В англоязычной системе B — си, B♭ — си-бемоль.",
+      "Применение",
+      "Буквы используются в обозначениях тональностей, аккордов и инструментов. Перед чтением выясни, какая система применяется. Например, C dur — до мажор, a moll — ля минор.",
+      "C–E–G означает до–ми–соль. В латвийском школьном обозначении H–D–F означает си–ре–фа.",
+      "Не путай латвийскую букву B с английской B.",
+      "Какие буквы соответствуют фа–ля–до?",
+      "F–A–C."
+    ]
+  },
+  "theory:staff": {
+    "en": [
+      "Read natural notes on a five-line staff with a treble clef.",
+      "Lines and spaces",
+      "Notes are written on five horizontal lines or in the four spaces. Count from the bottom. The treble or G clef curls around the second line, locating G there. Each adjacent position represents the next natural note name.",
+      "Reference points",
+      "Learn G on line two and B on line three. Below G is F in the first space, E on the first line. Above G is A in the space and B on the next line. Ledger lines extend the staff: middle C is on the first ledger line below it.",
+      "The third space from the bottom in F–A–C–E contains C.",
+      "Do not count lines from the top. The treble clef sign itself is not a note.",
+      "Which note is in the fourth space?",
+      "E (E5)."
+    ],
+    "ru": [
+      "Читай основные звуки на пятилинейном нотном стане со скрипичным ключом.",
+      "Линейки и промежутки",
+      "Ноты пишут на пяти горизонтальных линейках и в четырёх промежутках. Считай снизу. Завиток скрипичного ключа, или ключа соль, охватывает вторую линейку, где находится соль. Каждая соседняя позиция соответствует следующему названию основного звука.",
+      "Опорные позиции",
+      "Запомни соль на второй линейке и си на третьей. Под соль находится фа в первом промежутке и ми на первой линейке. Над соль в промежутке ля, дальше си. Добавочные линейки расширяют нотный стан: до первой октавы — на первой добавочной линейке снизу.",
+      "Третий промежуток снизу в ряду фа–ля–до–ми — до.",
+      "Не считай линейки сверху. Знак скрипичного ключа сам по себе не нота.",
+      "Какой звук в четвёртом промежутке?",
+      "Ми второй октавы."
+    ]
+  },
+  "theory:duration": {
+    "en": [
+      "Calculate note and rest durations using a quarter note as the unit.",
+      "Note values",
+      "A whole note lasts four quarters, a half note two, quarter one, eighth 0.5 and sixteenth 0.25. Noteheads, stems and flags distinguish durations. Rests denote silence of corresponding durations. A whole note has an open head without stem; a half has an open head and stem; a quarter has a filled head and stem. An eighth has one flag or beam, a sixteenth two.",
+      "Dots and ties",
+      "A dot adds half the note's value. A tie connects notes of equal pitch; the second is not re-attacked and their durations add. When a whole rest represents a whole bar, its length is set by the meter. To express duration in eighths, multiply quarter-note units by 2. Half=4 eighths, quarter=2 eighths; a quarter rest equals a quarter note.",
+      "Dotted half=2+1=3. Quarter and eighth rest=1+0.5=1.5 quarter units.",
+      "Include rests in the bar's duration.",
+      "How many quarter-note values are in a half and two eighths?",
+      "Three."
+    ],
+    "ru": [
+      "Вычисляй длительности нот и пауз, используя четверть как единицу.",
+      "Система длительностей",
+      "Целая нота длится четыре четверти, половинная — две, четверть — одну, восьмая — 0,5, шестнадцатая — 0,25. Головка, штиль и флажки помогают различать длительности. Соответствующие паузы обозначают тишину такой же длительности. У целой ноты незакрашенная головка без штиля, у половинной — незакрашенная со штилем, у четверти — закрашенная со штилем. У восьмой один флажок или одно ребро, у шестнадцатой — два.",
+      "Точка и лига",
+      "Точка после ноты прибавляет половину её длительности. Соединительная лига связывает ноты одинаковой высоты: вторая не извлекается заново, длительности складываются. Если целая пауза обозначает целый такт, её длительность определяется размером. Для выражения длительности в восьмых умножь число четвертей на 2. Половинная=4 восьмые, четверть=2 восьмые; четвертная пауза равна четверти.",
+      "Половинная с точкой=2+1=3. Четверть и восьмая пауза=1+0,5=1,5 четверти.",
+      "Учитывай паузы при подсчёте длительности такта.",
+      "Сколько четвертей составляют половинная и две восьмые?",
+      "Три."
+    ]
+  },
+  "theory:alterations": {
+    "en": [
+      "Calculate semitone distances and use accidentals.",
+      "Semitones and the piano",
+      "On an equal-tempered keyboard, adjacent keys, including black keys, are one semitone apart. E–F and B–C are semitones without a black key between them. The other neighbouring natural-note pairs are one whole tone apart. A tone is two semitones.",
+      "Accidentals",
+      "A sharp ♯ raises a pitch by one semitone; a flat ♭ lowers it; a natural ♮ cancels the sharp or flat. A key signature applies to that note name in every octave, while a bar accidental usually applies in one octave until the bar ends. A tie over a barline retains the previous pitch. A double sharp (𝄪) raises the natural pitch two semitones and a double flat (𝄫) lowers it two; a natural also cancels a double accidental.",
+      "If F has a natural sign in G major, play F rather than F♯. In the next bar F♯ returns unless a new accidental or tie applies.",
+      "A natural does not cancel the entire key; it is a local instruction.",
+      "How many semitones are there from D to D♯?",
+      "One."
+    ],
+    "ru": [
+      "Вычисляй расстояния в полутонах и используй знаки альтерации.",
+      "Полутоны и фортепиано",
+      "На равномерно темперированной клавиатуре две соседние клавиши, включая чёрные, находятся на расстоянии полутона. Ми–фа и си–до образуют полутон без чёрной клавиши между ними. Остальные соседние основные звуки образуют целый тон. Тон равен двум полутонам.",
+      "Действие знаков",
+      "Диез ♯ повышает звук на полутон, бемоль ♭ понижает, бекар ♮ отменяет соответствующий диез или бемоль. Ключевые знаки действуют на одноимённые звуки во всех октавах; случайный знак обычно действует в одной октаве до конца такта. При лиге через тактовую черту сохраняется прежняя высота. Дубль-диез (𝄪) повышает основной звук на два полутона, дубль-бемоль (𝄫) понижает на два; бекар отменяет и двойной знак.",
+      "Если в соль мажоре перед фа поставить бекар, звучит фа, а не фа♯. В следующем такте без нового знака возвращается фа♯, кроме связанной лигой ноты.",
+      "Бекар не отменяет всю тональность — это местный знак.",
+      "Сколько полутонов от ре до ре♯?",
+      "Один."
+    ]
+  },
+  "theory:meter": {
+    "en": [
+      "Read the time signature and check the duration of a complete bar.",
+      "Two numbers",
+      "The upper number states how many written duration units the bar contains; the lower says which unit: 4 quarter, 8 eighth, 2 half. 2/4, 3/4 and 4/4 organise regular accents in different groups.",
+      "Add durations",
+      "Convert notes and rests to the same unit, then add. The top number is not the number of notes: one note may last several beats, or several notes may fit one beat. A pickup may be shorter than a full bar. Full 2/4, 3/4, 4/4 bars contain 4, 6, 8 eighth-note values respectively. Subtract the written duration from the total to find what is missing: in 3/4 a half and eighth = 5 eighths, leaving one.",
+      "In 3/4 a half (2) and two eighths (0.5+0.5) = 3, a complete bar.",
+      "Four notes do not necessarily imply 4/4.",
+      "Does a half plus one quarter fill a 4/4 bar?",
+      "No; it gives three units, leaving one quarter."
+    ],
+    "ru": [
+      "Читай размер и проверяй длительность полного такта.",
+      "Два числа",
+      "Верхнее число размера показывает количество записанных единиц длительности в такте, нижнее — саму единицу: 4 — четверть, 8 — восьмая, 2 — половинная. 2/4, 3/4, 4/4 образуют разные группы регулярных акцентов.",
+      "Суммируй длительности",
+      "Сначала переведи ноты и паузы в одинаковые единицы, затем сложи. Верхнее число — не количество нот: одна нота может занимать несколько долей, а несколько нот — одну. Затакт может быть короче полного такта. Полные такты 2/4, 3/4, 4/4 содержат соответственно 4, 6 и 8 восьмых. Для вычисления недостающего времени вычти записанное из длительности такта: в 3/4 половинная и восьмая = 5 восьмых, недостаёт одной.",
+      "В 3/4 половинная (2) + две восьмые (0,5+0,5) = 3, полный такт.",
+      "Четыре ноты не обязательно означают размер 4/4.",
+      "Заполняют ли половинная и четверть такт 4/4?",
+      "Нет, это три единицы, не хватает одной четверти."
+    ]
+  },
+  "theory:major": {
+    "en": [
+      "Build natural major scales from different tonics and identify stable degrees.",
+      "Major scale",
+      "The eight-note natural major scale (first note repeated an octave higher) follows W–W–H–W–W–W–H, with W a whole tone and H a semitone. Use each letter name in order and add necessary accidentals.",
+      "Degree function",
+      "I is the tonic; I, III and V are stable and form the tonic major triad. II, IV, VI and VII are unstable; VII is a semitone below I. Use this pattern instead of memorising each scale separately.",
+      "D major: D–E (W), E–F♯ (W), F♯–G (H), G–A (W), A–B (W), B–C♯ (W), C♯–D (H). Stable notes D, F♯, A.",
+      "Do not leave F natural in D major; the first two steps would not match the pattern.",
+      "Which are the three stable degrees of F major?",
+      "F, A, C."
+    ],
+    "ru": [
+      "Строй натуральный мажор от разных тоник и определяй устойчивые ступени.",
+      "Мажорная гамма",
+      "В восьмизвучной натуральной мажорной гамме (первый звук повторяется на октаву выше) схема Т–Т–П–Т–Т–Т–П, где Т — тон, П — полутон. Используй названия основных звуков по порядку и подбирай нужные знаки альтерации.",
+      "Функции ступеней",
+      "I — тоника; I, III и V устойчивы и образуют мажорное тоническое трезвучие. II, IV, VI и VII неустойчивы, VII на полутон ниже I. Не нужно запоминать каждую гамму отдельно, строй её по схеме.",
+      "Ре мажор: ре–ми (Т), ми–фа♯ (Т), фа♯–соль (П), соль–ля (Т), ля–си (Т), си–до♯ (Т), до♯–ре (П). Устойчивые звуки: ре, фа♯, ля.",
+      "Не оставляй фа натуральным в ре мажоре: тогда первые два шага не соответствуют схеме.",
+      "Какие три устойчивые ступени в фа мажоре?",
+      "Фа, ля, до."
+    ]
+  },
+  "theory:minor": {
+    "en": [
+      "Distinguish natural, harmonic and classical melodic minor in notation.",
+      "Three minor forms",
+      "Natural minor follows W–H–W–W–H–W–W (W=whole tone, H=semitone). Harmonic minor raises VII by a semitone, creating an augmented second between VI and raised VII. Classical melodic minor raises VI and VII ascending and restores natural minor descending.",
+      "Building scales",
+      "Begin with the correct key signature and natural minor. Alter only the required degrees, keeping the correct letter names. Raising VII may require a sharp, natural or double sharp depending on the key.",
+      "D natural minor contains B♭ and C. Harmonic minor contains B♭ and C♯; melodic minor ascending B♮, C♯, descending C and B♭ again.",
+      "Harmonic minor does not raise VI. Jazz melodic-minor practice differs from this classical school model.",
+      "Which degree is raised in E harmonic minor?",
+      "VII, D♯."
+    ],
+    "ru": [
+      "Различай запись натурального, гармонического и классического мелодического минора.",
+      "Три вида минора",
+      "Схема натурального минора Т–П–Т–Т–П–Т–Т (Т — тон, П — полутон). В гармоническом миноре VII повышается на полутон, между VI и повышенной VII образуется увеличенная секунда. В классическом мелодическом миноре вверх повышаются VI и VII, вниз восстанавливается натуральный минор.",
+      "Как строить",
+      "Начни с правильных ключевых знаков и натурального минора. Затем изменяй только необходимые ступени, сохраняя их названия. Повышение VII может требовать диеза, бекара или дубль-диеза в зависимости от тональности.",
+      "В ре натуральном миноре есть си♭ и до. В гармоническом — си♭ и до♯, в мелодическом вверх — си♮ и до♯, вниз снова до и си♭.",
+      "В гармоническом миноре VI ступень не повышается. Джазовый мелодический минор отличается от классической школьной модели.",
+      "Какая ступень повышена в ми гармоническом миноре?",
+      "VII, ре♯."
+    ]
+  },
+  "theory:interval": {
+    "en": [
+      "Identify interval number and quality using both criteria.",
+      "Number of letter names",
+      "Unison, second, third, fourth, fifth, sixth, seventh, octave: include both endpoints when counting note names. Unisons, fourths, fifths and octaves can be perfect; seconds, thirds, sixths and sevenths are major or minor. Accidentals may make them augmented or diminished.",
+      "Determine quality",
+      "Count actual semitones and compare with the standard interval. A perfect fourth spans 5, augmented fourth (pl4) 6; perfect fifth spans 7, diminished fifth (pm5) 6. Identical semitone distances do not guarantee the same spelling. Minor is one semitone narrower than major; augmented is one wider than major or perfect; diminished one narrower than minor or perfect. Count distances between piano keys, not the keys themselves.",
+      "D–F♯ spans 3 note names D–E–F and 4 semitones: major third. D–G♭ spans 4 names and 4 semitones: diminished fourth.",
+      "Do not count black and white keys alone without considering letter names.",
+      "What is E–C in the next octave (8 semitones)?",
+      "Minor sixth: E–F–G–A–B–C, six letter names."
+    ],
+    "ru": [
+      "Называй числовую величину и качество интервала по двум критериям.",
+      "Число ступеней",
+      "Прима, секунда, терция, кварта, квинта, секста, септима, октава: считай названия нот, включая оба крайних звука. Чистыми бывают прима, кварта, квинта и октава; малыми и большими — секунда, терция, секста, септима. С помощью альтерации получают увеличенные и уменьшённые интервалы.",
+      "Определение качества",
+      "Подсчитай полутоны и сравни с обычной величиной интервала. Чистая кварта — 5, увеличенная — 6; чистая квинта — 7, уменьшённая — 6 полутонов. Одинаковое расстояние в полутонах не гарантирует одинаковое название: важна запись. Малый интервал на полутон уже большого, увеличенный на полутон шире большого или чистого, уменьшённый на полутон уже малого или чистого. Считай расстояния между соседними клавишами, не сами клавиши.",
+      "Ре–фа♯ охватывает 3 названия ре–ми–фа и 4 полутона: большая терция. Ре–соль♭ — 4 названия и тоже 4 полутона: уменьшённая кварта.",
+      "Не ограничивайся подсчётом клавиш: учитывай названия нот.",
+      "Что такое ми–до следующей октавы (8 полутонов)?",
+      "Малая секста: ми–фа–соль–ля–си–до, шесть названий."
+    ]
+  },
+  "theory:key-signatures": {
+    "en": [
+      "Identify common key signatures and relative keys.",
+      "Key signatures",
+      "Key signatures are written after the clef and before the time signature. They apply to the note name in all octaves until the signature changes, except local accidentals. C major and A minor have no sharps or flats; the others derive from scale structure.",
+      "Order of sharps and flats",
+      "Sharps: F, C, G, D, A, E, B. Flats in reverse: B, E, A, D, G, C, F. The relative minor is built on degree VI of the major key with the same signature but a different tonic.",
+      "D major has F♯ and C♯. Its relative B minor uses the same signature; harmonic minor raises VII with an accidental.",
+      "Do not confuse relative minor (different tonic) with parallel minor (same tonic).",
+      "What is the key signature of G major and its relative minor?",
+      "F♯; the relative minor is E minor."
+    ],
+    "ru": [
+      "Определяй распространённые ключевые знаки и параллельные тональности.",
+      "Ключевые знаки",
+      "Ключевые знаки пишут после ключа, перед размером. Они действуют на одноимённые звуки во всех октавах до смены знаков, кроме местной альтерации. В до мажоре и ля миноре знаков нет; остальные определяются строением гаммы.",
+      "Порядок диезов и бемолей",
+      "Диезы: фа, до, соль, ре, ля, ми, си. Бемоли в обратном порядке: си, ми, ля, ре, соль, до, фа. Параллельный минор строится на VI ступени мажора и имеет те же знаки, но другую тонику.",
+      "В ре мажоре фа♯ и до♯. В параллельном си миноре те же знаки; повышение VII в гармоническом миноре записывают случайным знаком.",
+      "Не путай параллельный минор (другая тоника) с одноимённым (та же тоника).",
+      "Какие знаки в соль мажоре и его параллельном миноре?",
+      "Фа♯; параллельный минор — ми минор."
+    ]
+  },
+  "theory:triad": {
+    "en": [
+      "Build four triad qualities and identify inversions from notation.",
+      "Triad structure",
+      "A triad consists of three notes arranged in thirds. Major (M53)=major+minor third (4+3); minor (m53)=minor+major (3+4); diminished (pm53)=minor+minor (3+3); augmented (pl53)=major+major (4+4). Count letter names and semitones.",
+      "Root and bass",
+      "In root position the bass is the root, in 6/3 the third, in 6/4 the fifth. The upper notes may change position while the bass determines inversion. First rearrange the notes in thirds.",
+      "F–A–C=M53, A–C–F=M63, C–F–A=M64. F–A♭–C♭=pm53 (two minor thirds).",
+      "Changing note order need not change chord quality.",
+      "Which inversion is D–G–B?",
+      "G major 6/4; D is the chord fifth."
+    ],
+    "ru": [
+      "Строй четыре вида трезвучий и определяй обращения по нотам.",
+      "Основа трезвучия",
+      "Трезвучие — аккорд из трёх звуков, расположенных по терциям. Мажорное M53=б.3+м.3 (4+3), минорное m53=м.3+б.3 (3+4), уменьшённое pm53=м.3+м.3 (3+3), увеличенное pl53=б.3+б.3 (4+4). Считай ступени терции и полутоны.",
+      "Основной тон и бас",
+      "В основном виде бас — основной тон, в 63 — терция, в 64 — квинта аккорда. Верхние звуки могут менять расположение, обращение определяется басом. Сначала расположи звуки по терциям.",
+      "Фа–ля–до=M53, ля–до–фа=M63, до–фа–ля=M64. Фа–ля♭–до♭=pm53 (две малые терции).",
+      "При перестановке звуков вид аккорда не обязательно меняется.",
+      "Какое обращение ре–соль–си?",
+      "Соль-мажорный квартсекстаккорд 64; ре — квинта аккорда."
+    ]
+  },
+  "theory:functions": {
+    "en": [
+      "Build T, S and D in major and harmonic minor.",
+      "Main functions",
+      "T/t is tonic on I, S/s subdominant on IV, D dominant on V. Classical functional harmony uses tension and release: T is often a stable beginning or ending, S moves away and D tends back. Here uppercase T and S represent major triads and lowercase t and s minor ones; in harmonic minor the dominant triad is major, hence D.",
+      "Find the degrees",
+      "Build a triad in thirds from scale notes on the required degree. Raising VII in harmonic minor produces the major dominant, with a leading tone that often resolves to tonic.",
+      "In D minor t=D–F–A, s=G–B♭–D, D=A–C♯–E. D→t: C♯ moves to D.",
+      "T, S and D are not fixed note names; they depend on key.",
+      "Which notes form S in G major?",
+      "C–E–G."
+    ],
+    "ru": [
+      "Строй T, S и D в мажоре и гармоническом миноре.",
+      "Главные функции",
+      "T или t — тоническое трезвучие I ступени; S или s — субдоминанта IV ступени; D — доминанта V ступени. Классическая функциональная гармония использует напряжение и разрешение: T часто устойчивое начало или конец, S уводит от тоники, D тяготеет к ней. Здесь большие T и S обозначают мажорные трезвучия, малые t и s — минорные; в гармоническом миноре доминантовое трезвучие мажорное, поэтому D.",
+      "Найди ступени тональности",
+      "На нужной ступени построй трезвучие по терциям из звуков гаммы. Повышение VII в гармоническом миноре создаёт мажорную доминанту и вводный тон, часто разрешающийся в тонику.",
+      "В ре миноре t=ре–фа–ля, s=соль–си♭–ре, D=ля–до♯–ми. D→t: до♯ разрешается в ре.",
+      "T, S и D не закреплены за конкретными звуками: они зависят от тональности.",
+      "Какие звуки образуют S в соль мажоре?",
+      "До–ми–соль."
+    ]
+  },
+  "theory:interval-resolutions": {
+    "en": [
+      "Build tritones and characteristic harmonic-minor intervals and trace their resolutions.",
+      "Spelling and direction",
+      "Augmented fourth (pl4) and diminished fifth (pm5) each span six semitones. Raising VII in harmonic minor creates characteristic intervals: augmented second VI–VII and diminished seventh in reverse, augmented fifth III–VII and diminished fourth in reverse. Count degrees before semitones.",
+      "Resolution method",
+      "Identify unstable degrees. In harmonic minor VI often descends to V, VII rises to I; III is stable. Thus augmented second expands to perfect fourth, diminished seventh contracts to perfect fifth, augmented fifth expands to major sixth, diminished fourth contracts to minor third.",
+      "In A harmonic minor F–G♯ (augmented second)→E–A (perfect fourth), C–G♯ (augmented fifth)→C–A (major sixth). Only VII moves in the latter.",
+      "Do not confuse enharmonic sound with correct written spelling; check the key.",
+      "How does F–B usually resolve in C major?",
+      "F→E and B→C, forming a minor sixth.",
+      "Harmonic and melodic major",
+      "Harmonic major lowers VI, e.g. A♭ in C major. A♭–B (augmented second)→G–C (perfect fourth), B–A♭ (diminished seventh)→C–G (perfect fifth), A♭–E (augmented fifth)→G–E (major sixth), E–A♭ (diminished fourth)→E–G (minor third). In the school model of melodic major, use natural major ascending and lower VII and VI descending."
+    ],
+    "ru": [
+      "Строй тритоны и характерные интервалы гармонического минора и прослеживай их разрешения.",
+      "Запись и направление",
+      "Ув.4 и ум.5 одинаково охватывают 6 полутонов. Повышенная VII гармонического минора создаёт характерные интервалы: ув.2 между VI–VII, ум.7 в обратном порядке, ув.5 между III–VII и ум.4 в обратном порядке. Сначала считай ступени, затем полутоны.",
+      "Способ разрешения",
+      "Определи неустойчивую ступень. В гармоническом миноре VI часто идёт вниз в V, VII вверх в I, III устойчива. Поэтому ув.2 расширяется в ч.4, ум.7 сужается в ч.5, ув.5 расширяется в б.6, ум.4 сужается в м.3.",
+      "В ля гармоническом миноре фа–соль♯ (ув.2)→ми–ля (ч.4), до–соль♯ (ув.5)→до–ля (б.6). Во втором примере движется только VII.",
+      "Не путай энгармоническое звучание с правильной записью; проверь тональность.",
+      "Как обычно разрешаются фа–си в до мажоре?",
+      "Фа→ми, си→до, получается малая секста.",
+      "Гармонический и мелодический мажор",
+      "В гармоническом мажоре VI понижена, например ля♭ в до мажоре. Ля♭–си (ув.2)→соль–до (ч.4), си–ля♭ (ум.7)→до–соль (ч.5), ля♭–ми (ув.5)→соль–ми (б.6), ми–ля♭ (ум.4)→ми–соль (м.3). В школьной модели мелодического мажора вверх используется натуральный мажор, вниз понижаются VII и VI."
+    ]
+  },
+  "theory:seventh": {
+    "en": [
+      "Build D7 and all three inversions and identify tendencies of its voices.",
+      "D7 structure",
+      "D7 is built on V from degrees V, VII, II and IV. Above its root are a major third, perfect fifth and minor seventh. Harmonic minor needs a raised VII.",
+      "Inversions and movement",
+      "D7 bass=V, D65=VII, D43=II, D2=IV. Normally VII resolves to I and IV descends to III, so the D2 bass leads to T63/t63. Consider other notes in context, avoiding parallel fifths and octaves.",
+      "In F major D7=C–E–G–B♭. D2 has B♭ in the bass, resolving to A in T63.",
+      "D65 is not built on degree VI; the figures indicate intervals above the bass.",
+      "Which note is the bass of D43 in C major?",
+      "D, the fifth of the G dominant seventh chord."
+    ],
+    "ru": [
+      "Строй D7 и все три обращения, определяй тяготения голосов.",
+      "Строение D7",
+      "D7 строится на V ступени из четырёх звуков: V, VII, II и IV. От основного тона большая терция, чистая квинта и малая септима. В гармоническом миноре необходима повышенная VII.",
+      "Обращения и движение",
+      "В басу D7 — V, D65 — VII, D43 — II, D2 — IV. При обычном разрешении VII движется в I, IV вниз в III, поэтому бас D2 ведёт в T63/t63. Остальные звуки оценивай в контексте, избегая параллельных квинт и октав.",
+      "В фа мажоре D7=до–ми–соль–си♭. D2 имеет си♭ в басу, который разрешается в ля в T63.",
+      "D65 не строится на VI ступени: цифры обозначают интервалы над басом.",
+      "Какой звук в басу D43 в до мажоре?",
+      "Ре, квинта доминантсептаккорда от соль."
+    ]
+  },
+  "theory:leading-seventh": {
+    "en": [
+      "Distinguish the leading-tone seventh chords of natural major and harmonic minor.",
+      "Seventh-chord types",
+      "The chord on VII in natural major is a diminished triad with minor seventh. Raised VII in harmonic minor gives a fully diminished seventh chord with three minor thirds. Both have a diminished fifth, but their sevenths differ by a semitone. Adjacent thirds in root position: half-diminished 3+3+4; fully diminished 3+3+3.",
+      "Identification and resolution",
+      "Build thirds above VII: VII–II–IV–VI. Compare the seventh; VII tends toward I, IV toward III, VI often toward V. II may move toward I or III depending on voicing.",
+      "In G major F♯–A–C–E is half-diminished (10 semitones to E); in G harmonic minor F♯–A–C–E♭ is fully diminished (9 semitones).",
+      "Do not use the same seventh-chord type for both forms of the scale.",
+      "Which note differs between the two G-key examples?",
+      "E in major and E♭ in harmonic minor."
+    ],
+    "ru": [
+      "Различай вводные септаккорды натурального мажора и гармонического минора.",
+      "Виды септаккорда",
+      "Септаккорд VII ступени натурального мажора — уменьшённое трезвучие с малой септимой. Повышенная VII гармонического минора создаёт уменьшённый септаккорд из трёх малых терций. В обоих уменьшённая квинта, но септимы различаются на полутон. Смежные терции основного вида: полууменьшённый 3+3+4, уменьшённый 3+3+3.",
+      "Определение и разрешение",
+      "Построй терции над VII: VII–II–IV–VI. Сравни септимы. VII тяготеет к I, IV к III, VI часто к V. II может двигаться к I или III согласно расположению и голосоведению.",
+      "В соль мажоре фа♯–ля–до–ми — полууменьшённый (10 полутонов до ми); в соль гармоническом миноре фа♯–ля–до–ми♭ — уменьшённый (9 полутонов).",
+      "Не используй один вид септаккорда для обоих вариантов лада.",
+      "Какой звук различается в двух соль-тональностях?",
+      "Ми в мажоре, ми♭ в гармоническом миноре."
+    ]
+  },
+  "theory:advanced-keys": {
+    "en": [
+      "Determine key signatures with 0–7 accidentals and identify relative keys.",
+      "Circle of fifths",
+      "From C major move up fifths: G, D, A, E, B, F♯, C♯; each adds a sharp. In the opposite direction: F, B♭, E♭, A♭, D♭, G♭, C♭; each adds a flat. Sharps follow F–C–G–D–A–E–B; flats reverse this.",
+      "Practical strategies",
+      "In a major key with sharps, the last sharp is VII and tonic lies one semitone above. Where there are two or more flats, the penultimate flat is the tonic; one flat means F major. The relative minor is degree VI of major.",
+      "E major: F♯, C♯, G♯, D♯, four sharps; relative C♯ minor. E♭ major: B♭, E♭, A♭, three flats; relative C minor.",
+      "Equal key signatures do not imply equal tonics.",
+      "Which are the three key-signature sharps in A major?",
+      "F♯, C♯, G♯."
+    ],
+    "ru": [
+      "Определяй ключевые знаки от 0 до 7 и различай параллельные тональности.",
+      "Квинтовый круг",
+      "От до мажора двигайся по квинтам вверх: соль, ре, ля, ми, си, фа♯, до♯, каждый раз добавляя диез. В обратном направлении: фа, си♭, ми♭, ля♭, ре♭, соль♭, до♭, каждый раз добавляя бемоль. Порядок диезов фа–до–соль–ре–ля–ми–си, бемолей — обратный.",
+      "Практические приёмы",
+      "В диезном мажоре последний диез — VII ступень, тоника на полутон выше. В бемольном мажоре с двумя и более бемолями предпоследний бемоль — тоника; один бемоль — фа мажор. Параллельный минор находится на VI ступени мажора.",
+      "Ми мажор: фа♯, до♯, соль♯, ре♯, четыре диеза; параллельный до♯ минор. Ми♭ мажор: си♭, ми♭, ля♭, три бемоля; параллельный до минор.",
+      "Одинаковые ключевые знаки не означают одинаковой тоники.",
+      "Какие три ключевых знака в ля мажоре?",
+      "Фа♯, до♯, соль♯."
+    ]
+  },
+  "theory:forms-terms": {
+    "en": [
+      "Distinguish indications of tempo, dynamics, articulation and musical form.",
+      "Means of expression",
+      "Tempo: largo/adagio slow, andante at a walking pace, allegro fast. Dynamics: p (piano) soft, f (forte) loud, crescendo gradually louder, diminuendo gradually softer. Articulation: legato connected, staccato detached; an accent emphasises a note.",
+      "Basics of form",
+      "A motif is a short characteristic musical idea, a phrase larger, a period often features two phrases with cadences. A–B–A indicates a contrasting middle and return of the opening; A′ indicates a varied repeat.",
+      "If a rhythm is played staccato and gradually louder, articulation and dynamics change. Tempo may remain constant.",
+      "Crescendo does not mean acceleration; accelerando changes tempo.",
+      "What does A–B–A′ indicate?",
+      "Opening material returns in varied form after a contrasting section.",
+      "Common tempo and articulation terms",
+      "Ritardando means gradually slower, accelerando faster, a tempo restores the previous tempo. Allegretto is moderately lively, andante a walking pace. Tenuto means sustain, staccato separate, legato connect. A–B denotes binary form; A–B–A′ ternary with varied return. Subito means suddenly: subito piano is suddenly soft."
+    ],
+    "ru": [
+      "Отличай обозначения темпа, динамики, артикуляции и формы.",
+      "Средства выразительности",
+      "Темп: largo/adagio — медленно, andante — спокойным шагом, allegro — быстро. Динамика: p (piano) — тихо, f (forte) — громко, crescendo — постепенно громче, diminuendo — постепенно тише. Артикуляция: legato — связно, staccato — отрывисто, акцент выделяет звук.",
+      "Основы формы",
+      "Мотив — короткая характерная музыкальная мысль, фраза более протяжённая; период часто состоит из двух предложений с каденциями. A–B–A означает контрастную середину и возвращение начального материала; A′ — изменённое повторение.",
+      "Если ритм играется staccato и постепенно громче, меняются артикуляция и динамика. Темп может оставаться прежним.",
+      "Crescendo не означает ускорение; accelerando относится к темпу.",
+      "Что означает A–B–A′?",
+      "Начальный материал возвращается в изменённом виде после контрастной части.",
+      "Частые термины темпа и артикуляции",
+      "Ritardando — постепенно замедляя, accelerando — ускоряя, a tempo — восстановить прежний темп. Allegretto — довольно подвижно, andante — спокойным шагом. Tenuto — выдерживать звук, staccato — отрывисто, legato — связно. A–B — двухчастная форма, A–B–A′ — трёхчастная с изменённой репризой. Subito — внезапно: subito piano — внезапно тихо."
+    ]
+  },
+  "theory:final": {
+    "en": [
+      "Review the procedures for music theory tasks before the next level.",
+      "Scales, intervals and chords",
+      "Identify tonic and key signature, and check minor form. For intervals count note names and semitones. For chords arrange pitches in thirds, identify quality and bass. When asked for resolution, trace unstable degrees.",
+      "Rhythm calculation",
+      "Convert notes and rests to one unit; account for dots and ties. Compare the total with meter. The aim is to switch between concepts and explain your choices.",
+      "C harmonic minor has B♮ as VII, D7=G–B–D–F. B tends to C, F to E♭. A half note and quarter rest fill a 3/4 bar.",
+      "Do not let a result in one topic substitute for assessment of all skills.",
+      "How do you identify a 6/3 inversion?",
+      "The chord third is in the bass regardless of the upper voices.",
+      "Quick reference",
+      "Sharps: F♯, C♯, G♯, D♯, A♯, E♯, B♯; flats: B♭, E♭, A♭, D♭, G♭, C♭, F♭. Minor/major sixth=8/9, minor/major seventh=10/11; tritone=6, octave=12 semitones. A triad with major third and perfect fifth is major; minor third and perfect fifth is minor. D7 uses V–VII–II–IV. A dot adds half the duration; four sixteenths equal a quarter."
+    ],
+    "ru": [
+      "Повтори алгоритмы решения теоретических задач перед следующим этапом.",
+      "Лады, интервалы и аккорды",
+      "В тональности сначала найди тонику и знаки, в миноре проверь вид. В интервале считай ступени и полутоны. В аккорде расположи звуки по терциям, определи вид и бас. Для разрешения проследи неустойчивые ступени.",
+      "Расчёт ритма",
+      "Переведи ноты и паузы в одну единицу, учти точки и лиги. Сравни сумму с размером. Цель проверки — переключаться между понятиями и объяснять ответы.",
+      "В до гармоническом миноре VII — си♮, D7=соль–си–ре–фа. Си тяготеет к до, фа к ми♭. Половинная и четвертная пауза заполняют такт 3/4.",
+      "Результат одной темы не заменяет оценку всех навыков.",
+      "Как определяется обращение 63?",
+      "В басу терция аккорда независимо от расположения верхних голосов.",
+      "Краткая памятка",
+      "Диезы: фа♯, до♯, соль♯, ре♯, ля♯, ми♯, си♯; бемоли: си♭, ми♭, ля♭, ре♭, соль♭, до♭, фа♭. Сексты м.6=8, б.6=9; септимы м.7=10, б.7=11; тритон 6, октава 12 полутонов. Трезвучие с большой терцией и чистой квинтой мажорное, с малой терцией и чистой квинтой минорное. D7 — V–VII–II–IV. Точка прибавляет половину длительности; четыре шестнадцатые равны четверти."
+    ]
+  },
+  "theory:compound-intervals": {
+    "en": [
+      "Name compound and enharmonic intervals accurately from notation.",
+      "Beyond an octave",
+      "Add seven to the interval number beyond an octave: second+octave=ninth, third+octave=tenth. Add 12 semitones: m9=13, M9=14, m10=15, M10=16. Other compounds work similarly. Adding an octave preserves quality.",
+      "Enharmony and inversion",
+      "Different note names may represent the same equal-tempered pitch (C♯ and D♭). Spelling determines interval number and quality. In simple-interval inversion the numbers total 9: minor↔major, augmented↔diminished, perfect remains perfect. First reduce a compound interval within an octave.",
+      "C4–E5 is a major tenth (16); C4–F♭5 is a diminished eleventh (also 16). Same sound, different name.",
+      "Do not call a compound interval simple just because notes repeat each octave.",
+      "What is the distance D4–F5?",
+      "Minor tenth, 15 semitones."
+    ],
+    "ru": [
+      "Правильно называй составные и энгармонические интервалы по записи.",
+      "За пределами октавы",
+      "К числу ступеней прибавляют семь: секунда+октава=нона, терция+октава=децима. К полутонам прибавляют 12: м.9=13, б.9=14, м.10=15, б.10=16. Остальные составные интервалы строятся аналогично. При добавлении октавы качество сохраняется.",
+      "Энгармонизм и обращение",
+      "Одна равномерно темперированная высота может иметь разные названия (до♯ и ре♭). Запись определяет число ступеней и качество. При обращении простых интервалов числа в сумме дают 9; малый↔большой, увеличенный↔уменьшённый, чистый остаётся чистым. Составной сначала сведи к простому.",
+      "До4–ми5 — большая децима (16), до4–фа♭5 — уменьшённая ундецима (тоже 16). Звучание одинаковое, названия разные.",
+      "Не называй составной интервал простым только потому, что звуки повторяются через октаву.",
+      "Каков интервал ре4–фа5?",
+      "Малая децима, 15 полутонов."
+    ]
+  },
+  "theory:modes": {
+    "en": [
+      "Compare seven diatonic modes by interval patterns.",
+      "Same pitches, different centres",
+      "Diatonic modes can come from the same pitch collection by changing the tonal centre. On white piano keys: C Ionian, D Dorian, E Phrygian, F Lydian, G Mixolydian, A Aeolian, B Locrian. They can all be transposed.",
+      "Characteristic degrees",
+      "Ionian is natural major; Lydian raises IV, Mixolydian lowers VII. Aeolian is natural minor; Dorian raises VI, Phrygian lowers II, Locrian lowers II and V. Compare with major/minor of the same tonic.",
+      "D Dorian: D–E–F–G–A–B–C–D. D natural minor contains B♭, so Dorian VI is raised a semitone.",
+      "The same collection does not identify a mode without its centre.",
+      "What mode is F–G–A–B–C–D–E–F?",
+      "F Lydian.",
+      "Mode formulas from tonic",
+      "Ionian 0–2–4–5–7–9–11; Dorian 0–2–3–5–7–9–10; Phrygian 0–1–3–5–7–8–10; Lydian 0–2–4–6–7–9–11; Mixolydian 0–2–4–5–7–9–10; Aeolian 0–2–3–5–7–8–10; Locrian 0–1–3–5–6–8–10. Numbers are semitones from tonic, not adjacent intervals."
+    ],
+    "ru": [
+      "Сравни семь диатонических ладов по интервальным схемам.",
+      "Одинаковые звуки, разные центры",
+      "Диатонические лады можно получить из одного звукоряда, изменяя тональный центр. На белых клавишах: от до — ионийский, ре — дорийский, ми — фригийский, фа — лидийский, соль — миксолидийский, ля — эолийский, си — локрийский. Их можно транспонировать.",
+      "Характерные ступени",
+      "Ионийский — натуральный мажор, лидийский с повышенной IV, миксолидийский с пониженной VII. Эолийский — натуральный минор, дорийский с повышенной VI, фригийский с пониженной II, локрийский с пониженными II и V. Сравни с одноимённым мажором или минором.",
+      "Ре дорийский: ре–ми–фа–соль–ля–си–до–ре. В ре натуральном миноре си♭, значит VI в дорийском повышена на полутон.",
+      "Одинаковый набор звуков ещё не определяет лад: важен центр.",
+      "Какой лад фа–соль–ля–си–до–ре–ми–фа?",
+      "Фа лидийский.",
+      "Ладовые формулы от тоники",
+      "Ионийский 0–2–4–5–7–9–11; дорийский 0–2–3–5–7–9–10; фригийский 0–1–3–5–7–8–10; лидийский 0–2–4–6–7–9–11; миксолидийский 0–2–4–5–7–9–10; эолийский 0–2–3–5–7–8–10; локрийский 0–1–3–5–6–8–10. Числа обозначают полутоны от тоники, а не интервалы между соседними звуками."
+    ]
+  },
+  "theory:extended-harmony": {
+    "en": [
+      "Build seventh chords from triad quality and seventh; understand ninth chords.",
+      "Seventh-chord formula",
+      "In root-position close voicing the notes are organised in thirds. Triads in semitones from root: major 0–4–7, minor 0–3–7, diminished 0–3–6, augmented 0–4–8. Add a seventh at 11 (major), 10 (minor) or 9 (diminished) semitones where spelling fits.",
+      "Eight types and the ninth",
+      "Major with major/minor seventh; minor with major/minor seventh; diminished with minor/diminished seventh; augmented with major/minor seventh: eight qualities compared here. A ninth chord adds a fifth note another third above the seventh, forming a ninth above the root. Function depends on context.",
+      "C4–E4–G4–B4–D5: five distinct notes, major triad with major seventh and major ninth (14 semitones C4–D5). C–E♭–G♭–B♭ is diminished triad with minor seventh.",
+      "Full names are safer than different abbreviations used by schools.",
+      "Which two qualities make C–E–G♯–B♭?",
+      "Augmented triad and minor seventh."
+    ],
+    "ru": [
+      "Строй септаккорды по виду трезвучия и септиме, понимай нонаккорд.",
+      "Формула септаккорда",
+      "В тесном основном виде звуки расположены по терциям. От основного тона: мажорное трезвучие 0–4–7, минорное 0–3–7, уменьшённое 0–3–6, увеличенное 0–4–8. Добавь септиму в 11 (большая), 10 (малая) или 9 (уменьшённая) полутонов, если это соответствует записи.",
+      "Восемь видов и нона",
+      "Мажорное с большой или малой септимой, минорное с большой или малой, уменьшённое с малой или уменьшённой, увеличенное с большой или малой — восемь рассматриваемых видов. Нонаккорд добавляет пятый звук ещё одной терцией выше септимы, образуя нону от основного тона. Функция зависит от контекста.",
+      "До4–ми4–соль4–си4–ре5 — пять разных звуков, мажорное трезвучие с большой септимой и большой ноной (14 полутонов до4–ре5). До–ми♭–соль♭–си♭ — уменьшённое трезвучие с малой септимой.",
+      "Полные названия надёжнее неодинаковых школьных сокращений.",
+      "Какие два качества образуют до–ми–соль♯–си♭?",
+      "Увеличенное трезвучие и малая септима."
+    ]
+  },
+  "theory:rhythm-complex": {
+    "en": [
+      "Calculate grouped and asymmetric meters, triplets and polyrhythms.",
+      "Asymmetric meter",
+      "5/8 contains five eighths, often grouped 2+3 or 3+2. 7/8 may be 2+2+3, 3+2+2 or another grouping. Grouping determines accents together with notation and context, not meter alone. Even 8/8 may be grouped unevenly, e.g. 3+3+2. 5/4 contains five quarters, e.g. 3+2 or 2+3.",
+      "Irregular subdivision versus polyrhythm",
+      "A triplet fits three equal notes in the time of two ordinary notes of that value. Polyrhythm uses differing simultaneous subdivisions. For 3 against 2 divide the common time into six parts: three notes begin at 1,3,5; two at 1,4. For 4 against 3 on a twelve-part grid: one voice at 1,4,7,10 and the other 1,5,9.",
+      "In 7/8 grouped 2+2+3 count ONE-and TWO-and THREE-and-a. Total length is 3.5 quarter notes.",
+      "Polyrhythm is not simply a change of meter; the subdivisions coexist.",
+      "How many quarter-note values does a 5/8 bar last?",
+      "2.5."
+    ],
+    "ru": [
+      "Рассчитывай группированные и асимметричные размеры, триоли и полиритм.",
+      "Асимметричный размер",
+      "5/8 — длительность пяти восьмых, обычно 2+3 или 3+2. 7/8 может делиться на 2+2+3, 3+2+2 или иначе. Группировка влияет на акценты; её определяют запись и контекст, не только размер. Даже 8/8 может группироваться неравномерно, например 3+3+2. 5/4 — пять четвертей, например 3+2 или 2+3.",
+      "Нерегулярное деление и полиритм",
+      "В триоли три одинаковые ноты занимают время двух обычных нот той же длительности. При полиритме одновременно звучат разные деления. В 3 против 2 раздели общее время на шесть частей: три звука начинаются на 1,3,5, два — на 1,4. В 4 против 3 на сетке из двенадцати частей один голос звучит на 1,4,7,10, второй — на 1,5,9.",
+      "В 7/8 с группами 2+2+3 считай РАЗ-и, ДВА-и, ТРИ-и-а. Общая длительность — 3,5 четверти.",
+      "Полиритм не просто смена размера: разные деления звучат одновременно.",
+      "Сколько четвертей длится такт 5/8?",
+      "2,5."
+    ]
+  },
+  "theory:advanced-summary": {
+    "en": [
+      "Combine interval quality, modes, seventh chords, functional harmony and complex rhythm.",
+      "Procedure",
+      "Count note names and semitones for written intervals, including accidentals; for modes analyse tonal centre and distinctive degrees. In chords find root, thirds, seventh and context. Convert rhythms to the same unit.",
+      "Check confidence",
+      "Before naming the secondary dominant, find V and its dominant. Justify enharmonic spelling by voice motion. Ask which rule each answer uses.",
+      "In G major DD53=A–C♯–E, since the dominant is D. D Dorian has B natural on VI, not B♭. A 5/8 bar lasts 2.5 quarters.",
+      "The semitone number alone may not establish a correct written interval name.",
+      "What is D4–F♯5, spanning 16 semitones?",
+      "Major tenth.",
+      "Advanced quick reference",
+      "Minor/major ninth=13/14; minor/major tenth=15/16 semitones. Mixolydian distances from tonic 0, 2, 4, 5, 7, 9, 10; Dorian 0, 2, 3, 5, 7, 9, 10. Enharmonic F♯ and G♭ sound alike in equal temperament but may differ in notation and function. DD7 or V7/V emphasises the main key's dominant."
+    ],
+    "ru": [
+      "Соединяй знания об интервалах, ладах, септаккордах, функциональной гармонии и сложном ритме.",
+      "Порядок решения",
+      "В записанном интервале считай ступени и полутоны с учётом альтерации, в ладу анализируй центр и отличительные ступени. В аккорде найди основной тон, терции, септиму и контекст. Ритмические длительности переводи в общую единицу.",
+      "Проверка уверенности",
+      "Например, перед определением двойной доминанты найди V ступень и её доминанту. Выбор энгармонической записи обосновывай движением голосов. Для ответа спрашивай себя, какую закономерность он использует.",
+      "В соль мажоре DD53=ля–до♯–ми, потому что доминанта ре. В ре дорийском VI — си, а не си♭. В такте 5/8 — 2,5 четверти.",
+      "Число полутонов на слух не всегда определяет правильное название записанного интервала.",
+      "Как называется ре4–фа♯5, если расстояние 16 полутонов?",
+      "Большая децима.",
+      "Памятка для сложных примеров",
+      "Малые и большие ноны 13/14, децимы 15/16 полутонов. Миксолидийский лад от тоники 0, 2, 4, 5, 7, 9, 10; дорийский 0, 2, 3, 5, 7, 9, 10. Энгармонические фа♯ и соль♭ звучат одинаково в равномерной темперации, но запись и функция могут отличаться. Септаккорд двойной доминанты DD7 или V7/V выделяет доминанту основной тональности."
+    ]
+  },
+  "history:elements": {
+    "en": [
+      "Describe music with precise names for expressive elements.",
+      "Five basic features",
+      "Tempo is speed of musical movement; dynamics are loudness and its changes; rhythm organises the durations of sounds and silences; melody is a musical line of pitches. Timbre is tone colour, distinguishing instruments and voices.",
+      "Listen step by step",
+      "Choose one feature: is the pulse fast, does loudness change, does the melody rise, where are long or short notes? Then notice who performs and which tone colours sound. Several features can change at once.",
+      "Two notes of the same pitch, one on flute and the other on tuba, have different timbres. Playing both louder changes dynamics, not instruments.",
+      "Fast music need not be loud, nor slow music quiet.",
+      "What changes when a melody is played increasingly fast?",
+      "Tempo."
+    ],
+    "ru": [
+      "Характеризуй музыку точными названиями средств выразительности.",
+      "Пять основных признаков",
+      "Темп — скорость музыкального движения; динамика — громкость и её изменения; ритм — организация длительностей звуков и тишины; мелодия — музыкальная линия звуков. Тембр — окраска звука, различающая инструменты и голоса.",
+      "Слушание по шагам",
+      "Выбери один признак: быстрый ли пульс, меняется ли громкость, поднимается ли мелодия, где длинные и короткие звуки? Затем обрати внимание, кто играет и какие тембры звучат. В произведении одновременно могут меняться несколько признаков.",
+      "Два звука одной высоты на флейте и тубе различаются тембром. Если играть оба громче, изменится динамика, а не инструменты.",
+      "Быстрая музыка не обязательно громкая, медленная — не обязательно тихая.",
+      "Что меняется, если мелодию играют всё быстрее?",
+      "Темп."
+    ]
+  },
+  "history:instruments": {
+    "en": [
+      "Distinguish major instrument families and the basic mixed-choir voice types.",
+      "How sound is produced",
+      "Bowed strings (violin, viola, cello, double bass) are normally played with a bow. Plucked strings (guitar, Latvian kokle, harp) sound by plucking. Woodwinds produce sound by air at an opening or a reed; brass instruments by lip vibration. Percussion sounds, for example, by striking or shaking.",
+      "Orchestra and choir",
+      "Flute, oboe, clarinet, bassoon are woodwinds; trumpet, horn, trombone and tuba are brass; xylophone and timpani are percussion. Mixed-choir sections from high to low are soprano, alto, tenor, bass; stage placement may vary. Alto names a voice type and, in Latvian, also the bowed string instrument viola.",
+      "A double bass can be plucked (pizzicato) but still belongs to the bowed string family. A metal flute is a woodwind.",
+      "An instrument's family is not determined solely by its construction material.",
+      "Which string group includes harp and kokle, and what characterises it?",
+      "Plucked string instruments; sound is produced by plucking the strings."
+    ],
+    "ru": [
+      "Различай основные группы инструментов и голоса смешанного хора.",
+      "Как возникает звук",
+      "Струнные смычковые (скрипка, альт, виолончель, контрабас) обычно играют смычком. У струнных щипковых (гитара, кокле, арфа) звук извлекают щипком струны. Деревянные духовые звучат благодаря воздушной струе у отверстия или язычку; медные духовые — вибрации губ. Ударные инструменты звучат, например, при ударе или встряхивании.",
+      "Оркестр и хор",
+      "Флейта, гобой, кларнет, фагот — деревянные духовые; труба, валторна, тромбон, туба — медные; ксилофон и литавры — ударные. Основные партии смешанного хора от высокой к низкой: сопрано, альт, тенор, бас. Их размещение на сцене может меняться. Альт обозначает и группу голосов, и струнный смычковый инструмент.",
+      "На контрабасе можно играть щипком (pizzicato), но он относится к струнным смычковым. Металлическая флейта — деревянный духовой инструмент.",
+      "Семейство инструмента не определяется только материалом изготовления.",
+      "К какой группе относятся арфа и кокле, и что характерно для неё?",
+      "Струнные щипковые инструменты; звук извлекают щипком струн."
+    ]
+  },
+  "history:genres": {
+    "en": [
+      "Distinguish musical genre from form and describe contrast.",
+      "Genre",
+      "A song features a sung melody and often words. Dance music has rhythmic movement; marches may accompany walking. Opera combines singing, orchestra and stage action; ballet communicates a story or idea primarily through dance and movement.",
+      "Form",
+      "Form describes the organisation of musical ideas. A denotes opening material, B different material, A′ a varied repeat. In simple ternary A–B–A the opening returns. Tempo, key, rhythm and timbre may create contrast. A similar A–B–A pattern can occur in ternary or rounded binary; analyse cadences and the independence of sections.",
+      "Familiar opening, strongly contrasting middle and opening's return suggest A–B–A structure. This principle occurs in different genres.",
+      "Genre is not form: a song may be binary or ternary.",
+      "In which stage genre is dance the main means of expression?",
+      "Ballet.",
+      "Genre examples",
+      "An art song has a solo singer, often with piano. In strophic form successive verse texts use the same music. A waltz normally uses 3/4 and turning movement; a march emphasises regular steps. A–B is binary without a compulsory A return; A–B–A shows a three-section pattern with A returning."
+    ],
+    "ru": [
+      "Отличай жанр произведения от формы и характеризуй контраст.",
+      "Жанр",
+      "В песне важна вокальная мелодия и часто текст. Танцевальной музыке свойственно ритмическое движение, марш может сопровождать шаг. Опера объединяет пение, оркестр и сценическое действие; в балете сюжет или идея выражаются прежде всего танцем и движением.",
+      "Форма",
+      "Форма показывает организацию музыкальной мысли. A — первый раздел, B — иной материал, A′ — изменённое повторение. В простой трёхчастной форме A–B–A начальный материал возвращается. Контраст создают темп, тональность, ритм или тембр. Схема A–B–A может встречаться и в трёхчастной, и в репризной двухчастной форме; учитывай каденции и самостоятельность разделов.",
+      "Знакомое начало, контрастная середина и возвращение начала позволяют говорить о схеме A–B–A. Такой принцип встречается в разных жанрах.",
+      "Жанр не равен форме: песня может быть двухчастной или трёхчастной.",
+      "В каком сценическом жанре танец — основное средство выразительности?",
+      "В балете.",
+      "Примеры жанров",
+      "В сольной песне поёт один певец, часто с фортепиано. В куплетной форме разные куплеты имеют один музыкальный материал. Вальс обычно имеет размер 3/4 и круговое движение, марш — равномерный подчёркнутый шаг. A–B — двухчастная схема без обязательного возвращения A; A–B–A — схема трёх разделов с возвращением A."
+    ]
+  },
+  "history:folk": {
+    "en": [
+      "Learn about Latvian traditional music, performance and heritage.",
+      "Tradition and occasion",
+      "Folk music is often transmitted orally from generation to generation. Songs, games and dances relate to seasonal celebrations, work, weddings and other events. A song's melody and words may have different variants; many individual authors are unknown.",
+      "Sound and continuity",
+      "Folk singing may be monophonic or polyphonic, for instance with a sustained drone. The kokle is a traditional plucked string instrument; fiddles, bagpipes and other instruments are also used. The Song Festival combines folk traditions and professional choral music; the first Latvian Nationwide Song Festival took place in Riga in 1873. In monophony everyone sings one melodic line, even in different octaves; polyphony has simultaneous distinct lines or melody with a distinct accompaniment. Kokle strings are usually plucked with fingers.",
+      "Different melodies can be recorded for one folk song; a composer may arrange it for choir with their own harmony.",
+      "The arranger need not be the original author of the folk song.",
+      "Why may folk songs have different versions?",
+      "They have been passed down and adapted in different places and generations.",
+      "Songs in everyday life",
+      "Līgo songs relate to Jāņi midsummer festivities; Christmas songs to the winter season. Work songs could coordinate shared labour, ceremonial songs accompany family or community celebrations. A cappella is unaccompanied singing, either monophonic or polyphonic."
+    ],
+    "ru": [
+      "Познакомься со значением, исполнением и наследием латышской традиционной музыки.",
+      "Традиция и обстоятельства",
+      "Народная музыка часто передаётся устно из поколения в поколение. Песни, игры и танцы связаны с календарными праздниками, трудом, свадьбами и другими событиями. Мелодия или текст песни могут иметь несколько вариантов; авторы многих песен неизвестны.",
+      "Звучание и продолжение традиции",
+      "Народное пение бывает одноголосным и многоголосным, например с выдержанным сопровождающим звуком. Кокле — традиционный струнный щипковый инструмент; используются также скрипка, волынка и другие инструменты. Праздник песни объединяет народную традицию и профессиональную хоровую музыку; первый Всеобщий латышский праздник песни состоялся в Риге в 1873 году. В одноголосии все поют одну мелодическую линию, даже в разных октавах; в многоголосии одновременно звучат разные линии или мелодия с отдельным сопровождением. Струны кокле чаще щиплют пальцами.",
+      "У народной песни могут быть разные записанные мелодии; профессиональный композитор может создать хоровую обработку со своей гармонией.",
+      "Автор обработки не обязательно является первоначальным автором народной песни.",
+      "Почему у народной песни могут быть разные версии?",
+      "Она долго передавалась и менялась в разных местах и поколениях.",
+      "Песни в жизни людей",
+      "Песни Лиго связаны с праздником Янова дня, рождественские — с зимним календарным циклом. Трудовые песни могли согласовывать общий труд, обрядовые — сопровождать семейные и общинные торжества. A cappella означает пение без инструментального сопровождения, как одноголосное, так и многоголосное."
+    ]
+  },
+  "history:early": {
+    "en": [
+      "Order ancient, medieval and Renaissance music chronologically and compare textures.",
+      "Ancient world and Middle Ages",
+      "In ancient Greece music formed part of education, theatre, rituals and philosophy. In medieval Europe monophonic Latin church chant was important alongside secular songs and dances. Polyphony developed in forms such as organum, with simultaneous voices.",
+      "Renaissance",
+      "Around the fifteenth and sixteenth centuries, European composers cultivated polyphonic vocal music, imitation, masses and motets, and secular madrigals. Polyphony intertwines several independent melodic lines. Examples are Josquin des Prez and Giovanni Pierluigi da Palestrina. Period boundaries are approximate.",
+      "Everyone singing one melody together is monophony. A similar idea entering successively in different parts may indicate imitative polyphony.",
+      "The Middle Ages included secular traditions as well as church music.",
+      "What does imitation mean in polyphony?",
+      "A musical idea appears successively in different voices.",
+      "Instruments and genres",
+      "The lyre was a major ancient Greek plucked string instrument; music was combined with poetry. Gregorian chant is monophonic liturgical singing of the Western church, traditionally unaccompanied. Renaissance motets and masses are generally sacred, madrigals generally secular vocal works. The Baroque follows the Renaissance. Distinguish Gregorian chant from the later Lutheran chorale tradition, historically different forms of church singing."
+    ],
+    "ru": [
+      "Расположи музыку античности, Средневековья и Возрождения хронологически и сравни фактуру.",
+      "Античность и Средневековье",
+      "В Древней Греции музыка была частью образования, театра, ритуалов и философии. В средневековой Европе важным было одноголосное латинское церковное пение наряду со светскими песнями и танцами. Многоголосие развивалось, например, в органуме с одновременным звучанием голосов.",
+      "Возрождение",
+      "Примерно в XV–XVI веках европейские композиторы развивали многоголосную вокальную музыку, имитацию, мессы, мотеты и светские мадригалы. Полифония — переплетение нескольких самостоятельных мелодических голосов. Примеры: Жоскен Депре и Джованни Пьерлуиджи да Палестрина. Границы эпох приблизительны.",
+      "Все одновременно поют одну мелодию — одноголосие. Похожая мысль, последовательно вступающая в разных голосах, может быть имитационной полифонией.",
+      "В Средневековье существовала не только церковная, но и светская музыка.",
+      "Что означает имитация в полифонии?",
+      "Музыкальная мысль последовательно появляется в разных голосах.",
+      "Инструменты и жанры",
+      "Лира — значимый струнный щипковый инструмент Древней Греции; музыка сочеталась с поэзией. Григорианский хорал — одноголосное литургическое пение Западной церкви, традиционно без сопровождения. Мотеты и мессы Возрождения преимущественно духовные, мадригал — обычно светский вокальный жанр. За Возрождением следует барокко. Отличай григорианский хорал от более поздней традиции лютеранского хорала: это различные исторические виды церковного пения."
+    ]
+  },
+  "history:baroque": {
+    "en": [
+      "Learn Baroque genres, textures and principal composers.",
+      "Baroque features",
+      "Around 1600–1750, contrast, basso continuo (bass line with harmonic accompaniment), polyphony and new stage genres were important. Harpsichord or organ and a bass instrument could realise the continuo. Instrumental concertos often contrast soloist and ensemble.",
+      "Three composers",
+      "Johann Sebastian Bach developed counterpoint, cantata, prelude and fugue; The Well-Tempered Clavier comprises two collections of preludes and fugues. George Frideric Handel composed operas and oratorios; Messiah is an oratorio. Antonio Vivaldi is known for solo concertos, including the four violin concertos The Four Seasons.",
+      "In a concerto, listen for recurring ensemble material and solo episodes; in a fugue, for a subject entering in multiple voices. These features help analyse genre.",
+      "Not every Baroque work contains all these traits simultaneously.",
+      "Is Handel's Messiah an opera or oratorio?",
+      "Oratorio.",
+      "Repertoire landmarks",
+      "Bach composed the St Matthew Passion, telling the Christian Passion through vocal and instrumental music, and the Well-Tempered Clavier. Handel's Messiah is an oratorio, Water Music a collection of instrumental suites. Each Vivaldi Four Seasons concerto is for solo violin with strings and continuo. Relate the author to genre and sound organisation, not only title."
+    ],
+    "ru": [
+      "Познакомься с жанрами, фактурой и главными композиторами барокко.",
+      "Признаки барокко",
+      "Примерно в 1600–1750 годах в Европе важны контрасты, basso continuo (басовая линия с гармоническим сопровождением), полифония и новые сценические жанры. Клавесин или орган вместе с басовым инструментом могли реализовывать continuo. В инструментальном концерте часто контрастируют солист и ансамбль.",
+      "Три композитора",
+      "Иоганн Себастьян Бах развивал контрапункт, кантату, прелюдию и фугу; «Хорошо темперированный клавир» — два сборника прелюдий и фуг. Георг Фридрих Гендель писал оперы и оратории; «Мессия» — оратория. Антонио Вивальди известен сольными концертами, в том числе четырьмя скрипичными концертами «Времена года».",
+      "В концерте слушай возвращение ансамблевого материала и сольные эпизоды; в фуге — тему, появляющуюся в нескольких голосах. Это помогает анализировать жанр.",
+      "Не в каждом произведении барокко одновременно есть все характерные признаки.",
+      "«Мессия» Генделя — опера или оратория?",
+      "Оратория.",
+      "Ориентиры репертуара",
+      "Бах написал «Страсти по Матфею», где христианская история страданий выражена вокальной и инструментальной музыкой, а также «Хорошо темперированный клавир». «Мессия» Генделя — оратория, «Музыка на воде» — цикл инструментальных сюит. Каждый концерт «Времён года» Вивальди предназначен для солирующей скрипки со струнными и continuo. Соотноси автора с жанром и организацией звучания, а не только названием."
+    ]
+  },
+  "history:classical": {
+    "en": [
+      "Describe Classical style and connect Haydn, Mozart and Beethoven to genres.",
+      "Classical language",
+      "Around the second half of the 18th century and start of the 19th, clear thematic organisation, balanced phrasing and functional tonality were important. Instrumental genres grew: sonata, symphony, string quartet and concerto. Sonata form presents, develops and brings back themes.",
+      "Three Viennese classics",
+      "Joseph Haydn developed symphony and quartet; Wolfgang Amadeus Mozart opera, concerto and chamber music; Ludwig van Beethoven symphony and piano sonata, expanding Classical forms toward Romantic aesthetics.",
+      "A Haydn symphony is orchestral, Mozart's Marriage of Figaro is an opera, and Beethoven's piano sonata is a cyclic instrumental genre. They can all use different forms.",
+      "Sonata form is not automatically every sonata movement or the whole cycle.",
+      "Which are the three principal sections of sonata form?",
+      "Exposition, development, recapitulation.",
+      "Repertoire and ensembles",
+      "Haydn composed the London symphonies and the oratorio The Creation. A traditional string quartet has two violins, viola and cello. Mozart's operas include The Marriage of Figaro, Don Giovanni and The Magic Flute. Beethoven's Third Symphony (Eroica), Ninth Symphony with chorus in the finale, and opera Fidelio illustrate different genres and dramaturgy."
+    ],
+    "ru": [
+      "Характеризуй классицизм и соотноси Гайдна, Моцарта и Бетховена с жанрами.",
+      "Язык классицизма",
+      "Примерно во второй половине XVIII и начале XIX века важны ясная организация тем, равновесие фраз и функциональная тональность. Возросла роль инструментальных жанров: сонаты, симфонии, струнного квартета, концерта. В сонатной форме темы излагаются, развиваются и возвращаются.",
+      "Три венских классика",
+      "Йозеф Гайдн развивал симфонию и квартет; Вольфганг Амадей Моцарт — оперу, инструментальный концерт и камерную музыку; Людвиг ван Бетховен — симфонию и фортепианную сонату, расширяя возможности классических форм в сторону романтической эстетики.",
+      "Симфония Гайдна — оркестровое произведение, «Свадьба Фигаро» Моцарта — опера, фортепианная соната Бетховена — инструментальный циклический жанр. В них возможны разные формы.",
+      "Не каждая часть сонаты и не весь цикл автоматически имеют сонатную форму.",
+      "Какие три главных раздела сонатной формы?",
+      "Экспозиция, разработка, реприза.",
+      "Репертуар и ансамбли",
+      "Гайдн написал Лондонские симфонии и ораторию «Сотворение мира». В традиционном струнном квартете две скрипки, альт и виолончель. Оперы Моцарта: «Свадьба Фигаро», «Дон Жуан», «Волшебная флейта». Третья симфония Бетховена («Героическая»), Девятая с хором в финале и опера «Фиделио» представляют различные жанры и драматургию."
+    ]
+  },
+  "history:romantic": {
+    "en": [
+      "Distinguish Romantic genres, aesthetics and composers' areas of work.",
+      "Nineteenth-century music",
+      "Romanticism cultivated diverse personal expression. Composers used broad dynamics, chromaticism, flexible phrasing, colourful timbres and forms both large and tiny. Programme music relates to a story, image or idea; absolute instrumental music has no specific extramusical programme and its structure rests on musical material, though it may evoke emotions and associations.",
+      "Composers and genres",
+      "Franz Schubert is important in German art song and song cycles; Frédéric Chopin in piano nocturnes, études, mazurkas and polonaises; Franz Liszt in piano virtuosity and symphonic poems; Hector Berlioz in the programme symphony.",
+      "Berlioz's Symphonie fantastique has an extramusical programme; Chopin's étude combines technical and artistic aims. Both represent Romanticism differently.",
+      "Romanticism is not defined only by slow tempo or sadness.",
+      "Who cultivated piano mazurkas and nocturnes?",
+      "Frédéric Chopin.",
+      "Repertoire and genres",
+      "Schubert's Erlkönig is an art song and Winterreise a song cycle. Chopin's mazurkas and polonaises draw on Polish dances. Liszt's Hungarian Rhapsodies show piano virtuosity. Robert Schumann, Johannes Brahms and Felix Mendelssohn (Bartholdy) are other Romantic composers; form and thematic development are important in Brahms's symphonies and chamber music."
+    ],
+    "ru": [
+      "Различай главные жанры, эстетику и области творчества композиторов романтизма.",
+      "Музыка XIX века",
+      "Романтизм развивал разнообразное индивидуальное выражение. Композиторы использовали широкий динамический диапазон, хроматику, гибкую фразировку, красочные тембры, большие и очень малые формы. Программная музыка связана с сюжетом, образом или идеей; абсолютная инструментальная музыка не следует определённой внемузыкальной программе, её структура основана на музыкальном материале, который по-прежнему может вызывать эмоции и ассоциации.",
+      "Композиторы и жанры",
+      "Франц Шуберт важен для немецкой художественной песни и вокальных циклов, Фредерик Шопен — для фортепианных ноктюрнов, этюдов, мазурок, полонезов; Ференц Лист — для виртуозной фортепианной музыки и симфонической поэмы; Гектор Берлиоз — для программной симфонии.",
+      "«Фантастическая симфония» Берлиоза имеет внемузыкальную программу; этюд Шопена соединяет техническую и художественную задачи. Это различные проявления романтизма.",
+      "Романтизм не определяется только медленным темпом или печальным настроением.",
+      "Какой композитор особенно развивал фортепианные мазурки и ноктюрны?",
+      "Фредерик Шопен.",
+      "Репертуар и жанры",
+      "«Лесной царь» Шуберта — художественная песня, «Зимний путь» — вокальный цикл. Мазурки и полонезы Шопена вдохновлены польскими танцами. «Венгерские рапсодии» Листа показывают фортепианную виртуозность. Роберт Шуман, Иоганнес Брамс и Феликс Мендельсон (Бартольди) — другие представители романтизма; в симфониях и камерной музыке Брамса важны форма и тематическое развитие."
+    ]
+  },
+  "history:opera": {
+    "en": [
+      "Distinguish opera, ballet and the importance of national styles in the nineteenth century.",
+      "Stage genres",
+      "Opera combines singers' parts, orchestra and action. An aria may portray a character's feelings, recitative advance action; ensemble numbers involve multiple singers. Ballet conveys dramaturgy mainly through movement and orchestral music.",
+      "Different traditions",
+      "Italian Giuseppe Verdi emphasised dramatic situations and characters. Richard Wagner developed music drama and use of leitmotifs, linked to characters, objects or ideas. National-school composers such as Bedřich Smetana and Modest Mussorgsky drew on cultural history and folk traditions.",
+      "Verdi's Aida is an opera; Tchaikovsky's Swan Lake is a ballet. A recurring character-linked motif helps follow the story without words.",
+      "National style need not quote folk tunes literally.",
+      "What is a recurring musical element linked to a character or idea called?",
+      "Leitmotif.",
+      "Opera structure and repertoire",
+      "A libretto is an opera's literary text. An overture is an instrumental introduction; an aria an extended solo vocal number. Verdi's operas include Rigoletto, La traviata and Aida; Wagner's dramas The Ring of the Nibelung and Tristan und Isolde. Tchaikovsky composed Swan Lake and The Nutcracker; Mussorgsky's Boris Godunov refers to Russian history. Smetana's Má vlast is a cycle of symphonic poems, Dvořák's From the New World his Ninth Symphony."
+    ],
+    "ru": [
+      "Отличай оперу, балет и значение национальных стилей XIX века.",
+      "Сценические жанры",
+      "В опере вокальные партии певцов переплетаются с оркестром и действием. Ария может раскрывать чувства персонажа, речитатив — продвигать действие; в ансамблях одновременно поют несколько героев. В балете драматургия выражается прежде всего движением танцоров и оркестровой музыкой.",
+      "Разные традиции",
+      "Итальянец Джузеппе Верди уделял внимание драматическим ситуациям и характерам. Рихард Вагнер развивал музыкальную драму и употребление лейтмотивов, связанных с персонажами, предметами или идеями. Композиторы национальных школ, например Бедржих Сметана и Модест Мусоргский, вдохновлялись культурной историей и народной музыкой.",
+      "«Аида» Верди — опера, «Лебединое озеро» Чайковского — балет. Повторяющийся мотив персонажа помогает следить за сюжетом без текста.",
+      "Национальный стиль не обязательно буквально цитирует народные мелодии.",
+      "Как называется повторяющийся музыкальный элемент, связанный с персонажем или идеей?",
+      "Лейтмотив.",
+      "Строение оперы и репертуар",
+      "Либретто — литературный текст оперы. Увертюра — инструментальное вступление, ария — развёрнутый сольный вокальный номер. Оперы Верди: «Риголетто», «Травиата», «Аида»; драмы Вагнера: «Кольцо нибелунга» и «Тристан и Изольда». Чайковский создал балеты «Лебединое озеро» и «Щелкунчик»; «Борис Годунов» Мусоргского связан с российской историей. «Моя родина» Сметаны — цикл симфонических поэм; «Из Нового Света» Дворжака — Девятая симфония."
+    ]
+  }
+}

@@ -1,10 +1,13 @@
-export function RhythmNotation({rhythm,meter}:{rhythm:string[];meter?:string}) {
+import type { Language } from "@/lib/i18n";
+import { learningPathText, learningRhythmFigure } from "@/lib/learning-path-localization";
+
+export function RhythmNotation({rhythm,meter,language="lv"}:{rhythm:string[];meter?:string;language?:Language}) {
   if(!rhythm.length)return null;
   const rhythmNaturalWidth=rhythm.length*52+(meter?62:20);
   const rhythmWidth=Math.max(220,rhythmNaturalWidth);
   const rhythmOffset=(rhythmWidth-rhythmNaturalWidth)/2;
   return (
-<div className="rounded-xl border bg-card p-3"><svg viewBox={"0 0 "+rhythmWidth+" 90"} className="mx-auto w-full max-w-[390px] text-foreground" role="img" aria-label={(meter?meter+" taktsmērs; ":"")+"ritma pieraksts: "+rhythm.join(", ")}>
+<div className="rounded-xl border bg-card p-3"><svg viewBox={"0 0 "+rhythmWidth+" 90"} className="mx-auto w-full max-w-[390px] text-foreground" role="img" aria-label={(meter?learningPathText(language,"meterCaption",{meter}):"")+learningPathText(language,"rhythmNotation",{figures:rhythm.map(name=>learningRhythmFigure(name,language)).join(", ")})}>
        <line x1={rhythmOffset+5} x2={rhythmOffset+rhythmNaturalWidth-5} y1="53" y2="53" stroke="currentColor" strokeWidth="1" opacity=".75"/>
        {meter&&<g fontSize="18" fontWeight="bold" fill="currentColor"><text x={rhythmOffset+12} y="46">{meter.split("/")[0]}</text><text x={rhythmOffset+12} y="68">{meter.split("/")[1]}</text></g>}
        {rhythm.map((kind,i)=>{const x=rhythmOffset+(meter?58:25)+i*52; const dotted=kind.startsWith("punktēta "); const base=kind.replace("punktēta ",""); const rest=base.includes("pauze"); const whole=base==="vesela nots";const half=base==="pusnots";const eighth=base==="astotdaļnots";const sixteenth=base==="sešpadsmitdaļnots";

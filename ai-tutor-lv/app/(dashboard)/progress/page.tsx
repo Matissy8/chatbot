@@ -124,7 +124,7 @@ export default function ProgressPage() {
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-violet-100 text-violet-600 dark:bg-violet-900/40 dark:text-violet-300"><Brain className="h-5 w-5" aria-hidden="true" /></div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium text-muted-foreground">{tr("Kopējais līmenis")}</p>
-              <p className="text-2xl font-black text-foreground">{level.level}. {tr("līmenis")}</p>
+              <p className="text-2xl font-black text-foreground">{tr("{level}. līmenis").replace("{level}",String(level.level))}</p>
               <Progress value={levelProgress} className="mt-2" indicatorClassName="bg-violet-500" />
               <p className="mt-1 text-xs text-muted-foreground">
                 {level.currentLevelXp.toLocaleString(locale)} / {level.nextLevelXp.toLocaleString(locale)} {tr("XP līdz nākamajam līmenim")}
@@ -168,7 +168,7 @@ export default function ProgressPage() {
                       <span className={`flex h-8 w-8 items-center justify-center rounded-full ${tone.badge}`}><SubjectIcon className="h-4 w-4" aria-hidden="true" /></span>
                       {tr(subject.name)}
                     </span>
-                    <span className="text-sm font-medium text-muted-foreground">{subjectLevel.level}. {tr("līmenis")}</span>
+                    <span className="text-sm font-medium text-muted-foreground">{tr("{level}. līmenis").replace("{level}",String(subjectLevel.level))}</span>
                   </CardTitle>
                   <CardDescription className="flex items-center gap-1">
                     <Trophy className="h-3.5 w-3.5" /> {subjectXp.toLocaleString(locale)} {tr("priekšmeta XP")}

@@ -1,6 +1,8 @@
 "use client";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { useAppSession } from "@/components/providers/app-provider";
+import { translate } from "@/lib/i18n";
 import Link from "next/link";
 
 type ConsentCheckboxProps = {
@@ -9,6 +11,8 @@ type ConsentCheckboxProps = {
 };
 
 export function ConsentCheckbox({ checked, onChange }: ConsentCheckboxProps) {
+  const {language} = useAppSession();
+  const tr = (text: string) => translate(language,text);
   return (
     <label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border border-border bg-muted/40 p-3 text-sm leading-5 text-foreground">
       <input
@@ -20,18 +24,14 @@ export function ConsentCheckbox({ checked, onChange }: ConsentCheckboxProps) {
         className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
         aria-required="true"
       />
-      <span>
-        Es apliecinu, ka man ir vismaz 13 gadi vai mani vecāki/aizbildņi ir snieguši piekrišanu. Piekrītu
-        {" "}
+      <span>{tr("Es apliecinu, ka man ir vismaz 13 gadi vai mani vecāki/aizbildņi ir snieguši piekrišanu. Piekrītu")}{" "}
         <Link
           href="/privacy"
           target="_blank"
           rel="noopener noreferrer"
           className="font-medium text-primary underline underline-offset-4"
           onClick={(event) => event.stopPropagation()}
-        >
-          Privātuma politikai un AI lietošanas noteikumiem
-        </Link>
+        >{tr("Privātuma politikai un AI lietošanas noteikumiem")}</Link>
         .
       </span>
     </label>

@@ -1,0 +1,1602 @@
+{
+  "Kurš elements parasti ir vismazākais?": [
+    "Which element is usually the smallest?",
+    "Какой элемент обычно самый маленький?"
+  ],
+  "Motīvs ir īss raksturīgs elements; frāze un teikums apvieno mazākas vienības.": [
+    "A motif is a short characteristic element; a subphrase and a musical phrase combine smaller units.",
+    "Мотив — короткий характерный элемент; фраза и предложение объединяют более мелкие единицы."
+  ],
+  "4 taktis ar puskadenci, tad 4 ar autentisku kadenci: iespējamā vienība?": [
+    "4 bars ending in a half cadence, then 4 ending in an authentic cadence: what unit might this form?",
+    "4 такта с половинной каденцией, затем 4 такта с автентической каденцией: какую единицу они могут образовать?"
+  ],
+  "Perioda pirmā teikuma pietura var būt atvērtāka; otrā noslēgums pilnīgāks.": [
+    "The first phrase of a period may end less conclusively; the second may have a stronger ending.",
+    "Первое предложение периода может завершаться менее определённо, а второе — более завершённо."
+  ],
+  "Tikai uvertīra": [
+    "Only an overture",
+    "Только увертюра"
+  ],
+  "Otrais teikums sākas ar to pašu motīvu. Kāds periods var veidoties?": [
+    "The second phrase begins with the same motif. What kind of period may result?",
+    "Второе предложение начинается с того же мотива. Какой период может получиться?"
+  ],
+  "Vienāds vai pārveidots sākums var saistīt teikumus. Formas shēmā A′ apzīmē pārveidotu A atkārtojumu.": [
+    "Identical or modified openings can link the phrases. In a formal diagram, A′ denotes a modified repetition of A.",
+    "Одинаковое или изменённое начало может связывать предложения. В схеме формы A′ обозначает изменённое повторение A."
+  ],
+  "Atkārtota sākuma": [
+    "With a repeated opening",
+    "Повторного строения"
+  ],
+  "Vienmēr neatkārtota sākuma": [
+    "Always with a non-repeated opening",
+    "Всегда неповторного строения"
+  ],
+  "Tikai rondo": [
+    "Only a rondo",
+    "Только рондо"
+  ],
+  "Kas visvairāk palīdz noteikt teikuma beigu robežu?": [
+    "What is most helpful in identifying the end of a musical phrase?",
+    "Что больше всего помогает определить границу предложения?"
+  ],
+  "Klausīšanās un notu analīzē kadence un motiviskā attīstība palīdz noteikt robežas.": [
+    "Cadences and motivic development help locate boundaries when listening and analysing notation.",
+    "Каденции и мотивное развитие помогают определять границы при слушании и анализе нот."
+  ],
+  "Kadences un muzikālās domas noslēgums": [
+    "Cadences and the conclusion of the musical idea",
+    "Каденции и завершение музыкальной мысли"
+  ],
+  "Tikai lapas beigas": [
+    "Only the end of the page",
+    "Только конец страницы"
+  ],
+  "Tikai instrumenta krāsa": [
+    "Only the instrument's timbre",
+    "Только тембр инструмента"
+  ],
+  "4+4 taktis: kāds ir teikumu garuma sadalījums?": [
+    "4+4 bars: how are the phrase lengths arranged?",
+    "4+4 такта: как распределена протяжённость предложений?"
+  ],
+  "Iespējami simetriski un asimetriski periodi; pārbaudi muzikālo funkciju.": [
+    "Periods may be symmetrical or asymmetrical; consider their musical function.",
+    "Периоды бывают симметричными и асимметричными; проверь их музыкальную функцию."
+  ],
+  "Simetrisks": [
+    "Symmetrical",
+    "Симметричное"
+  ],
+  "Asimetrisks": [
+    "Asymmetrical",
+    "Асимметричное"
+  ],
+  "Noteikti nav formas": [
+    "Definitely no form",
+    "Определённо нет формы"
+  ],
+  "Kādi elementi var veidot frāzi?": [
+    "What elements can make up a phrase?",
+    "Какие элементы могут образовывать фразу?"
+  ],
+  "Motīvi": [
+    "Motifs",
+    "Мотивы"
+  ],
+  "Tikai veseli periodi": [
+    "Only entire periods",
+    "Только целые периоды"
+  ],
+  "Tikai veselas simfonijas": [
+    "Only complete symphonies",
+    "Только целые симфонии"
+  ],
+  "Kurā teikumā bieži ir pilnīgāka noslēguma kadence?": [
+    "Which phrase often has the more conclusive cadence?",
+    "В каком предложении часто звучит более завершённая каденция?"
+  ],
+  "Otrajā": [
+    "In the second",
+    "Во втором"
+  ],
+  "Pirmajā vienmēr": [
+    "Always in the first",
+    "Всегда в первом"
+  ],
+  "Nevienā": [
+    "In neither",
+    "Ни в одном"
+  ],
+  "Otrais teikums sākas ar jaunu materiālu, bet noslēdz kopīgu domu. Kāda iespēja?": [
+    "The second phrase begins with new material but completes a shared musical idea. What is possible?",
+    "Второе предложение начинается с нового материала, но завершает общую мысль. Какой вариант возможен?"
+  ],
+  "Neatkārtota sākuma periods": [
+    "A period without a repeated opening",
+    "Период неповторного строения"
+  ],
+  "Vienmēr imitācija": [
+    "Always imitation",
+    "Всегда имитация"
+  ],
+  "Tikai sonātes reprīze": [
+    "Only a sonata-form recapitulation",
+    "Только реприза сонатной формы"
+  ],
+  "Kas palīdz salīdzināt teikumu saistību?": [
+    "What helps compare the relationship between the phrases?",
+    "Что помогает сравнить связь между предложениями?"
+  ],
+  "Motīva atkārtojums un pārveidojums": [
+    "Repetition and transformation of the motif",
+    "Повторение и преобразование мотива"
+  ],
+  "Vienīgi drukas fonti": [
+    "Only printed fonts",
+    "Только печатные шрифты"
+  ],
+  "Vienīgi nošu galviņu krāsa": [
+    "Only the colour of the noteheads",
+    "Только цвет нотных головок"
+  ],
+  "4+6 taktis: kāds ir teikumu garuma sadalījums?": [
+    "4+6 bars: how are the phrase lengths arranged?",
+    "4+6 тактов: как распределена протяжённость предложений?"
+  ],
+  "Vienmēr sonāte": [
+    "Always a sonata",
+    "Всегда соната"
+  ],
+  "Kas var veidot klasisku periodu?": [
+    "What can form a classical period?",
+    "Что может образовать классический период?"
+  ],
+  "Divi saistīti teikumi": [
+    "Two related phrases (antecedent and consequent)",
+    "Два связанных предложения"
+  ],
+  "Divas atsevišķas notis": [
+    "Two separate notes",
+    "Две отдельные ноты"
+  ],
+  "Viena pauze": [
+    "One rest",
+    "Одна пауза"
+  ],
+  "Vai 8 taktis bez funkcionālas robežas vienmēr ir periods?": [
+    "Are 8 bars without a functional boundary always a period?",
+    "Всегда ли 8 тактов без функциональной границы образуют период?"
+  ],
+  "Atkārtojums ar nelielām izmaiņām analīzē apzīmējams ar...": [
+    "A repetition with small changes is represented in formal analysis by…",
+    "Повторение с небольшими изменениями в анализе формы обозначают…"
+  ],
+  "Pilnīgi nesaistītu C": [
+    "A completely unrelated C",
+    "Совершенно не связанным C"
+  ],
+  "Tikai pauzi": [
+    "Only a rest",
+    "Только паузой"
+  ],
+  "Vai perioda formai vienmēr obligāti 4+4 taktis?": [
+    "Must a period always have 4+4 bars?",
+    "Обязательно ли период всегда состоит из 4+4 тактов?"
+  ],
+  "3+3 taktis: kāds ir teikumu garuma sadalījums?": [
+    "3+3 bars: how are the phrase lengths arranged?",
+    "3+3 такта: как распределена протяжённость предложений?"
+  ],
+  "Vienmēr rondo": [
+    "Always a rondo",
+    "Всегда рондо"
+  ],
+  "A–B ar divām patstāvīgām daļām: kāda forma?": [
+    "A–B with two independent sections: what form is this?",
+    "A–B с двумя самостоятельными частями: какая это форма?"
+  ],
+  "Divdaļu formā ir divas galvenās daļas.": [
+    "Binary form has two main sections.",
+    "Двухчастная форма состоит из двух основных частей."
+  ],
+  "Divdaļu": [
+    "Binary",
+    "Двухчастная"
+  ],
+  "Trijdaļu": [
+    "Ternary",
+    "Трёхчастная"
+  ],
+  "A–B–A ar trim pilnām daļām: kāda forma?": [
+    "A–B–A with three complete sections: what form is this?",
+    "A–B–A с тремя полноценными частями: какая это форма?"
+  ],
+  "Trijdaļu formā vidusdaļai seko sākotnējā materiāla atgriešanās.": [
+    "In ternary form, the middle section is followed by a return of the opening material.",
+    "В трёхчастной форме после средней части возвращается первоначальный материал."
+  ],
+  "Sonātes cikls": [
+    "Sonata cycle",
+    "Сонатный цикл"
+  ],
+  "A sastāv no a–b–a, B no c–d–c un atgriežas A. Kāda iespēja?": [
+    "A consists of a–b–a, B of c–d–c, and then A returns. What is possible?",
+    "A состоит из a–b–a, B — из c–d–c, затем возвращается A. Какой вариант возможен?"
+  ],
+  "Saliktā forma: lielo daļu iekšienē ir patstāvīga forma.": [
+    "Compound form: the large sections themselves have independent forms.",
+    "Сложная форма: внутри крупных частей есть самостоятельная форма."
+  ],
+  "Saliktā trijdaļu forma": [
+    "Compound ternary form",
+    "Сложная трёхчастная форма"
+  ],
+  "Vienkārša frāze": [
+    "A simple phrase",
+    "Простая фраза"
+  ],
+  "A un B melodiskais materiāls atšķirīgs: kas tas ir?": [
+    "The melodic material of A and B differs. What is this?",
+    "Мелодический материал A и B различен. Что это?"
+  ],
+  "Kontrasts ir materiāla atšķirība; reprīze ir sākotnējā materiāla atgriešanās. Variētā atkārtojumā materiāls saglabā atpazīstamu saikni ar sākotnējo.": [
+    "Contrast means a difference in material; recapitulation is a return of the opening material. In a varied repetition, the link with the original remains recognisable.",
+    "Контраст — различие материала; реприза — возвращение первоначального материала. При варьированном повторении сохраняется узнаваемая связь с исходным материалом."
+  ],
+  "Tematisks kontrasts": [
+    "Thematic contrast",
+    "Тематический контраст"
+  ],
+  "Burtisks atkārtojums": [
+    "Literal repetition",
+    "Точное повторение"
+  ],
+  "Vai identisks 4+4+4 takšu dalījums vien pierāda trijdaļu formu?": [
+    "Does an identical division into 4+4+4 bars alone prove ternary form?",
+    "Доказывает ли одно лишь одинаковое деление на 4+4+4 такта трёхчастную форму?"
+  ],
+  "Dalījumu pamato ar tematiskiem, harmoniskiem un formāliem robežpunktiem.": [
+    "Justify the division with thematic, harmonic and formal boundaries.",
+    "Обоснуй деление тематическими, гармоническими и формальными границами."
+  ],
+  "A–B (B beigās neliels A materiāla atgrieziens): kāda iespējama forma?": [
+    "A–B, with a brief return of A material at the end of B: what form is possible?",
+    "A–B с кратким возвращением материала A в конце B: какая форма возможна?"
+  ],
+  "Reprīzes divdaļu": [
+    "Rounded binary",
+    "Репризная двухчастная"
+  ],
+  "Pilnīga sonātes forma": [
+    "Complete sonata form",
+    "Полная сонатная форма"
+  ],
+  "Variāciju cikls": [
+    "Variation cycle",
+    "Цикл вариаций"
+  ],
+  "A–B–A′: kas pēdējā daļā?": [
+    "A–B–A′: what happens in the final section?",
+    "A–B–A′: что происходит в последней части?"
+  ],
+  "A materiāla pārveidota reprīze": [
+    "A modified return of A material",
+    "Изменённая реприза материала A"
+  ],
+  "Pilnīgi nesaistīta daļa": [
+    "A completely unrelated section",
+    "Совершенно не связанная часть"
+  ],
+  "Tikai pauze": [
+    "Only a rest",
+    "Только пауза"
+  ],
+  "Klasiskā menueta–trio–menueta uzbūve bieži ir...": [
+    "The classical minuet–trio–minuet structure is often…",
+    "Классическое строение менуэт–трио–менуэт часто представляет собой…"
+  ],
+  "Vienkārša viena frāze": [
+    "One simple phrase",
+    "Одну простую фразу"
+  ],
+  "Fūga vienmēr": [
+    "Always a fugue",
+    "Всегда фугу"
+  ],
+  "A atgriežas gandrīz identiska pēc B: kas tas ir?": [
+    "A returns almost identically after B. What is this?",
+    "A возвращается после B почти без изменений. Что это?"
+  ],
+  "Reprīze": [
+    "Recapitulation",
+    "Реприза"
+  ],
+  "Ekspozīcijas ievads": [
+    "Introduction to the exposition",
+    "Вступление к экспозиции"
+  ],
+  "Jauna koda": [
+    "A new coda",
+    "Новая кода"
+  ],
+  "Ko vispirms analizē, lai noteiktu A–B–A?": [
+    "What should you analyse first to identify A–B–A?",
+    "Что следует анализировать прежде всего, чтобы определить A–B–A?"
+  ],
+  "Materiāla attiecības un robežas": [
+    "Relationships between the material and section boundaries",
+    "Связи материала и границы частей"
+  ],
+  "Tikai tempu": [
+    "Only the tempo",
+    "Только темп"
+  ],
+  "Tikai notu skaitu": [
+    "Only the number of notes",
+    "Только количество нот"
+  ],
+  "Vai katrs A atkārtojums automātiski veido trijdaļu formu?": [
+    "Does every repetition of A automatically create ternary form?",
+    "Любое ли повторение A автоматически образует трёхчастную форму?"
+  ],
+  "Kura shēma rāda kontrastu un atgriešanos?": [
+    "Which diagram shows contrast and return?",
+    "Какая схема показывает контраст и возвращение?"
+  ],
+  "Kā atšķirt salikto formu no vienkāršās?": [
+    "How can compound form be distinguished from simple form?",
+    "Как отличить сложную форму от простой?"
+  ],
+  "Analizējot katras daļas iekšējo uzbūvi": [
+    "By analysing the internal structure of each section",
+    "Проанализировав внутреннее строение каждой части"
+  ],
+  "Tikai saskaitot notis": [
+    "Only by counting notes",
+    "Только подсчитав ноты"
+  ],
+  "Tikai nosakot instrumentu": [
+    "Only by identifying the instrument",
+    "Только определив инструмент"
+  ],
+  "A atkārtojas citā tonalitātē un ar ornamentiem: kas tas ir?": [
+    "A is repeated in another key and with ornaments. What is this?",
+    "A повторяется в другой тональности и с украшениями. Что это?"
+  ],
+  "Pārveidots atkārtojums": [
+    "Modified repetition",
+    "Изменённое повторение"
+  ],
+  "Vienmēr pilnīgi jauna ideja": [
+    "Always a completely new idea",
+    "Всегда совершенно новая идея"
+  ],
+  "Tikai klusums": [
+    "Only silence",
+    "Только тишина"
+  ],
+  "Vai reprīze var būt saīsināta?": [
+    "Can a recapitulation be shortened?",
+    "Может ли реприза быть сокращённой?"
+  ],
+  "A–B–A–C–A: kāds princips?": [
+    "A–B–A–C–A: what organising principle is this?",
+    "A–B–A–C–A: какой это принцип?"
+  ],
+  "Rondo refrēns atkārtojas starp epizodēm.": [
+    "In rondo form, the refrain returns between episodes.",
+    "В рондо рефрен повторяется между эпизодами."
+  ],
+  "Variācijas": [
+    "Variations",
+    "Вариации"
+  ],
+  "Vienkārša divdaļu forma": [
+    "Simple binary form",
+    "Простая двухчастная форма"
+  ],
+  "A–A1–A2–A3: kāda forma?": [
+    "A–A1–A2–A3: what form is this?",
+    "A–A1–A2–A3: какая это форма?"
+  ],
+  "Variācijas pārveido tēmu, saglabājot identificējamu saikni.": [
+    "Variations transform a theme while retaining a recognisable link to it.",
+    "В вариациях тема преобразуется, но сохраняется узнаваемая связь с ней."
+  ],
+  "Vienkārša trijdaļu": [
+    "Simple ternary",
+    "Простая трёхчастная"
+  ],
+  "Basso ostinato atkārtojas kurā balsī?": [
+    "In which voice does a basso ostinato repeat?",
+    "В каком голосе повторяется basso ostinato?"
+  ],
+  "Ostinato ir atkārtots modelis.": [
+    "An ostinato is a repeating pattern.",
+    "Остинато — повторяющаяся модель."
+  ],
+  "Basā": [
+    "In the bass",
+    "В басу"
+  ],
+  "Vienmēr soprānā": [
+    "Always in the soprano",
+    "Всегда в сопрано"
+  ],
+  "Tikai altā": [
+    "Only in the alto",
+    "Только в альте"
+  ],
+  "A–B–A–C–A: kas atšķir no variācijām?": [
+    "A–B–A–C–A: what distinguishes this from variations?",
+    "A–B–A–C–A: чем эта схема отличается от вариаций?"
+  ],
+  "Rondo A atgriežas starp epizodēm; variācijās secīgi pārveido tēmu.": [
+    "In rondo form, A returns between episodes; in variations, the theme is successively transformed.",
+    "В рондо A возвращается между эпизодами; в вариациях тема последовательно преобразуется."
+  ],
+  "Atgriežas refrēns starp epizodēm": [
+    "The refrain returns between episodes",
+    "Рефрен возвращается между эпизодами"
+  ],
+  "Katra daļa ir A variants": [
+    "Every section is a variant of A",
+    "Каждая часть — вариант A"
+  ],
+  "Nav atkārtojumu": [
+    "There are no repetitions",
+    "Повторений нет"
+  ],
+  "Kā pierādīt refrēna atgriešanos?": [
+    "How can you establish that the refrain has returned?",
+    "Как доказать возвращение рефрена?"
+  ],
+  "Analīzes secinājumu pamato ar dzirdamu vai pierakstītu materiāla saistību.": [
+    "Support your analytical conclusion with audible or notated relationships between the musical material.",
+    "Обоснуй аналитический вывод связью музыкального материала, которую можно услышать или увидеть в нотах."
+  ],
+  "Salīdzināt tā muzikālo materiālu": [
+    "Compare its musical material",
+    "Сравнить его музыкальный материал"
+  ],
+  "Tikai saskaitīt taktis": [
+    "Only count the bars",
+    "Только подсчитать такты"
+  ],
+  "Tikai apskatīt virsrakstu": [
+    "Only look at the title",
+    "Только посмотреть на заголовок"
+  ],
+  "Kas rondo shēmā A–B–A–C–A ir refrēns?": [
+    "Which section is the refrain in the rondo scheme A–B–A–C–A?",
+    "Что является рефреном в схеме рондо A–B–A–C–A?"
+  ],
+  "Tēmas harmonija saglabājas, ritms mainās: kāds paņēmiens?": [
+    "The harmony of a theme remains the same, but its rhythm changes. What technique is this?",
+    "Гармония темы сохраняется, а ритм меняется. Какой это приём?"
+  ],
+  "Variēšana": [
+    "Variation",
+    "Варьирование"
+  ],
+  "Vienmēr pilnīgi cita tēma": [
+    "Always a completely different theme",
+    "Всегда совершенно другая тема"
+  ],
+  "Ritma ostinato nozīmē...": [
+    "A rhythmic ostinato means…",
+    "Ритмическое остинато означает…"
+  ],
+  "Atkārtotu ritmisku modeli": [
+    "A repeated rhythmic pattern",
+    "Повторяющуюся ритмическую модель"
+  ],
+  "Pastāvīgu taktsmēra maiņu": [
+    "Constant changes of metre",
+    "Постоянную смену размера"
+  ],
+  "Tikai palēninājumu": [
+    "Only a slowdown",
+    "Только замедление"
+  ],
+  "A–A1–A2: kas saista daļas?": [
+    "A–A1–A2: what connects the sections?",
+    "A–A1–A2: что связывает части?"
+  ],
+  "Vienas tēmas pārveidojumi": [
+    "Transformations of a single theme",
+    "Преобразования одной темы"
+  ],
+  "Vienmēr atsevišķas epizodes": [
+    "Always separate episodes",
+    "Всегда отдельные эпизоды"
+  ],
+  "Tikai atšķirīgi instrumenti": [
+    "Only different instruments",
+    "Только разные инструменты"
+  ],
+  "Kā pārbaudīt variāciju saikni ar tēmu?": [
+    "How can you verify the variations' relationship to the theme?",
+    "Как проверить связь вариаций с темой?"
+  ],
+  "Salīdzināt melodiju, ritmu vai harmonisko shēmu": [
+    "Compare the melody, rhythm or harmonic plan",
+    "Сравнить мелодию, ритм или гармоническую схему"
+  ],
+  "Tikai izmērīt skaļumu": [
+    "Only measure the volume",
+    "Только измерить громкость"
+  ],
+  "Tikai nosaukt komponistu": [
+    "Only name the composer",
+    "Только назвать композитора"
+  ],
+  "Kas rondo shēmā A–B–A–C–A–D–A ir epizodes?": [
+    "Which parts are episodes in the rondo scheme A–B–A–C–A–D–A?",
+    "Какие части являются эпизодами в схеме рондо A–B–A–C–A–D–A?"
+  ],
+  "A vien": [
+    "Only A",
+    "Только A"
+  ],
+  "Tēmu rotā ar jaunām notīm, melodiskais pamats saglabājas: kas tas ir?": [
+    "New notes ornament the theme while its melodic foundation remains recognisable. What is this?",
+    "Тема украшается новыми нотами, а мелодическая основа сохраняется. Что это?"
+  ],
+  "Ornamentāla variēšana": [
+    "Ornamental variation",
+    "Орнаментальное варьирование"
+  ],
+  "Vienmēr cita tonalitāte": [
+    "Always a different key",
+    "Всегда другая тональность"
+  ],
+  "Tikai dinamika": [
+    "Only dynamics",
+    "Только динамика"
+  ],
+  "Vai ostinato var palikt, kamēr virs tā mainās melodija?": [
+    "Can an ostinato remain unchanged while the melody above it changes?",
+    "Может ли остинато сохраняться, пока мелодия над ним меняется?"
+  ],
+  "Kura shēma atspoguļo variēšanu, nevis refrēna atgriešanos starp epizodēm?": [
+    "Which scheme represents variation rather than the return of a refrain between episodes?",
+    "Какая схема отражает варьирование, а не возвращение рефрена между эпизодами?"
+  ],
+  "Vai variācijās vienmēr jāsaglabā pilnīgi precīzs tēmas ritms?": [
+    "Must variations always retain the theme's exact rhythm?",
+    "Обязательно ли в вариациях сохранять абсолютно точный ритм темы?"
+  ],
+  "Kura daļa pirmoreiz izklāsta galvenās tēmas?": [
+    "Which section first presents the main themes?",
+    "В каком разделе впервые излагаются основные темы?"
+  ],
+  "Ekspozīcijā izklāsta galveno un blakus tēmu materiālu, bieži dažādos tonālajos centros.": [
+    "The exposition presents the primary and secondary thematic material, often in different tonal centres.",
+    "В экспозиции излагается материал главной и побочной партий, часто в разных тональностях."
+  ],
+  "Ekspozīcija": [
+    "Exposition",
+    "Экспозиция"
+  ],
+  "Izstrādājums": [
+    "Development",
+    "Разработка"
+  ],
+  "Koda": [
+    "Coda",
+    "Кода"
+  ],
+  "Kurā daļā tēmu motīvi bieži fragmentēti?": [
+    "In which section are thematic motifs often fragmented?",
+    "В каком разделе темы часто дробятся на мотивы?"
+  ],
+  "Izstrādājumā bieži pārveido tēmu fragmentus, modulē un rada spriegumu.": [
+    "In the development, thematic fragments are often transformed, the music modulates, and tension is created.",
+    "В разработке часто преобразуются фрагменты тем, происходят модуляции и создаётся напряжение."
+  ],
+  "Klasiski tikai ievadā": [
+    "Classically only in the introduction",
+    "В классической форме только во вступлении"
+  ],
+  "Tikai kodā": [
+    "Only in the coda",
+    "Только в коде"
+  ],
+  "Atgriežas galvenā tēma pēc izstrādājuma. Kura daļa sākas?": [
+    "The main theme returns after the development. Which section begins?",
+    "Главная тема возвращается после разработки. Какой раздел начинается?"
+  ],
+  "Reprīzē atgriežas tēmu materiāls, tonālā attiecība bieži nostiprina toniku.": [
+    "The thematic material returns in the recapitulation, often reinforcing the tonic through the tonal plan.",
+    "В репризе возвращается тематический материал, а тональный план часто укрепляет тонику."
+  ],
+  "Ekspozīcija no sākuma kā jauna daļa": [
+    "A new exposition from the beginning",
+    "Новая экспозиция с начала"
+  ],
+  "Tikai ievads": [
+    "Only the introduction",
+    "Только вступление"
+  ],
+  "Kas ir sonātes cikls?": [
+    "What is a sonata cycle?",
+    "Что такое сонатный цикл?"
+  ],
+  "Sonātes cikls parasti aptver trīs vai četras kontrastējošas daļas, no kurām pirmā bieži ir sonātes formā. Sonātes forma ir vienas daļas formas modelis.": [
+    "A sonata cycle normally has three or four contrasting movements, often with the first in sonata form. Sonata form is a structural model for a single movement.",
+    "Сонатный цикл обычно состоит из трёх или четырёх контрастных частей, первая из которых часто написана в сонатной форме. Сонатная форма — структурная модель отдельной части."
+  ],
+  "Parasti 3–4 kontrastējošu daļu cikls; pirmā daļa bieži sonātes formā": [
+    "Usually a cycle of 3–4 contrasting movements; the first is often in sonata form",
+    "Обычно цикл из 3–4 контрастных частей, первая часто в сонатной форме"
+  ],
+  "Tikai ekspozīcija": [
+    "Only the exposition",
+    "Только экспозиция"
+  ],
+  "Tikai viena melodija": [
+    "Only one melody",
+    "Только одна мелодия"
+  ],
+  "Ko apzīmē koda?": [
+    "What does a coda signify?",
+    "Что обозначает кода?"
+  ],
+  "Koda ir noslēguma papildposms, ne obligāta vienāda garuma daļa.": [
+    "A coda is an additional closing section, not an obligatory section of a fixed length.",
+    "Кода — дополнительный заключительный раздел, а не обязательная часть фиксированной протяжённости."
+  ],
+  "Noslēguma papildposmu": [
+    "An additional closing section",
+    "Дополнительный заключительный раздел"
+  ],
+  "Vienmēr pirmo tēmu": [
+    "Always the first theme",
+    "Всегда первую тему"
+  ],
+  "Tikai vidusdaļu": [
+    "Only the middle section",
+    "Только среднюю часть"
+  ],
+  "Mažora sonātes ekspozīcijā blakuspartija bieži ir...": [
+    "In a major-key sonata exposition, the secondary theme is often…",
+    "В экспозиции мажорной сонатной формы побочная партия часто находится…"
+  ],
+  "Dominantes tonalitātē": [
+    "In the dominant key",
+    "В тональности доминанты"
+  ],
+  "Vienmēr tajā pašā tonikā": [
+    "Always in the same tonic key",
+    "Всегда в той же тонической тональности"
+  ],
+  "Vienmēr palielinātā oktāvā": [
+    "Always in an augmented octave",
+    "Всегда в увеличенной октаве"
+  ],
+  "Kas var raksturot izstrādājumu?": [
+    "What can characterise a development section?",
+    "Что может характеризовать разработку?"
+  ],
+  "Tematiska attīstība un modulācijas": [
+    "Thematic development and modulations",
+    "Тематическое развитие и модуляции"
+  ],
+  "Vienmēr precīzs burtisks atkārtojums": [
+    "Always an exact literal repetition",
+    "Всегда точное повторение"
+  ],
+  "Tikai monofonisks korālis": [
+    "Only monophonic chant",
+    "Только одноголосный хорал"
+  ],
+  "Mažora klasicisma reprīzē blakuspartija bieži pārcelta uz...": [
+    "In a Classical-era major-key recapitulation, the secondary theme is often moved to…",
+    "В репризе мажорной сонатной формы классицизма побочная партия часто переносится в…"
+  ],
+  "Vienmēr dominanti": [
+    "Always the dominant",
+    "Всегда в доминанту"
+  ],
+  "Vienmēr paralēlo minoru": [
+    "Always the relative minor",
+    "Всегда в параллельный минор"
+  ],
+  "Vai simfonijas pirmā daļa var būt sonātes formā?": [
+    "Can the first movement of a symphony be in sonata form?",
+    "Может ли первая часть симфонии быть в сонатной форме?"
+  ],
+  "Vai koda var būt apjomīga un attīstoša?": [
+    "Can a coda be extensive and develop thematic material?",
+    "Может ли кода быть объёмной и развивать тематический материал?"
+  ],
+  "Minora sonātes ekspozīcijā bieža blakuspartijas tonalitāte?": [
+    "What is a common secondary-theme key in a minor sonata exposition?",
+    "Какая тональность побочной партии часто встречается в экспозиции минорной сонатной формы?"
+  ],
+  "Paralēlais mažors": [
+    "The relative major",
+    "Параллельный мажор"
+  ],
+  "Vienmēr tā paša nosaukuma minors": [
+    "Always the parallel minor",
+    "Всегда одноимённый минор"
+  ],
+  "Vienmēr divpadsmit skaņu rinda": [
+    "Always a twelve-tone row",
+    "Всегда двенадцатитоновый ряд"
+  ],
+  "Vai izstrādājumā drīkst izmantot ekspozīcijas motīvus?": [
+    "May motifs from the exposition be used in the development?",
+    "Можно ли использовать мотивы экспозиции в разработке?"
+  ],
+  "Vai reprīze drīkst mainīt ekspozīcijas saistījuma posmu?": [
+    "May a recapitulation alter the exposition's transition passage?",
+    "Может ли реприза изменять связующую партию экспозиции?"
+  ],
+  "Vai katrai sonātes cikla daļai obligāti jābūt sonātes formā?": [
+    "Must every movement of a sonata cycle be in sonata form?",
+    "Обязательно ли каждая часть сонатного цикла должна быть написана в сонатной форме?"
+  ],
+  "Vai skaņdarba formas noteikšanai obligāti jābūt kodai?": [
+    "Is a coda necessary to identify the form of a composition?",
+    "Обязательна ли кода для определения формы произведения?"
+  ],
+  "Tēma soprānā, tad citā balsī atbilde: kas ir tipisks paņēmiens?": [
+    "A theme in the soprano is followed by an answer in another voice. What typical technique is this?",
+    "За темой в сопрано следует ответ в другом голосе. Какой это типичный приём?"
+  ],
+  "Fūgas sākumā tēma secīgi ienāk dažādās balsīs; epizodes var izmantot tēmas fragmentus.": [
+    "At the beginning of a fugue, the subject enters successively in different voices; episodes may use fragments of the subject.",
+    "В начале фуги тема последовательно вступает в разных голосах; интермедии могут использовать фрагменты темы."
+  ],
+  "Imitācija (raksturīga fūgai)": [
+    "Imitation (characteristic of a fugue)",
+    "Имитация (характерна для фуги)"
+  ],
+  "Rondo epizode vienmēr": [
+    "Always an episode of a rondo",
+    "Всегда эпизод рондо"
+  ],
+  "Tikai staccato": [
+    "Only staccato",
+    "Только стаккато"
+  ],
+  "Ievads–ekspozīcija–izstrādājums–reprīze–koda: kāds modelis?": [
+    "Introduction–exposition–development–recapitulation–coda: what model is this?",
+    "Вступление–экспозиция–разработка–реприза–кода: какая это модель?"
+  ],
+  "Formas shēma jāpapildina ar katras daļas muzikālo funkciju.": [
+    "A formal diagram should also explain the musical function of each section.",
+    "Схему формы нужно дополнить характеристикой музыкальной функции каждой части."
+  ],
+  "Vienkāršs periods": [
+    "A simple period",
+    "Простой период"
+  ],
+  "Kas īpaši raksturīgs klasiskās sonātes reprīzei?": [
+    "What is particularly characteristic of a classical sonata-form recapitulation?",
+    "Что особенно характерно для репризы классической сонатной формы?"
+  ],
+  "Tonālo plānu analizē kopā ar tematismu; puskadence uz dominantes bieži atstāj domu atvērtu, autentiska D–T kadence parasti veido noslēgtāku pieturu.": [
+    "Analyse the tonal plan together with the thematic material; a half cadence on the dominant often leaves the idea open, while an authentic D–T cadence generally provides a more conclusive ending.",
+    "Анализируй тональный план вместе с тематическим материалом: половинная каденция на доминанте часто оставляет мысль открытой, а автентическая каденция D–T обычно создаёт более завершённую остановку."
+  ],
+  "Tēmu atgriešanās un tonikas nostiprinājums": [
+    "The return of themes and reinforcement of the tonic",
+    "Возвращение тем и укрепление тоники"
+  ],
+  "Tikai skaļuma maiņa": [
+    "Only a change of volume",
+    "Только изменение громкости"
+  ],
+  "Tikai tembra maiņa": [
+    "Only a change of timbre",
+    "Только изменение тембра"
+  ],
+  "Kurš pamatojums pārbaudāmāks?": [
+    "Which justification is more verifiable?",
+    "Какое обоснование легче проверить?"
+  ],
+  "Formas analīzē pamato secinājumu ar vismaz tematisko un harmonisko novērojumu.": [
+    "In formal analysis, support the conclusion with at least one thematic and one harmonic observation.",
+    "В анализе формы обосновывай вывод как минимум тематическим и гармоническим наблюдениями."
+  ],
+  "A tēma atgriežas pēc kontrastējošas B un noslēdz tonikā": [
+    "Theme A returns after contrasting B and ends on the tonic",
+    "Тема A возвращается после контрастной B и завершается на тонике"
+  ],
+  "Man vienkārši šķiet, ka ir A–B–A": [
+    "I simply think it is A–B–A",
+    "Мне просто кажется, что это A–B–A"
+  ],
+  "Skaņdarbs ir garš": [
+    "The piece is long",
+    "Произведение длинное"
+  ],
+  "Simfonija ir...": [
+    "A symphony is…",
+    "Симфония — это…"
+  ],
+  "Žanrs, forma un faktūra nav sinonīmi.": [
+    "Genre, form and texture are not synonyms.",
+    "Жанр, форма и фактура — не синонимы."
+  ],
+  "Žanrs/ciklisks orķestra skaņdarbs": [
+    "A genre: a cyclic orchestral work",
+    "Жанр, циклическое оркестровое произведение"
+  ],
+  "Vienmēr viena noteikta forma": [
+    "Always one specific form",
+    "Всегда одна определённая форма"
+  ],
+  "Tikai faktūra": [
+    "Only a texture",
+    "Только фактура"
+  ],
+  "Fūgas epizodē bieži attīsta...": [
+    "In an episode of a fugue, what is often developed?",
+    "Что часто развивается в интермедии фуги?"
+  ],
+  "Tēmas motīvus": [
+    "Motifs of the subject",
+    "Мотивы темы"
+  ],
+  "Tikai drukas izmēru": [
+    "Only the print size",
+    "Только размер шрифта"
+  ],
+  "Tikai klusumu": [
+    "Only silence",
+    "Только тишина"
+  ],
+  "A–B–A–C–A ar refrēnu: kāds modelis?": [
+    "A–B–A–C–A with a refrain: what model is this?",
+    "A–B–A–C–A с рефреном: какая это модель?"
+  ],
+  "Sonātes forma vienmēr": [
+    "Always sonata form",
+    "Всегда сонатная форма"
+  ],
+  "Vai viena modulācija pati pierāda sonātes formu?": [
+    "Does a single modulation alone prove sonata form?",
+    "Доказывает ли одна модуляция сонатную форму?"
+  ],
+  "Kuru novērojumu lieto frāzes robežai?": [
+    "Which observation is useful in identifying a phrase boundary?",
+    "Какое наблюдение помогает определить границу фразы?"
+  ],
+  "Kadenci un muzikālās domas pabeigtību": [
+    "The cadence and the completeness of the musical idea",
+    "Каденцию и завершённость музыкальной мысли"
+  ],
+  "Tikai autora vārdu": [
+    "Only the composer's name",
+    "Только имя композитора"
+  ],
+  "Tikai izpildītāja foto": [
+    "Only a photo of the performer",
+    "Только фотографию исполнителя"
+  ],
+  "Polifonija ir...": [
+    "Polyphony is…",
+    "Полифония — это…"
+  ],
+  "Faktūras organizācijas veids": [
+    "A way of organising musical texture",
+    "Способ организации музыкальной фактуры"
+  ],
+  "Vienmēr sonātes cikls": [
+    "Always a sonata cycle",
+    "Всегда сонатный цикл"
+  ],
+  "Instrumenta nosaukums": [
+    "The name of an instrument",
+    "Название инструмента"
+  ],
+  "Vai fūgu nosaka vienīgi balsu skaits?": [
+    "Is a fugue defined solely by the number of voices?",
+    "Определяется ли фуга только количеством голосов?"
+  ],
+  "Tēma–variācija I–variācija II–variācija III: kāds modelis?": [
+    "Theme–variation I–variation II–variation III: what model is this?",
+    "Тема–вариация I–вариация II–вариация III: какая это модель?"
+  ],
+  "Variāciju forma": [
+    "Variation form",
+    "Вариационная форма"
+  ],
+  "Trijdaļu forma vienmēr": [
+    "Always ternary form",
+    "Всегда трёхчастная форма"
+  ],
+  "Kāda pazīme palīdz atšķirt atvērtu un noslēgtu teikumu?": [
+    "Which feature helps distinguish an open-ended phrase from a conclusive one?",
+    "Какой признак помогает отличить незавершённое предложение от завершённого?"
+  ],
+  "Kadences veids": [
+    "The type of cadence",
+    "Тип каденции"
+  ],
+  "Tikai instrumenta skaits": [
+    "Only the number of instruments",
+    "Только количество инструментов"
+  ],
+  "Tikai lapas garums": [
+    "Only the length of the page",
+    "Только длина страницы"
+  ],
+  "Kāpēc atzīmēt motīvu pārveidojumus?": [
+    "Why should you mark transformations of motifs?",
+    "Зачем отмечать преобразования мотивов?"
+  ],
+  "Tie palīdz pamatot materiāla saistību": [
+    "They help support the relationship between the material",
+    "Они помогают обосновать связь материала"
+  ],
+  "Lai ignorētu harmoniju": [
+    "To ignore harmony",
+    "Чтобы игнорировать гармонию"
+  ],
+  "Lai noteiktu lapu skaitu": [
+    "To determine the number of pages",
+    "Чтобы определить количество страниц"
+  ],
+  "Rondo ir...": [
+    "Rondo is…",
+    "Рондо — это…"
+  ],
+  "Formas princips": [
+    "A formal principle",
+    "Принцип формы"
+  ],
+  "Vienmēr konkrēts orķestra sastāvs": [
+    "Always a particular orchestral instrumentation",
+    "Всегда определённый состав оркестра"
+  ],
+  "Tikai skaļuma zīme": [
+    "Only a dynamic marking",
+    "Только обозначение динамики"
+  ],
+  "Kuras saimes instruments ir flauta?": [
+    "Which instrument family does the flute belong to?",
+    "К какому семейству инструментов относится флейта?"
+  ],
+  "Koka pūšamo saimē: flauta, oboja, klarnete, fagots u.c.": [
+    "The woodwind family includes the flute, oboe, clarinet, bassoon and others.",
+    "К деревянным духовым относятся флейта, гобой, кларнет, фагот и другие инструменты."
+  ],
+  "Koka pūšamie": [
+    "Woodwind instruments",
+    "Деревянные духовые"
+  ],
+  "Metāla pūšamie": [
+    "Brass instruments",
+    "Медные духовые"
+  ],
+  "Stīgas": [
+    "Strings",
+    "Струнные"
+  ],
+  "Kuras saimes instruments ir mežrags?": [
+    "Which instrument family does the French horn belong to?",
+    "К какому семейству инструментов относится валторна?"
+  ],
+  "Metāla pūšamajos skaņu ierosina spēlētāja lūpu vibrācija.": [
+    "In brass instruments, the sound is initiated by the vibration of the player's lips.",
+    "В медных духовых звук возникает благодаря вибрации губ исполнителя."
+  ],
+  "Kāds instruments ir alts?": [
+    "What kind of instrument is the viola?",
+    "К какому виду инструментов относится альт?"
+  ],
+  "Alts, vijole, čells un kontrabass ir stīgu lociņinstrumenti; pamatpaņēmiens ir spēle ar lociņu, lai gan iespējams arī pizzicato.": [
+    "The viola, violin, cello and double bass are bowed string instruments. Bowing is their primary playing technique, although pizzicato is also possible.",
+    "Альт, скрипка, виолончель и контрабас — струнные смычковые инструменты. Основной приём игры — смычком, хотя возможно и пиццикато."
+  ],
+  "Stīgu lociņinstruments": [
+    "Bowed string instrument",
+    "Струнный смычковый инструмент"
+  ],
+  "Stīgu strinkšķināminstruments": [
+    "Plucked string instrument",
+    "Струнный щипковый инструмент"
+  ],
+  "Koka pūšaminstruments": [
+    "Woodwind instrument",
+    "Деревянный духовой инструмент"
+  ],
+  "Sitaminstruments": [
+    "Percussion instrument",
+    "Ударный инструмент"
+  ],
+  "Kāds instruments ir ģitāra?": [
+    "What kind of instrument is the guitar?",
+    "К какому виду инструментов относится гитара?"
+  ],
+  "Ģitāra, kokle un arfa ir stīgu strinkšķināminstrumenti: stīgas ieskandina galvenokārt ar pirkstiem vai mediatoru.": [
+    "The guitar, kokle (Latvian zither) and harp are plucked string instruments: the strings are sounded mainly with the fingers or a plectrum.",
+    "Гитара, кокле и арфа — струнные щипковые инструменты: струны приводят в звучание главным образом пальцами или медиатором."
+  ],
+  "Kura saime tradicionālā simfoniskā partitūrā parasti ir visaugstāk?": [
+    "Which family is usually placed highest in a traditional symphonic score?",
+    "Какое семейство инструментов обычно располагается выше всех в традиционной симфонической партитуре?"
+  ],
+  "Simfoniskā orķestra tradicionālā partitūrā koka pūšamie virs metāla pūšamajiem; stīgas bieži apakšā.": [
+    "In a traditional symphonic orchestral score, woodwinds are above brass, with strings often at the bottom.",
+    "В традиционной партитуре симфонического оркестра деревянные духовые располагаются выше медных, а струнные часто внизу."
+  ],
+  "Kurš izmanto dubultmēlīti?": [
+    "Which instrument uses a double reed?",
+    "В каком инструменте используется двойная трость?"
+  ],
+  "Obojai un fagotam ir dubultmēlīte, klarnetei un saksofonam viena mēlīte; flauta iztiek bez mēlītes.": [
+    "Oboe and bassoon use double reeds; clarinet and saxophone use a single reed; flute does not use a reed.",
+    "Гобой и фагот имеют двойную трость, кларнет и саксофон — одинарную, а флейта обходится без трости."
+  ],
+  "Oboja": [
+    "Oboe",
+    "Гобой"
+  ],
+  "Flauta": [
+    "Flute",
+    "Флейта"
+  ],
+  "Kuras saimes instruments ir fagots?": [
+    "Which instrument family does the bassoon belong to?",
+    "К какому семейству инструментов относится фагот?"
+  ],
+  "Sitaminstrumenti": [
+    "Percussion instruments",
+    "Ударные инструменты"
+  ],
+  "Kuras saimes instruments ir tuba?": [
+    "Which family does the tuba belong to?",
+    "К какому семейству инструментов относится туба?"
+  ],
+  "Kāds instruments ir čells?": [
+    "What kind of instrument is the cello?",
+    "К какому виду инструментов относится виолончель?"
+  ],
+  "Metāla pūšaminstruments": [
+    "Brass instrument",
+    "Медный духовой инструмент"
+  ],
+  "Kāds instruments ir kokle?": [
+    "What kind of instrument is the kokle (Latvian zither)?",
+    "К какому виду инструментов относится кокле?"
+  ],
+  "Kura saime tradicionālā simfoniskā partitūrā parasti atrodas zem metāla pūšamajiem un sitaminstrumentiem?": [
+    "Which family is usually placed below the brass and percussion in a traditional symphonic score?",
+    "Какое семейство в традиционной симфонической партитуре обычно располагается ниже медных духовых и ударных?"
+  ],
+  "Mežragi": [
+    "French horns",
+    "Валторны"
+  ],
+  "Kurš izmanto vienu mēlīti?": [
+    "Which instrument uses a single reed?",
+    "В каком инструменте используется одинарная трость?"
+  ],
+  "Fagots": [
+    "Bassoon",
+    "Фагот"
+  ],
+  "Kuras saimes instruments ir saksofons?": [
+    "Which instrument family does the saxophone belong to?",
+    "К какому семейству инструментов относится саксофон?"
+  ],
+  "Kuras saimes instruments ir trombons?": [
+    "Which family does the trombone belong to?",
+    "К какому семейству инструментов относится тромбон?"
+  ],
+  "Kāds instruments ir kontrabass?": [
+    "What kind of instrument is the double bass?",
+    "К какому виду инструментов относится контрабас?"
+  ],
+  "Kāds instruments ir arfa?": [
+    "What kind of instrument is the harp?",
+    "К какому виду инструментов относится арфа?"
+  ],
+  "Vai visu skaņdarbu partitūru secība ir identiska?": [
+    "Is the score order identical in all compositions?",
+    "Одинаков ли порядок расположения инструментов в партитурах всех произведений?"
+  ],
+  "Kurš no dotajiem neizmanto mēlīti?": [
+    "Which of these does not use a reed?",
+    "Какой из этих инструментов не использует трость?"
+  ],
+  "B♭ soprāna klarnetei rakstīts Do4 — skan...": [
+    "On a B♭ soprano clarinet (standard B♭ clarinet), written Do4 sounds as…",
+    "У сопранового кларнета in B♭ (обычного кларнета) написанное До4 звучит как…"
+  ],
+  "Parastajai B♭ soprāna klarnetei un B♭ trompetei rakstīts Do skan Si♭, par lielu sekundu zemāk. Citu B♭ instrumentu oktāvu transpozīcija var atšķirties.": [
+    "On a standard B♭ soprano clarinet or B♭ trumpet, written Do sounds as Si♭, a major second lower. Other B♭ instruments may have a different octave transposition.",
+    "У обычного сопранового кларнета in B♭ и трубы in B♭ написанное до звучит как си-бемоль, на большую секунду ниже. У других инструментов in B♭ октавная транспозиция может отличаться."
+  ],
+  "F mežragam rakstīts Do4 — skan...": [
+    "On an F horn, written Do4 sounds as…",
+    "У валторны in F написанное До4 звучит как…"
+  ],
+  "F instrumentam rakstītā skaņa skan tīru kvintu zemāk.": [
+    "An F instrument sounds a perfect fifth below the written note.",
+    "Инструмент in F звучит чистой квинтой ниже написанного звука."
+  ],
+  "E♭ alta saksofonam rakstīts Do4 — skan...": [
+    "On an E♭ alto saxophone, written Do4 sounds as…",
+    "У альтового саксофона in E♭ написанное До4 звучит как…"
+  ],
+  "E♭ alta saksofons skan lielu sekstu zemāk par rakstīto.": [
+    "The E♭ alto saxophone sounds a major sixth below the written pitch.",
+    "Альтовый саксофон in E♭ звучит большой секстой ниже написанного звука."
+  ],
+  "Pikolo rakstīts Do5 — skan...": [
+    "On the piccolo, written Do5 sounds as…",
+    "У флейты-пикколо написанное До5 звучит как…"
+  ],
+  "Pikolo skan oktāvu augstāk; kontrabass oktāvu zemāk.": [
+    "The piccolo sounds an octave higher and the double bass an octave lower than written.",
+    "Флейта-пикколо звучит октавой выше написанного, а контрабас — октавой ниже."
+  ],
+  "Koncertskaņa Do4 B♭ trompetei jāraksta...": [
+    "To obtain concert Do4 on a B♭ trumpet, write…",
+    "Чтобы на трубе in B♭ прозвучало До4, нужно записать…"
+  ],
+  "No koncertskaņas uz rakstīto transponē pretējā virzienā.": [
+    "To convert concert pitch to written pitch, transpose in the opposite direction.",
+    "Чтобы перейти от звучащего звука к написанному, транспонируй в обратном направлении."
+  ],
+  "B♭ trompetei rakstīts Re4 — skan...": [
+    "On a B♭ trumpet, written Re4 sounds as…",
+    "У трубы in B♭ написанное Ре4 звучит как…"
+  ],
+  "Angļu ragam F rakstīts Sol4 — skan...": [
+    "On the F English horn, written Sol4 sounds as…",
+    "У английского рожка in F написанное Соль4 звучит как…"
+  ],
+  "E♭ alta saksofonam rakstīts La4 — skan...": [
+    "On an E♭ alto saxophone, written La4 sounds as…",
+    "У альтового саксофона in E♭ написанное Ля4 звучит как…"
+  ],
+  "Kontrabasam rakstīts Sol3 — skan...": [
+    "On the double bass, written Sol3 sounds as…",
+    "У контрабаса написанное Соль3 звучит как…"
+  ],
+  "Koncertskaņa Fa3 F mežragam jāraksta...": [
+    "To obtain concert Fa3 on an F horn, write…",
+    "Чтобы на валторне in F прозвучало Фа3, нужно записать…"
+  ],
+  "B♭ soprāna klarnetei rakstīts Sol4 — skan...": [
+    "On a B♭ soprano clarinet, written Sol4 sounds as…",
+    "У сопранового кларнета in B♭ написанное Соль4 звучит как…"
+  ],
+  "F mežragam rakstīts Re4 — skan...": [
+    "On an F horn, written Re4 sounds as…",
+    "У валторны in F написанное Ре4 звучит как…"
+  ],
+  "E♭ alta saksofonam rakstīts Sol4 — skan...": [
+    "On an E♭ alto saxophone, written Sol4 sounds as…",
+    "У альтового саксофона in E♭ написанное Соль4 звучит как…"
+  ],
+  "Pikolo rakstīts La4 — skan...": [
+    "On the piccolo, written La4 sounds as…",
+    "У флейты-пикколо написанное Ля4 звучит как…"
+  ],
+  "Koncertskaņa Mi♭3 E♭ alta saksofonam jāraksta...": [
+    "To obtain concert Mi♭3 on an E♭ alto saxophone, write…",
+    "Чтобы на альтовом саксофоне in E♭ прозвучало Ми♭3, нужно записать…"
+  ],
+  "Ko nozīmē pizzicato vijolei?": [
+    "What does pizzicato mean for a violinist?",
+    "Что означает пиццикато для скрипача?"
+  ],
+  "Arco — ar lociņu, pizzicato — plūcot stīgu.": [
+    "Arco means bowing; pizzicato means plucking the string.",
+    "Arco — игра смычком, pizzicato — щипок струны."
+  ],
+  "Plūkt stīgas": [
+    "Pluck the strings",
+    "Щипать струны"
+  ],
+  "Spēlēt ar lociņu": [
+    "Play with the bow",
+    "Играть смычком"
+  ],
+  "Spēlēt ar surdīni vienmēr": [
+    "Always play with a mute",
+    "Всегда играть с сурдиной"
+  ],
+  "Kāds ir surdīnes uzdevums metāla pūšamajiem?": [
+    "What is the purpose of a mute on brass instruments?",
+    "Для чего используют сурдину на медных духовых инструментах?"
+  ],
+  "Surdīne maina tembru un var ietekmēt skaļumu un atsaucību.": [
+    "A mute changes the timbre and may affect loudness and response.",
+    "Сурдина изменяет тембр и может влиять на громкость и лёгкость звукоизвлечения."
+  ],
+  "Mainīt skanējumu": [
+    "Change the sound",
+    "Изменить звучание"
+  ],
+  "Palielināt caurules garumu par oktāvu vienmēr": [
+    "Always change the tubing length to lower the pitch by an octave",
+    "Всегда изменять длину трубки, чтобы понизить звук на октаву"
+  ],
+  "Aizstāt elpu": [
+    "Replace breathing",
+    "Заменить дыхание"
+  ],
+  "Vai tieši tā pati dinamika skan vienādi visos instrumenta reģistros?": [
+    "Does the same dynamic marking sound the same in all registers of an instrument?",
+    "Одинаково ли звучит одно и то же динамическое обозначение во всех регистрах инструмента?"
+  ],
+  "Reģistrs ietekmē instrumenta tembru un tehniskās iespējas.": [
+    "Register affects an instrument's timbre and technical capabilities.",
+    "Регистр влияет на тембр инструмента и технические возможности."
+  ],
+  "Kas svarīgi garā flautas frāzē?": [
+    "What is important in a long flute phrase?",
+    "Что важно в длинной фразе флейты?"
+  ],
+  "Pūšamajiem ilgās frāzēs jāparedz elpas vietas, īpaši pie lielas slodzes.": [
+    "Wind instruments need planned breathing points in long phrases, especially when demands on the player are high.",
+    "В длинных фразах духовых инструментов нужно предусматривать места для дыхания, особенно при большой нагрузке."
+  ],
+  "Elpas vietas": [
+    "Breathing points",
+    "Места для дыхания"
+  ],
+  "Lociņa virziens": [
+    "Bow direction",
+    "Направление движения смычка"
+  ],
+  "Stīgu maiņas": [
+    "String changes",
+    "Переходы между струнами"
+  ],
+  "Kuru instrumentu izmanto noteikta augstuma skaņām?": [
+    "Which instrument is used to play sounds of definite pitch?",
+    "Какой инструмент используют для звуков определённой высоты?"
+  ],
+  "Nosakāma augstuma sitaminstrumenti ietver timpānus, ksilofonu, marimbu; šķīvji un lielās bungas parasti bez noteikta skaņas augstuma.": [
+    "Pitched percussion includes timpani, xylophone and marimba; cymbals and bass drums are usually of indefinite pitch.",
+    "К ударным инструментам с определённой высотой звука относятся литавры, ксилофон и маримба; тарелки и большие барабаны обычно имеют неопределённую высоту звука."
+  ],
+  "Ksilofonu": [
+    "Xylophone",
+    "Ксилофон"
+  ],
+  "Šķīvjus": [
+    "Cymbals",
+    "Тарелки"
+  ],
+  "Lielās bungas": [
+    "Bass drums",
+    "Большие барабаны"
+  ],
+  "Ko nozīmē arco pēc pizzicato?": [
+    "What does arco mean after pizzicato?",
+    "Что означает arco после pizzicato?"
+  ],
+  "Atgriezties pie lociņa": [
+    "Return to bowing",
+    "Вернуться к игре смычком"
+  ],
+  "Turpināt plūkt": [
+    "Continue plucking",
+    "Продолжить игру щипком"
+  ],
+  "Pāriet uz pūšamo instrumentu": [
+    "Switch to a wind instrument",
+    "Перейти на духовой инструмент"
+  ],
+  "Trompetes con sordino norāda...": [
+    "Con sordino in a trumpet part means…",
+    "Обозначение con sordino в партии трубы означает…"
+  ],
+  "Lietot surdīni": [
+    "Use a mute",
+    "Использовать сурдину"
+  ],
+  "Noņemt surdīni": [
+    "Remove the mute",
+    "Снять сурдину"
+  ],
+  "Spēlēt tikai staccato": [
+    "Play only staccato",
+    "Играть только стаккато"
+  ],
+  "Kāpēc pirms aranžēšanas pārbauda reģistru?": [
+    "Why should you check the register before arranging?",
+    "Почему перед аранжировкой следует проверить регистр?"
+  ],
+  "Lai izvēlētos spēlējamu un vēlamu skanējumu": [
+    "To choose a playable register with the desired sound",
+    "Чтобы выбрать удобный для исполнения регистр с нужным звучанием"
+  ],
+  "Lai ignorētu izpildītāja iespējas": [
+    "To ignore the performer's capabilities",
+    "Чтобы игнорировать возможности исполнителя"
+  ],
+  "Lai noteiktu tikai notu krāsu": [
+    "Only to determine the colour of the notes",
+    "Чтобы определить только цвет нот"
+  ],
+  "Kas var ietekmēt tubas frāzes garumu?": [
+    "What may affect the length of a tuba phrase?",
+    "Что может влиять на длину фразы тубы?"
+  ],
+  "Temps, dinamika un elpa": [
+    "Tempo, dynamics and breathing",
+    "Темп, динамика и дыхание"
+  ],
+  "Tikai notu papīra izmērs": [
+    "Only the size of the music paper",
+    "Только размер нотной бумаги"
+  ],
+  "Tikai lociņa materiāls": [
+    "Only the bow material",
+    "Только материал смычка"
+  ],
+  "Timpāniem var noregulēt...": [
+    "What can be tuned on timpani?",
+    "Что можно настроить у литавр?"
+  ],
+  "Skaņas augstumu": [
+    "Pitch",
+    "Высоту звука"
+  ],
+  "Stīgu lociņu": [
+    "A string bow",
+    "Смычок"
+  ],
+  "Dūraiņu izmēru": [
+    "Mitten size",
+    "Размер варежек"
+  ],
+  "Kuram instrumentam standarta pizzicato ir piemērots?": [
+    "For which instrument is standard pizzicato appropriate?",
+    "Для какого инструмента подходит обычное пиццикато?"
+  ],
+  "Čellam": [
+    "Cello",
+    "Для виолончели"
+  ],
+  "Trompetei": [
+    "Trumpet",
+    "Для трубы"
+  ],
+  "Fagotam": [
+    "Bassoon",
+    "Для фагота"
+  ],
+  "Trompetes senza sordino norāda...": [
+    "Senza sordino in a trumpet part means…",
+    "Обозначение senza sordino в партии трубы означает…"
+  ],
+  "Spēlēt bez surdīnes": [
+    "Play without a mute",
+    "Играть без сурдины"
+  ],
+  "Pievienot surdīni": [
+    "Add a mute",
+    "Поставить сурдину"
+  ],
+  "Pāriet uz flautu": [
+    "Switch to the flute",
+    "Перейти на флейту"
+  ],
+  "Vai teorētiskais galējais diapazons vienmēr ir komfortabls?": [
+    "Is the extreme theoretical range of an instrument always comfortable to play?",
+    "Всегда ли крайние звуки теоретического диапазона удобны для исполнения?"
+  ],
+  "Vai nepārtraukta gara pūšamā instrumenta frāze vienmēr ir izpildāma?": [
+    "Is an uninterrupted long wind-instrument phrase always playable?",
+    "Всегда ли можно исполнить длинную фразу на духовом инструменте без дыхательной паузы?"
+  ],
+  "Kurš tradicionāli ir bez noteikta skaņas augstuma?": [
+    "Which instrument traditionally has an indefinite pitch?",
+    "Какой инструмент традиционно имеет неопределённую высоту звука?"
+  ],
+  "Šķīvji": [
+    "Cymbals",
+    "Тарелки"
+  ],
+  "Marimba": [
+    "Marimba",
+    "Маримба"
+  ],
+  "Ksilofons": [
+    "Xylophone",
+    "Ксилофон"
+  ],
+  "Kā izcelt galveno melodiju, ja pavadījums to aizsedz?": [
+    "How can you bring out the main melody if the accompaniment obscures it?",
+    "Как выделить главную мелодию, если сопровождение заглушает её?"
+  ],
+  "Aranžējumā melodija, bass un pavadījums pilda atšķirīgas funkcijas.": [
+    "In an arrangement, melody, bass and accompaniment serve different functions.",
+    "В аранжировке мелодия, бас и сопровождение выполняют разные функции."
+  ],
+  "Mainīt dinamiku, reģistru vai instrumentu salikumu": [
+    "Change the dynamics, register or instrumental combination",
+    "Изменить динамику, регистр или сочетание инструментов"
+  ],
+  "Vienmēr padarīt visu skaļāku": [
+    "Always make everything louder",
+    "Всегда делать всё громче"
+  ],
+  "Pievienot vēl vienu skaļu pavadījumu": [
+    "Add another loud accompaniment",
+    "Добавить ещё одно громкое сопровождение"
+  ],
+  "Flauta un oboja spēlē vienu melodiju unisonā. Kas tas ir?": [
+    "The flute and oboe play one melody in unison. What is this?",
+    "Флейта и гобой играют одну мелодию в унисон. Что это?"
+  ],
+  "Divkāršojums maina skanējuma krāsu un svaru, bet ne vienmēr pievieno jaunu melodisku balsi.": [
+    "Doubling alters the colour and weight of the sound but does not necessarily add an independent melodic voice.",
+    "Дублирование изменяет окраску и вес звучания, но не обязательно добавляет самостоятельный мелодический голос."
+  ],
+  "Tembrāls divkāršojums": [
+    "Timbral doubling",
+    "Тембровое дублирование"
+  ],
+  "Divas pilnīgi patstāvīgas tēmas": [
+    "Two completely independent themes",
+    "Две совершенно самостоятельные темы"
+  ],
+  "Basa ostinato": [
+    "Bass ostinato",
+    "Басовое остинато"
+  ],
+  "Tuba un trompetes spēlē forte pret klusu flautas solo. Ko pārbaudi?": [
+    "The tuba and trumpets play forte against a quiet flute solo. What should you check?",
+    "Туба и трубы играют forte одновременно с тихим соло флейты. Что нужно проверить?"
+  ],
+  "Balansu ietekmē reģistrs, instrumentu tembri un dinamika.": [
+    "Balance is affected by register, the instruments' timbres and dynamics.",
+    "На баланс влияют регистр, тембры инструментов и динамика."
+  ],
+  "Vai pavadījums nepārsedz solo": [
+    "Whether the accompaniment drowns out the solo",
+    "Не заглушает ли сопровождение соло"
+  ],
+  "Tikai nosaukumu fontus": [
+    "Only the fonts of the instrument names",
+    "Только шрифты названий инструментов"
+  ],
+  "Tikai takšu numerāciju": [
+    "Only the numbering of bars",
+    "Только нумерацию тактов"
+  ],
+  "B♭ trompetei rakstīts Re4, flautai Do4. Vai skan unisonā?": [
+    "Written Re4 for a B♭ trumpet and Do4 for a flute: do they sound in unison?",
+    "У трубы in B♭ написано Ре4, у флейты — До4. Звучат ли они в унисон?"
+  ],
+  "Partitūras skaņas jāsalīdzina koncertaugstumā.": [
+    "Compare the notes in a score at concert pitch.",
+    "Сравнивать звуки в партитуре нужно в реальном звучании."
+  ],
+  "Vai pietiek pārbaudīt tikai notu nosaukumus?": [
+    "Is it enough to check just the note names?",
+    "Достаточно ли проверить только названия нот?"
+  ],
+  "Praktiskas aranžēšanas pārbaude: notu precizitāte, diapazons, elpa, artikulācija, balanss, faktūra.": [
+    "A practical arrangement check includes note accuracy, range, breathing, articulation, balance and texture.",
+    "При практической проверке аранжировки учитывают точность нот, диапазон, дыхание, артикуляцию, баланс и фактуру."
+  ],
+  "Kas ir pretmelodija?": [
+    "What is a countermelody?",
+    "Что такое контрмелодия?"
+  ],
+  "Patstāvīga melodiska līnija līdzās galvenajai": [
+    "An independent melodic line alongside the main melody",
+    "Самостоятельная мелодическая линия наряду с главной мелодией"
+  ],
+  "Vienmēr tā pati melodija oktāvā": [
+    "Always the same melody doubled at the octave",
+    "Всегда та же мелодия в октаву"
+  ],
+  "Vijole un čells spēlē vienu melodiju oktāvās. Kas tas ir?": [
+    "The violin and cello play the same melody in octaves. What is this?",
+    "Скрипка и виолончель играют одну мелодию в октавах. Что это?"
+  ],
+  "Oktāvu divkāršojums": [
+    "Octave doubling",
+    "Октавное дублирование"
+  ],
+  "Trijskanis": [
+    "Triad",
+    "Трезвучие"
+  ],
+  "Poliritms vienmēr": [
+    "Always polyrhythm",
+    "Всегда полиритмия"
+  ],
+  "Kāpēc atšķirīgas reģistru izvēles var palīdzēt?": [
+    "Why can choosing different registers help?",
+    "Почему выбор разных регистров может помочь?"
+  ],
+  "Balsis kļūst skaidrāk atšķiramas": [
+    "The voices become easier to distinguish",
+    "Голоса становятся более различимыми"
+  ],
+  "Visas skaņas kļūst vienādas": [
+    "All sounds become identical",
+    "Все звуки становятся одинаковыми"
+  ],
+  "Tās novērš jebkuru harmonijas kļūdu": [
+    "They prevent every harmony error",
+    "Они устраняют любую гармоническую ошибку"
+  ],
+  "F mežragam rakstīts Do4, čellam Fa3. Vai skan unisonā?": [
+    "Written Do4 for an F horn and Fa3 for a cello: do they sound in unison?",
+    "У валторны in F написано До4, у виолончели — Фа3. Звучат ли они в унисон?"
+  ],
+  "Kas palīdz pārliecināties par instrumenta spēlējamību?": [
+    "What helps establish that an instrumental part is playable?",
+    "Что помогает убедиться в исполнимости инструментальной партии?"
+  ],
+  "Izpildītāja konsultācija un praktisks izmēģinājums": [
+    "Consult the performer and try the part in practice",
+    "Консультация с исполнителем и практическая проба"
+  ],
+  "Tikai nejauša instrumenta nomaiņa": [
+    "Only replace the instrument at random",
+    "Только случайная замена инструмента"
+  ],
+  "Tikai skaļuma palielināšana": [
+    "Only increase the volume",
+    "Только увеличение громкости"
+  ],
+  "Kāds ir basa ierastais uzdevums tonālā faktūrā?": [
+    "What is the usual function of the bass in tonal texture?",
+    "Какова обычная функция баса в тональной фактуре?"
+  ],
+  "Harmoniska un ritmiska pamata atbalsts": [
+    "Supporting the harmonic and rhythmic foundation",
+    "Поддержка гармонической и ритмической основы"
+  ],
+  "Vienmēr visaugstākā balss": [
+    "Always the highest voice",
+    "Всегда самый высокий голос"
+  ],
+  "Vienmēr tikai akcenti": [
+    "Always only accents",
+    "Всегда только акценты"
+  ],
+  "Vai melodijas divkāršošana automātiski rada polifoniju?": [
+    "Does doubling a melody automatically create polyphony?",
+    "Создаёт ли удвоение мелодии полифонию автоматически?"
+  ],
+  "Vai vienāds dinamikas burts garantē vienādu uztverto skaļumu?": [
+    "Does the same dynamic marking guarantee equal perceived loudness?",
+    "Гарантирует ли одинаковое динамическое обозначение одинаковую воспринимаемую громкость?"
+  ],
+  "B♭ soprāna klarnetei rakstīts Do4, obojai Do4. Vai skan unisonā?": [
+    "Written Do4 for a B♭ soprano clarinet and Do4 for an oboe: do they sound in unison?",
+    "У сопранового кларнета in B♭ написано До4, у гобоя — До4. Звучат ли они в унисон?"
+  ],
+  "Kurš no dotajiem ir pilnīgāks aranžējuma pārbaudes kritērijs?": [
+    "Which of these is a more complete set of criteria for checking an arrangement?",
+    "Какой из вариантов содержит более полный набор критериев проверки аранжировки?"
+  ],
+  "Diapazons, skaņu saderība, tehnika un balanss": [
+    "Range, compatibility of pitches, playing technique and balance",
+    "Диапазон, совместимость звуков, техника игры и баланс"
+  ],
+  "Tikai takšu skaits": [
+    "Only the number of bars",
+    "Только количество тактов"
+  ],
+  "Tikai melodijas virziens": [
+    "Only the direction of the melody",
+    "Только направление мелодии"
+  ]
+}

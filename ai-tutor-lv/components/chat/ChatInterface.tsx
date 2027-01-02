@@ -35,7 +35,8 @@ import type { ChatMessage as ChatMessageData } from "@/lib/chat-types";
 import { useAppSession } from "@/components/providers/app-provider";
 import { streamChatReply } from "@/lib/chat-client";
 import { isAbort, isLimitReached } from "@/lib/fetch-json";
-import { translate } from "@/lib/i18n";
+import { translate, type Language } from "@/lib/i18n";
+import { localizePeriodTitle,localizePeriodDescription } from "@/lib/period-ui-localization";
 import { cn } from "@/lib/utils";
 import { SubjectSelector } from "@/components/chat/SubjectSelector";
 import { MUSIC_SUBJECTS } from "@/lib/music-subjects";
@@ -60,37 +61,38 @@ const quickActions = [
 const chipSubjectIds = ["solfedzo", "muzikas_teorija", "harmonija", "muzikas_literatura"];
 
 const PERIOD_MODE_LABELS = {
-  soprano_only: "tikai soprāns",
-  bass_only: "tikai bass",
-  satb_period: "pilns SATB periods",
+  soprano_only: "Tikai soprāns",
+  bass_only: "Tikai bass",
+  satb_period: "Pilns SATB periods",
 } as const;
 
-function describeAnalysis(result: UploadedAnalysisResult): string {
+function describeAnalysis(result: UploadedAnalysisResult, language:Language): string {
+  const tr = (text:string) => translate(language,text);
   const { analysis } = result;
-  const lines = [`**Faila analīze: ${result.fileName}**`];
+  const lines = [`**${tr("Faila analīze: {name}").replace("{name}",result.fileName)}**`];
 
   if (!analysis.imageQualityOk) {
-    lines.push(`Attēls nav pietiekami skaidrs. ${analysis.qualityNoteLv}`.trim(), "XP par šo pārbaudi netiek piešķirts.");
+    lines.push(`${tr("Attēls nav pietiekami skaidrs.")} ${analysis.qualityNoteLv}`.trim(), tr("XP par šo pārbaudi netiek piešķirts."));
     return lines.join("\n\n");
   }
 
-  const facts = [`Vērtējums: ${analysis.score}/100`];
-  if (analysis.detectedKeyLv) facts.push(`tonalitāte: ${analysis.detectedKeyLv}`);
-  if (analysis.detectedTimeSignature) facts.push(`taktsmērs: ${analysis.detectedTimeSignature}`);
+  const facts = [tr("Vērtējums: {score}/100").replace("{score}",String(analysis.score))];
+  if (analysis.detectedKeyLv) facts.push(`${tr("tonalitāte")}: ${tr(analysis.detectedKeyLv)}`);
+  if (analysis.detectedTimeSignature) facts.push(`${tr("taktsmērs")}: ${analysis.detectedTimeSignature}`);
   lines.push(facts.join(" • "), analysis.summaryLv);
 
   if (analysis.detectedIssues.length > 0) {
     lines.push(
       analysis.detectedIssues
         .map((issue) => {
-          const place = issue.measureNumber > 0 ? `${issue.measureNumber}. takts` : "Vispārīgi";
+          const place = issue.measureNumber > 0 ? tr("{n}. takts").replace("{n}",String(issue.measureNumber)) : tr("Vispārīgi");
           const voice = issue.voice ? `, ${issue.voice}` : "";
-          return `- ${place}${voice}: ${issue.explanationLv} Kā labot: ${issue.howToFixLv}`;
+          return `- ${place}${voice}: ${issue.explanationLv} ${tr("Kā labot:")} ${issue.howToFixLv}`;
         })
         .join("\n")
     );
   }
-  if (result.xpAwarded > 0) lines.push(`Nopelnīts XP: +${result.xpAwarded}`);
+  if (result.xpAwarded > 0) lines.push(tr("Nopelnīts XP: +{xp}").replace("{xp}",String(result.xpAwarded)));
   return lines.join("\n\n");
 }
 
@@ -241,7 +243,7 @@ export function ChatInterface({
   }
 
   function handlePeriodGenerated({ periodId, period, validation }: GeneratedPeriodPayload) {
-    const request = `Izveido muzikālo periodu: ${PERIOD_MODE_LABELS[period.mode]}, ${period.keyNameLv}, ${period.timeSignature}, ${period.lengthBars} taktis.`;
+    const request = tr("Izveido muzikālo periodu: {mode}, {key}, {meter}, {bars} taktis.").replace("{mode}",tr(PERIOD_MODE_LABELS[period.mode])).replace("{key}",tr(period.keyNameLv)).replace("{meter}",period.timeSignature).replace("{bars}",String(period.lengthBars));
     setActivePeriodId(periodId);
     setActivePanel(null);
     setMessages((current) => [
@@ -249,7 +251,7 @@ export function ChatInterface({
       { role: "user", content: request },
       {
         role: "assistant",
-        content: `**${period.title}**\n\n${period.descriptionLv}`,
+        content: `**${localizePeriodTitle(period,language)}**\n\n${localizePeriodDescription(period,language)}`,
         period,
         validation,
       },
@@ -260,8 +262,8 @@ export function ChatInterface({
     setActivePanel(null);
     setMessages((current) => [
       ...current,
-      { role: "user", content: `Pievienots fails: ${result.fileName}. ${promptUsed}` },
-      { role: "assistant", content: describeAnalysis(result) },
+      { role: "user", content: tr("Pievienots fails: {name}. {prompt}").replace("{name}",result.fileName).replace("{prompt}",promptUsed) },
+      { role: "assistant", content: describeAnalysis(result, language) },
     ]);
     if (result.xpAwarded > 0) void refreshSession().catch(() => undefined);
   }
@@ -433,7 +435,7 @@ export function ChatInterface({
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm">
               <Sparkles className="h-7 w-7 stroke-[1.5]" />
             </div>
-            <h2 className="mt-5 text-2xl font-semibold tracking-tight">{tr("Sveiks,")} <span data-junior-redact>{session?.displayName}!</span></h2>
+            <h2 className="mt-5 text-2xl font-semibold tracking-tight">{tr("Sveiks,")} <span data-junior-redact>{session?.isGuest ? tr("Viesis") : session?.displayName}!</span></h2>
             <p className="mt-1 max-w-md text-sm text-muted-foreground">
               {tr("Turpini mācīties sev ērtā tempā. Izvēlies priekšmetu vai uzdod jautājumu palīgam.")}
             </p>

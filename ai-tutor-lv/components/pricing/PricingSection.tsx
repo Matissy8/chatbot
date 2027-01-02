@@ -11,7 +11,7 @@ import { useAppSession } from "@/components/providers/app-provider";
 import { translate } from "@/lib/i18n";
 
 const freeFeatures = [
-  `${FREE_DAILY_QUESTION_LIMIT} AI jautājumi dienā`,
+  "{n} AI jautājumi dienā",
   "Uzdevumu ģenerators, progress un sasniegumi",
   "Limits atjaunojas katru dienu pēc Latvijas laika",
 ];
@@ -117,7 +117,7 @@ export function PricingSection({ plan, used, usageError }: { plan: Plan; used?: 
                     <>
                       <Progress value={Math.min(100, (used / FREE_DAILY_QUESTION_LIMIT) * 100)} />
                       <p className="text-xs text-muted-foreground">
-                        {tr("Šodien izmantoti")} {used} {tr("no")} {FREE_DAILY_QUESTION_LIMIT} {tr("jautājumiem")}
+                        {tr("Šodien uzdotie jautājumi: {used}/{limit}").replace("{used}",number.format(used)).replace("{limit}",number.format(FREE_DAILY_QUESTION_LIMIT))}
                       </p>
                     </>
                   )}
@@ -127,7 +127,7 @@ export function PricingSection({ plan, used, usageError }: { plan: Plan; used?: 
                 {freeFeatures.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    {tr(feature)}
+                    {tr(feature).replace("{n}", number.format(FREE_DAILY_QUESTION_LIMIT))}
                   </li>
                 ))}
               </ul>

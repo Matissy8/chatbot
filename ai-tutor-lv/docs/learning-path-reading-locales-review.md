@@ -1,0 +1,23 @@
+# Reading localization review — 2027-01-02
+
+Scope: original 83 theory readers, their 199 sections, original recaps, figures and sources. Latvian text remains the source; English and Russian are static authored translations, not a live translation service. The review below records ten distinct passes on this material; it is not a claim that every paragraph received ten separate independent human readings.
+
+| Pass | Focus and result |
+|---|---|
+| 1 | Completeness and paragraph order: all 83 article keys have EN and RU arrays with exactly 9 base fields plus the same supplemental section slots as LV. All 146 original recap paragraphs have both translations (292 localized fields). |
+| 2 | Early-reader clarity: compared the source and translations for pitch, pulse, note memory, simple meter and steps. Refined the Latvian pulse sentence so the parallel clauses are explicit; the EN and RU texts retain the clock/step and high/low analogies. Questions and imperatives address the learner clearly. |
+| 3 | Solfège goals and verb consistency: changed the Latvian seventh-chord goal from an awkward third-person construction to a direct instruction, and replaced infinitives in three Russian goals with consistent second-person imperatives. |
+| 4 | Note nomenclature: the Latvian letter convention H = Si and B = Si-flat is explained without confusing it with English B/B-flat. Keyboard/staff labels are localized, while the letter-name table deliberately retains fixed-do labels in EN and the original Latvian letter column. Confirmed C–E–G and До–Ми–Соль equivalents. |
+| 5 | Rhythm and number formatting: eighth/quarter/sixteenth, dotted values, syncopation, triplets, 5/4 = 20 sixteenths, and arithmetic retain the source relationships. Changed comma-separated semitone lists to include spaces (readable as lists rather than decimal values). EN table decimals use a point; LV/RU use a comma. |
+| 6 | Interval precision: retained spelling versus sounding distance, diminished fourth/augmented fifth, characteristic intervals and their outward/inward resolution. Explicitly retained the 3/4 note-name counts and 4-semitone distinction for D–F-sharp versus D–G-flat. An initial digit-only comparison flagged spelled-out numbers and inversion notation; these were reviewed as notation or wording differences, not counted as lost numerical facts. |
+| 7 | Harmony terminology: major/minor, augmented/diminished and seventh qualities use standard equivalents; English distinguishes relative and parallel minor. Added a concise notation note to English articles using D7 figures: D is a harmonic function (dominant), not necessarily the pitch D. Russian transposing instrument names now use idiomatic «строя» notation rather than mixing in English «in». |
+| 8 | Music-history grammar and names: chronology and example genres retained. Named Latvian composers and work titles remain correctly spelled in EN; Russian equivalents retain recognizable titles and dates. Full arrays preserve supplemental repertoire and period sections. Checked date examples (e.g. Baņuta 29 May 1920) without altering or downloading source audio. |
+| 9 | Tables, figures and sources: inspected all 335 distinct source table tokens. The 62 unchanged EN and 64 unchanged RU tokens are only notation, numbers, symbols or legitimate international terms. Automated allowlist rejects otherwise unchanged phrases. All 243 explicit locale captions/labels are nonempty; 14 reference labels translated, reference URLs preserved. Rhythm shapes/pitches unchanged and labels localized. |
+| 10 | Reading experience / final regression: all 249 SSR article views (83 × 3) show the requested language, 597 sections, 249 self-checks, 117 table views, 18 rhythm views, 30 keyboard views, 495 reference instances; all reveal labels translated and answers collapsed. No missing/blank slots, replacement characters, TODO/TBD or missing-language fallback. Reading-only tests do not establish browser or authenticated-account behavior. |
+
+Tests:
+- `node --import tsx scripts/verify-learning-path-reading-locales.ts`
+- `node --import tsx scripts/verify-learning-path-reading.ts`
+- `npx eslint lib/learning-path-reading.ts components/learning/TheoryReading.tsx components/learning/ReadingDiagrams.tsx scripts/verify-learning-path-reading-locales.ts`
+
+Word counts (all article fields excluding recaps): 13,067 LV, 15,446 EN and 13,564 RU; source translations were checked for semantic equivalence, not forced to have matching word counts. The automated tests are structural and targeted linguistic regression tests; full native-speaker editorial certification is not asserted.

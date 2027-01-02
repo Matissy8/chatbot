@@ -68,7 +68,7 @@
   "harmony:chromatic": [
     "Nosaki neapoliešu sekstakordu, palielinātās sekstas paņēmienu un aizgūtus akordus.",
     "Hromatiska harmonija",
-    "Hromatiskie akordi satur skaņu, kas neietilpst pamattonalitātes diatoniskajā gammā. Piemēram, viena nosaukuma minorā atrodami aizgūti akordi, ko izmanto mažorā. Neapoliešu sekstakords ir uz pazeminātas II pakāpes veidots mažora trijskanis ar tercu basā, parasti dominantes sagatavotājs. Minorā ierastā VI un VII pakāpes paaugstināšana atbilstoši harmoniskā vai melodiskā minora modelim pati par sevi vēl nenozīmē svešu hromatisku funkciju; mažora dominante ar paaugstināto VII ir parasts minora akords.",
+    "Hromatiskie akordi satur skaņu, kas neietilpst pamattonalitātes diatoniskajā gammā. Piemēram, mažorā var izmantot akordus, kas aizgūti no vienvārda minora. Neapoliešu sekstakords ir uz pazeminātas II pakāpes veidots mažora trijskanis ar tercu basā, parasti dominantes sagatavotājs. VII pakāpes paaugstināšana harmoniskajā minorā un VI un VII pakāpes paaugstināšana melodiskajā minorā augšupejošā kustībā pati par sevi vēl nenozīmē svešu hromatisku funkciju; mažora dominante ar paaugstināto VII ir parasts minora akords.",
     "Palielinātā seksta",
     "Palielinātās sekstas akordos divas svarīgas skaņas ir mažorā pazemināta VI un paaugstināta IV pakāpe; minorā VI jau var būt pazemināta pret viennosaukuma mažoru, tādēļ lieto dabisko minora VI un paaugstināto IV; tās parasti virzās pretējos virzienos pa pustonim uz dominantes skaņu. Dažādiem akorda tipiem atšķiras pārējās skaņas, tāpēc akordu analizē tonālajā kontekstā.",
     "Do mažorā N6 = Fa–La♭–Re♭ (Re♭ mažora trijskanis pirmajā apvērsumā). Palielinātā seksta La♭–Fa♯ ved uz Sol abās balsīs. Aizgūta s = Fa–La♭–Do.",
@@ -129,12 +129,12 @@
     "Do mažora izdomāta ekspozīcijas shēma: galvenā tēma Do, blakuspartija Sol; izstrādājumā dažādi centri; reprīzē abas tēmas Do. Šādi atgriešanās risina ekspozīcijas tonālo kontrastu.",
     "Nejauc sonātes formas posmus ar cikla atsevišķajām daļām.",
     "Vai koda ir obligāta katrā sonātes formā?",
-    "Nē, tā ir iespējams noslēdzošs papildposms."
+    "Nē, tā var būt noslēdzošs papildposms."
   ],
   "form:analysis-summary": [
     "Veido formas analīzi no novērojumiem līdz pamatotai struktūras shēmai.",
     "Vairāki analīzes līmeņi",
-    "Iezīmē motīvus, tematiskās grupas, frāzes, teikumus, kadences un lielos posmus. Nosaki tonālās attiecības un to, kur atkārtojas materiāls; ņem vērā faktūru, ritmu un raksturu. Fūgā nozīmīga tēmas parādīšanās dažādās balsīs un kontrapunktiska attīstība, ne obligāta klasicisma sonātes shēma.",
+    "Iezīmē motīvus, tematiskās grupas, frāzes, teikumus, kadences un lielos posmus. Nosaki tonālās attiecības un to, kur atkārtojas materiāls; ņem vērā faktūru, ritmu un raksturu. Fūgā nozīmīga tēmas parādīšanās dažādās balsīs un kontrapunktiska attīstība, nevis obligāta klasicisma sonātes shēma.",
     "Pamato secinājumu",
     "Salīdzini iespējamās formas: vienkāršas formas nosaka daļu hierarhija, rondo – atgriežams refrēns, variācijas – pārveidots tematiskais pamats, sonātes forma – tematiskās un tonālās attiecības, cikls – vairāku daļu organizācija. Norādi vietas, kuras vēl vajadzētu pārbaudīt partitūrā vai dzirdē. Puskadence uz D (dominante) bieži atstāj domu atvērtu, autentiska D–T kadence (dominante–tonika) to noslēdz.",
     "Ja dzirdamas trīs lielas daļas, bet pēdējā atgriež pirmo un tām ir savas kadences, A–B–A analīze ir iespējama. Lai izlemtu par saliktu formu, pārbaudi katras daļas iekšējo uzbūvi.",
@@ -145,7 +145,7 @@
   "instrumentation:families-score": [
     "Atpazīsti instrumentu saimes, partitūras izvietojumu un skaņas rašanās principus.",
     "Orķestra saimes",
-    "Koka pūšamajiem: virzot gaisu pāri flautas iemutņa atveres malai, ar vienu mēlīti klarnetē/saksofonā, ar dubultmēlīti obojā/fagotā. Metāla pūšamajos vibrē spēlētāja lūpas. Stīgu lociņinstrumenti ir vijole, alts, čells un kontrabass; stīgu strinkšķināminstrumenti – arfa, ģitāra, kokle. Sitaminstrumenti var būt ar noteiktu augstumu (ksilofons, timpāni) vai bez stingri noteikta augstuma (piem., mazā bunga).",
+    "Koka pūšaminstrumentos skaņu rada dažādi: flautā virzot gaisu pāri iemutņa atveres malai, klarnetē un saksofonā ar vienu mēlīti, obojā un fagotā ar dubultmēlīti. Metāla pūšamajos vibrē spēlētāja lūpas. Stīgu lociņinstrumenti ir vijole, alts, čells un kontrabass; stīgu strinkšķināminstrumenti – arfa, ģitāra, kokle. Sitaminstrumenti var būt ar noteiktu augstumu (ksilofons, timpāni) vai bez stingri noteikta augstuma (piem., mazā bunga).",
     "Partitūras lasīšana",
     "Simfoniskajā partitūrā bieži no augšas izvieto koka pūšamos, metāla pūšamos, sitaminstrumentus, pēc nepieciešamības citus instrumentus un apakšā stīgu lociņinstrumentus. Izvietojums var mainīties pēc sastāva. Izlasi instrumentu apzīmējumus, atslēgas, transpozīciju un noskaidro, kuri skan vienlaikus.",
     "Klarnete ir koka pūšaminstruments, lai gan tajā ir arī metāla detaļas; trombons ir metāla pūšaminstruments, jo skaņu ierosina lūpu vibrācija.",

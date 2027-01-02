@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import { translate } from "@/lib/i18n";
+import { localizePeriodIssue,localizePeriodTitle,localizePeriodDescription } from "@/lib/period-ui-localization";
+import { useAppSession } from "@/components/providers/app-provider";
 import {
   Accidental,
   Annotation,
@@ -123,6 +126,8 @@ export function PeriodStaffRenderer({
   validation,
   highlightedMeasures,
 }: PeriodStaffRendererProps) {
+  const { language } = useAppSession();
+  const tr = (text: string) => translate(language,text);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const stopTimersRef = useRef<number[]>([]);
@@ -401,14 +406,14 @@ export function PeriodStaffRenderer({
       const message = document.createElement("p");
       message.setAttribute("role", "alert");
       message.className = "text-xs text-red-600";
-      message.textContent = "Neizdevās uzzīmēt nošu līnijkopu.";
+      message.textContent = translate(language,"Neizdevās uzzīmēt nošu līnijkopu.");
       container.replaceChildren(message);
     }
 
     return () => {
       container.innerHTML = "";
     };
-  }, [period, errorMeasureKey]);
+  }, [period, errorMeasureKey, language]);
 
   const stopPlayback = () => {
     stopTimersRef.current.forEach((id) => window.clearTimeout(id));
@@ -528,11 +533,10 @@ export function PeriodStaffRenderer({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-bold text-foreground sm:text-base">
-            {period.title}
+            {localizePeriodTitle(period,language)}
           </h3>
           <p className="text-xs text-muted-foreground">
-            {period.keyNameLv} • {period.timeSignature} • {period.lengthBars}{" "}
-            taktis
+            {tr(period.keyNameLv)} • {period.timeSignature} • {tr("{n} taktis").replace("{n}",String(period.lengthBars))}
           </p>
         </div>
 
@@ -551,12 +555,12 @@ export function PeriodStaffRenderer({
             {isPlaying ? (
               <>
                 <Square className="h-4 w-4 fill-current" />
-                <span>Apturēt</span>
+                <span>{tr("Apturēt")}</span>
               </>
             ) : (
               <>
                 <Play className="h-4 w-4 fill-current" />
-                <span>Atskaņot partitūru</span>
+                <span>{tr("Atskaņot partitūru")}</span>
               </>
             )}
           </button>
@@ -568,7 +572,7 @@ export function PeriodStaffRenderer({
       </div>
 
       <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-        {period.descriptionLv}
+        {localizePeriodDescription(period,language)}
       </p>
 
       {validation && (
@@ -583,25 +587,21 @@ export function PeriodStaffRenderer({
             {validation.isValid ? (
               <>
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span>
-                  Automātiskās harmonijas pārbaudes izturētas.
-                </span>
+                <span>{tr("Automātiskās harmonijas pārbaudes izturētas.")}</span>
               </>
             ) : (
               <>
                 <AlertTriangle className="h-4 w-4 shrink-0" />
-                <span>
-                  Atklātas nianses, kuras vērts pārbaudīt kopā ar skolotāju:
-                </span>
+                <span>{tr("Atklātas nianses, kuras vērts pārbaudīt kopā ar skolotāju:")}</span>
               </>
             )}
           </div>
           {validation.warnings.filter(item => item.code === "CUSTOM_NOT_FULLY_VERIFIED").map(item => (
-            <p key={item.code} className="pl-5">{item.messageLv}</p>
+            <p key={item.code} className="pl-5">{localizePeriodIssue(item.messageLv,language)}</p>
           ))}
           {validation.errors.slice(0, 4).map((err, i) => (
             <p key={i} className="pl-5">
-              • {err.messageLv}
+              • {localizePeriodIssue(err.messageLv,language)}
             </p>
           ))}
         </div>

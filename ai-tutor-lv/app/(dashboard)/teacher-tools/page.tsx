@@ -47,7 +47,7 @@ export default function TeacherToolsPage() {
       const data = await fetchJson<{ content?: string; isFallback?: boolean }>("/api/teacher-tools", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topic: topic.trim(), subject, grade, type: resourceType }),
+        body: JSON.stringify({ topic: topic.trim(), subject, grade, type: resourceType, language }),
         timeoutMs: 65_000,
       });
       setContent(data.content ?? "");

@@ -6,6 +6,9 @@ import { cookies } from "next/headers";
 import { GUEST_COOKIE_NAME, isGuestModeEnabled } from "@/lib/guest-mode";
 import { apiErrorResponse } from "@/lib/api-error";
 import { cancelReservation, confirmReservation, reserveDailyUsage } from "@/lib/usage-reservation";
+import { resolveSelectedLanguage } from "@/lib/music/detect-language";
+import { buildOutputLanguageInstruction } from "@/lib/music/tutor-modes";
+import { localizedTeacherFallback, teacherGradeLabel } from "@/lib/music/teacher-localization";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -20,20 +23,8 @@ const resourceLabels: Record<ResourceType, string> = {
   quiz: "pārbaudes darbu ar atbilžu atslēgu",
 };
 
-function buildFallbackResource(type: ResourceType, topic: string, grade: string) {
-  if (type === "lesson-plan") {
-    return `# Stundas plāns: ${topic}\n\n**Mērķauditorija:** ${grade}\n**Ilgums:** 45 minūtes\n\n## Mācību mērķi\n- Skolēns saviem vārdiem izskaidro tēmas “${topic}” pamatjēdzienus.\n- Skolēns pielieto apgūto jaunā piemērā un pamato risinājuma soļus.\n\n## Stundas gaita\n1. **Ierosināšana (5 min):** īss sākuma jautājums par iepriekšējām zināšanām.\n2. **Jaunā satura skaidrojums (10 min):** skolotājs modelē vienu piemēru, uzsverot domāšanas gaitu.\n3. **Vadītā prakse (10 min):** klase kopīgi risina uzdevumu, skolotājs uzdod pārbaudes jautājumus.\n4. **Patstāvīgais darbs (15 min):** skolēni veic trīs pakāpeniski grūtākus uzdevumus par “${topic}”.\n5. **Noslēgums (5 min):** izejas biļete — viens apgūtais fakts un viens jautājums.\n\n## Diferencēšana\n- Atbalsts: piedāvā jēdzienu kartīti un daļēji aizpildītu piemēru.\n- Padziļinājums: aicini izveidot savu piemēru un salīdzināt divas metodes.\n\n## Formatīvā vērtēšana\nVēro, vai skolēns spēj pamatot katru risinājuma soli; sniedz konkrētu, uz nākamo soli vērstu atgriezenisko saiti.`;
-  }
-
-  if (type === "worksheet") {
-    return `# Darba lapa: ${topic}\n\n**Vārds:** ____________________  **Datums:** __________\n**Klase:** ${grade}\n\n## Atceries\nPirms uzdevumu risināšanas pieraksti vienu svarīgu noteikumu vai ideju par tēmu “${topic}”.\n\n## Uzdevumi\n1. **Pamatuzdevums.** Paskaidro tēmas “${topic}” galveno jēdzienu saviem vārdiem.\n2. **Piemērs.** Atrisini vienkāršu piemēru par “${topic}” un pieraksti visus soļus.\n3. **Pielietojums.** Izmanto apgūto jaunā situācijā un pamato izvēlēto metodi.\n4. **Izaicinājums.** Izveido savu uzdevumu par “${topic}” un uzraksti risinājumu.\n\n## Pašnovērtējums\n- [ ] Varu izskaidrot galveno ideju.\n- [ ] Varu patstāvīgi atrisināt pamatuzdevumu.\n- [ ] Zinu, ko vēl vēlos noskaidrot.\n\n## Skolotājam: atbilžu atslēga\nAtbildes ir individuālas. Vērtē, vai skolēns nosauc atbilstošo jēdzienu, parāda pamatotus soļus un pārbauda rezultātu.`;
-  }
-
-  return `# Pārbaudes darbs: ${topic}\n\n**Klase:** ${grade}  **Laiks:** 20 minūtes  **Punkti:** 10\n\nAtbildi uz jautājumiem un parādi risinājuma gaitu.\n\n1. (2 p.) Definē galveno jēdzienu, kas saistīts ar tēmu “${topic}”.\n2. (2 p.) Nosauc vienu piemēru un paskaidro, kā tas saistīts ar tēmu.\n3. (3 p.) Atrisini tipveida uzdevumu par “${topic}”, parādot starpsoļus.\n4. (3 p.) Salīdzini divas metodes vai piemērus un pamato savu secinājumu.\n\n## Skolotājam: vērtēšanas kritēriji un atbilžu atslēga\n- 1. jautājums: 2 p. par precīzu definīciju.\n- 2. jautājums: 1 p. par piemēru, 1 p. par pamatojumu.\n- 3. jautājums: 1 p. par metodes izvēli, 1 p. par pareiziem soļiem, 1 p. par atbildi.\n- 4. jautājums: līdz 3 p. par salīdzinājumu un pamatotu secinājumu.\n\nPirms izmantošanas pārskati un pielāgo uzdevumu savai mācību programmai.`;
-}
-
 async function handlePost(request: Request) {
-  let body: { topic?: unknown; type?: unknown; grade?: unknown; subject?: unknown };
+  let body: { topic?: unknown; type?: unknown; grade?: unknown; subject?: unknown; language?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -51,20 +42,27 @@ async function handlePost(request: Request) {
   const cookieStore = await cookies();
   const isGuest = isGuestModeEnabled() && cookieStore.get(GUEST_COOKIE_NAME)?.value === "1";
   let userId: string | null = null;
+  let profileLanguage: unknown;
   if (!isGuest) {
     const supabase = await createClient();
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) return Response.json({ error: "Sesija ir beigusies. Pieslēdzies vēlreiz." }, { status: 401 });
     userId = user.id;
+    if (body.language !== "lv" && body.language !== "en" && body.language !== "ru") {
+      const { data: profile } = await supabase.from("profiles").select("language").eq("id", user.id).maybeSingle();
+      profileLanguage = profile?.language;
+    }
   }
 
   const resourceType = type as ResourceType;
-  const fallbackGrade = grade ? describeGradeForAI(grade) : "vispārīgs līmenis";
-  const prompt = `Sagatavo ${resourceLabels[resourceType]} latviešu valodā. Priekšmets: ${subject}. Tēma: ${topic}. Klašu līmenis: ${grade ? describeGradeForAI(grade) : "vispārīgs"}. ${GRADE_LEVEL_RULES}\n\nPrasības: lieto skaidru, drukāšanai piemērotu Markdown struktūru. Materiālam jābūt pedagoģiski korektam un vecumam atbilstošam. Iekļauj konkrētus uzdevumus, nevis tikai tukšas norādes. ${resourceType === "quiz" || resourceType === "worksheet" ? "Pievieno skolotājam paredzētu atbilžu atslēgu un īsus vērtēšanas kritērijus." : "Iekļauj mērķus, laika sadalījumu, mācību aktivitātes un diferencēšanas ieteikumus."}`;
+  const language = resolveSelectedLanguage(body.language, profileLanguage);
+  const fallbackGrade = teacherGradeLabel(grade, language);
+  const fallback = () => localizedTeacherFallback(resourceType, topic, fallbackGrade, language);
+  const prompt = `Sagatavo ${resourceLabels[resourceType]}. Ievēro izvēlēto atbildes valodu. Priekšmets: ${subject}. Tēma: ${topic}. Klašu līmenis: ${grade ? describeGradeForAI(grade) : "vispārīgs"}. ${GRADE_LEVEL_RULES}\n\nPrasības: lieto skaidru, drukāšanai piemērotu Markdown struktūru. Materiālam jābūt pedagoģiski korektam un vecumam atbilstošam. Iekļauj konkrētus uzdevumus, nevis tikai tukšas norādes. ${resourceType === "quiz" || resourceType === "worksheet" ? "Pievieno skolotājam paredzētu atbilžu atslēgu un īsus vērtēšanas kritērijus." : "Iekļauj mērķus, laika sadalījumu, mācību aktivitātes un diferencēšanas ieteikumus."}`;
 
   let content: string;
   let isFallback = false;
-  const cacheKey = `teacher|${resourceType}|${subject}|${grade}|${topic.toLowerCase()}`;
+  const cacheKey = `teacher|v2|${language}|${resourceType}|${subject}|${grade}|${topic.toLowerCase()}`;
   const cached = !isGuest ? cacheGet(cacheKey) : undefined;
   if (cached) {
     content = cached;
@@ -76,7 +74,7 @@ async function handlePost(request: Request) {
       const { text } = await generateText({
         model: getConfiguredModel(),
         ...aiRequestOptions(50_000, 2500, request.signal),
-        system: withLatvianStyle("Tu esi pieredzējis Latvijas skolotājs un mācību materiālu redaktors. Veido precīzus, praktiskus un iekļaujošus materiālus."),
+        system: [language === "lv" ? withLatvianStyle("Tu esi pieredzējis Latvijas skolotājs un mācību materiālu redaktors. Veido precīzus, praktiskus un iekļaujošus materiālus.") : "You are an experienced teacher and editor of educational materials for Latvian schools. Create accurate, practical, inclusive materials.", buildOutputLanguageInstruction(language)].join(" "),
         prompt,
       });
       if (!text.trim()) throw new Error("Empty AI response");
@@ -91,14 +89,14 @@ async function handlePost(request: Request) {
     } catch (error) {
       console.error("Teacher material AI generation failed:", error);
       isFallback = true;
-      content = buildFallbackResource(resourceType, topic, fallbackGrade);
+      content = fallback();
     } finally {
       // A failed generation falls back to the offline template and must not use up the daily limit.
       if (reservation.reservationId && !reservationSettled) await cancelReservation(reservation.admin, reservation.reservationId);
     }
   } else {
     isFallback = true;
-    content = buildFallbackResource(resourceType, topic, fallbackGrade);
+    content = fallback();
   }
 
   return Response.json({ content, type: resourceType, topic, isFallback });

@@ -1,4 +1,6 @@
 import { RhythmNotation } from "./RhythmNotation";
+import { readingText } from "@/lib/learning-path-reading";
+import type { Language } from "@/lib/i18n";
 
 export type ReadingKeyboardSpec={pitches:number[];caption:string};
 export const readingKeyboards:Record<string,ReadingKeyboardSpec>={
@@ -15,30 +17,30 @@ export const readingKeyboards:Record<string,ReadingKeyboardSpec>={
 };
 const whites=[{pitch:0,label:"Do"},{pitch:2,label:"Re"},{pitch:4,label:"Mi"},{pitch:5,label:"Fa"},{pitch:7,label:"Sol"},{pitch:9,label:"La"},{pitch:11,label:"Si"},{pitch:12,label:"Do"}];
 const blacks=[{pitch:1,after:0},{pitch:3,after:1},{pitch:6,after:3},{pitch:8,after:4},{pitch:10,after:5}];
-export function ReadingKeyboard({spec}:{spec:ReadingKeyboardSpec}){
+export function ReadingKeyboard({spec,language="lv"}:{spec:ReadingKeyboardSpec;language?:Language}){
   const marked=(p:number)=>spec.pitches.includes(p);
   return <figure data-testid="reading-keyboard" className="space-y-2 rounded-xl border border-border bg-background p-3">
-    <svg viewBox="0 0 384 122" className="mx-auto w-full max-w-[500px]" role="img" aria-label={spec.caption}>
+    <svg viewBox="0 0 384 122" className="mx-auto w-full max-w-[500px]" role="img" aria-label={readingText(spec.caption,language)}>
       {whites.map(({pitch,label},i)=><g key={pitch}>
         <rect x={i*48+1} y="1" width="46" height="116" rx="3" fill={marked(pitch)?"#e9d5ff":"#fff"} stroke="#3f3f46" strokeWidth="1.5"/>
         {marked(pitch)&&<circle cx={i*48+24} cy="91" r="4.5" fill="#6d28d9"/>}
-        <text x={i*48+24} y="111" textAnchor="middle" fill="#18181b" fontSize="13" fontWeight="600">{label}</text>
+        <text x={i*48+24} y="111" textAnchor="middle" fill="#18181b" fontSize="13" fontWeight="600">{readingText(label,language)}</text>
       </g>)}
       {blacks.map(({pitch,after})=><g key={pitch}>
         <rect x={(after+1)*48-14} y="1" width="28" height="72" rx="3" fill={marked(pitch)?"#6d28d9":"#27272a"} stroke="#18181b" strokeWidth="1.5"/>
         {marked(pitch)&&<circle cx={(after+1)*48} cy="59" r="4.5" fill="#fff"/>}
       </g>)}
     </svg>
-    <figcaption className="text-sm leading-relaxed">{spec.caption}</figcaption>
-    <p className="text-xs leading-relaxed text-muted-foreground">Melnie taustiņi no kreisās: Do♯/Re♭, Re♯/Mi♭, Fa♯/Sol♭, Sol♯/La♭, La♯/Si♭. Atzīmētajiem taustiņiem ir punkts.</p>
+    <figcaption className="text-sm leading-relaxed">{readingText(spec.caption,language)}</figcaption>
+    <p className="text-xs leading-relaxed text-muted-foreground">{readingText("Melnie taustiņi no kreisās: Do♯/Re♭, Re♯/Mi♭, Fa♯/Sol♭, Sol♯/La♭, La♯/Si♭. Atzīmētajiem taustiņiem ir punkts.",language)}</p>
   </figure>;
 }
-export function ReadingDurationLegend(){
+export function ReadingDurationLegend({language="lv"}:{language?:Language}={}){
   return <figure data-testid="reading-duration-legend" className="space-y-3 rounded-xl border bg-background p-3">
-    <h3 className="font-semibold">Nošu un paužu zīmes</h3>
-    <RhythmNotation rhythm={["vesela nots","pusnots","ceturtdaļnots","astotdaļnots","sešpadsmitdaļnots"]}/>
-    <p className="text-sm leading-relaxed">No kreisās: vesela nots (4), pusnots (2), ceturtdaļnots (1), astotdaļnots (½), sešpadsmitdaļnots (¼).</p>
-    <RhythmNotation rhythm={["veselpauze","puspauze","ceturtdaļpauze","astotdaļpauze","sešpadsmitdaļpauze"]}/>
-    <figcaption className="text-sm leading-relaxed">Pauzes tajā pašā ilgumu secībā. Veselpauze karājas zem līnijas, puspauze atrodas virs līnijas. Veselas takts pauzes ilgumu nosaka taktsmērs.</figcaption>
+    <h3 className="font-semibold">{readingText("Nošu un paužu zīmes",language)}</h3>
+    <RhythmNotation rhythm={["vesela nots","pusnots","ceturtdaļnots","astotdaļnots","sešpadsmitdaļnots"]} language={language}/>
+    <p className="text-sm leading-relaxed">{readingText("No kreisās: vesela nots (4), pusnots (2), ceturtdaļnots (1), astotdaļnots (½), sešpadsmitdaļnots (¼).",language)}</p>
+    <RhythmNotation rhythm={["veselpauze","puspauze","ceturtdaļpauze","astotdaļpauze","sešpadsmitdaļpauze"]} language={language}/>
+    <figcaption className="text-sm leading-relaxed">{readingText("Pauzes tajā pašā ilgumu secībā. Veselpauze karājas zem līnijas, puspauze atrodas virs līnijas. Veselas takts pauzes ilgumu nosaka taktsmērs.",language)}</figcaption>
   </figure>;
 }

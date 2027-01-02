@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { translate } from "@/lib/i18n";
+import { useAppSession } from "@/components/providers/app-provider";
 import {
   Paperclip,
   X,
@@ -55,6 +57,8 @@ export function ChatAttachmentInput({
   isGuest = false,
   onAnalysisComplete,
 }: ChatAttachmentInputProps) {
+  const { language } = useAppSession();
+  const tr = (text: string) => translate(language,text);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -115,9 +119,10 @@ export function ChatAttachmentInput({
     try {
       const formData = new FormData();
       formData.append("file", selectedFile);
+      formData.append("language", language);
       const effectivePrompt =
         notePrompt.trim() ||
-        "Pārbaudi harmoniju, kadences, ritmu un balsu vešanu šajā failā.";
+        tr("Pārbaudi harmoniju, kadences, ritmu un balssvedību šajā failā.");
       formData.append("prompt", effectivePrompt);
       if (chatId) formData.append("chatId", chatId);
       if (activePeriodId) formData.append("periodId", activePeriodId);
@@ -181,12 +186,12 @@ export function ChatAttachmentInput({
             className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-medium text-foreground transition hover:bg-muted/60 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
           >
             <Paperclip className="h-4 w-4 text-primary" />
-            <span>Pievienot nošu bildi, PDF vai MusicXML</span>
+            <span>{tr("Pievienot nošu attēlu, PDF vai MusicXML failu")}</span>
           </button>
 
           <span className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:inline-flex">
             <UploadCloud className="h-4 w-4" />
-            <span>Vari arī ievilkt failu šeit (līdz 10 MB)</span>
+            <span>{tr("Vari arī ievilkt failu šeit (līdz 10 MB)")}</span>
           </span>
         </div>
       ) : (
@@ -215,8 +220,7 @@ export function ChatAttachmentInput({
                   {selectedFile.name}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {(selectedFile.size / 1024).toFixed(0)} KB • Neaugšupielādē
-                  personas datus
+                  {(selectedFile.size / 1024).toFixed(0)} KB • {tr("Neaugšupielādē personas datus")}
                 </p>
               </div>
             </div>
@@ -225,7 +229,7 @@ export function ChatAttachmentInput({
               type="button"
               onClick={clearFile}
               disabled={isAnalyzing}
-              aria-label="Noņemt failu"
+              aria-label={tr("Noņemt failu")}
               className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <X className="h-4 w-4" />
@@ -239,7 +243,7 @@ export function ChatAttachmentInput({
               onChange={(e) => setNotePrompt(e.target.value)}
               disabled={isAnalyzing}
               maxLength={1000}
-              placeholder="Ko pārbaudīt? (piem., vai nav paralēlu kvintu un vai D7 pareizi atrisināts)"
+              placeholder={tr("Ko pārbaudīt? (piem., vai nav paralēlu kvintu un vai D7 pareizi atrisināts)")}
               className="min-h-[44px] flex-1 rounded-xl border border-border bg-background px-3.5 py-2 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
             />
             <button
@@ -249,7 +253,7 @@ export function ChatAttachmentInput({
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50"
             >
               {isAnalyzing && <Loader2 className="h-4 w-4 animate-spin" />}
-              <span>{isAnalyzing ? "Analizē..." : "Pārbaudīt un analizēt"}</span>
+              <span>{tr(isAnalyzing ? "Analizē..." : "Pārbaudīt un analizēt")}</span>
             </button>
           </div>
         </div>
@@ -261,7 +265,7 @@ export function ChatAttachmentInput({
           className="mt-2 flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-500"
         >
           <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>{error}</span>
+          <span>{tr(error)}</span>
         </div>
       )}
     </div>

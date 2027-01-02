@@ -146,6 +146,7 @@ function AudioAnalysis() {
     try {
       const data = new FormData();
       data.set("audio", file);
+      data.set("language", language);
       data.set("question", question);
       data.set("guess", guess);
       data.set("timedOut", timedOut ? "1" : "0");

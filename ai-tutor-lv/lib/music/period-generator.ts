@@ -1,3 +1,5 @@
+import { buildOutputLanguageInstruction } from "./tutor-modes";
+import type { SupportedLanguage } from "./detect-language";
 import { composeCheckedPeriod } from "./period-composer";
 import { PHRASE_ENDING_DESCRIPTION, readPeriodConditions } from "./period-conditions";
 import { GoogleGenAI, Type, type Schema } from "@google/genai";
@@ -99,7 +101,7 @@ const PERIOD_RESPONSE_SCHEMA: Schema = {
   ],
 };
 
-function buildSystemInstruction(req: PeriodRequirements): string {
+function buildSystemInstruction(req: PeriodRequirements, language: SupportedLanguage): string {
   const conditions = readPeriodConditions(req);
   const modeDesc =
     req.mode === "soprano_only"
@@ -124,7 +126,8 @@ NOŠU KODĒŠANAS NOTEIKUMI:
    - Saglabā abas kadences faktiskajās notīs, ne tikai aprakstā. Ja ir tikai soprāns vai bass, raksti prasītajai harmonijai atbilstošu melodisko līniju.
    ${conditions.tetrachord ? `- Iekļauj vienā balsī${conditions.tetrachordVoice ? ` (${conditions.tetrachordVoice})` : ""} četras blakus skaņupakāpes: pustonis–tonis–tonis augšup vai tonis–tonis–pustonis lejup. Neuzskatīt frīģisko tetrahordu par frīģisku kadenci.` : ""}
 4. Tekstā (descriptionLv) nekad nelieto LaTeX ($...$, \\frac, ^). Raksti T5/3, K6/4, D7, VII7, H, B tīrā tekstā.
-5. ${modeDesc}`;
+5. ${modeDesc}
+6. ${buildOutputLanguageInstruction(language)} Apply the selected language to the human-readable title and descriptionLv only. Keep keyNameLv canonical (e.g., C-dur), cadenceLabel and all musical notation, JSON keys, enum values, figures and numerical values unchanged.`;
 }
 
 export interface PeriodGenerationResult {
@@ -173,7 +176,8 @@ function parsePeriod(rawText: string, requirements: PeriodRequirements): Musical
 
 export async function generateValidatedPeriod(
   requirements: PeriodRequirements,
-  apiKey: string | undefined
+  apiKey: string | undefined,
+  language: SupportedLanguage = "lv"
 ): Promise<PeriodGenerationResult> {
   const conditions = readPeriodConditions(requirements);
   const canUseExample = matchesSatbStudyExample(requirements);
@@ -224,7 +228,7 @@ ${requirements.customPrompt ? `- Papildu prasības: ${requirements.customPrompt}
         model,
         contents: [{ role: "user", parts: [{ text: currentPrompt }] }],
         config: {
-          systemInstruction: buildSystemInstruction(requirements),
+          systemInstruction: buildSystemInstruction(requirements, language),
           responseMimeType: "application/json",
           responseSchema: PERIOD_RESPONSE_SCHEMA,
           temperature: attempt === 1 ? 0.45 : 0.2,

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { translate } from "@/lib/i18n";
 import { Sun, Moon, LogOut } from "lucide-react";
 
 export type AppLanguage = "lv" | "en" | "ru";
@@ -34,6 +35,7 @@ export function SidebarFooter({
   onSignOut,
   languageError,
 }: SidebarFooterProps) {
+  const tr = (text: string) => translate(language,text);
   const safeNext = Math.max(nextLevelXp, 1);
   const progressPercent = Math.min(
     100,
@@ -44,7 +46,7 @@ export function SidebarFooter({
     <div className="shrink-0 space-y-2 border-t border-border bg-card px-3 py-2.5">
       <div className="space-y-1 rounded-xl border border-border bg-background/80 px-2.5 py-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-semibold text-foreground">{level}. līmenis</span>
+          <span className="font-semibold text-foreground">{tr("{level}. līmenis").replace("{level}",String(level))}</span>
           <span className="font-medium text-muted-foreground">{xp} XP</span>
         </div>
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
@@ -54,7 +56,7 @@ export function SidebarFooter({
           />
         </div>
         <div className="text-[11px] text-muted-foreground">
-          {currentLevelXp} / {nextLevelXp} līdz nākamajam līmenim
+          {currentLevelXp} / {nextLevelXp} {tr("līdz nākamajam līmenim")}
         </div>
       </div>
 
@@ -63,31 +65,34 @@ export function SidebarFooter({
           type="button"
           onClick={onToggleTheme}
           className="flex min-h-[36px] min-w-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-xs font-medium text-foreground transition hover:bg-muted"
-          title="Pārslēgt tēmu"
+          title={tr("Pārslēgt tēmu")}
         >
           {theme === "dark" ? (
             <>
               <Moon className="h-3.5 w-3.5 text-primary" />
-              <span>Tumša</span>
+              <span>{tr("Tumša")}</span>
             </>
           ) : theme === "contrast" ? (
             <>
               <Sun className="h-3.5 w-3.5 text-foreground" />
-              <span>Kontrasts</span>
+              <span>{tr("Kontrasts")}</span>
             </>
           ) : (
             <>
               <Sun className="h-3.5 w-3.5 text-amber-500" />
-              <span>Gaiša</span>
+              <span>{tr("Gaiša")}</span>
             </>
           )}
         </button>
 
-        <div role="group" aria-label="Valodas izvēle" className="flex shrink-0 items-center rounded-lg border border-border bg-background p-0.5">
+        <div role="group" aria-label={tr("Valodas izvēle")} className="flex shrink-0 items-center rounded-lg border border-border bg-background p-0.5">
           {(["lv", "en", "ru"] as AppLanguage[]).map((lang) => (
             <button
               key={lang}
               type="button"
+              aria-label={lang === "lv" ? "Latviešu" : lang === "en" ? "English" : "Русский"}
+              lang={lang}
+              aria-pressed={language === lang}
               onClick={() => onChangeLanguage(lang)}
               className={`min-h-[30px] w-[30px] shrink-0 rounded-md px-1 text-[11px] font-semibold uppercase transition ${
                 language === lang
@@ -122,8 +127,8 @@ export function SidebarFooter({
             <button
               type="button"
               onClick={onSignOut}
-              aria-label="Izrakstīties"
-              title="Izrakstīties"
+              aria-label={tr("Izrakstīties")}
+              title={tr("Izrakstīties")}
               className="flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground"
             >
               <LogOut className="h-4 w-4" />
@@ -133,7 +138,7 @@ export function SidebarFooter({
       )}
       {languageError && (
         <p className="text-xs text-destructive" role="alert">
-          {languageError}
+          {tr(languageError)}
         </p>
       )}
     </div>

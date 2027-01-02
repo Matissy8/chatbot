@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useAppSession } from "@/components/providers/app-provider";
+import { translate } from "@/lib/i18n";
 import { ArrowRight, AudioLines, Check, RotateCcw, Volume2, X } from "lucide-react";
 import styles from "./IntervalDemo.module.css";
 
@@ -13,6 +15,8 @@ const round = [
 const midiToHz = (note: number) => 440 * 2 ** ((note - 69) / 12);
 
 export function IntervalDemo() {
+  const { language } = useAppSession();
+  const tr = (text: string) => translate(language, text);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
@@ -121,38 +125,38 @@ export function IntervalDemo() {
   return (
     <section id="izmegini" tabIndex={-1} aria-labelledby="demo-heading" className={styles.demo}>
       <div className={styles.top}>
-        <p><AudioLines size={17} aria-hidden="true" /> Dzirdes treniņš</p>
-        <span>BEZ KONTA</span>
+        <p><AudioLines size={17} aria-hidden="true" />{tr("Dzirdes treniņš")}</p>
+        <span>{tr("Bez konta").toLocaleUpperCase(language)}</span>
       </div>
-      <ol aria-label="Raunda progress" className={styles.progress}>
+      <ol aria-label={tr("Raunda progress")} className={styles.progress}>
         {round.map((item, position) => (
           <li key={item.answer} data-done={complete || position < index} aria-current={!complete && position === index ? "step" : undefined}>
-            <span className="sr-only">Uzdevums {position + 1}</span>
+            <span className="sr-only">{tr("Uzdevums {n}").replace("{n}", String(position+1))}</span>
           </li>
         ))}
       </ol>
-      <p className={styles.counter}>{complete ? "Raunds pabeigts" : `Uzdevums ${index + 1} no ${round.length}`}</p>
+      <p className={styles.counter}>{complete ? tr("Raunds pabeigts") : tr("Uzdevums {n} no {total}").replace("{n}", String(index+1)).replace("{total}", String(round.length))}</p>
       {complete ? (
         <div className={styles.result}>
-          <h2 id="demo-heading" ref={resultHeading} tabIndex={-1}>{score} no {round.length} pareizi</h2>
-          <p>{score === round.length ? "Visi trīs intervāli atpazīti." : "Pamēģini vēlreiz un salīdzini, cik plats šķiet katrs intervāls."}</p>
-          <button type="button" className={styles.play} onClick={reset}><RotateCcw size={17} aria-hidden="true" /> Sākt vēlreiz</button>
+          <h2 id="demo-heading" ref={resultHeading} tabIndex={-1}>{tr("{score} no {total} pareizi").replace("{score}",String(score)).replace("{total}",String(round.length))}</h2>
+          <p>{tr(score === round.length ? "Visi trīs intervāli atpazīti." : "Pamēģini vēlreiz un salīdzini, cik plats šķiet katrs intervāls.")}</p>
+          <button type="button" className={styles.play} onClick={reset}><RotateCcw size={17} aria-hidden="true" />{tr("Sākt vēlreiz")}</button>
         </div>
       ) : (
         <>
-          <h2 id="demo-heading">Kāds intervāls skan?</h2>
-          <p className={styles.instructions}>Noklausies divas notis un izvēlies atbildi.</p>
+          <h2 id="demo-heading">{tr("Kāds intervāls skan?")}</h2>
+          <p className={styles.instructions}>{tr("Noklausies divas notis un izvēlies atbildi.")}</p>
           <button ref={playButton} type="button" onClick={() => void play()} aria-disabled={playing} className={styles.play}>
             <Volume2 size={18} aria-hidden="true" />
-            {playing ? "Atskaņo…" : played ? "Noklausies vēlreiz" : "Atskaņo notis"}
+            {tr(playing ? "Atskaņo…" : played ? "Noklausies vēlreiz" : "Atskaņo notis")}
           </button>
-          <div className={styles.choices} role="group" aria-label="Atbildes">
+          <div className={styles.choices} role="group" aria-label={tr("Atbildes")}>
             {current.choices.map((choice) => {
               const correct = picked && choice === current.answer;
               const wrong = picked === choice && !correct;
               return (
                 <button key={choice} type="button" disabled={!played} aria-disabled={playing || Boolean(picked)} aria-pressed={picked === choice} data-correct={Boolean(correct)} data-wrong={wrong} onClick={() => choose(choice)}>
-                  {choice}
+                  {tr(choice)}
                   {correct && <Check size={17} aria-hidden="true" />}
                   {wrong && <X size={17} aria-hidden="true" />}
                 </button>
@@ -160,9 +164,9 @@ export function IntervalDemo() {
             })}
           </div>
           <p className={styles.feedback} role="status">
-            {error ? "Skaņu neizdevās atskaņot. Mēģini vēlreiz." : picked ? `${picked === current.answer ? "Pareizi!" : `Pareizā atbilde: ${current.answer}.`} ${current.detail}` : played ? "Izvēlies, kuru intervālu dzirdēji." : "Vispirms noklausies skaņas."}
+            {error ? tr("Skaņu neizdevās atskaņot. Mēģini vēlreiz.") : picked ? `${picked === current.answer ? tr("Pareizi!") : tr("Pareizā atbilde: {answer}.").replace("{answer}", tr(current.answer))} ${tr(current.detail)}` : tr(played ? "Izvēlies, kuru intervālu dzirdēji." : "Vispirms noklausies skaņas.")}
           </p>
-          {picked && <button type="button" className={styles.next} disabled={playing} onClick={advance}>{index === round.length - 1 ? "Skatīt rezultātu" : "Tālāk"} <ArrowRight size={17} aria-hidden="true" /></button>}
+          {picked && <button type="button" className={styles.next} disabled={playing} onClick={advance}>{tr(index === round.length - 1 ? "Skatīt rezultātu" : "Tālāk")} <ArrowRight size={17} aria-hidden="true" /></button>}
         </>
       )}
     </section>

@@ -66,7 +66,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
       await changeLanguage(next);
     } catch (error) {
       console.error("Unable to save language preference:", error);
-      setLanguageError(tr("Neizdevās saglabāt valodas izvēli."));
+      setLanguageError("Neizdevās saglabāt valodas izvēli.");
     }
   }
 
@@ -110,7 +110,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
             onToggleTheme={cycleTheme}
             language={language}
             onChangeLanguage={(next) => void selectLanguage(next)}
-            userName={session?.displayName ?? tr("Māceklis")}
+            userName={isGuest ? tr("Viesis") : session?.displayName ?? tr("Māceklis")}
             userEmail={session?.email ?? null}
             onSignOut={!isGuest ? () => void signout() : undefined}
             languageError={languageError}

@@ -8,7 +8,9 @@ export function courseForGrade(grade: number): string | null {
 export function gradeLabel(grade: number | string, gradeWord: string, includeCourse = true, courseWord = "kurss"): string {
   const value = Number(grade);
   const course = includeCourse ? courseForGrade(value) : null;
-  return course ? `${value}. ${gradeWord} / ${course} ${courseWord}` : `${value}. ${gradeWord}`;
+  if (gradeWord === "grade") return course ? `Grade ${value} (${courseWord === "course" ? "Year" : courseWord} ${course})` : `Grade ${value}`;
+  if (gradeWord === "класс") return course ? `${value}-й класс (${course} ${courseWord})` : `${value}-й класс`;
+  return course ? `${value}. ${gradeWord} (${course} ${courseWord})` : `${value}. ${gradeWord}`;
 }
 
 const COURSE_BY_TEXT: Record<string, number> = { "1": 9, i: 9, "2": 10, ii: 10, "3": 11, iii: 11, "4": 12, iv: 12 };

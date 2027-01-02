@@ -54,7 +54,7 @@ const LABELS: Record<Language, {
     pairs: "Pāru skaits",
     matched: "Savienoti",
     revision: "Atkārto šos pārus",
-    count: (n) => `${n} itāļu apzīmējumi`,
+    count: (n) => `${n} itāļu ${n%10===1&&n%100!==11?"apzīmējums":n%10===0||n%100>=11&&n%100<=19?"apzīmējumu":"apzīmējumi"}`,
     guidance: "Salīdzini radniecīgus apzīmējumus, piemēram, piano un pianissimo.",
   },
   en: {
@@ -74,7 +74,7 @@ const LABELS: Record<Language, {
     pairs: "Pairs per round",
     matched: "Matched",
     revision: "Review these pairs",
-    count: (n) => `${n} Italian markings`,
+    count: (n) => `${n} Italian ${n===1?"marking":"markings"}`,
     guidance: "Contrast related markings, such as piano and pianissimo.",
   },
   ru: {

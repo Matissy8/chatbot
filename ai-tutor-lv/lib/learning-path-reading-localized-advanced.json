@@ -1,0 +1,450 @@
+{
+  "harmony:satb": {
+    "en": [
+      "Write and check the fundamental rules of classical four-part harmony.",
+      "Voices and spacing",
+      "SATB stands for soprano, alto, tenor and bass. They are four independent voices, not merely four chord tones. In school four-part writing, the distance between soprano and alto, and between alto and tenor, normally does not exceed an octave; the distance between tenor and bass may be greater. Choose chord tones within comfortable registers for the voices. In a root-position triad the root is often doubled. The voices from top to bottom are S–A–T–B. In the international octave notation used in this course, C4 is middle C, and C3 is C in the octave below it.",
+      "Voice leading",
+      "Check the direction and distance travelled by each voice. In contrary motion the voices move in opposite directions; in oblique motion one remains stationary while another moves; in similar motion both move in the same direction. In parallel motion the generic interval size remains the same (its quality can change, for example from a major to a minor third). Parallel perfect fifths and octaves between the same pair of voices are not permitted in traditional writing. Also check the order of the voices and the resolution of unstable scale degrees. Parallel perfect unisons, twelfths and other octave equivalents of these intervals are likewise avoided in traditional four-part writing.",
+      "A root-position tonic triad (T53) in C major, from bass upwards: C3–G3–E4–C5. Bass and soprano double C. The distance from tenor to alto is a major sixth and from alto to soprano a minor sixth; neither exceeds an octave.",
+      "Correct chord tones do not guarantee that the voicing or connection to the next chord is correct.",
+      "Why must we examine pairs of voices rather than only the names of two chords?",
+      "Parallels, motion and the intervals between individual voices depend on the actual voicing.",
+      "An example of checking motion",
+      "If the bass moves D2→E2 and the tenor D3→E3, both voices rise and form an octave in both chords: these are parallel octaves. If the bass remains on D while the tenor moves, the motion is oblique. C3–D4 is a major ninth (14 semitones), so it exceeds an octave. B3–C5 is 13 semitones (minor ninth), and C3–E4 is 16 (major tenth), not a second or a third."
+    ],
+    "ru": [
+      "Записывай и проверяй основные правила классической четырёхголосной гармонии.",
+      "Голоса и расположение",
+      "SATB — сопрано, альт, тенор и бас. Это четыре самостоятельных голоса, а не просто четыре звука аккорда. В учебном четырёхголосии расстояние между сопрано и альтом, а также между альтом и тенором обычно не превышает октавы; между тенором и басом оно может быть больше. Выбирай звуки аккорда в удобных для голосов регистрах. В основном виде трезвучия часто удваивают основной тон. Голоса сверху вниз: S–A–T–B. В международной нумерации октав, принятой в этом курсе, До4 — до первой октавы, а До3 — до малой октавы.",
+      "Голосоведение",
+      "Проверяй направление и величину движения каждого голоса. При противоположном движении голоса идут в разные стороны; при косвенном один остаётся на месте, а другой движется; при прямом движении оба идут в одну сторону. При параллельном движении сохраняется ступеневая величина интервала (качество может меняться, например большая терция становится малой). Параллельные чистые квинты и октавы между одной и той же парой голосов в традиционном стиле не допускаются. Проверяй также порядок голосов и разрешение неустойчивых ступеней. Параллельные чистые примы, дуодецимы и другие октавные эквиваленты этих интервалов также не допускаются в традиционном четырёхголосии.",
+      "Тоническое трезвучие в до мажоре в основном виде (T53), снизу вверх: До3–Соль3–Ми4–До5. В басу и сопрано удвоено до. Между тенором и альтом большая секста, между альтом и сопрано малая секста; оба интервала не превышают октавы.",
+      "Правильный состав аккорда не гарантирует правильного расположения голосов и соединения со следующим аккордом.",
+      "Почему при проверке нужно рассматривать пары голосов, а не только названия двух аккордов?",
+      "Параллелизмы, движение и интервалы между отдельными голосами зависят от конкретного расположения.",
+      "Пример проверки движения",
+      "Если бас идёт Ре2→Ми2, а тенор Ре3→Ми3, оба голоса поднимаются и в обоих аккордах образуют октаву: это параллельные октавы. Если бас остаётся на ре, а тенор меняется, движение косвенное. До3–Ре4 — большая нона (14 полутонов), поэтому интервал шире октавы. Си3–До5 — 13 полутонов (малая нона), а До3–Ми4 — 16 (большая децима), не секунда и не терция."
+    ]
+  },
+  "harmony:cadence": {
+    "en": [
+      "Identify cadence types and write the resolution K64→D.",
+      "The function of a cadence",
+      "A cadence marks a point of rest in a phrase or formal section. An authentic cadence is D–T, a plagal cadence S–T, and a half cadence ends on D. In the classical model, a perfect authentic cadence has root-position D and T and ends with the root of the tonic in the soprano. In an imperfect authentic cadence the soprano note or the voicing may differ.",
+      "The function of K64",
+      "The cadential six-four (K64) contains the notes of the tonic triad, but the bass is scale degree V. Above it, the sixth and fourth generally resolve down to the fifth and third over the same bass (6→5, 4→3). Prepare D and its resolution; assess doubling while retaining the dominant bass.",
+      "In E♭ major, K64 over a B♭ bass contains E♭ and G, which move respectively to D and F above the same bass. D→T then leads D to E♭.",
+      "In a cadential context K64 is not simply a stable tonic; it prepares the dominant.",
+      "In G major, how does the note G in K64 above a D bass resolve?",
+      "To F♯ (4→3 above D)."
+    ],
+    "ru": [
+      "Определяй тип каденции и строй разрешение K64→D.",
+      "Функция каденции",
+      "Каденция обозначает остановку в музыкальной фразе или разделе формы. Автентическая каденция D–T, плагальная S–T, половинная каденция завершается на D. В классическом образце совершенной автентической каденции D и T находятся в основном виде, а в сопрано в конце звучит основной тон тоники; в несовершенной могут отличаться звук сопрано или расположение.",
+      "Функция K64",
+      "Кадансовый квартсекстаккорд K64 содержит звуки тонического трезвучия, но в басу находится V ступень. Секста и кварта над ней обычно разрешаются вниз в квинту и терцию над тем же басом (6→5, 4→3). Подготовь доминанту и её разрешение; удвоение оценивай с учётом сохранения доминантового баса.",
+      "В ми-бемоль мажоре K64 над басом си-бемоль содержит звуки ми-бемоль и соль, которые переходят соответственно в ре и фа над тем же басом. Затем при D→T ре переходит в ми-бемоль.",
+      "В кадансовом контексте K64 — не просто устойчивая тоника: он подготавливает доминанту.",
+      "Куда в соль мажоре разрешается соль в K64 над басом ре?",
+      "В фа-диез (4→3 над ре)."
+    ]
+  },
+  "harmony:triad-connections": {
+    "en": [
+      "Choose harmonic or melodic connection and explain the movement of the upper voices.",
+      "Principal functions and common tones",
+      "T (tonic), S (subdominant) and D (dominant) are built on scale degrees I, IV and V. The T–S and T–D triads have one common tone; root-position S and D triads in major usually have none. In a harmonic connection the common tone can remain in the same voice, while the other voices move smoothly. In a melodic connection a shared tone may move to another voice and the upper voices move to the appropriate chord tones.",
+      "A checking procedure",
+      "First identify the bass and the chord function, then the common tones and doubling. Arrange soprano, alto and tenor according to the given exercise. Next check every pair for parallel perfect fifths or octaves, crossing of voices and unresolved tendency tones.",
+      "In C major, T = C–E–G and D = G–B–D; the common tone is G. T53 (bass→soprano C3–C4–E4–G4) → D53 (G2–B3–D4–G4) retains G in the soprano while the other upper voices descend by step.",
+      "Do not assume there is only one possible voicing without a given soprano, bass and context.",
+      "What common tone do S and D have in G major?",
+      "None: S = C–E–G, D = D–F♯–A.",
+      "Melodic connection without a common tone",
+      "In C major, S53 (F2–F3–A3–C4) → D53 (G2–D3–G3–B3): the bass rises and all the upper voices descend; there are no common tones. Check every pair of voices to ensure no parallel perfect fifths or octaves occur."
+    ],
+    "ru": [
+      "Выбирай гармоническое или мелодическое соединение и объясняй движение верхних голосов.",
+      "Главные функции и общие звуки",
+      "T (тоника), S (субдоминанта) и D (доминанта) строятся на I, IV и V ступенях. У трезвучий T–S и T–D есть по одному общему звуку; у S и D в основном виде в мажоре общего звука обычно нет. При гармоническом соединении общий звук можно оставить в том же голосе, а остальные голоса вести плавно. При мелодическом соединении общий звук может перейти в другой голос, а верхние голоса направляются к соответствующим звукам аккорда.",
+      "Порядок проверки",
+      "Сначала определи бас и функцию аккорда, затем общие звуки и удвоение. Расположи сопрано, альт и тенор в соответствии с условием задачи. Проверь каждую пару на параллельные чистые квинты и октавы, перекрещивание голосов и неразрешённые тяготения.",
+      "В до мажоре T = До–Ми–Соль, D = Соль–Си–Ре; общий звук — соль. T53 (от баса к сопрано До3–До4–Ми4–Соль4) → D53 (Соль2–Си3–Ре4–Соль4): соль остаётся в сопрано, другие верхние голоса идут вниз поступенно.",
+      "Не считай одно расположение единственно возможным без заданного сопрано, баса и контекста.",
+      "Какой общий звук есть у S и D в соль мажоре?",
+      "Общих звуков нет: S = До–Ми–Соль, D = Ре–Фа♯–Ля.",
+      "Мелодическое соединение без общих звуков",
+      "В до мажоре S53 (Фа2–Фа3–Ля3–До4) → D53 (Соль2–Ре3–Соль3–Си3): бас идёт вверх, все верхние голоса — вниз, общих звуков нет. Проверь каждую пару, чтобы не возникли параллельные чистые квинты или октавы."
+    ]
+  },
+  "harmony:sevenths": {
+    "en": [
+      "Analyse inversions of the dominant seventh and supertonic seventh chords in functional harmony.",
+      "Inversions of D7",
+      "D7 on scale degree V consists of V–VII–II–IV. D65, D43 and D2 have different bass notes. VII normally moves to I, and the chordal seventh (IV) to III. In theory, D2 characteristically leads to the first-inversion tonic triad. Choose the remaining voices according to the harmonisation exercise rather than automatically.",
+      "SII7 and preparation of the dominant",
+      "The supertonic seventh chord contains II–IV–VI–I: in natural major it is a minor triad with a minor seventh, and in minor it is usually a diminished triad with a minor seventh. The subdominant-function chord SII65 has degree IV in the bass; SII43 has degree VI. These may prepare D or K64 depending on the phrase and voice leading.",
+      "In G major, SII7 = A–C–E–G and SII65 = C–E–G–A. D7 = D–F♯–A–C; C as the seventh moves to B, F♯ to G, and the bass of D2 moves C→B.",
+      "Seventh-chord inversion figures are not scale-degree numbers; identify the root first.",
+      "Which note is in the bass of SII43 in C major?",
+      "A (degree VI, the fifth of the chord).",
+      "Inversions of the supertonic seventh chord",
+      "SII7 has degree II in the bass, SII65 degree IV, SII43 degree VI, and SII2 degree I. For example, in C major D–F–A–C is SII7, F–A–C–D is SII65, A–C–D–F is SII43, and C–D–F–A is SII2. Judge functional direction and voicing together with the given voices.",
+      "Complete and incomplete resolutions of D7",
+      "In a classical school exercise, a complete root-position D7 may resolve to an incomplete tonic T/t without its fifth: VII→I, IV→III, II→I, with V→I in the bass; the tonic root is tripled. An incomplete D7 without the fifth and with a doubled root may resolve to a complete tonic triad. The given voices and context determine the choice."
+    ],
+    "ru": [
+      "Анализируй обращения доминантсептаккорда и септаккорда II ступени в функциональной гармонии.",
+      "Обращения D7",
+      "D7 на V ступени содержит V–VII–II–IV. D65, D43 и D2 различаются басовым звуком. VII обычно переходит в I, септима аккорда (IV ступень) — в III. Для D2 характерно разрешение в тонический секстаккорд. Остальные голоса выбирай по условию гармонизации, а не автоматически.",
+      "SII7 и подготовка доминанты",
+      "Септаккорд II ступени содержит II–IV–VI–I: в натуральном мажоре это минорное трезвучие с малой септимой, а в миноре обычно уменьшённое трезвучие с малой септимой. У субдоминантового SII65 в басу IV ступень, у SII43 — VI. В зависимости от фразы и голосоведения они могут подготавливать D или K64.",
+      "В соль мажоре SII7 = Ля–До–Ми–Соль, SII65 = До–Ми–Соль–Ля. D7 = Ре–Фа♯–Ля–До; до как септима переходит в си, фа-диез — в соль, а бас D2 движется До→Си.",
+      "Цифры обращения септаккорда — не номера ступеней; сначала определи основной тон.",
+      "Какой звук находится в басу SII43 в до мажоре?",
+      "Ля (VI ступень, квинтовый тон аккорда).",
+      "Обращения септаккорда II ступени",
+      "У SII7 в басу II ступень, у SII65 — IV, у SII43 — VI, у SII2 — I. Например, в до мажоре Ре–Фа–Ля–До — SII7, Фа–Ля–До–Ре — SII65, Ля–До–Ре–Фа — SII43, До–Ре–Фа–Ля — SII2. Функциональное движение и расположение оценивай вместе с заданными голосами.",
+      "Полное и неполное разрешение D7",
+      "В классическом учебном упражнении полный D7 в основном виде может разрешиться в неполную тонику T/t без квинты: VII→I, IV→III, II→I, в басу V→I; основной тон тоники утраивается. Неполный D7 без квинты с удвоенным основным тоном может разрешиться в полное тоническое трезвучие. Выбор зависит от заданных голосов и контекста."
+    ]
+  },
+  "harmony:secondary-dominants": {
+    "en": [
+      "Build the dominant of the dominant and distinguish tonicisation from modulation.",
+      "Secondary dominant",
+      "A secondary dominant is a dominant-type chord that temporarily makes another scale degree sound like a tonic. The dominant of the dominant, DD53, is V/V; DD7 is V7/V. First find the dominant of the original key, then its dominant.",
+      "Chromatic tones and direction",
+      "DD often contains a raised fourth degree of the original key, which tends toward V. The seventh of DD7 normally resolves downwards. If the music returns to the original key after emphasising the dominant, this is tonicisation; if the new centre is functionally established (for instance through a cadence), a modulation may occur. Another secondary dominant: in G major, B7 (B–D♯–F♯–A) → E minor temporarily emphasises degree VI; V7/vi means the dominant of the sixth degree, not necessarily a modulation.",
+      "In F major, V is C; the dominant of C is G–B–D. DD7 = G–B–D–F (V7/V); B tends to C and F to E. The progression DD7–D–T returns to F.",
+      "DD53 (V/V) and DD7 (V7/V) are not the same symbol.",
+      "What is DD53 in D major?",
+      "E–G♯–B."
+    ],
+    "ru": [
+      "Строй двойную доминанту и отличай отклонение от модуляции.",
+      "Побочная доминанта",
+      "Побочная доминанта — аккорд доминантового типа, который временно придаёт другой ступени тональности значение тоники. Двойная доминанта DD53 — V/V; DD7 — V7/V. Сначала найди доминанту исходной тональности, затем её доминанту.",
+      "Хроматический звук и направление",
+      "DD часто содержит повышенную IV ступень исходной тональности, которая тяготеет к V. Септима DD7 обычно разрешается вниз. Если после выделенной доминанты музыка возвращается в исходную тональность, это отклонение; если новый центр функционально закрепляется (например, каденцией), возможна модуляция. Другая побочная доминанта: в соль мажоре B7 (Си–Ре♯–Фа♯–Ля) → ми минор временно выделяет VI ступень; V7/vi — доминанта к VI ступени, а не обязательно модуляция.",
+      "В фа мажоре V — до; доминанта к до — Соль–Си–Ре. DD7 = Соль–Си–Ре–Фа (V7/V); си тяготеет к до, фа — к ми. Последовательность DD7–D–T возвращает к фа.",
+      "DD53 (V/V) и DD7 (V7/V) — разные обозначения.",
+      "Каков состав DD53 в ре мажоре?",
+      "Ми–Соль♯–Си."
+    ]
+  },
+  "harmony:modulation": {
+    "en": [
+      "Distinguish a pivot chord, the dominant of the new key and its confirmation.",
+      "Tonal transition",
+      "Modulation is a change of tonal centre, not one isolated altered note. In closely related keys a common diatonic chord may serve different functions in the original and target keys. The dominant and cadence of the new key after the pivot chord help establish the tonal centre.",
+      "Analysis procedure",
+      "First identify the original key. Write out the notes of a potential pivot chord and check that it belongs to both keys; then specify its function in each. Look for the leading tone of the new key, the cadence and the subsequent musical context.",
+      "C major → G major: A–C–E is degree VI in C major and II in G major. If D–F♯–A (D in the new key) and G–B–D (T) follow and the new key is further confirmed, a modulation may occur.",
+      "An isolated DD–D progression may be tonicisation rather than a modulation.",
+      "How do the key signatures of C major and G major differ?",
+      "G major has F♯; C major has no key-signature accidentals.",
+      "Relationships between closely related keys",
+      "The dominant key of C major is G major, the subdominant key is F major, and the relative minor is A minor. These keys differ by one key-signature accidental or none. In a transition from C to F, the new dominant C7 contains B♭, helping distinguish the dominant of the new centre from the original tonic triad."
+    ],
+    "ru": [
+      "Отличай общий аккорд, доминанту новой тональности и её закрепление.",
+      "Тональный переход",
+      "Модуляция — смена тонального центра, а не отдельный случайный альтерированный звук. В родственных тональностях можно использовать общий диатонический аккорд, выполняющий разные функции в исходной и целевой тональностях. Доминанта и каденция новой тональности после общего аккорда помогают закрепить новый центр.",
+      "Порядок анализа",
+      "Сначала определи исходную тональность. Выпиши звуки возможного общего аккорда и проверь, входит ли он в обе тональности; затем укажи его функции в обоих центрах. Ищи вводный тон новой тональности, каденцию и дальнейший музыкальный контекст.",
+      "До мажор → соль мажор: Ля–До–Ми — VI ступень в до мажоре и II ступень в соль мажоре. Если за ним следуют Ре–Фа♯–Ля (D в новой тональности) и Соль–Си–Ре (T), при дальнейшем закреплении может произойти модуляция.",
+      "Отдельная последовательность DD–D может быть отклонением, а не модуляцией.",
+      "Чем отличаются ключевые знаки до мажора и соль мажора?",
+      "В соль мажоре фа-диез; в до мажоре ключевых знаков нет.",
+      "Отношения родственных тональностей",
+      "Доминантовая тональность до мажора — соль мажор, субдоминантовая — фа мажор, параллельный минор — ля минор. Эти тональности отличаются одним ключевым знаком или не отличаются вовсе. При переходе До→Фа новая доминанта До7 содержит си-бемоль, помогающий отличить доминанту нового центра от исходного тонического трезвучия."
+    ]
+  },
+  "harmony:chromatic": {
+    "en": [
+      "Identify the Neapolitan sixth chord, augmented-sixth technique and borrowed chords.",
+      "Chromatic harmony",
+      "Chromatic chords contain a note that does not belong to the diatonic scale of the original key. For example, major may borrow chords from its parallel minor. The Neapolitan sixth is a major triad built on the lowered second scale degree with its third in the bass; it generally prepares the dominant. Raising degree VII in harmonic minor and degrees VI and VII in ascending melodic minor does not itself imply a foreign chromatic function; a major dominant incorporating the raised VII is a normal minor-key chord.",
+      "The augmented sixth",
+      "The two characteristic notes of augmented-sixth chords in major are lowered VI and raised IV. In minor, degree VI may already be lower than in the parallel major, so use natural minor VI and raised IV. They usually move in opposite directions by semitone to the dominant pitch. The other tones differ among chord types, so analyse the chord in its tonal context.",
+      "In C major, N6 = F–A♭–D♭ (a D♭ major triad in first inversion). The augmented sixth A♭–F♯ resolves to G in both voices. The borrowed minor subdominant s = F–A♭–C.",
+      "Do not confuse the Neapolitan sixth (♭II63) with any major triad in first inversion or an enharmonically similar chord.",
+      "What is the bass of N6 in D minor?",
+      "G (E♭–G–B♭ is the root-position chord).",
+      "Examples of augmented-sixth chords",
+      "In the key of C, the augmented sixth A♭–F♯ appears in the Italian type A♭–C–F♯, French type A♭–C–D–F♯ and German type A♭–C–E♭–F♯. All share the resolution of the outer notes to G; with the German type, take particular care to avoid parallel fifths. In classical four-part writing, the third of the Neapolitan sixth, which is in the bass, is often doubled. In the Italian type, C is usually doubled. The German type is often followed by K64 before D to avoid parallel fifths. Lowered II (for example D♭ in the key of C) may move to I and then to VII if K64 intervenes, or directly to VII by a diminished third; adapt the movement to the given voices and key."
+    ],
+    "ru": [
+      "Определяй неаполитанский секстаккорд, приём увеличенной сексты и заимствованные аккорды.",
+      "Хроматическая гармония",
+      "Хроматические аккорды содержат звук, не входящий в диатоническую гамму исходной тональности. Например, мажор может заимствовать аккорды из одноимённого минора. Неаполитанский секстаккорд — мажорное трезвучие на пониженной II ступени с терцией в басу; обычно он подготавливает доминанту. Повышение VII ступени в гармоническом миноре и VI и VII ступеней в восходящем мелодическом миноре само по себе ещё не означает чуждой хроматической функции; мажорная доминанта с повышенной VII ступенью — обычный аккорд минора.",
+      "Увеличенная секста",
+      "Два характерных звука аккордов увеличенной сексты в мажоре — пониженная VI и повышенная IV ступени. В миноре VI ступень уже может быть пониженной относительно одноимённого мажора, поэтому используют натуральную VI ступень минора и повышенную IV. Обычно они расходятся на полутон в противоположные стороны к звуку доминанты. Остальные звуки у различных типов аккордов различаются, поэтому анализируй аккорд в тональном контексте.",
+      "В до мажоре N6 = Фа–Ля♭–Ре♭ (ре-бемоль мажорное трезвучие в первом обращении). Увеличенная секста Ля♭–Фа♯ разрешается в соль в обоих голосах. Заимствованная минорная субдоминанта s = Фа–Ля♭–До.",
+      "Не путай неаполитанский секстаккорд (♭II63) с любым мажорным секстаккордом или энгармонически сходным аккордом.",
+      "Какой звук находится в басу N6 в ре миноре?",
+      "Соль (Ми♭–Соль–Си♭ — основной вид аккорда).",
+      "Примеры аккордов увеличенной сексты",
+      "В тональности до увеличенная секста Ля♭–Фа♯ встречается в итальянском типе Ля♭–До–Фа♯, французском Ля♭–До–Ре–Фа♯ и немецком Ля♭–До–Ми♭–Фа♯. Для всех характерно разрешение крайних звуков в соль, но в немецком типе в голосоведении особенно важно избегать параллельных квинт. В классическом четырёхголосии в неаполитанском секстаккорде часто удваивают терцию, находящуюся в басу. В итальянском типе обычно удваивают до. После немецкого типа перед D часто используют K64, чтобы избежать параллельных квинт. Пониженная II ступень (например, ре-бемоль в тональности до) может перейти в I, а затем в VII, если между ними используется K64, или прямо в VII на уменьшённую терцию; учитывай заданные голоса и тональность."
+    ]
+  },
+  "harmony:period-analysis": {
+    "en": [
+      "Plan a period harmonisation and check the cadences and voice leading systematically.",
+      "The relationship between form and harmony",
+      "A period usually consists of two phrases: the first has a more open cadence and the second a more conclusive cadence, but the pattern need not be 4+4 bars. Harmonic rhythm is the rate of chord changes over time and may differ from the melodic rhythm. Identify the goals of the phrases before harmonising every beat.",
+      "Working procedure",
+      "First identify the key, notes of the given voice and the period's cadences. Choose harmonic functions, then the particular inversions and voices. Check chord content vertically and each voice horizontally, the resolution of unstable tones, parallels, voice ranges and cadences. Use Maestro's harmonisation section for complete practical writing. Do not change the supplied soprano or bass in a harmonisation task. In each complete bar, add the durations of every note and rest in each voice. Count changes between consecutive different chords, not the number of written symbols: S–S–D–T–T contains two changes, S→D and D→T.",
+      "A C major scheme for analysis: T–S–K64–D | T–SII65–D7–T. The first phrase ends on D, the second on T. This is a functional outline; the precise SATB voicing must be checked separately.",
+      "A sequence of chord functions alone is not yet a correctly written four-part period.",
+      "What is harmonic rhythm?",
+      "The rate and placement of chord changes in time."
+    ],
+    "ru": [
+      "Планируй гармонизацию периода и последовательно проверяй каденции и голосоведение.",
+      "Связь формы и гармонии",
+      "Период обычно включает два предложения: первое завершается более открытой каденцией, второе — более завершённой; структура не обязательно составляет 4+4 такта. Гармонический ритм — частота смены аккордов во времени; он может отличаться от мелодического ритма. Определи цели фраз, прежде чем гармонизовать каждую долю.",
+      "Порядок работы",
+      "Сначала определи тональность, звуки заданного голоса и каденции периода. Выбери функции, затем конкретные обращения и голоса. Проверь состав аккордов по вертикали и каждый голос по горизонтали: разрешение неустойчивых звуков, параллелизмы, диапазоны голосов и каденции. Для полного практического письма используй раздел гармонизации Maestro. Не меняй заданное сопрано или бас в задаче на гармонизацию. В каждом полном такте подсчитай длительности всех нот и пауз каждого голоса. Считай смены между соседними различными аккордами, а не количество записанных обозначений: S–S–D–T–T — две смены, S→D и D→T.",
+      "Пример схемы для анализа в до мажоре: T–S–K64–D | T–SII65–D7–T. Первое предложение заканчивается на D, второе — на T. Это функциональный план; конкретное расположение SATB нужно проверить отдельно.",
+      "Последовательность функций сама по себе ещё не является правильно написанным четырёхголосным периодом.",
+      "Что такое гармонический ритм?",
+      "Частота и расположение смен аккордов во времени."
+    ]
+  },
+  "form:period": {
+    "en": [
+      "Distinguish a motif, a short phrase, a larger cadential phrase and a period; justify the musical boundaries.",
+      "Musical units",
+      "A motif is a short, characteristic musical idea with a recognisable rhythmic or intervallic pattern. A short phrase combines or develops motifs; a larger cadential phrase (called a musical sentence in the Latvian teaching tradition) may be a more extensive unit of musical thought ending in a cadence. In a classical model, a period typically consists of two such phrases that together complete an idea.",
+      "Analysis method",
+      "First mark repetitions or the successive development of the material. Look for harmonic resting points, cadences, pauses, and changes of theme and texture. Compare the beginnings of the two larger phrases: a parallel period uses similar material at both beginnings, whereas a contrasting period uses different material.",
+      "In the first four-bar phrase, the theme ends on the dominant; the second has a similar beginning but ends on the tonic. This fits a common parallel-period model if the cadences and thematic relationship are actually audible.",
+      "Eight bars alone do not prove that the music is a period.",
+      "How may the cadences of the first and second phrases differ?",
+      "The first may end more openly, while the second ends more conclusively on the tonic.",
+      "Differences in length and structure",
+      "The phrases of a symmetrical period may be of equal length, such as 4+4 bars; in an asymmetrical period they may have unequal lengths, such as 4+6. Expansion, continuation of material or an extended cadence may change the number of bars. Justify the name from the musical structure."
+    ],
+    "ru": [
+      "Отличай мотив, фразу, предложение и период, обосновывая музыкальные границы.",
+      "Музыкальные единицы",
+      "Мотив — короткая характерная музыкальная мысль с узнаваемым ритмом или интервальными отношениями. Фраза объединяет или развивает мотивы; предложение может быть более крупной единицей музыкальной мысли, завершающейся каденцией. В классическом образце период часто состоит из двух предложений, вместе завершающих мысль.",
+      "Метод анализа",
+      "Сначала отметь повторение или последовательное развитие материала. Найди гармонические остановки, каденции, паузы, изменения тематизма и фактуры. Сравни начала двух предложений: в периоде повторного строения они используют сходный материал, а в периоде неповторного строения различаются.",
+      "В первом четырёхтактовом предложении тема завершается на доминанте; второе начинается сходно, но завершается на тонике. Это соответствует распространённой модели периода повторного строения, если каденции и тематическая связь действительно слышны.",
+      "Восемь тактов сами по себе не доказывают, что перед нами период.",
+      "Чем могут различаться каденции первого и второго предложений?",
+      "Первое может завершаться более открыто, а второе — более полно на тонике.",
+      "Различия в длине и строении",
+      "Предложения симметричного периода могут быть одинаковой длины, например 4+4 такта; в асимметричном периоде они могут различаться по длине, например 4+6. Расширение, продолжение материала или удлинённая каденция могут изменить число тактов. Обосновывай название музыкальной структурой."
+    ]
+  },
+  "form:small": {
+    "en": [
+      "Identify simple and compound forms through their thematic relationships and structural hierarchy.",
+      "Binary and ternary forms",
+      "Simple binary form contains two principal sections (A–B or related material). In rounded binary form the opening material returns within the second section; that does not make it an independent third section. Simple ternary form A–B–A or A–B–A′ has a contrasting middle section and a reprise. The second section of rounded binary form may end with a shortened fragment of A. To distinguish it from ternary form, examine the independence of the sections, cadences, the extent of B and thematic contrast.",
+      "Compound form",
+      "In compound ternary form, at least one of the large sections is itself organised as a complete multipart form. Use capital letters for large sections and lowercase letters for internal sections, marking boundaries and cadences. Identify not only the letters but also the independence of the sections.",
+      "A(a–b–a) | B(c–d) | A(a–b–a) has an internal hierarchy. In a simple A–B–A scheme each large section is not necessarily an independent multipart form. In A | B(a′), a fragment of the opening material returns at the end of B, but there is no independent third section. A | B | A′ has three independent sections.",
+      "Do not distinguish simple from compound ternary form solely on the basis of three capital letters.",
+      "What distinguishes A′ from A?",
+      "Recognisable material returns with changes.",
+      "A classical example",
+      "Minuet–trio–minuet is often a compound ternary form: the minuet and trio are the two large sections, each of which may have its own internal binary or ternary structure. After the trio, the minuet returns."
+    ],
+    "ru": [
+      "Определяй простые и сложные формы по тематическим и иерархическим отношениям.",
+      "Двухчастные и трёхчастные формы",
+      "В простой двухчастной форме есть две основные части (A–B или родственный материал). В репризной двухчастной форме начальный материал возвращается во второй части; это ещё не означает появления самостоятельной третьей части. Простая трёхчастная форма A–B–A или A–B–A′ включает отличающуюся среднюю часть и репризу. Вторая часть репризной двухчастной формы может завершаться сокращённым фрагментом A. Чтобы отличить её от трёхчастной, оцени самостоятельность частей, каденции, объём B и тематический контраст.",
+      "Сложная форма",
+      "В сложной трёхчастной форме хотя бы одна из крупных частей сама организована как завершённая многочастная форма. При анализе обозначай крупные части прописными буквами, внутренние — строчными, отмечая границы и каденции. Определяй не только буквенную схему, но и самостоятельность частей.",
+      "В схеме A(a–b–a) | B(c–d) | A(a–b–a) есть внутренняя иерархия. В простой схеме A–B–A каждая крупная часть не обязательно представляет самостоятельную многочастную форму. В схеме A | B(a′) фрагмент начального материала возвращается в конце B, но самостоятельная третья часть не образуется. В схеме A | B | A′ три самостоятельные части.",
+      "Не различай простую и сложную трёхчастные формы только по трём прописным буквам.",
+      "Чем A′ отличается от A?",
+      "Возвращается узнаваемый материал, но с изменениями.",
+      "Классический пример",
+      "Форма менуэт–трио–менуэт часто является сложной трёхчастной формой: менуэт и трио — два крупных раздела, каждый со своей возможной двухчастной или трёхчастной внутренней структурой. После трио возвращается менуэт."
+    ]
+  },
+  "form:rondo-variations": {
+    "en": [
+      "Distinguish rondo, variations and ostinato by analysing how the material repeats.",
+      "Rondo",
+      "Rondo form organises music around a recurring refrain separated by contrasting episodes. A common pattern is A–B–A–C–A; the refrain may be slightly modified. Its return creates a recognisable structural reference point.",
+      "Variations and ostinato",
+      "In variation form, a theme or harmonic or bass pattern recurs in transformed versions. Rhythm, melodic embellishments, texture, key, register and timbre may change. An ostinato is a repeating pattern, such as a bass sequence, that may link variations or appear within another form. Ornamental variation preserves the underlying melody but decorates it with new notes.",
+      "A–B–A–C–A represents a rondo; A–A1–A2–A3 represents variations if the transformations are based on the same theme. A repeated bass beneath different upper phrases may be a basso ostinato.",
+      "Not every repetition makes a piece a rondo or a set of variations; the overall structure matters.",
+      "In which form is a single original theme principally transformed?",
+      "Variation form."
+    ],
+    "ru": [
+      "Отличай рондо, вариации и остинато, анализируя способы повторения материала.",
+      "Рондо",
+      "Рондо организует музыку вокруг повторяющегося рефрена, который разделяют контрастные эпизоды. Распространённая схема — A–B–A–C–A; рефрен может быть немного изменён. Его возвращение создаёт узнаваемую опорную точку формы.",
+      "Вариации и остинато",
+      "В вариационной форме одна тема, гармоническая или басовая схема повторяется в преобразованном виде. Могут меняться ритм, мелодические украшения, фактура, тональность, регистр и тембр. Остинато — постоянно повторяющаяся модель, например басовая последовательность, которая может объединять вариации или существовать в другой форме. Орнаментальное варьирование сохраняет мелодическую основу, но украшает её новыми нотами.",
+      "A–B–A–C–A показывает рондо, A–A1–A2–A3 — вариации, если в основе преобразований лежит одна тема. Повторяющийся бас под различными фразами верхних голосов может быть basso ostinato.",
+      "Не всякое повторение превращает произведение в рондо или вариации; важна общая структура.",
+      "В какой форме прежде всего преобразуется одна исходная тема?",
+      "В вариационной форме."
+    ]
+  },
+  "form:sonata": {
+    "en": [
+      "Identify the sections of sonata form and distinguish the form from a multi-movement genre.",
+      "Exposition and development",
+      "The exposition often contains a primary theme in the tonic, a transition, a secondary theme in another key and a closing theme. In major, the secondary theme is often in the dominant key; in minor, in the relative major or another related key. In the development, motifs are transformed, keys change through modulation, and thematic material may be fragmented or combined.",
+      "Recapitulation, coda and cycle",
+      "The main material returns in the recapitulation, with the secondary theme often in the tonic in the classical model. An introduction and coda are optional. A sonata cycle consists of several movements (often three or four), which may also use song form, rondo, variations or other forms. Sonata form is also used in symphonies and quartets. A coda may simply reinforce the conclusion or may be extended, continuing thematic development. In the recapitulation, the transition may be altered to lead the secondary theme to the tonic. The first movement of a symphony or sonata cycle is often in sonata form, but a slow movement or finale may use another form.",
+      "An invented exposition scheme in C major: primary theme in C, secondary theme in G; various tonal centres in the development; both themes in C in the recapitulation. This return resolves the tonal contrast of the exposition.",
+      "Do not confuse the sections of sonata form with the separate movements of a cycle.",
+      "Is a coda obligatory in every sonata form?",
+      "No; it is an optional additional concluding section."
+    ],
+    "ru": [
+      "Определяй разделы сонатной формы и отличай форму от циклического жанра.",
+      "Экспозиция и разработка",
+      "В экспозиции часто есть главная партия в тонике, связующая партия, побочная партия в другой тональности и заключительная партия. В мажоре побочная партия часто находится в тональности доминанты, в миноре — в параллельном мажоре или другой родственной тональности. В разработке преобразуют мотивы, модулируют, дробят или объединяют тематический материал.",
+      "Реприза, кода и цикл",
+      "В репризе возвращается основной материал, а побочная партия в классической модели часто звучит в тонике. Вступление и кода необязательны. Сонатный цикл — совокупность нескольких частей (часто трёх или четырёх), в которых также могут использоваться песенная форма, рондо, вариации и другие формы. Сонатная форма применяется и в симфониях или квартетах. Кода может просто закреплять завершение или быть развёрнутой, продолжая тематическое развитие. В репризе связующая партия может изменяться, чтобы побочная партия прозвучала в тонике. Первая часть симфонии или сонатного цикла часто написана в сонатной форме, но медленная часть и финал могут иметь другую форму.",
+      "Придуманная схема экспозиции в до мажоре: главная тема в до мажоре, побочная партия в соль мажоре; в разработке различные центры; в репризе обе темы в до мажоре. Такое возвращение разрешает тональный контраст экспозиции.",
+      "Не путай разделы сонатной формы с отдельными частями цикла.",
+      "Обязательна ли кода в каждой сонатной форме?",
+      "Нет, это возможный дополнительный заключительный раздел."
+    ]
+  },
+  "form:analysis-summary": {
+    "en": [
+      "Build a formal analysis from observations to a supported structural scheme.",
+      "Several levels of analysis",
+      "Mark motifs, thematic groups, short and longer cadential phrases, cadences and principal sections. Identify tonal relationships and where material recurs; consider texture, rhythm and character. In a fugue, the appearances of the subject in different voices and contrapuntal development matter, rather than an obligatory classical sonata scheme.",
+      "Support the conclusion",
+      "Compare possible forms: simple forms depend on the hierarchy of sections; rondo on the recurring refrain; variations on a transformed thematic basis; sonata form on thematic and tonal relationships; a cycle on the organisation of several movements. Point out places that still need to be checked in the score or by listening. A half cadence ending on D (dominant) often leaves the thought open; an authentic D–T (dominant–tonic) cadence brings closure.",
+      "If three large sections are audible, the last brings back the first and each has its own cadence, an A–B–A analysis is possible. To decide whether the form is compound, check the internal structure of each section.",
+      "A simple letter scheme without musical justification is not a complete formal analysis.",
+      "Why is a fugue not defined solely by repetition?",
+      "It is based on contrapuntal treatment of the subject and relationships among voices.",
+      "Fugue and texture",
+      "At the beginning of a fugue, the subject enters successively in different voices; episodes between later subject entries often develop its motifs. Polyphony describes a type of textural organisation, not a single formal scheme. One modulation alone cannot prove sonata form. A symphony is a genre of orchestral music, traditionally a multi-movement cycle, not one specific form."
+    ],
+    "ru": [
+      "Строй анализ формы от наблюдений к обоснованной структурной схеме.",
+      "Несколько уровней анализа",
+      "Отмечай мотивы, тематические группы, фразы, предложения, каденции и крупные разделы. Определяй тональные отношения и места повторения материала; учитывай фактуру, ритм и характер. В фуге важны проведение темы в разных голосах и контрапунктическое развитие, а не обязательная классическая сонатная схема.",
+      "Обоснуй вывод",
+      "Сравни возможные формы: простые определяются иерархией частей, рондо — возвращающимся рефреном, вариации — преобразованной тематической основой, сонатная форма — тематическими и тональными отношениями, цикл — организацией нескольких частей. Укажи места, которые ещё нужно проверить по партитуре или на слух. Половинная каденция на D (доминанте) часто оставляет мысль открытой, а автентическая D–T (доминанта–тоника) завершает её.",
+      "Если слышны три крупные части, последняя возвращает первую и у них есть свои каденции, возможен анализ A–B–A. Чтобы решить, является ли форма сложной, проверь внутреннее строение каждой части.",
+      "Простая буквенная схема без музыкального обоснования не является полным анализом формы.",
+      "Почему фугу нельзя определить только по повторениям?",
+      "В её основе контрапунктическая обработка темы и взаимоотношения голосов.",
+      "Фуга и фактура",
+      "В начале фуги тема последовательно вступает в разных голосах; в интермедиях между последующими проведениями темы часто развиваются её мотивы. Полифония обозначает вид организации фактуры, а не одну формальную схему. Одна модуляция сама по себе не может доказать сонатную форму. Симфония — жанр оркестровой музыки, традиционно многочастный цикл, а не одна определённая форма."
+    ]
+  },
+  "instrumentation:families-score": {
+    "en": [
+      "Identify instrument families, their score positions and principles of sound production.",
+      "Orchestral families",
+      "Woodwind instruments produce sound by directing air across the edge of the flute's embouchure hole, by a single reed in the clarinet or saxophone, or by a double reed in the oboe or bassoon. In brass instruments the player's lips vibrate. Bowed strings include violin, viola, cello and double bass; plucked strings include harp, guitar and kokle. Percussion may have a definite pitch (xylophone, timpani) or no strictly defined pitch (for example, snare drum).",
+      "Reading a score",
+      "In a symphonic score the woodwinds are often at the top, then brass, percussion, other instruments as needed, and bowed strings at the bottom. The order can vary with the ensemble. Read the instrument names, clefs and transpositions and identify which parts sound simultaneously.",
+      "A clarinet is a woodwind instrument even though it also contains metal parts; a trombone is a brass instrument because sound is initiated by vibrating lips.",
+      "Do not confuse an instrument's family with its material or its position in a score.",
+      "Which family does the viola (instrument) belong to?",
+      "Bowed string instruments."
+    ],
+    "ru": [
+      "Распознавай группы инструментов, их расположение в партитуре и принципы звукообразования.",
+      "Оркестровые группы",
+      "У деревянных духовых инструментов звук возникает при направлении струи воздуха на край отверстия флейты, с помощью одинарной трости у кларнета и саксофона или двойной трости у гобоя и фагота. У медных духовых вибрируют губы исполнителя. Струнные смычковые инструменты — скрипка, альт, виолончель и контрабас; струнные щипковые — арфа, гитара и кокле. Ударные инструменты бывают с определённой высотой звука (ксилофон, литавры) и без строго определённой высоты (например, малый барабан).",
+      "Чтение партитуры",
+      "В симфонической партитуре сверху часто размещают деревянные духовые, затем медные духовые, ударные, другие инструменты по необходимости, а снизу — струнные смычковые. Порядок может меняться в зависимости от состава. Прочитай обозначения инструментов, ключи и транспозицию, определи, какие партии звучат одновременно.",
+      "Кларнет — деревянный духовой инструмент, хотя у него есть металлические детали; тромбон — медный духовой инструмент, поскольку звук возбуждается вибрацией губ.",
+      "Не путай группу инструмента с материалом, из которого он сделан, или его местом в партитуре.",
+      "К какой группе относится альт как инструмент?",
+      "К струнным смычковым инструментам."
+    ]
+  },
+  "instrumentation:transposition": {
+    "en": [
+      "Convert written pitch to concert pitch and back.",
+      "Why written pitch differs",
+      "On transposing instruments, written C sounds at a different pitch: the B♭ trumpet and soprano clarinet sound a major second lower; the F horn and English horn (cor anglais) a perfect fifth lower; the E♭ alto saxophone a major sixth lower. A clarinet in A sounds a minor third lower. A piccolo sounds an octave higher than written and a double bass an octave lower.",
+      "Conversion in both directions",
+      "To convert written pitch to sounding pitch, move in the direction specified for the instrument. To convert a desired concert pitch to written pitch, move in the opposite direction. Include octaves and accidentals (C4 is middle C). Transpositions vary within certain instrument families; check the specific variant and its notation convention.",
+      "Written D4 on a B♭ trumpet sounds C4. To make an F horn sound F3, write C4. Written C5 on an alto saxophone sounds E♭4.",
+      "Do not confuse the international B♭ notation with the Latvian letter-note system, in which H denotes B natural and B denotes B♭.",
+      "What should you write for a B♭ trumpet to sound concert G4?",
+      "A4."
+    ],
+    "ru": [
+      "Переводи записанную высоту в концертную и наоборот.",
+      "Почему нотная запись отличается",
+      "У транспонирующих инструментов записанное до звучит на другой высоте: труба и сопрановый кларнет строя B♭ звучат на большую секунду ниже; валторна строя F и английский рожок — на чистую квинту ниже; альт-саксофон строя E♭ — на большую сексту ниже. Кларнет строя A звучит на малую терцию ниже. Пикколо звучит на октаву выше записи, контрабас — на октаву ниже.",
+      "Пересчёт в обоих направлениях",
+      "Переходя от записи к звучащей высоте, двигайся в направлении, указанном для инструмента. Переходя от желаемой концертной высоты к записи, двигайся в противоположном направлении. Учитывай октавы и знаки альтерации (До4 — до первой октавы). В некоторых группах инструментов транспозиции различаются; проверь конкретный вариант и принятую нотную запись.",
+      "На трубе строя B♭ записанное Ре4 звучит как До4. Чтобы валторна строя F звучала как Фа3, нужно записать До4. На альт-саксофоне записанное До5 звучит как Ми♭4.",
+      "Не путай международное обозначение B♭ с латвийской системой буквенных обозначений, где H — си, а B — си-бемоль.",
+      "Что нужно записать для трубы строя B♭, чтобы прозвучало Соль4?",
+      "Ля4."
+    ]
+  },
+  "instrumentation:technique": {
+    "en": [
+      "Choose a register, articulation and playing technique appropriate to the instrument.",
+      "Range and register",
+      "Range denotes the overall limits of possible pitches. A register is part of that range with certain timbral and technical properties. What is possible for one performer may not be comfortable for another; in very low or high registers, projection, intonation and articulation may change.",
+      "Choosing playing techniques",
+      "For bowed string instruments, arco means playing with the bow and pizzicato means plucking the strings. For wind instruments, plan breathing and tempo; on brass instruments a mute changes the timbre. For percussion, choose a suitable mallet and technique; some percussion instruments have definite pitch. The practical execution of legato, staccato and accents differs across instrument families.",
+      "Check a long, fast wind-instrument phrase without rests against register, tempo, breathing and the player's level. Bowed string players can divide the same phrase into bow strokes.",
+      "Do not treat an instrument's theoretical extreme pitch as a comfortable everyday note.",
+      "What is the technique called when violin strings are plucked?",
+      "Pizzicato.",
+      "Notation and instrumental possibilities",
+      "Arco after pizzicato directs the player to return to the bow; con sordino means playing with a mute on brass instruments, and senza sordino without it. Timpani can be tuned to a specific pitch by adjusting the tension of the drumhead. The length of a tuba phrase depends on tempo and dynamics, as well as breath management and register."
+    ],
+    "ru": [
+      "Выбирай подходящие для инструмента регистр, артикуляцию и приём игры.",
+      "Диапазон и регистр",
+      "Диапазон обозначает общие границы возможных высот звука. Регистр — часть диапазона с определёнными тембровыми и техническими свойствами. То, что доступно одному исполнителю, другому может быть неудобно; в очень низком или высоком регистре могут меняться сила звучания, интонация и возможности артикуляции.",
+      "Выбор приёмов игры",
+      "У струнных смычковых arco означает игру смычком, pizzicato — щипком струн. У духовых нужно планировать дыхание и темп; у медных духовых сурдина изменяет тембр. Для ударных выбирают подходящую палочку и приём, некоторые инструменты имеют определённую высоту. Практическое исполнение legato, staccato и акцентов различается у разных групп инструментов.",
+      "Длинную быструю фразу духового инструмента без пауз проверь с учётом регистра, темпа, дыхания и уровня исполнителя. Струнные смычковые могут разделить ту же фразу на движения смычка.",
+      "Не считай теоретически крайний звук инструмента удобным для повседневного использования.",
+      "Как называется приём, при котором струны скрипки защипывают?",
+      "Pizzicato (пиццикато).",
+      "Нотная запись и возможности инструментов",
+      "Arco после pizzicato указывает на возвращение к смычку; con sordino у медных духовых означает игру с сурдиной, senza sordino — без неё. Литавры можно настроить на конкретную высоту звука, регулируя натяжение мембраны. Длина фразы на тубе зависит от темпа и динамики, а также от организации дыхания и регистра."
+    ]
+  },
+  "instrumentation:arrangement": {
+    "en": [
+      "Adapt musical material for a particular ensemble while retaining clear roles and concert pitches.",
+      "Roles and timbres",
+      "In an arrangement, distinguish melody, countermelody, harmonic accompaniment and bass. The melody leads the listener's attention; a countermelody is an independent musical line. Doubling in unison or at the octave can reinforce a line, but it is not the same as an independent second voice. Timbral doubling uses different instrumental colours for one musical line, sometimes in unison or octaves. The bass often provides the harmonic and rhythmic foundation, while the accompaniment supports the melody with harmony and rhythm.",
+      "Checking the balance",
+      "Begin with the intended concert pitches and functions. Select instruments with regard to register, timbre, playability and dynamics; then transpose the parts and read all the written pitches back as concert pitches. Make sure the melody can be heard and is not obscured by an overly dense accompaniment. Try it with performers if possible.",
+      "If the melody sounds C5 on the flute and we wish to double it in unison with a B♭ trumpet, write D5 for the trumpet. Both sound concert C5; the balance of timbres and dynamics must still be assessed.",
+      "An equal number of notes or identical dynamic markings do not guarantee equal sound strength.",
+      "What should you check first if two transposing instruments assigned the same melody sound at different pitches?",
+      "Whether the written parts have been correctly converted to concert pitch."
+    ],
+    "ru": [
+      "Адаптируй музыкальный материал к конкретному составу, сохраняя ясные роли и концертную высоту звуков.",
+      "Роли и тембры",
+      "В аранжировке различают мелодию, контрмелодию, гармоническое сопровождение и бас. Мелодия направляет внимание слушателя; контрмелодия — самостоятельная музыкальная линия. Удвоение в унисон или октаву усиливает одну линию, но не равнозначно самостоятельному второму голосу. Тембровое удвоение — исполнение одной музыкальной линии инструментами с разными тембрами, иногда в унисон или в октавах. Бас часто создаёт гармоническую и ритмическую основу, а сопровождение дополняет мелодию гармонией и ритмом.",
+      "Проверка баланса",
+      "Начни с желаемых концертных высот и функций. Выбирай инструменты с учётом регистра, тембра, исполнимости и динамики; затем транспонируй партии и пересчитай все записанные высоты обратно в концертные. Проверь, слышна ли мелодия и не скрывает ли её слишком плотное сопровождение. По возможности попробуй с исполнителями.",
+      "Если мелодия на флейте звучит как До5 и мы хотим удвоить её в унисон трубой строя B♭, для трубы записываем Ре5. Оба инструмента звучат на концертной высоте До5; однако нужно оценить баланс тембров и динамики.",
+      "Одинаковое количество звуков или одинаковые обозначения динамики не гарантируют одинаковой силы звучания.",
+      "Что надо проверить в первую очередь, если два транспонирующих инструмента, которым поручена одна мелодия, звучат на разных высотах?",
+      "Правильно ли записанные партии пересчитаны в концертную высоту."
+    ]
+  }
+}

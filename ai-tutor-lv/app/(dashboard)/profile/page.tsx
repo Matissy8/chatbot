@@ -27,7 +27,7 @@ export default function ProfilePage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <ProfileHero
-        name={session?.displayName ?? tr("Skolēns")}
+        name={session?.isGuest ? tr("Viesis") : session?.displayName ?? tr("Skolēns")}
         gradeLabel={gradeDisplayLabel}
         xp={session?.xp ?? 0}
         greeting={tr("Sveicināts")}

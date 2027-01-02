@@ -20,7 +20,7 @@ import { apiErrorResponse } from "@/lib/api-error";
 import { describeGradeForAI, GRADE_LEVEL_RULES, normalizeGradeLevel } from "@/lib/grade-levels";
 import { MUSIC_SUBJECTS, MUSIC_SUBJECT_AI_RULES, normalizeMusicSubject } from "@/lib/music-subjects";
 import { buildAutoLanguageInstruction, buildTutorModeInstruction, parseExplanationStyle } from "@/lib/music/tutor-modes";
-import { resolveReplyLanguage, type SupportedLanguage } from "@/lib/music/detect-language";
+import { resolveReplyLanguage, resolveSelectedLanguage, type SupportedLanguage } from "@/lib/music/detect-language";
 import { DAILY_LIMIT_CODE, FREE_DAILY_QUESTION_LIMIT } from "@/lib/plans";
 import type { TutorLanguage } from "@/lib/ai-provider";
 import type { ChatImage } from "@/lib/chat-types";
@@ -137,7 +137,7 @@ async function handlePost(request: Request) {
     if (lastMessage.image) {
       return Response.json({ error: "Attēlu analīzei nepieciešams autentificēts konts." }, { status: 403 });
     }
-    const uiLanguage: TutorLanguage = body.language === "en" || body.language === "ru" ? body.language : "lv";
+    const uiLanguage: TutorLanguage = resolveSelectedLanguage(body.language);
     const replyLang = resolveReplyLanguage(lastMessage.content, uiLanguage);
     const language: TutorLanguage = replyLang;
     const text = await generateTutorReply({ messages, language, allowProviders: false });
@@ -246,11 +246,7 @@ async function handlePost(request: Request) {
       if (profileResult.error) console.error("Failed to load user profile for the assistant:", profileResult.error);
     }
 
-    const uiLanguage: TutorLanguage = body.language === "en" || body.language === "ru"
-      ? body.language
-      : profile?.language === "en" || profile?.language === "ru"
-        ? profile.language
-        : "lv";
+    const uiLanguage: TutorLanguage = resolveSelectedLanguage(body.language, profile?.language);
     const replyLang: SupportedLanguage = resolveReplyLanguage(lastMessage.content, uiLanguage);
     const language: TutorLanguage = replyLang;
     const responseLanguage = language === "lv" ? "Latvian" : language === "ru" ? "Russian" : "English";
@@ -273,7 +269,7 @@ async function handlePost(request: Request) {
       "Palīdzi tikai ar Latvijas mūzikas skolu priekšmetiem. Izvēlētais priekšmets ir orientējošs; ja jautājums ir par vispārizglītojošu priekšmetu ārpus mūzikas konteksta, pieklājīgi paskaidro platformas tvērumu un piedāvā ar mūziku saistītu tēmu. Ņem vērā visu iepriekšējo sarunu, atbildi tieši uz pēdējo jautājumu un neatkārto iepriekšējās atbildes. Ja neesi pārliecināts, pasaki to godīgi un sniedz to, ko zini droši.",
       "Esi kodolīgs; izmanto vienkāršu Markdown un paskaidro risinājuma gaitu. Mūzikas pierakstu raksti parastā tekstā, nevis matemātikas formatā.",
       MUSIC_FORMATTING_RULES,
-      LATVIAN_STYLE_RULES,
+      language === "lv" ? LATVIAN_STYLE_RULES : "",
       buildTutorModeInstruction({ studyMode, explanationStyle, language }),
     ].filter(Boolean).join(" ");
 

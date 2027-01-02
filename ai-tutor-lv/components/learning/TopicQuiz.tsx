@@ -85,7 +85,7 @@ function WrittenTopicQuiz() {
       const result = await fetchJson<{ response?: string }>("/api/topic-quiz", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next, image: imageForRequest }),
+        body: JSON.stringify({ messages: next, image: imageForRequest, language }),
         timeoutMs: 65_000,
       });
       setTurns([...next, { role: "assistant", content: result.response ?? tr("Atbilde nav pieejama.") }]);

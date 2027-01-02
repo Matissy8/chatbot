@@ -1,3 +1,4 @@
+import { resolveSelectedLanguage } from "@/lib/music/detect-language";
 import { canComposePeriod } from "@/lib/music/period-composer";
 import { readPeriodConditions } from "@/lib/music/period-conditions";
 import { apiErrorResponse } from "@/lib/api-error";
@@ -81,6 +82,9 @@ export async function POST(req: Request) {
       return Response.json({ error: "Serverī nav konfigurēta GEMINI_API_KEY." }, { status: 503 });
     }
 
+    const profile = body.language !== "lv" && body.language !== "en" && body.language !== "ru"
+      ? (await supabase.from("profiles").select("language").eq("id", user.id).maybeSingle()).data : null;
+    const language = resolveSelectedLanguage(body.language, profile?.language);
     const chatId = await resolveOwnedChatId(supabase, body.chatId);
 
     const reservation = await reserveDailyUsage(user.id);
@@ -89,7 +93,7 @@ export async function POST(req: Request) {
     let settled = reservationId === null;
 
     try {
-      const result = await generateValidatedPeriod(requirements, apiKey);
+      const result = await generateValidatedPeriod(requirements, apiKey, language);
 
       if (!result.validation.isValid && (mode === "satb_period" || requirements.customPrompt)) {
         const first = result.validation.errors.find(issue => /CADENCE|PHRYGIAN|REQUESTED/.test(issue.code)) ?? result.validation.errors[0];

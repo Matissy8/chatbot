@@ -129,7 +129,7 @@ export function MaestroJunior() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
           mode === "ask"
-            ? { question: text, screenshot: includeScreenshot ? screenshot || null : null }
+            ? { question: text, screenshot: includeScreenshot ? screenshot || null : null, language }
             : { description: text, screenshot: includeScreenshot ? screenshot || null : null, pageUrl: window.location.pathname }
         ),
       });

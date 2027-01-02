@@ -1,0 +1,974 @@
+{
+  "Pamatskaņu secība un burtu nosaukumi": {
+    "en": "Fixed-do note names and Latvian letter names",
+    "ru": "Основные звуки и буквенные обозначения"
+  },
+  "Skaņa": {
+    "en": "Note",
+    "ru": "Звук"
+  },
+  "Latvijas skolu pieraksts": {
+    "en": "Latvian school notation",
+    "ru": "Обозначения в школах Латвии"
+  },
+  "Si bemols": {
+    "en": "Si-flat (B♭ in English notation)",
+    "ru": "Си-бемоль"
+  },
+  "Vijoles atslēgas pozīcijas no apakšas": {
+    "en": "Treble-clef positions from the bottom",
+    "ru": "Позиции скрипичного ключа снизу"
+  },
+  "Uz līnijām": {
+    "en": "On the lines",
+    "ru": "На линейках"
+  },
+  "Atstarpēs": {
+    "en": "In the spaces",
+    "ru": "В промежутках"
+  },
+  "Ilgumi, ja ceturtdaļnots ir viena vienība": {
+    "en": "Durations in quarter-note units",
+    "ru": "Длительности в четвертных единицах"
+  },
+  "Nots vai atbilstoša pauze": {
+    "en": "Note or corresponding rest",
+    "ru": "Нота или соответствующая пауза"
+  },
+  "Vienības": {
+    "en": "Units",
+    "ru": "Единицы"
+  },
+  "Vesela nots": {
+    "en": "Whole note",
+    "ru": "Целая нота"
+  },
+  "Pusnots": {
+    "en": "Half note",
+    "ru": "Половинная нота"
+  },
+  "Ceturtdaļnots": {
+    "en": "Quarter note",
+    "ru": "Четвертная нота"
+  },
+  "Astotdaļnots": {
+    "en": "Eighth note",
+    "ru": "Восьмая нота"
+  },
+  "Sešpadsmitdaļnots": {
+    "en": "Sixteenth note",
+    "ru": "Шестнадцатая нота"
+  },
+  "Punktēta pusnots": {
+    "en": "Dotted half note",
+    "ru": "Половинная с точкой"
+  },
+  "Punktēta ceturtdaļnots": {
+    "en": "Dotted quarter note",
+    "ru": "Четверть с точкой"
+  },
+  "Punktēta astotdaļnots": {
+    "en": "Dotted eighth note",
+    "ru": "Восьмая с точкой"
+  },
+  "Vienkāršie taktsmēri": {
+    "en": "Simple meters",
+    "ru": "Простые размеры"
+  },
+  "Taktsmērs": {
+    "en": "Time signature",
+    "ru": "Размер"
+  },
+  "Vienības pilnā taktī": {
+    "en": "Units in a complete bar",
+    "ru": "Единицы в полном такте"
+  },
+  "Divas ceturtdaļnotis": {
+    "en": "Two quarter notes",
+    "ru": "Две четверти"
+  },
+  "Trīs ceturtdaļnotis": {
+    "en": "Three quarter notes",
+    "ru": "Три четверти"
+  },
+  "Četras ceturtdaļnotis": {
+    "en": "Four quarter notes",
+    "ru": "Четыре четверти"
+  },
+  "Taktsmēru ilgums un grupējums (3/4 un 6/8 ir vienāda ilguma)": {
+    "en": "Duration and grouping (3/4 and 6/8 have equal total length)",
+    "ru": "Длительность и группировка (3/4 и 6/8 равны по общей длительности)"
+  },
+  "Grupējums": {
+    "en": "Grouping",
+    "ru": "Группировка"
+  },
+  "3 astotdaļnotis": {
+    "en": "3 eighth notes",
+    "ru": "3 восьмые"
+  },
+  "3+3 astotdaļnotis": {
+    "en": "3+3 eighth notes",
+    "ru": "3+3 восьмые"
+  },
+  "2+2+2 astotdaļnotis": {
+    "en": "2+2+2 eighth notes",
+    "ru": "2+2+2 восьмые"
+  },
+  "Taktsmēri un ilgumu grupas": {
+    "en": "Meters and duration groups",
+    "ru": "Размеры и группы длительностей"
+  },
+  "Pilnas takts ilgums": {
+    "en": "Length of complete bar",
+    "ru": "Длительность полного такта"
+  },
+  "2 ceturtdaļnotis": {
+    "en": "2 quarter notes",
+    "ru": "2 четверти"
+  },
+  "3 ceturtdaļnotis": {
+    "en": "3 quarter notes",
+    "ru": "3 четверти"
+  },
+  "4 ceturtdaļnotis": {
+    "en": "4 quarter notes",
+    "ru": "4 четверти"
+  },
+  "6 astotdaļnotis (parasti 3+3)": {
+    "en": "6 eighth notes (usually 3+3)",
+    "ru": "6 восьмых (обычно 3+3)"
+  },
+  "5 astotdaļnotis (piem., 2+3)": {
+    "en": "5 eighth notes (e.g. 2+3)",
+    "ru": "5 восьмых (напр., 2+3)"
+  },
+  "7 astotdaļnotis (piem., 2+2+3)": {
+    "en": "7 eighth notes (e.g. 2+2+3)",
+    "ru": "7 восьмых (напр., 2+2+3)"
+  },
+  "5 ceturtdaļnotis (piem., 2+3)": {
+    "en": "5 quarter notes (e.g. 2+3)",
+    "ru": "5 четвертей (напр., 2+3)"
+  },
+  "8 astotdaļnotis (piem., 3+3+2)": {
+    "en": "8 eighth notes (e.g. 3+3+2)",
+    "ru": "8 восьмых (напр., 3+3+2)"
+  },
+  "Mažora gamma un tonikas trijskanis": {
+    "en": "Major scales and tonic triads",
+    "ru": "Мажорная гамма и тоническое трезвучие"
+  },
+  "Tonalitāte": {
+    "en": "Key",
+    "ru": "Тональность"
+  },
+  "Gamma; noturīgās skaņas": {
+    "en": "Scale; stable notes",
+    "ru": "Гамма; устойчивые звуки"
+  },
+  "Do mažors un la minora veidi": {
+    "en": "C major and forms of A minor",
+    "ru": "До мажор и виды ля минора"
+  },
+  "Skaņkārta": {
+    "en": "Scale or mode",
+    "ru": "Лад"
+  },
+  "Skaņu secība": {
+    "en": "Note sequence",
+    "ru": "Последовательность звуков"
+  },
+  "Do mažors": {
+    "en": "C major",
+    "ru": "До мажор"
+  },
+  "La dabiskais minors": {
+    "en": "A natural minor",
+    "ru": "Ля натуральный минор"
+  },
+  "La harmoniskais minors": {
+    "en": "A harmonic minor",
+    "ru": "Ля гармонический минор"
+  },
+  "La melodiskais minors (augšup)": {
+    "en": "A melodic minor (ascending)",
+    "ru": "Ля мелодический минор (вверх)"
+  },
+  "La melodiskais minors (lejup)": {
+    "en": "A melodic minor (descending)",
+    "ru": "Ля мелодический минор (вниз)"
+  },
+  "Vienkāršie intervāli un pustoņu skaits": {
+    "en": "Simple intervals and semitone counts",
+    "ru": "Простые интервалы и число полутонов"
+  },
+  "Intervāls": {
+    "en": "Interval",
+    "ru": "Интервал"
+  },
+  "Pustoņi": {
+    "en": "Semitones",
+    "ru": "Полутоны"
+  },
+  "Tīrā prīma (t1)": {
+    "en": "Perfect unison (t1)",
+    "ru": "Чистая прима (t1)"
+  },
+  "Mazā / lielā sekunda (m2 / l2)": {
+    "en": "Minor / major second (m2 / l2)",
+    "ru": "Малая / большая секунда (m2 / l2)"
+  },
+  "Mazā / lielā terca (m3 / l3)": {
+    "en": "Minor / major third (m3 / l3)",
+    "ru": "Малая / большая терция (m3 / l3)"
+  },
+  "Tīrā kvarta (t4)": {
+    "en": "Perfect fourth (t4)",
+    "ru": "Чистая кварта (t4)"
+  },
+  "Tritons (pl4 / pm5)": {
+    "en": "Tritone (pl4 / pm5)",
+    "ru": "Тритон (pl4 / pm5)"
+  },
+  "Tīrā kvinta (t5)": {
+    "en": "Perfect fifth (t5)",
+    "ru": "Чистая квинта (t5)"
+  },
+  "Mazā / lielā seksta (m6 / l6)": {
+    "en": "Minor / major sixth (m6 / l6)",
+    "ru": "Малая / большая секста (m6 / l6)"
+  },
+  "Mazā / lielā septīma (m7 / l7)": {
+    "en": "Minor / major seventh (m7 / l7)",
+    "ru": "Малая / большая септима (m7 / l7)"
+  },
+  "Tīrā oktāva (t8)": {
+    "en": "Perfect octave (t8)",
+    "ru": "Чистая октава (t8)"
+  },
+  "Pirmie intervāli": {
+    "en": "First intervals",
+    "ru": "Первые интервалы"
+  },
+  "Lielā sekunda": {
+    "en": "Major second",
+    "ru": "Большая секунда"
+  },
+  "Mazā terca": {
+    "en": "Minor third",
+    "ru": "Малая терция"
+  },
+  "Lielā terca": {
+    "en": "Major third",
+    "ru": "Большая терция"
+  },
+  "Tīrā kvarta": {
+    "en": "Perfect fourth",
+    "ru": "Чистая кварта"
+  },
+  "Tīrā kvinta": {
+    "en": "Perfect fifth",
+    "ru": "Чистая квинта"
+  },
+  "Tīrā oktāva": {
+    "en": "Perfect octave",
+    "ru": "Чистая октава"
+  },
+  "Trijskaņu sastāvs pustoņos": {
+    "en": "Triad structure in semitones",
+    "ru": "Состав трезвучий в полутонах"
+  },
+  "Veids": {
+    "en": "Type",
+    "ru": "Вид"
+  },
+  "No pamatskaņas": {
+    "en": "From the root",
+    "ru": "От основного тона"
+  },
+  "Mažora (M53)": {
+    "en": "Major (M53)",
+    "ru": "Мажорное (M53)"
+  },
+  "Minora (m53)": {
+    "en": "Minor (m53)",
+    "ru": "Минорное (m53)"
+  },
+  "Pamazinātais (pm53)": {
+    "en": "Diminished (pm53)",
+    "ru": "Уменьшённое (pm53)"
+  },
+  "Palielinātais (pl53)": {
+    "en": "Augmented (pl53)",
+    "ru": "Увеличенное (pl53)"
+  },
+  "Do mažora trijskaņa apvērsumi": {
+    "en": "C major triad inversions",
+    "ru": "Обращения до-мажорного трезвучия"
+  },
+  "Akords": {
+    "en": "Chord",
+    "ru": "Аккорд"
+  },
+  "Skaņas (no basa)": {
+    "en": "Notes from the bass",
+    "ru": "Звуки от баса"
+  },
+  "D7 apvērsumi Do mažorā": {
+    "en": "D7 inversions in C major",
+    "ru": "Обращения D7 в до мажоре"
+  },
+  "Apvērsums": {
+    "en": "Inversion",
+    "ru": "Обращение"
+  },
+  "Skaņas ciešā izkārtojumā": {
+    "en": "Notes in close position",
+    "ru": "Звуки в тесном расположении"
+  },
+  "Septakordu kvalitātes": {
+    "en": "Seventh-chord qualities",
+    "ru": "Виды септаккордов"
+  },
+  "Trijskanis ar septīmu": {
+    "en": "Triad with seventh",
+    "ru": "Трезвучие с септимой"
+  },
+  "No pamatskaņas pustoņos": {
+    "en": "Semitones from root",
+    "ru": "Полутоны от основного тона"
+  },
+  "Lielais mažora septakords": {
+    "en": "Major seventh chord",
+    "ru": "Большой мажорный септаккорд"
+  },
+  "Mazais mažora septakords": {
+    "en": "Dominant-type seventh chord",
+    "ru": "Малый мажорный септаккорд"
+  },
+  "Lielais minora septakords": {
+    "en": "Minor-major seventh chord",
+    "ru": "Большой минорный септаккорд"
+  },
+  "Mazais minora septakords": {
+    "en": "Minor seventh chord",
+    "ru": "Малый минорный септаккорд"
+  },
+  "Mazais pamazinātais septakords": {
+    "en": "Half-diminished seventh chord",
+    "ru": "Малый уменьшённый септаккорд"
+  },
+  "Pilnīgi pamazinātais septakords": {
+    "en": "Fully diminished seventh chord",
+    "ru": "Уменьшённый септаккорд"
+  },
+  "Lielais palielinātais septakords": {
+    "en": "Augmented triad with major seventh",
+    "ru": "Увеличенное трезвучие с большой септимой"
+  },
+  "Mazais palielinātais septakords": {
+    "en": "Augmented triad with minor seventh",
+    "ru": "Увеличенное трезвучие с малой септимой"
+  },
+  "Saliktie intervāli": {
+    "en": "Compound intervals",
+    "ru": "Составные интервалы"
+  },
+  "Mazā nona": {
+    "en": "Minor ninth",
+    "ru": "Малая нона"
+  },
+  "Lielā nona": {
+    "en": "Major ninth",
+    "ru": "Большая нона"
+  },
+  "Mazā decīma": {
+    "en": "Minor tenth",
+    "ru": "Малая децима"
+  },
+  "Lielā decīma": {
+    "en": "Major tenth",
+    "ru": "Большая децима"
+  },
+  "Biežākās atslēgas zīmes": {
+    "en": "Common key signatures",
+    "ru": "Распространённые ключевые знаки"
+  },
+  "Mažors / paralēlais minors": {
+    "en": "Major / relative minor",
+    "ru": "Мажор / параллельный минор"
+  },
+  "Zīmes": {
+    "en": "Accidentals",
+    "ru": "Знаки альтерации"
+  },
+  "Nav": {
+    "en": "None",
+    "ru": "Нет"
+  },
+  "Mažora tonalitātes un zīmju skaits": {
+    "en": "Major keys and accidental counts",
+    "ru": "Мажорные тональности и количество знаков"
+  },
+  "Diēzu tonalitātes": {
+    "en": "Sharp keys",
+    "ru": "Диезные тональности"
+  },
+  "Bemolu tonalitātes": {
+    "en": "Flat keys",
+    "ru": "Бемольные тональности"
+  },
+  "Galvenie trijskaņi Do mažorā un la harmoniskajā minorā": {
+    "en": "Principal triads in C major and A harmonic minor",
+    "ru": "Главные трезвучия в до мажоре и ля гармоническом миноре"
+  },
+  "Eiropas mūzikas vēstures orientieri (aptuvenas robežas)": {
+    "en": "European music history landmarks (approximate boundaries)",
+    "ru": "Ориентиры истории европейской музыки (приблизительные границы)"
+  },
+  "Laikmets": {
+    "en": "Period",
+    "ru": "Эпоха"
+  },
+  "Aptuvens laiks": {
+    "en": "Approximate dates",
+    "ru": "Примерное время"
+  },
+  "Antīkā Grieķija un Roma": {
+    "en": "Ancient Greece and Rome",
+    "ru": "Античная Греция и Рим"
+  },
+  "Aptuveni 8. gs. p.m.ē.–5. gs. m.ē. (nosacīti)": {
+    "en": "Approx. 8th century BCE–5th century CE (conventional limits)",
+    "ru": "Примерно VIII век до н. э. – V век н. э. (условно)"
+  },
+  "Viduslaiki": {
+    "en": "Middle Ages",
+    "ru": "Средневековье"
+  },
+  "5.–15. gs.": {
+    "en": "5th–15th centuries",
+    "ru": "V–XV века"
+  },
+  "Renesanse": {
+    "en": "Renaissance",
+    "ru": "Возрождение"
+  },
+  "15.–16. gs.": {
+    "en": "15th–16th centuries",
+    "ru": "XV–XVI века"
+  },
+  "Baroks": {
+    "en": "Baroque",
+    "ru": "Барокко"
+  },
+  "Klasicisms": {
+    "en": "Classical period",
+    "ru": "Классицизм"
+  },
+  "Aptuveni 1750–1820": {
+    "en": "Approx. 1750–1820",
+    "ru": "Примерно 1750–1820"
+  },
+  "Romantisms": {
+    "en": "Romantic period",
+    "ru": "Романтизм"
+  },
+  "19. gs.": {
+    "en": "19th century",
+    "ru": "XIX век"
+  },
+  "Modernisma un citas tendences": {
+    "en": "Modernism and other trends",
+    "ru": "Модернизм и другие направления"
+  },
+  "19. gs. beigas – 20.–21. gs.": {
+    "en": "Late 19th century–20th and 21st centuries",
+    "ru": "Конец XIX – XX–XXI века"
+  },
+  "Instrumentu saimes": {
+    "en": "Instrument families",
+    "ru": "Группы инструментов"
+  },
+  "Saime": {
+    "en": "Family",
+    "ru": "Группа"
+  },
+  "Piemēri": {
+    "en": "Examples",
+    "ru": "Примеры"
+  },
+  "Stīgu lociņinstrumenti": {
+    "en": "Bowed strings",
+    "ru": "Струнные смычковые"
+  },
+  "Vijole, alts, čells, kontrabass": {
+    "en": "Violin, viola, cello, double bass",
+    "ru": "Скрипка, альт, виолончель, контрабас"
+  },
+  "Stīgu strinkšķināminstrumenti": {
+    "en": "Plucked strings",
+    "ru": "Струнные щипковые"
+  },
+  "Ģitāra, kokle, arfa": {
+    "en": "Guitar, kokle, harp",
+    "ru": "Гитара, кокле, арфа"
+  },
+  "Koka pūšamie": {
+    "en": "Woodwinds",
+    "ru": "Деревянные духовые"
+  },
+  "Flauta, oboja, klarnete, fagots": {
+    "en": "Flute, oboe, clarinet, bassoon",
+    "ru": "Флейта, гобой, кларнет, фагот"
+  },
+  "Metāla pūšamie": {
+    "en": "Brass",
+    "ru": "Медные духовые"
+  },
+  "Trompete, mežrags, trombons, tuba": {
+    "en": "Trumpet, horn, trombone, tuba",
+    "ru": "Труба, валторна, тромбон, туба"
+  },
+  "Sitaminstrumenti": {
+    "en": "Percussion",
+    "ru": "Ударные"
+  },
+  "Timpāni, bungas, ksilofons": {
+    "en": "Timpani, drums, xylophone",
+    "ru": "Литавры, барабаны, ксилофон"
+  },
+  "Skaņkārtas uz baltajiem klavieru taustiņiem": {
+    "en": "Modes on the white piano keys",
+    "ru": "Лады на белых клавишах фортепиано"
+  },
+  "Centrs un skaņkārta": {
+    "en": "Centre and mode",
+    "ru": "Центр и лад"
+  },
+  "Salīdzinājumā ar mažoru/minoru": {
+    "en": "Compared with major/minor",
+    "ru": "По сравнению с мажором/минором"
+  },
+  "Do: joniskā": {
+    "en": "C: Ionian",
+    "ru": "До: ионийский"
+  },
+  "Dabiskais mažors": {
+    "en": "Natural major",
+    "ru": "Натуральный мажор"
+  },
+  "Re: doriskā": {
+    "en": "D: Dorian",
+    "ru": "Ре: дорийский"
+  },
+  "Minors ar ↑VI": {
+    "en": "Minor with raised VI",
+    "ru": "Минор с повышенной VI"
+  },
+  "Mi: frīģiskā": {
+    "en": "E: Phrygian",
+    "ru": "Ми: фригийский"
+  },
+  "Minors ar ↓II": {
+    "en": "Minor with lowered II",
+    "ru": "Минор с пониженной II"
+  },
+  "Fa: līdiskā": {
+    "en": "F: Lydian",
+    "ru": "Фа: лидийский"
+  },
+  "Mažors ar ↑IV": {
+    "en": "Major with raised IV",
+    "ru": "Мажор с повышенной IV"
+  },
+  "Sol: miksolīdiskā": {
+    "en": "G: Mixolydian",
+    "ru": "Соль: миксолидийский"
+  },
+  "Mažors ar ↓VII": {
+    "en": "Major with lowered VII",
+    "ru": "Мажор с пониженной VII"
+  },
+  "La: eoliskā": {
+    "en": "A: Aeolian",
+    "ru": "Ля: эолийский"
+  },
+  "Dabiskais minors": {
+    "en": "Natural minor",
+    "ru": "Натуральный минор"
+  },
+  "Si: lokriskā": {
+    "en": "B: Locrian",
+    "ru": "Си: локрийский"
+  },
+  "Minors ar ↓II un ↓V": {
+    "en": "Minor with lowered II and V",
+    "ru": "Минор с пониженными II и V"
+  },
+  "Kadences": {
+    "en": "Cadences",
+    "ru": "Каденции"
+  },
+  "Harmoniskā pazīme": {
+    "en": "Harmonic characteristic",
+    "ru": "Гармонический признак"
+  },
+  "Autentiskā": {
+    "en": "Authentic",
+    "ru": "Автентическая"
+  },
+  "D–T (vai D–t)": {
+    "en": "D–T (or D–t)",
+    "ru": "D–T (или D–t)"
+  },
+  "Plagālā": {
+    "en": "Plagal",
+    "ru": "Плагальная"
+  },
+  "S–T (vai s–t)": {
+    "en": "S–T (or s–t)",
+    "ru": "S–T (или s–t)"
+  },
+  "Puskadence": {
+    "en": "Half cadence",
+    "ru": "Половинная каденция"
+  },
+  "Noslēdzas uz D": {
+    "en": "Ends on D",
+    "ru": "Заканчивается на D"
+  },
+  "Pilnīga autentiskā": {
+    "en": "Perfect authentic",
+    "ru": "Совершенная автентическая"
+  },
+  "D un T pamatveidā, soprāns tonikā noslēgumā": {
+    "en": "D and T in root position; soprano ends on tonic",
+    "ru": "D и T в основном виде, в сопрано в конце тоника"
+  },
+  "Formu uzbūves shēmas": {
+    "en": "Structural diagrams of forms",
+    "ru": "Схемы музыкальных форм"
+  },
+  "Forma": {
+    "en": "Form",
+    "ru": "Форма"
+  },
+  "Piemērs": {
+    "en": "Example",
+    "ru": "Пример"
+  },
+  "Vienkārša divdaļu": {
+    "en": "Simple binary",
+    "ru": "Простая двухчастная"
+  },
+  "Vienkārša trijdaļu": {
+    "en": "Simple ternary",
+    "ru": "Простая трёхчастная"
+  },
+  "Salikta trijdaļu": {
+    "en": "Compound ternary",
+    "ru": "Сложная трёхчастная"
+  },
+  "Materiāla atkārtojuma veidi": {
+    "en": "Ways of repeating material",
+    "ru": "Способы повторения материала"
+  },
+  "Forma vai paņēmiens": {
+    "en": "Form or technique",
+    "ru": "Форма или приём"
+  },
+  "Shēma": {
+    "en": "Pattern",
+    "ru": "Схема"
+  },
+  "Rondo": {
+    "en": "Rondo",
+    "ru": "Рондо"
+  },
+  "Variācijas": {
+    "en": "Variations",
+    "ru": "Вариации"
+  },
+  "Ostinato": {
+    "en": "Ostinato",
+    "ru": "Остинато"
+  },
+  "Atkārtots modelis zem mainīgas mūzikas": {
+    "en": "Repeated pattern under changing music",
+    "ru": "Повторяющийся рисунок под меняющейся музыкой"
+  },
+  "Sonātes formas posmi": {
+    "en": "Sections of sonata form",
+    "ru": "Разделы сонатной формы"
+  },
+  "Posms": {
+    "en": "Section",
+    "ru": "Раздел"
+  },
+  "Būtība": {
+    "en": "Function",
+    "ru": "Назначение"
+  },
+  "Ekspozīcija": {
+    "en": "Exposition",
+    "ru": "Экспозиция"
+  },
+  "Tēmu izklāsts un tonāls kontrasts": {
+    "en": "Presentation of themes and tonal contrast",
+    "ru": "Изложение тем и тональный контраст"
+  },
+  "Izstrādājums": {
+    "en": "Development",
+    "ru": "Разработка"
+  },
+  "Tēmu apstrāde, tonalitāšu maiņas": {
+    "en": "Thematic development and key changes",
+    "ru": "Развитие тем и смена тональностей"
+  },
+  "Reprīze": {
+    "en": "Recapitulation",
+    "ru": "Реприза"
+  },
+  "Materiāla atgriešanās, bieži blakuspartija tonikā": {
+    "en": "Return of material, often with second subject in tonic",
+    "ru": "Возвращение материала, часто побочная партия в тонике"
+  },
+  "Koda (nav obligāta)": {
+    "en": "Coda (optional)",
+    "ru": "Кода (необязательно)"
+  },
+  "Papildu noslēgums": {
+    "en": "Additional conclusion",
+    "ru": "Дополнительное завершение"
+  },
+  "Rakstītais Do4 un koncertskaņa": {
+    "en": "Written C4 and concert pitch",
+    "ru": "Записанное до4 и реальная высота звучания"
+  },
+  "Instruments": {
+    "en": "Instrument",
+    "ru": "Инструмент"
+  },
+  "Skan": {
+    "en": "Sounds",
+    "ru": "Звучит"
+  },
+  "B♭ trompete / soprāna klarnete": {
+    "en": "B♭ trumpet / soprano clarinet",
+    "ru": "Труба / сопрановый кларнет строя B♭"
+  },
+  "A klarnete": {
+    "en": "A clarinet",
+    "ru": "Кларнет строя A"
+  },
+  "F mežrags / angļu rags": {
+    "en": "F horn / cor anglais",
+    "ru": "Валторна строя F / английский рожок"
+  },
+  "E♭ alta saksofons": {
+    "en": "E♭ alto saxophone",
+    "ru": "Альт-саксофон строя E♭"
+  },
+  "Pikolo": {
+    "en": "Piccolo",
+    "ru": "Флейта-пикколо"
+  },
+  "Kontrabass": {
+    "en": "Double bass",
+    "ru": "Контрабас"
+  },
+  "LNKC – mūzikas priekšmetu vadlīnijas": {
+    "en": "LNKC – music subject guidelines (Latvian)",
+    "ru": "LNKC — рекомендации по музыкальным предметам (латышский)"
+  },
+  "University of Puget Sound – taktsmērs (angļu valodā)": {
+    "en": "University of Puget Sound – meter (English)",
+    "ru": "University of Puget Sound — музыкальный размер (английский)"
+  },
+  "University of Puget Sound – intervālu teorija (angļu valodā)": {
+    "en": "University of Puget Sound – interval theory (English)",
+    "ru": "University of Puget Sound — теория интервалов (английский)"
+  },
+  "Nacionālā enciklopēdija – akords": {
+    "en": "Latvian National Encyclopaedia – chord (Latvian)",
+    "ru": "Национальная энциклопедия Латвии — аккорд (латышский)"
+  },
+  "LNKC – mūzikas teorijas materiāls": {
+    "en": "LNKC – music theory material (Latvian)",
+    "ru": "LNKC — материал по теории музыки (латышский)"
+  },
+  "Nacionālā enciklopēdija – mūzika": {
+    "en": "Latvian National Encyclopaedia – music (Latvian)",
+    "ru": "Национальная энциклопедия Латвии — музыка (латышский)"
+  },
+  "Nacionālā enciklopēdija – instrumentālā mūzika": {
+    "en": "Latvian National Encyclopaedia – instrumental music (Latvian)",
+    "ru": "Национальная энциклопедия Латвии — инструментальная музыка (латышский)"
+  },
+  "LNKC – Dziesmu un deju svētku tradīcija": {
+    "en": "LNKC – Song and Dance Festival tradition (Latvian)",
+    "ru": "LNKC — традиция Праздника песни и танца (латышский)"
+  },
+  "Nacionālā enciklopēdija – Johans Sebastiāns Bahs": {
+    "en": "Latvian National Encyclopaedia – Johann Sebastian Bach (Latvian)",
+    "ru": "Национальная энциклопедия Латвии — Иоганн Себастьян Бах (латышский)"
+  },
+  "Nacionālā enciklopēdija – Francis Šūberts": {
+    "en": "Latvian National Encyclopaedia – Franz Schubert (Latvian)",
+    "ru": "Национальная энциклопедия Латвии — Франц Шуберт (латышский)"
+  },
+  "Nacionālā enciklopēdija – Saule, Pērkons, Daugava": {
+    "en": "Latvian National Encyclopaedia – Saule, Pērkons, Daugava (Latvian)",
+    "ru": "Национальная энциклопедия Латвии — «Saule, Pērkons, Daugava» (латышский)"
+  },
+  "Nacionālā enciklopēdija – Emilis Melngailis": {
+    "en": "Latvian National Encyclopaedia – Emilis Melngailis (Latvian)",
+    "ru": "Национальная энциклопедия Латвии — Эмилис Мелнгайлис (латышский)"
+  },
+  "University of Puget Sound – palielinātās sekstas akordu veidi (angļu valodā)": {
+    "en": "University of Puget Sound – types of augmented-sixth chords (English)",
+    "ru": "University of Puget Sound — виды аккордов увеличенной сексты (английский)"
+  },
+  "University of Puget Sound – neapoliešu sekstakorda balssvedība (angļu valodā)": {
+    "en": "University of Puget Sound – voice leading of the Neapolitan sixth chord (English)",
+    "ru": "University of Puget Sound — голосоведение неаполитанского секстаккорда (английский)"
+  },
+  "2 + 1 + 1 = 4 ceturtdaļnošu vienības. Pauze aizņem vienu veselu pulsa sitienu.": {
+    "en": "2 + 1 + 1 = 4 quarter-note units. The rest occupies one complete beat.",
+    "ru": "2 + 1 + 1 = 4 четвертные единицы. Пауза занимает одну полную долю."
+  },
+  "Pusnots un divas astotdaļnotis aizpilda 3/4 takti.": {
+    "en": "Half note and two eighths fill a 3/4 bar.",
+    "ru": "Половинная и две восьмые заполняют такт 3/4."
+  },
+  "Punktēta ceturtdaļnots + astotdaļnots = 2/4 takts.": {
+    "en": "Dotted quarter + eighth = one 2/4 bar.",
+    "ru": "Четверть с точкой + восьмая = такт 2/4."
+  },
+  "3 | (2+1) = 6 astotdaļnošu vērtības: divi galvenie pulsa sitieni pa trim.": {
+    "en": "3 | (2+1) = 6 eighth-note values: two main beats of three.",
+    "ru": "3 | (2+1) = 6 восьмых длительностей: две основные доли по три."
+  },
+  "Vidējā skaņa sākas starp sitieniem un pārskan otrajam sitienam.": {
+    "en": "The middle note starts between beats and continues across beat two.",
+    "ru": "Средняя нота начинается между долями и продолжается через вторую долю."
+  },
+  "8 sešpadsmitdaļnošu vienības = 2 ceturtdaļnotis.": {
+    "en": "8 sixteenth-note units = 2 quarter notes.",
+    "ru": "8 шестнадцатых единиц = 2 четверти."
+  },
+  "Tēmas teorijas materiāls": {
+    "en": "Theory material for this topic",
+    "ru": "Теоретический материал темы"
+  },
+  "Mācību materiāls": {
+    "en": "Study material",
+    "ru": "Учебный материал"
+  },
+  "Teorija": {
+    "en": "Theory",
+    "ru": "Теория"
+  },
+  "Mācību mērķis": {
+    "en": "Learning goal",
+    "ru": "Цель обучения"
+  },
+  "Pievērs uzmanību": {
+    "en": "Pay attention",
+    "ru": "Обрати внимание"
+  },
+  "Pārbaudi sevi": {
+    "en": "Check yourself",
+    "ru": "Проверь себя"
+  },
+  "Vispirms atbildi pats. Šis uzdevums neietekmē tavu vērtējumu.": {
+    "en": "Answer on your own first. This task does not affect your score.",
+    "ru": "Сначала ответь самостоятельно. Задание не влияет на твою оценку."
+  },
+  "Parādīt atbildi": {
+    "en": "Show answer",
+    "ru": "Показать ответ"
+  },
+  "Paslēpt atbildi": {
+    "en": "Hide answer",
+    "ru": "Скрыть ответ"
+  },
+  "Īsais atkārtojums": {
+    "en": "Quick review",
+    "ru": "Краткое повторение"
+  },
+  "Papildu lasīšanai un avoti": {
+    "en": "Further reading and sources",
+    "ru": "Дополнительные материалы и источники"
+  },
+  "Saites atveras jaunā cilnē.": {
+    "en": "Links open in a new tab.",
+    "ru": "Ссылки открываются в новой вкладке."
+  },
+  "Vijoles atslēgā deviņas secīgas pamatskaņas no pirmās līnijas Mi līdz piektajai līnijai Fa.": {
+    "en": "Nine consecutive notes in treble clef, from E on line one to F on line five.",
+    "ru": "Девять последовательных звуков в скрипичном ключе от ми на первой линейке до фа на пятой."
+  },
+  "Skaņas virzās pamīšus pa līnijām un atstarpēm. Līnijas skaiti no apakšas.": {
+    "en": "Notes alternate between lines and spaces; count lines from the bottom.",
+    "ru": "Ноты чередуются на линейках и в промежутках. Считай линейки снизу."
+  },
+  "Pamatskaņas Do, Re, Mi, Fa, Sol, La, Si, Do ir baltie taustiņi. Nākamajam Do ir tas pats nosaukums, bet augstāks skanējums.": {
+    "en": "C, D, E, F, G, A, B and C are white keys. The next C has the same name but a higher pitch.",
+    "ru": "Основные звуки до, ре, ми, фа, соль, ля, си, до — белые клавиши. Следующее до имеет то же название, но более высокое звучание."
+  },
+  "Atzīmētie pāri Mi–Fa un Si–Do atrodas pustoni viens no otra: starp tiem nav melna taustiņa.": {
+    "en": "The marked E–F and B–C pairs are a semitone apart; there is no black key between them.",
+    "ru": "Отмеченные пары ми–фа и си–до находятся на расстоянии полутона: между ними нет чёрной клавиши."
+  },
+  "Do dabiskais mažors: vispirms divi toņi, tad pustonis, trīs toņi un pustonis. Visas gammas skaņas ir baltie taustiņi.": {
+    "en": "C natural major: two whole tones, a semitone, three tones, and a semitone. All scale notes are white keys.",
+    "ru": "До натуральный мажор: два тона, полутон, три тона и полутон. Все звуки гаммы находятся на белых клавишах."
+  },
+  "Do dabiskais minors: Do–Re–Mi♭–Fa–Sol–La♭–Si♭–Do. Iekrāsoti astoņi gammas taustiņi, ieskaitot abas tonikas.": {
+    "en": "C natural minor: C–D–E♭–F–G–A♭–B♭–C. Eight scale keys are highlighted, including both tonics.",
+    "ru": "До натуральный минор: до–ре–ми♭–фа–соль–ля♭–си♭–до. Выделены восемь клавиш гаммы, включая обе тоники."
+  },
+  "Do–Mi (lielā terca). Skaņu attālums ir četri pustoņu soļi, skaitot katru blakus esošo taustiņu atstarpi, nevis abus gala taustiņus.": {
+    "en": "C–E (major third). The distance is four semitones; count gaps between adjacent keys, not both endpoint keys.",
+    "ru": "До–ми (большая терция). Расстояние составляет четыре полутона: считай промежутки между соседними клавишами, а не обе крайние клавиши."
+  },
+  "Do mažora trijskanis: Do–Mi–Sol jeb 0, 4, 7 pustoņu attālumā no pamatskaņas. Atzīmes veido akorda skaņu kopu.": {
+    "en": "C major triad: C–E–G, or 0, 4, 7 semitones from root. Marks indicate the chord tones.",
+    "ru": "До-мажорное трезвучие: до–ми–соль, или 0, 4, 7 полутонов от основного тона. Отметки показывают звуки аккорда."
+  },
+  "Fa mažora D7 skaņas ir Do–Mi–Sol–Si♭: mažora trijskanis un mazā septīma no Do.": {
+    "en": "D7 in F major: C–E–G–B♭, a major triad and minor seventh above C.",
+    "ru": "D7 в фа мажоре: до–ми–соль–си♭, мажорное трезвучие и малая септима от до."
+  },
+  "Do līdiskā skaņkārta: Do–Re–Mi–Fa♯–Sol–La–Si–Do. IV pakāpe ir paaugstināta salīdzinājumā ar Do mažoru.": {
+    "en": "C Lydian: C–D–E–F♯–G–A–B–C. Degree IV is raised compared with C major.",
+    "ru": "До лидийский: до–ре–ми–фа♯–соль–ля–си–до. IV ступень повышена по сравнению с до мажором."
+  },
+  "Do mažora pirmās piecas pakāpes: Do (I), Re (II), Mi (III), Fa (IV), Sol (V).": {
+    "en": "First five degrees of C major: C (I), D (II), E (III), F (IV), G (V).",
+    "ru": "Первые пять ступеней до мажора: до (I), ре (II), ми (III), фа (IV), соль (V)."
+  },
+  "Do minora trijskanis: Do–Mi♭–Sol. Salīdzini ar Do mažoru; atšķiras vidējā skaņa, bet kvinta paliek tā pati.": {
+    "en": "C minor triad: C–E♭–G. Compare C major: the middle note changes; the fifth stays the same.",
+    "ru": "До-минорное трезвучие: до–ми♭–соль. Сравни с до мажором: средний звук отличается, квинта остаётся той же."
+  },
+  "Melnie taustiņi no kreisās: Do♯/Re♭, Re♯/Mi♭, Fa♯/Sol♭, Sol♯/La♭, La♯/Si♭. Atzīmētajiem taustiņiem ir punkts.": {
+    "en": "Black keys from the left: C♯/D♭, D♯/E♭, F♯/G♭, G♯/A♭, A♯/B♭. Marked keys have a dot.",
+    "ru": "Чёрные клавиши слева: до♯/ре♭, ре♯/ми♭, фа♯/соль♭, соль♯/ля♭, ля♯/си♭. Отмеченные клавиши имеют точку."
+  },
+  "Nošu un paužu zīmes": {
+    "en": "Note and rest symbols",
+    "ru": "Обозначения нот и пауз"
+  },
+  "No kreisās: vesela nots (4), pusnots (2), ceturtdaļnots (1), astotdaļnots (½), sešpadsmitdaļnots (¼).": {
+    "en": "From the left: whole (4), half (2), quarter (1), eighth (½), sixteenth (¼).",
+    "ru": "Слева: целая (4), половинная (2), четверть (1), восьмая (½), шестнадцатая (¼)."
+  },
+  "Pauzes tajā pašā ilgumu secībā. Veselpauze karājas zem līnijas, puspauze atrodas virs līnijas. Veselas takts pauzes ilgumu nosaka taktsmērs.": {
+    "en": "Rests in the same duration order. A whole rest hangs below a line; a half rest sits above it. The meter determines the length of a whole-bar rest.",
+    "ru": "Паузы в том же порядке длительностей. Целая пауза висит под линейкой, половинная находится над линейкой. Длительность целотактовой паузы определяется размером."
+  }
+}

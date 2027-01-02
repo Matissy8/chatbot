@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { translate } from "@/lib/i18n";
+import { localizePeriodIssue } from "@/lib/period-ui-localization";
+import { useAppSession } from "@/components/providers/app-provider";
 import { Music, Sparkles, Loader2, AlertCircle } from "lucide-react";
 import { PERIOD_KEY_OPTIONS } from "@/lib/music/period-types";
 import type {
@@ -38,6 +41,8 @@ export function PeriodGeneratorPanel({
   isGuest = false,
   onPeriodGenerated,
 }: PeriodGeneratorPanelProps) {
+  const { language } = useAppSession();
+  const tr = (text: string) => translate(language,text);
   const [mode, setMode] = useState<PeriodMode>("satb_period");
   const [keyNameLv, setKeyNameLv] = useState("C-dur");
   const [timeSignature, setTimeSignature] = useState<TimeSignature>("4/4");
@@ -70,6 +75,7 @@ export function PeriodGeneratorPanel({
           level,
           includeSeventhChords,
           customPrompt,
+          language,
         }),
       });
 
@@ -99,9 +105,7 @@ export function PeriodGeneratorPanel({
     >
       <div className="flex items-center gap-2">
         <Music className="h-5 w-5 text-primary" />
-        <h3 className="text-sm font-semibold text-foreground sm:text-base">
-          Izveidot muzikālo periodu uz nošu līnijām
-        </h3>
+        <h3 className="text-sm font-semibold text-foreground sm:text-base">{tr("Izveidot muzikālo periodu uz nošu līnijām")}</h3>
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -120,9 +124,9 @@ export function PeriodGeneratorPanel({
               }`}
             >
               <div className="text-xs font-semibold text-foreground sm:text-sm">
-                {item.label}
+                {tr(item.label)}
               </div>
-              <div className="text-[11px] text-muted-foreground">{item.sub}</div>
+              <div className="text-[11px] text-muted-foreground">{tr(item.sub)}</div>
             </button>
           );
         })}
@@ -130,7 +134,7 @@ export function PeriodGeneratorPanel({
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <label className="space-y-1 text-xs">
-          <span className="font-medium text-muted-foreground">Tonalitāte</span>
+          <span className="font-medium text-muted-foreground">{tr("Tonalitāte")}</span>
           <select
             value={keyNameLv}
             onChange={(e) => setKeyNameLv(e.target.value)}
@@ -138,14 +142,14 @@ export function PeriodGeneratorPanel({
           >
             {PERIOD_KEY_OPTIONS.map((key) => (
               <option key={key} value={key}>
-                {key}
+                {tr(key)}
               </option>
             ))}
           </select>
         </label>
 
         <label className="space-y-1 text-xs">
-          <span className="font-medium text-muted-foreground">Taktsmērs</span>
+          <span className="font-medium text-muted-foreground">{tr("Taktsmērs")}</span>
           <select
             value={timeSignature}
             onChange={(e) => setTimeSignature(e.target.value as TimeSignature)}
@@ -159,27 +163,27 @@ export function PeriodGeneratorPanel({
         </label>
 
         <label className="space-y-1 text-xs">
-          <span className="font-medium text-muted-foreground">Apjoms</span>
+          <span className="font-medium text-muted-foreground">{tr("Apjoms")}</span>
           <select
             value={lengthBars}
             onChange={(e) => setLengthBars(Number(e.target.value) === 16 ? 16 : 8)}
             className={SELECT_CLASS}
           >
-            <option value={8}>8 taktis (4+4)</option>
-            <option value={16}>16 taktis (8+8)</option>
+            <option value={8}>{tr("8 taktis (4+4)")}</option>
+            <option value={16}>{tr("16 taktis (8+8)")}</option>
           </select>
         </label>
 
         <label className="space-y-1 text-xs">
-          <span className="font-medium text-muted-foreground">Kadence</span>
+          <span className="font-medium text-muted-foreground">{tr("Kadence")}</span>
           <select
             value={cadenceType}
             onChange={(e) => setCadenceType(e.target.value as CadenceType)}
             className={SELECT_CLASS}
           >
-            <option value="authentic">Pilnā autentiskā</option>
-            <option value="plagal">Plagālā (S–T)</option>
-            <option value="deceptive">Pārtrauktā (D–VI)</option>
+            <option value="authentic">{tr("Pilnā autentiskā")}</option>
+            <option value="plagal">{tr("Plagālā (S–T)")}</option>
+            <option value="deceptive">{tr("Pārtrauktā (D–VI)")}</option>
           </select>
         </label>
       </div>
@@ -192,18 +196,18 @@ export function PeriodGeneratorPanel({
             onChange={(e) => setIncludeSeventhChords(e.target.checked)}
             className="h-4 w-4 accent-primary"
           />
-          <span>Iekļaut D7 un apvērumus (D6/5, D4/3, D2)</span>
+          <span>{tr("Iekļaut D7 un apvērsumus (D6/5, D4/3, D2)")}</span>
         </label>
 
         <select
           value={level}
-          aria-label="Grūtības līmenis"
+          aria-label={tr("Grūtības līmenis")}
           onChange={(e) => setLevel(e.target.value as MusicLevel)}
           className="min-h-[44px] rounded-xl border border-border bg-background px-3 text-base text-foreground md:text-sm"
         >
-          <option value="elementary">Pamatskola (5.–8. kl.)</option>
-          <option value="intermediate">Vidusskola I–II kurss</option>
-          <option value="high_school">Vidusskola III–IV kurss</option>
+          <option value="elementary">{tr("Pamatskola (5.–8. kl.)")}</option>
+          <option value="intermediate">{tr("Vidusskola I–II kurss")}</option>
+          <option value="high_school">{tr("Vidusskola III–IV kurss")}</option>
         </select>
       </div>
 
@@ -212,8 +216,8 @@ export function PeriodGeneratorPanel({
         value={customPrompt}
         onChange={(e) => setCustomPrompt(e.target.value)}
         maxLength={300}
-        aria-label="Papildu prasības periodam"
-        placeholder="Papildu prasības, piem., vidū puskadence, frīģiskais tetrahords basā"
+        aria-label={tr("Papildu prasības periodam")}
+        placeholder={tr("Papildu prasības, piem., vidū puskadence, frīģiskais tetrahords basā")}
         className="min-h-[44px] w-full rounded-xl border border-border bg-background px-3.5 py-2 text-base text-foreground focus:border-primary focus:outline-none md:text-sm"
       />
 
@@ -223,7 +227,7 @@ export function PeriodGeneratorPanel({
           className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-500"
         >
           <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>{error}</span>
+          <span>{localizePeriodIssue(error,language)}</span>
         </div>
       )}
 
@@ -238,11 +242,11 @@ export function PeriodGeneratorPanel({
           <Sparkles className="h-4 w-4" />
         )}
         <span>
-          {isGuest
+          {tr(isGuest
             ? "Pieejams tikai reģistrētiem lietotājiem"
             : isLoading
               ? "Ģenerē un pārbauda harmonijas likumus..."
-              : "Ģenerēt periodu uz nošu līnijām"}
+              : "Ģenerēt periodu uz nošu līnijām")}
         </span>
       </button>
     </form>
