@@ -12,6 +12,7 @@ export type AuthActionResult = {
   message?: string;
   // Returned after sign-up so the form can offer to resend the confirmation e-mail.
   email?: string;
+  redirectTo?: "/chat" | "/onboarding";
 };
 
 const SIGNUP_STATUS_MESSAGE = "Ja konts ar šo e-pastu jau pastāv, pieslēdzies. Ja šī ir jauna reģistrācija, pārbaudi e-pastu un apstiprini kontu.";
@@ -63,7 +64,7 @@ export async function login(previousState: AuthActionResult, formData: FormData)
   if (authError) return { error: formatAuthError(authError.message) };
 
   revalidatePath("/", "layout");
-  redirect("/chat");
+  return { redirectTo: "/chat" };
 }
 
 export async function signup(previousState: AuthActionResult, formData: FormData): Promise<AuthActionResult> {
@@ -108,7 +109,7 @@ export async function signup(previousState: AuthActionResult, formData: FormData
     return { message: SIGNUP_STATUS_MESSAGE, email };
   }
 
-  redirect("/onboarding");
+  return { redirectTo: "/onboarding" };
 }
 
 export async function resendConfirmation(previousState: AuthActionResult, formData: FormData): Promise<AuthActionResult> {
@@ -194,7 +195,7 @@ export async function enterGuestMode() {
   redirect("/chat");
 }
 
-export async function signout() {
+export async function signoutSession() {
   const cookieStore = await cookies();
   cookieStore.delete(GUEST_COOKIE_NAME);
   if (isSupabaseConfigured()) {
@@ -206,5 +207,9 @@ export async function signout() {
     }
   }
   revalidatePath("/", "layout");
+}
+
+export async function signout() {
+  await signoutSession();
   redirect("/login");
 }

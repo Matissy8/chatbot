@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { Bot, LoaderCircle } from "lucide-react";
 import { enterGuestMode, login, resendConfirmation, signup } from "@/app/(auth)/actions";
 import { GoogleAuthButton } from "@/components/auth/google-auth-button";
@@ -32,6 +32,11 @@ export function AuthForm({
   const [oauthError, setOauthError] = useState<string | null>(null);
   const [languageError, setLanguageError] = useState("");
   const [consentAccepted, setConsentAccepted] = useState(false);
+
+  // Server actions change auth cookies; a document navigation recreates the browser auth client.
+  useEffect(() => {
+    if (state.redirectTo) window.location.assign(state.redirectTo);
+  }, [state.redirectTo]);
 
   async function selectLanguage(next: Language) {
     setLanguageError("");
@@ -101,7 +106,7 @@ export function AuthForm({
             {oauthError && <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive" role="alert">{tr(oauthError)}</p>}
             {state.message && <p className="rounded-lg border border-border bg-muted p-3 text-sm text-foreground" role="status">{tr(state.message)}</p>}
 
-            <Button type="submit" disabled={pending || (!isLogin && !consentAccepted)} className="w-full">
+            <Button type="submit" disabled={pending || Boolean(state.redirectTo) || (!isLogin && !consentAccepted)} className="w-full">
               {pending && <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
               {tr(pending ? "Lūdzu, uzgaidi…" : isLogin ? "Pieslēgties" : "Reģistrēt kontu")}
             </Button>

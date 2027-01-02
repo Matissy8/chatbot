@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { signout } from "@/app/(auth)/actions";
+import { signoutSession } from "@/app/(auth)/actions";
 import { useAppSession } from "@/components/providers/app-provider";
 import { calculateLevel } from "@/lib/gamification";
 import { translate, type Language } from "@/lib/i18n";
@@ -112,7 +112,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
             onChangeLanguage={(next) => void selectLanguage(next)}
             userName={isGuest ? tr("Viesis") : session?.displayName ?? tr("Māceklis")}
             userEmail={session?.email ?? null}
-            onSignOut={() => void signout()}
+            onSignOut={() => void signoutSession().then(() => window.location.assign("/login"))}
             isGuest={isGuest}
             languageError={languageError}
           />
