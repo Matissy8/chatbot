@@ -40,7 +40,7 @@ export const navGroups: {
     label: "Mūzikas treniņi",
     audience: "student",
     items: [
-      { href: "/quiz", label: "Zibens-viktorīna", icon: Zap },
+      { href: "/quiz", label: "Zibensviktorīna", icon: Zap },
       { href: "/audio-quiz", label: "Klausīšanās viktorīna", icon: Headphones },
       { href: "/flashcards", label: "Mūzikas kartītes", icon: Layers },
     ],

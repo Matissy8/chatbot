@@ -10,7 +10,7 @@ export const ACHIEVEMENTS_CATALOG: readonly AchievementDefinition[] = [
   {
     id: "first-quiz",
     title: "Pirmais sasniegums",
-    description: "Pabeidz savu pirmo zibens-viktorīnu.",
+    description: "Pabeidz savu pirmo zibensviktorīnu.",
     icon: "🎵",
     maxProgress: 1,
   },
@@ -45,7 +45,7 @@ export const ACHIEVEMENTS_CATALOG: readonly AchievementDefinition[] = [
   {
     id: "perfect-quiz",
     title: "Nevainojama dzirde",
-    description: "Pabeidz zibens-viktorīnu ar 5 pareizām atbildēm no 5.",
+    description: "Pabeidz zibensviktorīnu ar 5 pareizām atbildēm no 5.",
     icon: "🏆",
     maxProgress: 5,
   },

@@ -18,6 +18,7 @@ export interface SidebarFooterProps {
   userName?: string | null;
   userEmail?: string | null;
   onSignOut?: () => void;
+  isGuest?: boolean;
   languageError?: string;
 }
 
@@ -33,6 +34,7 @@ export function SidebarFooter({
   userName,
   userEmail,
   onSignOut,
+  isGuest,
   languageError,
 }: SidebarFooterProps) {
   const tr = (text: string) => translate(language,text);
@@ -127,8 +129,8 @@ export function SidebarFooter({
             <button
               type="button"
               onClick={onSignOut}
-              aria-label={tr("Izrakstīties")}
-              title={tr("Izrakstīties")}
+              aria-label={tr(isGuest ? "Iziet no viesu režīma" : "Izrakstīties")}
+              title={tr(isGuest ? "Iziet no viesu režīma" : "Izrakstīties")}
               className="flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground"
             >
               <LogOut className="h-4 w-4" />

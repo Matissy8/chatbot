@@ -26,7 +26,7 @@ export const MUSIC_SUBJECTS = [
     id: "muzikas_teorija",
     name: "Mūzikas teorija",
     shortName: "Teorija",
-    description: "Elementārā mūzikas teorija, nošu raksts, skaņkārtas, tonalitātes, metri un skaņas akustiskie pamati.",
+    description: "Mūzikas teorijas pamati, nošu raksts, skaņkārtas, tonalitātes, taktsmēri un skaņas akustika.",
     minGrade: 1,
     subtopics: [
       "Nošu raksts un atslēgas",
@@ -148,7 +148,7 @@ PRIEKŠMETU UN TĒMU NOTEIKUMI:
 1. Šī platforma ir TIKAI Latvijas mūzikas skolu un mūzikas vidusskolu profesionālās ievirzes un profesionālās izglītības vide.
 2. Atļauti TIKAI šādi mūzikas priekšmeti:
    - Solfedžo
-   - Mūzikas teorija (elementārā mūzikas teorija)
+   - Mūzikas teorija
    - Mūzikas literatūra un mūzikas vēsture
    - Harmonija (vidusskolas I–IV kurss / 9.–12. klase)
    - Polifonija (vidusskolas I–IV kurss)

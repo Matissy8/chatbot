@@ -180,7 +180,7 @@ export function QuickQuiz() {
     <div className="mx-auto w-full max-w-3xl space-y-6">
       <header>
         <p className="text-sm font-medium text-muted-foreground">{tr("Ātra mūzikas teorijas pārbaude")}</p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight">{tr("Zibens-viktorīna")}</h1>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight">{tr("Zibensviktorīna")}</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           {tr(session?.isGuest ? "Atbildi uz demo jautājumu, saņem tūlītēju skaidrojumu." : "Atbildi uz pieciem jautājumiem. Par katru pareizu atbildi saņemsi 20 XP un tūlītēju skaidrojumu.")}
         </p>
@@ -212,7 +212,7 @@ export function QuickQuiz() {
         <Card className="border-border shadow-sm">
           <CardHeader>
             <CardDescription className="flex items-center justify-between gap-2">
-              <span>{tr("Mūzika · Zibens-viktorīna")}</span>
+              <span>{tr("Mūzika · Zibensviktorīna")}</span>
               <span>{tr("Jautājums")} {currentIndex + 1} / {questions.length}</span>
             </CardDescription>
             <CardTitle className="text-xl">{tr(question.question)}</CardTitle>

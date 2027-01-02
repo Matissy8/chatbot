@@ -112,7 +112,8 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
             onChangeLanguage={(next) => void selectLanguage(next)}
             userName={isGuest ? tr("Viesis") : session?.displayName ?? tr("Māceklis")}
             userEmail={session?.email ?? null}
-            onSignOut={!isGuest ? () => void signout() : undefined}
+            onSignOut={() => void signout()}
+            isGuest={isGuest}
             languageError={languageError}
           />
         )}

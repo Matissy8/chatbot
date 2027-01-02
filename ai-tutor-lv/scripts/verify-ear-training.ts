@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {
-  answerRound, compareIntervals, createTraining, finishRound, freshRound, midiToFrequency, retryRound, scoreTraining,
+  answerRound, compareIntervals, createTraining, finishRound, freshRound, midiToFrequency, retryRound, scoreTraining, type Interval,
 } from "../lib/ear-training";
 
 for (const tuning of [440, 442] as const) {
@@ -12,17 +12,19 @@ for (const tuning of [440, 442] as const) {
   }
 }
 
-for (let seed = 0; seed < 100; seed++) {
+const levels = [["easy", 7], ["medium", 12], ["hard", 16]] as const;
+for (const [level, maximum] of levels) for (let seed = 0; seed < 100; seed++) {
   let state = seed;
-  const exercises = createTraining(() => ((state = (Math.imul(state, 1_664_525) + 1_013_904_223) >>> 0) / 2 ** 32));
-  assert.equal(exercises.length, 8);
-  assert.deepEqual(exercises.map(({ interval }) => interval).sort((a, b) => a - b), [3, 3, 4, 4, 5, 5, 7, 7]);
+  const exercises = createTraining(() => ((state = (Math.imul(state, 1_664_525) + 1_013_904_223) >>> 0) / 2 ** 32), level);
+  assert.equal(exercises.length, maximum + 1);
+  assert.deepEqual(exercises.map(({ interval }) => interval).sort((a, b) => a - b), Array.from({ length: maximum + 1 }, (_, index) => index));
+  assert.equal(exercises.filter(exercise => exercise.notes[1] < exercise.notes[0]).length, level === "easy" ? 0 : Math.floor(maximum / 2));
   for (const [index, exercise] of exercises.entries()) {
     assert.notEqual(exercise.interval, exercises[index - 1]?.interval);
-    assert.equal(exercise.notes[1] - exercise.notes[0], exercise.interval);
-    const incorrect = exercise.interval === 3 ? 4 : 3;
+    assert.equal(Math.abs(exercise.notes[1] - exercise.notes[0]), exercise.interval);
+    const incorrect: Interval = exercise.interval === 3 ? 4 : 3;
     const [played, actual] = compareIntervals(exercise, incorrect);
-    assert.deepEqual(played, [actual[0], actual[0] + incorrect]);
+    assert.deepEqual(played, [actual[0], actual[0] + (actual[1] < actual[0] ? -1 : 1) * incorrect]);
     assert.deepEqual(actual, exercise.notes);
     const first = answerRound(freshRound, exercise.interval, incorrect);
     assert.equal(first.firstSelected, incorrect);
@@ -42,4 +44,4 @@ for (let seed = 0; seed < 100; seed++) {
   }
 }
 
-console.log("Ear training: both tunings, 100 quiz sequences and retries passed.");
+console.log("Ear training: both tunings, 300 quiz sequences across three difficulty levels and retries passed.");
