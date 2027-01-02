@@ -376,7 +376,7 @@ export function ChatInterface({
       const partial = latest.trim();
       setMessages([
         ...nextMessages,
-        { role: "assistant", content: partial ? `${partial}\n\n_Atvaino — ${message}_` : `Atvaino — ${message}`, isError: true },
+        { role: "assistant", content: partial ? `${partial}\n\n_${tr("Atvaino —")} ${message}_` : `${tr("Atvaino —")} ${message}`, isError: true },
       ]);
     } finally {
       busyRef.current = false;
