@@ -68,4 +68,11 @@ const period=lessons["form:period"].check.find(q=>q.prompt==="Kurā teikumā bie
 assert.equal(localizeLearningPathQuestion(period,"ru").optionLabel("Otrajā"),"Во втором");
 assert.ok(lookup("♩ (ceturtdaļnots) + ♪ (astotdaļnots) + ♪ (astotdaļnots)","en")?.includes("quarter note"));
 assert.ok(lookup("♩ (ceturtdaļnots) + ♪ (astotdaļnots) + ♪ (astotdaļnots)","ru")?.includes("четвертная нота"));
+for(const q of lessons["theory:duration"].practice){
+  if(/\? \(.+\)$/.test(q.prompt)){
+    const en=localizeLearningPathQuestion(q,"en").prompt, ru=localizeLearningPathQuestion(q,"ru").prompt;
+    assert.match(en,/\? \(.+\)$/);assert.match(ru,/\? \(.+\)$/);
+    assert.notEqual(en,q.prompt);assert.notEqual(ru,q.prompt);
+  }
+}
 console.log({lessons:keys.length,variants:count,localeQuestionChecks:checks,optionGradingChecks:optionCount,missing:0,duplicateLabels:0,canonicalMutation:0,grammarAndNotationRegression:"passed"});

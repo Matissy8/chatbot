@@ -67,7 +67,7 @@ const sections = [
     title: "Sīkdatnes un sesijas",
     icon: Cookie,
     paragraphs: [
-      "Maestro izmanto tikai tehniski nepieciešamās autentifikācijas sesijas sīkdatnes, kas nepieciešamas lietotāja autentificēšanai, drošai sesijas uzturēšanai un tādu darbību kā pieslēgšanās, izrakstīšanās un konta dzēšanas veikšanai.",
+      "Maestro izmanto autentifikācijas sesijas sīkdatnes, lai nodrošinātu drošu pieslēgšanos, sesiju un izrakstīšanos. Izvēlēto saskarnes valodu atceras pirmās puses valodas iestatījuma sīkdatne, kurā saglabā tikai valodas kodu līdz vienam gadam.",
       "Mēs neuzstādām reklāmas, uzvedības izsekošanas vai nepiemērotas analītikas sīkdatnes. Platforma darbojas bez piekrišanas izvēlnes trešo pušu izsekošanas sīkdatnēm.",
     ],
   },

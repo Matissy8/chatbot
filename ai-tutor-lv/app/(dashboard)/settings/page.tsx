@@ -104,7 +104,7 @@ export default function SettingsPage() {
                 maxLength={80}
                 disabled={isGuest}
                 placeholder={tr("Piemēram, Anna")}
-                value={displayName}
+                value={isGuest ? tr("Viesis") : displayName}
                 data-junior-redact
                 onChange={(event) => { setDisplayName(event.target.value); setSaved(false); }}
               />
